@@ -1,4 +1,4 @@
-# Trench Crusade — Complete Modular FDM Terrain Kit (39 STLs)
+# Trench Crusade — Complete Modular FDM Terrain Kit (40 STLs)
 
 A complete **32 mm heroic-scale** modular trench warfare terrain, centerpiece, faction shrine, and No-Man's-Land scatter collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
@@ -8,11 +8,11 @@ Every modular trench wall (`01–06`, `15–18`, `26`, `29`) shares an identical
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **39 STLs** and the master ZIP bundle.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **40 STLs** and the master ZIP bundle.
 
 ## Master Bundle & Contact Sheets
 
-- **Download all 39 High-Poly STLs (15.22 MB · 760,314 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download all 40 High-Poly STLs (15.54 MB · 792,262 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
 ![Part 1: Modular Walls & 90° Corner](previews/sheet_1_walls_and_corner.png)
@@ -23,9 +23,9 @@ Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 39-STL High-Polygon Audit Manifest
+## Complete 40-STL High-Polygon Audit Manifest
 
-All **39 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **40 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -68,6 +68,13 @@ All **39 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 37 | [`37_objective_reliquary_chest_shrine.stl`](stl/37_objective_reliquary_chest_shrine.stl) | Scenario Objective | `9,040` | `58 × 54 × 40` | `24.6` | `0.22%` |
 | 38 | [`38_obstacle_mud_sump_duckboard.stl`](stl/38_obstacle_mud_sump_duckboard.stl) | Difficult / Dangerous | `14,974` | `116 × 89 × 12` | `74.5` | `0.25%` |
 | 39 | [`39_scatter_trench_dugout_entrance.stl`](stl/39_scatter_trench_dugout_entrance.stl) | Scatter / Spawn Portal | `14,404` | `96 × 77 × 54` | `70.9` | `1.01%` |
+| 40 | [`40_objective_war_organ.stl`](stl/40_objective_war_organ.stl) | Scenario Objective | `31,948` | `104 × 60 × 108` | `62.4` | `0.00%` |
+
+## The Last Choir — War Organ
+
+![Front and rear of the war organ](previews/war_organ_studio.jpg)
+
+Use the organ as a field chapel objective or cover. Print it upright as supplied in one piece with supports off. The steepest downward-facing surface above the base is 27.7° from vertical. Recommended settings are a 0.4 mm nozzle, 0.16–0.20 mm layers, three walls and 10% gyroid infill.
 
 ## Regenerating Locally
 

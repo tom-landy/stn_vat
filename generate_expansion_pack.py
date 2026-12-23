@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Trench Crusade - 25-Piece Lore & Gameplay Expansion Pack (STLs 15-39)
+Trench Crusade - 26-Piece Lore & Gameplay Expansion Pack (STLs 15-40)
 =====================================================================
 Researched and engineered for Trench Crusade v1.0.2 tabletop gameplay:
   - Verticality (>= 76 mm / 3" elevated platforms for Elevation & Diving Charge)
@@ -11,9 +11,9 @@ Researched and engineered for Trench Crusade v1.0.2 tabletop gameplay:
   - Iconic battlefield centerpieces (Steel Necropolis tank wreck, ruined chapel
     apse, hex pillbox, sniper radio watchtower, mortar pit, field howitzer)
   - Tactical obstacles & scenario objectives (dragon's teeth, Czech hedgehogs,
-    field radio post, sacred reliquary chest, flooded mud sump, dugout blast door)
+    field radio post, sacred reliquary chest, flooded mud sump, dugout blast door, war organ)
 
-All 25 STLs share our v3/v4 zero-overhang FDM engineering:
+All 26 STLs share our v3/v4 zero-overhang FDM engineering:
   - Flat Z=0 bases, single watertight manifold shells, <= 38-deg corbel bevels,
     peaked/pointed arches, gravity-settled sandbags, zero supports required.
 """
@@ -26,6 +26,7 @@ import zipfile
 import numpy as np
 import manifold3d as m3d
 
+from war_organ import FILENAME as ORGAN_FILENAME, build_40_war_organ
 from generate_trench_kit import (
     BASE_DIR,
     OUT_DIR,
@@ -1556,7 +1557,7 @@ def build_39_trench_dugout_entrance():
 
 
 # ===========================================================================
-# Main Driver — Builds Pieces 15-39 & Rebuilds Master 39-STL ZIP Bundle
+# Main Driver — Builds Pieces 15-40 & Rebuilds Master 40-STL ZIP Bundle
 # ===========================================================================
 def main():
     builders = [
@@ -1585,6 +1586,7 @@ def main():
         ("37_objective_reliquary_chest_shrine.stl", build_37_reliquary_chest_shrine),
         ("38_obstacle_mud_sump_duckboard.stl",      build_38_mud_sump_duckboard),
         ("39_scatter_trench_dugout_entrance.stl",   build_39_trench_dugout_entrance),
+        (ORGAN_FILENAME,                             build_40_war_organ),
     ]
 
     t_total = time.time()
@@ -1601,7 +1603,7 @@ def main():
             flush=True,
         )
 
-    # Rebuild master ZIP bundle with ALL STLs in stl/ (01 through 39!)
+    # Rebuild master ZIP bundle with ALL STLs in stl/ (01 through 40!)
     all_stls = sorted(glob.glob(os.path.join(OUT_DIR, "*.stl")))
     zip_path = os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip")
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:

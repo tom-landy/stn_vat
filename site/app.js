@@ -404,7 +404,7 @@ const PIECES = [
     bed: '63.3 cm²',
     desc: 'Stepped obsidian ritual podium with a flared central sacrificial slab, twin corner fire braziers, and three towering jagged horned basalt monoliths.',
   },
-  // --- Expansion Pack: Obstacles, Hazards & Scenario Objectives (34-39) ---
+  // --- Expansion Pack: Obstacles, Hazards & Scenario Objectives (34-40) ---
   {
     id: '34',
     file: '34_obstacle_dragons_teeth_row.stl',
@@ -476,6 +476,18 @@ const PIECES = [
     overhang: '1.01%',
     bed: '70.9 cm²',
     desc: 'Earthwork hillside bunker entrance with recessed Gothic concrete portal, riveted steel blast door with locking wheel, 37° blast hood, timber posts, and sandbag crown.',
+  },
+  {
+    id: '40',
+    file: '40_objective_war_organ.stl',
+    preview: 'previews/40_objective_war_organ.png',
+    title: 'The Last Choir — War Organ',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    dims: '104 × 60 × 108 mm',
+    overhang: '0.00%',
+    bed: '62.4 cm²',
+    desc: 'A fifteen-pipe field organ with a candlelit shrine, foot pedals and armoured bellows. Use it as cover or an objective. Print upright as supplied, with supports off. Steepest overhang is 27.7° from vertical.',
   },
 ];
 
@@ -843,7 +855,7 @@ function renderGallery(filter = 'all') {
     card.className = 'plate-card';
     card.innerHTML = `
       <div class="plate-media">
-        <img src="${p.preview}" alt="${p.title} — trench interior and exterior preview" loading="lazy" />
+        <img src="${p.preview}" alt="${p.title} — front and rear preview" loading="lazy" />
         <div class="plate-angle-tags">
           <span>${['01','02','03','04','05','06','15','16','17','18','26','29'].includes(p.id) ? 'Trench Interior' : 'Front 3/4 View'}</span>
           <span>${['01','02','03','04','05','06','15','16','17','18','26','29'].includes(p.id) ? "No-Man's-Land Exterior" : 'Rear 3/4 View'}</span>

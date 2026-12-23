@@ -286,8 +286,9 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
             f"Shells: {a['components']}   |   OV>52°: {a['overhang_52_pct']:.2f}%"
         )
         draw.text((x_l, y_top + 8), header_txt, fill=(238, 224, 194), font=font_lbl)
-        lbl_l = "Front 3/4 View" if "scatter" in a["name"] else "Trench Interior View"
-        lbl_r = "Rear 3/4 View" if "scatter" in a["name"] else "No-Man's-Land Exterior View"
+        is_scatter_or_objective = "scatter" in a["name"] or "objective" in a["name"]
+        lbl_l = "Front 3/4 View" if is_scatter_or_objective else "Trench Interior View"
+        lbl_r = "Rear 3/4 View" if is_scatter_or_objective else "No-Man's-Land Exterior View"
         draw.text((x_l + 8, y_top + label_h + 8), lbl_l, fill=(210, 214, 220), font=font_sub)
         draw.text((x_r + 8, y_top + label_h + 8), lbl_r, fill=(210, 214, 220), font=font_sub)
 
@@ -396,7 +397,7 @@ def main():
         (range(15, 20), "sheet_4_trench_network.png",         "Trench Crusade High-Poly Expansion (Part 4: Complete Trench Network & Traversal)"),
         (range(20, 26), "sheet_5_centerpieces.png",           "Trench Crusade High-Poly Expansion (Part 5: 3\"+ Verticality & Battlefield Centerpieces)"),
         (range(26, 34), "sheet_6_faction_terrain.png",        "Trench Crusade High-Poly Expansion (Part 6: Faction Shrines & Fortifications)"),
-        (range(34, 40), "sheet_7_obstacles_objectives.png",   "Trench Crusade High-Poly Expansion (Part 7: Obstacles, Hazards & Scenario Objectives)"),
+        (range(34, 41), "sheet_7_obstacles_objectives.png",   "Trench Crusade High-Poly Expansion (Part 7: Obstacles, Hazards & Scenario Objectives)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
