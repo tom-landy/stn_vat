@@ -607,6 +607,43 @@ const PIECES = [
     bed: '170.6 cm²',
     desc: 'A banded grain silo with a fixed ladder, access hatch and ribbed cap blocks sightlines. A 32 mm base fits through the loading bay beside the feed sacks.',
   },
+  // The Crooked Line (50–52)
+  {
+    id: '50',
+    file: '50_trench_sally_port.stl',
+    preview: 'previews/50_trench_sally_port.png',
+    title: 'Sally Port',
+    styleLabel: 'The Crooked Line',
+    category: 'crooked',
+    dims: '120 × 82 × 100 mm',
+    overhang: '0.00%',
+    bed: '98.4 cm²',
+    desc: 'An arched gate through the trench wall. A 40 mm base passes from the duckboards to No-Man\'s-Land at ground level, with a half step up to the firestep on each side.',
+  },
+  {
+    id: '51',
+    file: '51_trench_bend_inner_45deg.stl',
+    preview: 'previews/51_trench_bend_inner_45deg.png',
+    title: '45° Inner Trench Bend',
+    styleLabel: 'The Crooked Line',
+    category: 'crooked',
+    dims: '136 × 114 × 57 mm',
+    overhang: '0.12%',
+    bed: '103.2 cm²',
+    desc: 'Turns the line 45° with the berm on the outside. It takes the place of any 120 mm wall, and two in a row make a wide 90° corner. Wrap craft wire round the screw pickets.',
+  },
+  {
+    id: '52',
+    file: '52_trench_bend_outer_45deg.stl',
+    preview: 'previews/52_trench_bend_outer_45deg.png',
+    title: '45° Outer Trench Bend',
+    styleLabel: 'The Crooked Line',
+    category: 'crooked',
+    dims: '126 × 110 × 57 mm',
+    overhang: '0.08%',
+    bed: '93.6 cm²',
+    desc: 'Turns the line 45° with the firestep on the outside. Alternate it with the inner bend for a zigzag trench, or use it to return to a straight line.',
+  },
 ];
 
 const FILAMENTS = {
@@ -976,7 +1013,7 @@ let results = PIECES;
 function terrainTypes(p) {
   const id = Number(p.id);
   const types = [];
-  if (p.category === 'trench' || [26, 29, 39].includes(id)) types.push('trench');
+  if (['trench', 'crooked'].includes(p.category) || [26, 29, 39].includes(id)) types.push('trench');
   if (['abbey', 'farm'].includes(p.category) || [20, 21, 22, 39].includes(id)) types.push('buildings');
   if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33].includes(id)) types.push('scatter');
   if ([8, 9, 10, 23, 30, 34, 35, 38, 41, 42, 43].includes(id)) types.push('obstacles');
@@ -1144,8 +1181,8 @@ function renderGallery() {
       <div class="plate-media">
         <img src="${p.preview}" alt="${p.title} — front and rear preview" loading="lazy" />
         <div class="plate-angle-tags">
-          <span>${['01','02','03','04','05','06','15','16','17','18','26','29'].includes(p.id) ? 'Trench Interior' : 'Front 3/4 View'}</span>
-          <span>${['01','02','03','04','05','06','15','16','17','18','26','29'].includes(p.id) ? "No-Man's-Land Exterior" : 'Rear 3/4 View'}</span>
+          <span>${['01','02','03','04','05','06','15','16','17','18','26','29','50','51','52'].includes(p.id) ? 'Trench Interior' : 'Front 3/4 View'}</span>
+          <span>${['01','02','03','04','05','06','15','16','17','18','26','29','50','51','52'].includes(p.id) ? "No-Man's-Land Exterior" : 'Rear 3/4 View'}</span>
         </div>
       </div>
       <div class="plate-body">

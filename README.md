@@ -1,27 +1,27 @@
-# Trench Crusade — Complete Modular FDM Terrain Kit (49 STLs)
+# Trench Crusade — Complete Modular FDM Terrain Kit (52 STLs)
 
 A complete **32 mm heroic-scale** modular trench warfare terrain, centerpiece, faction shrine, and No-Man's-Land scatter collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
-Every modular trench wall (`01–06`, `15–18`, `26`, `29`) shares an identical freestanding cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm) so styles mix freely end-to-end with zero clips or magnets.
+Every modular trench wall (`01–06`, `15–18`, `26`, `29`, `50–52`) shares an identical freestanding cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm) so styles mix freely end-to-end with zero clips or magnets.
 
 ## Deploy Interactive 3D Showcase on Render
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **49 STLs** and the master ZIP bundle.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **52 STLs** and the master ZIP bundle.
 
 ## Building floors
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, both sets and the full kit. Your browser remembers it.
 
 - [All seven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46) and [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49).
-- [Complete 49-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) includes the other 42 models unchanged.
+- [Complete 52-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) includes the other 45 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
 ## Original Master Bundle & Contact Sheets
 
-- **Download all 49 High-Poly STLs (17.83 MB · 957,442 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download all 52 High-Poly STLs (20.24 MB · 1,079,116 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
 ![Part 1: Modular Walls & 90° Corner](previews/sheet_1_walls_and_corner.png)
@@ -32,9 +32,9 @@ Print upright as supplied. The walls sit directly on the mat. Fittings attach to
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 49-STL High-Polygon Audit Manifest
+## Complete 52-STL High-Polygon Audit Manifest
 
-All **49 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **52 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -87,6 +87,21 @@ All **49 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 47 | [`47_farm_farmhouse.stl`](stl/47_farm_farmhouse.stl) | Cinderbrook Farm | `15,092` | `148 × 112 × 110` | `165.8` | `0.00%` |
 | 48 | [`48_farm_threshing_barn.stl`](stl/48_farm_threshing_barn.stl) | Cinderbrook Farm | `25,270` | `144 × 148 × 107` | `213.1` | `0.00%` |
 | 49 | [`49_farm_silo_feed_store.stl`](stl/49_farm_silo_feed_store.stl) | Cinderbrook Farm | `26,348` | `164 × 104 × 116` | `170.6` | `0.00%` |
+| 50 | [`50_trench_sally_port.stl`](stl/50_trench_sally_port.stl) | The Crooked Line | `35,052` | `120 × 82 × 100` | `98.4` | `0.00%` |
+| 51 | [`51_trench_bend_inner_45deg.stl`](stl/51_trench_bend_inner_45deg.stl) | The Crooked Line | `44,416` | `136 × 114 × 57` | `103.2` | `0.12%` |
+| 52 | [`52_trench_bend_outer_45deg.stl`](stl/52_trench_bend_outer_45deg.stl) | The Crooked Line | `42,206` | `126 × 110 × 57` | `93.6` | `0.08%` |
+
+## The Crooked Line
+
+[Download the three pieces](stl/crooked_line.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=crooked#catalog) · [Front and rear views](previews/sheet_11_crooked_line.png)
+
+![Zigzag trench line with a sally port, built from pieces 16, 51, 50, 52, 05, 52, 02, 51 and 17](previews/crooked_line.jpg)
+
+The bends turn the line 45°. The inner bend (51) has its berm on the outside of the turn and the outer bend (52) has its firestep there. Each measures 120 mm along the wall face, the same as a straight section. Two of the same bend make a 90° corner and one of each brings the line back parallel.
+
+The sally port (50) replaces a straight section and lets models walk through the wall. A 40 mm base clears the full passage.
+
+Print upright as supplied with supports off. Use a 0.4 mm nozzle and 0.16–0.20 mm layers. Run `python3 crooked_line.py` to regenerate these three pieces and their ZIP.
 
 ## Cinderbrook Farm
 

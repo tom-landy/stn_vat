@@ -411,6 +411,7 @@ def main():
         (range(41, 44), "sheet_8_blasted_forest.png",         "Trench Crusade (Part 8: Blasted Forest)"),
         (range(44, 47), "sheet_9_last_vigil_abbey.png",       "Trench Crusade (Part 9: Last Vigil Abbey)"),
         (range(47, 50), "sheet_10_cinderbrook_farm.png",     "Trench Crusade (Part 10: Cinderbrook Farm)"),
+        (range(50, 53), "sheet_11_crooked_line.png",          "Trench Crusade (Part 11: The Crooked Line)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)

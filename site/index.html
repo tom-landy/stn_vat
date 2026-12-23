@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trench Crusade — Complete 49-Piece Modular FDM Terrain Kit</title>
+  <title>Trench Crusade — Complete 52-Piece Modular FDM Terrain Kit</title>
   <meta
     name="description"
-    content="Interactive 3D STL viewer and download catalog for a complete 49-piece 32mm Trench Crusade FDM terrain kit: full modular trench network, 3-inch+ vertical centerpieces, all 6 faction shrines, and No-Man's-Land scatter."
+    content="Interactive 3D STL viewer and download catalog for a complete 52-piece 32mm Trench Crusade FDM terrain kit: full modular trench network, 3-inch+ vertical centerpieces, all 6 faction shrines, and No-Man's-Land scatter."
   />
   <link
     rel="icon"
@@ -46,7 +46,7 @@
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#workbench">3D Inspector</a>
-        <a data-browse href="?category=all#catalog">All 49 STLs</a>
+        <a data-browse href="?category=all#catalog">All 52 STLs</a>
         <a href="#slicer-guide">FDM Slicer Guide</a>
       </nav>
 
@@ -89,12 +89,12 @@
           <h1>Terrain Foundry</h1>
           <form id="terrain-search" role="search" action="#catalog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="home-search" name="q" type="search" placeholder="Search 49 pieces" aria-label="Search all terrain by name, number or keyword" enterkeyhint="search" />
+            <input id="home-search" name="q" type="search" placeholder="Search 52 pieces" aria-label="Search all terrain by name, number or keyword" enterkeyhint="search" />
             <button type="submit" class="btn btn-primary">Search</button>
           </form>
           <div class="browse-head">
             <h2>Browse by type</h2>
-            <a href="?category=all#catalog" data-browse>View all 49 →</a>
+            <a href="?category=all#catalog" data-browse>View all 52 →</a>
           </div>
           <nav class="type-links" aria-label="Terrain types">
             <a data-browse href="?category=trench#catalog">
@@ -124,6 +124,7 @@
           </nav>
           <div class="set-links" role="navigation" aria-label="Terrain sets">
             <span>Sets</span>
+            <a data-browse href="?category=crooked#catalog">The Crooked Line</a>
             <a data-browse href="?category=farm#catalog">Cinderbrook Farm</a>
             <a data-browse href="?category=abbey#catalog">Last Vigil Abbey</a>
             <a data-browse href="?category=forest#catalog">Blasted Forest</a>
@@ -265,7 +266,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Terrain catalog</h2>
-          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 49 STLs · ZIP</a>
+          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 52 STLs · ZIP</a>
         </div>
         <div class="catalog-tools">
           <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain" autocomplete="off" />
@@ -281,6 +282,7 @@
           </select>
           <select id="collection-select" aria-label="Collection">
             <option value="all">All collections</option>
+            <option value="crooked">The Crooked Line</option>
             <option value="farm">Cinderbrook Farm</option>
             <option value="abbey">Last Vigil Abbey</option>
             <option value="forest">Blasted Forest</option>
@@ -302,6 +304,8 @@
         <div class="catalog-summary">
           <p id="result-count" role="status"></p>
           <button type="button" id="reset-filters" hidden>Clear filters</button>
+          <a data-collection="crooked" href="previews/crooked_line.jpg" target="_blank" rel="noopener" hidden>View layout</a>
+          <a id="crooked-download" data-collection="crooked" href="stl/crooked_line.zip" download hidden>Download line (.zip)</a>
           <a id="forest-download" data-collection="forest" href="stl/blasted_forest.zip" download hidden>Download forest set (.zip)</a>
           <a data-collection="abbey" data-floor-preview href="previews/last_vigil_abbey_floorless.jpg" target="_blank" rel="noopener" hidden>View layout</a>
           <a id="abbey-download" data-collection="abbey" data-set-zip="last_vigil_abbey" href="stl/floorless/last_vigil_abbey.zip" download hidden>Download abbey (.zip)</a>
@@ -359,7 +363,7 @@
             <h3>Shared Modular Cross-Section</h3>
             <p>
               All straight walls (including Iron Sultanate &amp; Heretic Legion), bunkers, assault
-              steps, end-caps, and inner/outer 90° corners share the exact 82 mm profile so styles
+              steps, end-caps, 45° bends, the sally port, and inner/outer 90° corners share the exact 82 mm profile so styles
               mix freely end-to-end.
             </p>
 
@@ -401,6 +405,7 @@
               <a class="btn btn-secondary btn-sm" href="previews/sheet_8_blasted_forest.png" target="_blank" rel="noopener">Sheet 8</a>
               <a class="btn btn-secondary btn-sm" data-floor-preview href="previews/sheet_9_last_vigil_abbey_floorless.png" target="_blank" rel="noopener">Sheet 9</a>
               <a class="btn btn-secondary btn-sm" data-floor-preview href="previews/sheet_10_cinderbrook_farm_floorless.png" target="_blank" rel="noopener">Sheet 10</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_11_crooked_line.png" target="_blank" rel="noopener">Sheet 11</a>
               <a class="btn btn-secondary btn-sm" href="previews/diorama_assembly.png" target="_blank" rel="noopener">Trench layout</a>
             </div>
           </div>
