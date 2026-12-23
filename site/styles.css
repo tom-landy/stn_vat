@@ -1092,7 +1092,7 @@ html { scroll-padding-top: 70px; }
   flex-wrap: wrap;
   gap: 0 0.75rem;
 }
-#forest-download {
+.catalog-summary [data-collection] {
   padding: 0.75rem 0;
   color: var(--brass-bright);
   font-size: 0.86rem;

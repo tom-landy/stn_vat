@@ -1,4 +1,4 @@
-# Trench Crusade — Complete Modular FDM Terrain Kit (43 STLs)
+# Trench Crusade — Complete Modular FDM Terrain Kit (46 STLs)
 
 A complete **32 mm heroic-scale** modular trench warfare terrain, centerpiece, faction shrine, and No-Man's-Land scatter collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
@@ -8,11 +8,11 @@ Every modular trench wall (`01–06`, `15–18`, `26`, `29`) shares an identical
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **43 STLs** and the master ZIP bundle.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **46 STLs** and the master ZIP bundle.
 
 ## Master Bundle & Contact Sheets
 
-- **Download all 43 High-Poly STLs (16.43 MB · 835,428 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download all 46 High-Poly STLs (17.05 MB · 890,732 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
 ![Part 1: Modular Walls & 90° Corner](previews/sheet_1_walls_and_corner.png)
@@ -23,9 +23,9 @@ Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 43-STL High-Polygon Audit Manifest
+## Complete 46-STL High-Polygon Audit Manifest
 
-All **43 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **46 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -72,6 +72,19 @@ All **43 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 41 | [`41_forest_shattered_copse.stl`](stl/41_forest_shattered_copse.stl) | Blasted Forest | `18,840` | `121 × 70 × 93` | `65.0` | `0.00%` |
 | 42 | [`42_forest_shell_torn_clearing.stl`](stl/42_forest_shell_torn_clearing.stl) | Blasted Forest | `9,292` | `123 × 105 × 49` | `98.2` | `0.00%` |
 | 43 | [`43_forest_deadfall_barricade.stl`](stl/43_forest_deadfall_barricade.stl) | Blasted Forest | `15,034` | `136 × 66 × 58` | `68.5` | `0.00%` |
+| 44 | [`44_abbey_gatehouse.stl`](stl/44_abbey_gatehouse.stl) | Last Vigil Abbey | `23,128` | `158 × 96 × 118` | `151.7` | `0.00%` |
+| 45 | [`45_abbey_chapel.stl`](stl/45_abbey_chapel.stl) | Last Vigil Abbey | `16,708` | `124 × 146 × 122` | `181.0` | `0.00%` |
+| 46 | [`46_abbey_infirmary.stl`](stl/46_abbey_infirmary.stl) | Last Vigil Abbey | `15,468` | `166 × 104 × 106` | `172.6` | `0.00%` |
+
+## Last Vigil Abbey
+
+[Download the three buildings](stl/last_vigil_abbey.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=abbey#catalog) · [Front and rear views](previews/sheet_9_last_vigil_abbey.png)
+
+![West Gatehouse, Chapel of the Vigil and Cloister Infirmary around a courtyard](previews/last_vigil_abbey.jpg)
+
+Set the gatehouse across the approach with the chapel and infirmary facing the courtyard. Leave a 45 mm lane between buildings for a flanking route. A 40 mm base fits through the gate and a 32 mm base fits along the chapel aisle and through each infirmary arch.
+
+Print each building upright as supplied, with supports off. Each is a single piece on a flat base. Use a 0.4 mm nozzle, 0.16–0.20 mm layers, three walls and 10% gyroid infill. Run `python3 last_vigil.py` to regenerate these three STLs alone.
 
 ## Blasted Forest
 

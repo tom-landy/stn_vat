@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trench Crusade — Complete 43-Piece Modular FDM Terrain Kit</title>
+  <title>Trench Crusade — Complete 46-Piece Modular FDM Terrain Kit</title>
   <meta
     name="description"
-    content="Interactive 3D STL viewer and download catalog for a complete 43-piece 32mm Trench Crusade FDM terrain kit: full modular trench network, 3-inch+ vertical centerpieces, all 6 faction shrines, and No-Man's-Land scatter."
+    content="Interactive 3D STL viewer and download catalog for a complete 46-piece 32mm Trench Crusade FDM terrain kit: full modular trench network, 3-inch+ vertical centerpieces, all 6 faction shrines, and No-Man's-Land scatter."
   />
   <link
     rel="icon"
@@ -46,7 +46,7 @@
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#workbench">3D Inspector</a>
-        <a href="#catalog">All 43 STLs</a>
+        <a href="#catalog">All 46 STLs</a>
         <a href="#slicer-guide">FDM Slicer Guide</a>
       </nav>
 
@@ -85,10 +85,10 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">32 mm Heroic Scale · High-Poly Sculpted FDM · 43 Audited STLs</p>
+          <p class="eyebrow">32 mm Heroic Scale · High-Poly Sculpted FDM · 46 Audited STLs</p>
           <h1>Complete Trench Crusade Terrain Foundry</h1>
           <p class="hero-lead">
-            Forty-three freestanding, high-polygon single-shell watertight STL modules (835K+ triangles)
+            Forty-six freestanding, high-polygon single-shell watertight STL modules (890K+ triangles)
             engineered for zero-support FDM printing — covering complete zigzag trench networks, 3"+ vertical
             centerpieces for Diving Charges, all 6 factions, and No-Man's-Land scatter &amp; objectives.
           </p>
@@ -100,7 +100,7 @@
               href="trench_crusade_fdm_terrain_kit.zip"
               download
             >
-              Download All 43 STLs (.zip · 16.43 MB)
+              Download All 46 STLs (.zip · 17.05 MB)
             </a>
             <a class="btn btn-secondary" href="#workbench">
               Inspect Live in 3D
@@ -109,7 +109,7 @@
 
           <div class="hero-specs">
             <div>
-              <span class="spec-val">43 / 43</span>
+              <span class="spec-val">46 / 46</span>
               <span class="spec-lbl">Single-Shell Watertight</span>
             </div>
             <div>
@@ -131,7 +131,7 @@
             height="620"
           />
           <figcaption>
-            <span>Modular Battlefield Preview · 43-STL Master Kit</span>
+            <span>Modular Battlefield Preview · 46-STL Master Kit</span>
             <span>Flat Z=0 · Zero Supports</span>
           </figcaption>
         </figure>
@@ -260,20 +260,21 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Complete Modular Manifest</p>
-            <h2>All 43 Printable Pieces</h2>
+            <h2>All 46 Printable Pieces</h2>
             <p class="section-sub">
-              Filter by battlefield role or browse all 43 pieces. Click any plate to load its
+              Filter by battlefield role or browse all 46 pieces. Click any plate to load its
               live mesh into the 3D STL Inspector or download directly.
             </p>
           </div>
 
           <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter pieces by category">
-            <button class="chip-btn is-active" data-label="All" data-filter="all" type="button">All (43)</button>
+            <button class="chip-btn is-active" data-label="All" data-filter="all" type="button">All (46)</button>
             <button class="chip-btn" data-label="Trenches" data-filter="trench" type="button">Trench Network (12)</button>
             <button class="chip-btn" data-label="Centerpieces" data-filter="centerpiece" type="button">3"+ Centerpieces (6)</button>
             <button class="chip-btn" data-label="Factions" data-filter="faction" type="button">Faction Terrain (8)</button>
             <button class="chip-btn" data-label="Scatter" data-filter="scatter" type="button">Scatter &amp; Objectives (14)</button>
             <button class="chip-btn" data-label="Forest" data-filter="forest" type="button">Blasted Forest (3)</button>
+            <button class="chip-btn" data-label="Abbey" data-filter="abbey" type="button">Last Vigil Abbey (3)</button>
           </div>
         </div>
 
@@ -283,7 +284,9 @@
         </div>
         <div class="catalog-summary">
           <p id="result-count" role="status"></p>
-          <a id="forest-download" href="stl/blasted_forest.zip" download hidden>Download forest set (.zip)</a>
+          <a id="forest-download" data-collection="forest" href="stl/blasted_forest.zip" download hidden>Download forest set (.zip)</a>
+          <a data-collection="abbey" href="previews/last_vigil_abbey.jpg" target="_blank" rel="noopener" hidden>View layout</a>
+          <a id="abbey-download" data-collection="abbey" href="stl/last_vigil_abbey.zip" download hidden>Download abbey (.zip)</a>
         </div>
         <div id="gallery-grid" class="gallery-grid"></div>
       </div>
@@ -311,7 +314,7 @@
               </tr>
               <tr>
                 <th>Orientation</th>
-                <td><strong>Flat on Z = 0</strong> as exported. Fits compact 180 × 180 mm FDM beds (largest footprint 144 × 144 mm).</td>
+                <td><strong>Flat on Z = 0</strong> as exported. Fits compact 180 × 180 mm FDM beds.</td>
               </tr>
               <tr>
                 <th>Layer Height</th>
@@ -376,6 +379,7 @@
               <a class="btn btn-secondary btn-sm" href="previews/sheet_6_faction_terrain.png" target="_blank" rel="noopener">Sheet 6</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_7_obstacles_objectives.png" target="_blank" rel="noopener">Sheet 7</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_8_blasted_forest.png" target="_blank" rel="noopener">Sheet 8</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_9_last_vigil_abbey.png" target="_blank" rel="noopener">Sheet 9</a>
             </div>
           </div>
         </div>

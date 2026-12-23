@@ -224,7 +224,9 @@ def _audit_and_render_one(args):
     mesh = a.pop("mesh")
     tint = _TINTS[idx % len(_TINTS)]
     name = a["name"]
-    if "forest" in name:
+    if "abbey" in name:
+        az_front, el_front, az_rear, el_rear = -63.0, 21.0, 115.0, 38.0
+    elif "forest" in name:
         elevation = 42.0 if "clearing" in name else 21.0
         az_front, el_front, az_rear, el_rear = -110.0, elevation, 55.0, elevation+8
     elif "corner" in name:
@@ -289,9 +291,9 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
             f"Shells: {a['components']}   |   OV>52°: {a['overhang_52_pct']:.2f}%"
         )
         draw.text((x_l, y_top + 8), header_txt, fill=(238, 224, 194), font=font_lbl)
-        is_scatter_or_objective = any(tag in a["name"] for tag in ("scatter", "objective", "forest"))
-        lbl_l = "Front 3/4 View" if is_scatter_or_objective else "Trench Interior View"
-        lbl_r = "Rear 3/4 View" if is_scatter_or_objective else "No-Man's-Land Exterior View"
+        use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey"))
+        lbl_l = "Front 3/4 View" if use_front_rear_labels else "Trench Interior View"
+        lbl_r = "Rear 3/4 View" if use_front_rear_labels else "No-Man's-Land Exterior View"
         draw.text((x_l + 8, y_top + label_h + 8), lbl_l, fill=(210, 214, 220), font=font_sub)
         draw.text((x_r + 8, y_top + label_h + 8), lbl_r, fill=(210, 214, 220), font=font_sub)
 
@@ -402,6 +404,7 @@ def main():
         (range(26, 34), "sheet_6_faction_terrain.png",        "Trench Crusade High-Poly Expansion (Part 6: Faction Shrines & Fortifications)"),
         (range(34, 41), "sheet_7_obstacles_objectives.png",   "Trench Crusade High-Poly Expansion (Part 7: Obstacles, Hazards & Scenario Objectives)"),
         (range(41, 44), "sheet_8_blasted_forest.png",         "Trench Crusade (Part 8: Blasted Forest)"),
+        (range(44, 47), "sheet_9_last_vigil_abbey.png",       "Trench Crusade (Part 9: Last Vigil Abbey)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)

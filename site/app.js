@@ -526,6 +526,43 @@ const PIECES = [
     bed: '68.5 cm²',
     desc: 'Two fallen trunks lie between broken trees. Use the low stretch of cover to mark a path through the ruined woods.',
   },
+  // Last Vigil Abbey (44–46)
+  {
+    id: '44',
+    file: '44_abbey_gatehouse.stl',
+    preview: 'previews/44_abbey_gatehouse.png',
+    title: 'West Gatehouse',
+    styleLabel: 'Last Vigil Abbey',
+    category: 'abbey',
+    dims: '158 × 96 × 118 mm',
+    overhang: '0.00%',
+    bed: '151.7 cm²',
+    desc: 'Twin guardrooms flank the pointed entrance to Last Vigil Abbey. The gate clears a 40 mm base and opens onto the courtyard.',
+  },
+  {
+    id: '45',
+    file: '45_abbey_chapel.stl',
+    preview: 'previews/45_abbey_chapel.png',
+    title: 'Chapel of the Vigil',
+    styleLabel: 'Last Vigil Abbey',
+    category: 'abbey',
+    dims: '124 × 146 × 122 mm',
+    overhang: '0.00%',
+    bed: '181.0 cm²',
+    desc: 'A shell strike has opened the nave to the sky. A 32 mm base fits between the choir stalls on the way to the candlelit altar.',
+  },
+  {
+    id: '46',
+    file: '46_abbey_infirmary.stl',
+    preview: 'previews/46_abbey_infirmary.png',
+    title: 'Cloister Infirmary',
+    styleLabel: 'Last Vigil Abbey',
+    category: 'abbey',
+    dims: '166 × 104 × 106 mm',
+    overhang: '0.00%',
+    bed: '172.6 cm²',
+    desc: 'Three arches lead to a ruined ward with two empty cots and a surviving chimney. Each arch clears a 32 mm base.',
+  },
 ];
 
 const FILAMENTS = {
@@ -769,6 +806,12 @@ function setCameraPreset(preset) {
   } else if (preset === 'top') {
     camera.position.set(0, dist * 1.35, 16);
   }
+  // Keep the corners of wide foundations in frame throughout a full turn.
+  const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+  const limit = Math.atan(Math.tan(halfFov) * Math.min(1, camera.aspect));
+  const fit = 0.52 * size.length() / Math.sin(limit);
+  const offset = camera.position.clone().sub(controls.target);
+  if (offset.length() < fit) camera.position.copy(controls.target).add(offset.setLength(fit));
   controls.update();
 }
 
@@ -906,7 +949,9 @@ function renderGallery() {
   const grid = document.getElementById('gallery-grid');
   grid.innerHTML = '';
   const filter = categorySelect.value;
-  document.getElementById('forest-download').hidden = filter !== 'forest';
+  document.querySelectorAll('[data-collection]').forEach(link => {
+    link.hidden = link.dataset.collection !== filter;
+  });
   const query = search.value.trim().toLowerCase().replace(/^#/, '');
   const list = PIECES.filter(p =>
     (filter === 'all' || p.category === filter) &&
