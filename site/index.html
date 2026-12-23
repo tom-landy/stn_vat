@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trench Crusade — Complete 46-Piece Modular FDM Terrain Kit</title>
+  <title>Trench Crusade — Complete 49-Piece Modular FDM Terrain Kit</title>
   <meta
     name="description"
-    content="Interactive 3D STL viewer and download catalog for a complete 46-piece 32mm Trench Crusade FDM terrain kit: full modular trench network, 3-inch+ vertical centerpieces, all 6 faction shrines, and No-Man's-Land scatter."
+    content="Interactive 3D STL viewer and download catalog for a complete 49-piece 32mm Trench Crusade FDM terrain kit: full modular trench network, 3-inch+ vertical centerpieces, all 6 faction shrines, and No-Man's-Land scatter."
   />
   <link
     rel="icon"
@@ -46,7 +46,7 @@
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#workbench">3D Inspector</a>
-        <a href="#catalog">All 46 STLs</a>
+        <a data-browse href="?category=all#catalog">All 49 STLs</a>
         <a href="#slicer-guide">FDM Slicer Guide</a>
       </nav>
 
@@ -84,57 +84,58 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">32 mm Heroic Scale · High-Poly Sculpted FDM · 46 Audited STLs</p>
-          <h1>Complete Trench Crusade Terrain Foundry</h1>
-          <p class="hero-lead">
-            Forty-six freestanding, high-polygon single-shell watertight STL modules (890K+ triangles)
-            engineered for zero-support FDM printing — covering complete zigzag trench networks, 3"+ vertical
-            centerpieces for Diving Charges, all 6 factions, and No-Man's-Land scatter &amp; objectives.
-          </p>
-
-          <div class="hero-actions">
-            <a
-              id="hero-download-zip"
-              class="btn btn-primary"
-              href="trench_crusade_fdm_terrain_kit.zip"
-              download
-            >
-              Download All 46 STLs (.zip · 17.05 MB)
-            </a>
-            <a class="btn btn-secondary" href="#workbench">
-              Inspect Live in 3D
-            </a>
+        <div class="finder">
+          <p class="eyebrow">32 mm heroic scale · Support-free FDM</p>
+          <h1>Terrain Foundry</h1>
+          <form id="terrain-search" role="search" action="#catalog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="home-search" name="q" type="search" placeholder="Search 49 pieces" aria-label="Search all terrain by name, number or keyword" enterkeyhint="search" />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+          <div class="browse-head">
+            <h2>Browse by type</h2>
+            <a href="?category=all#catalog" data-browse>View all 49 →</a>
           </div>
-
-          <div class="hero-specs">
-            <div>
-              <span class="spec-val">46 / 46</span>
-              <span class="spec-lbl">Single-Shell Watertight</span>
-            </div>
-            <div>
-              <span class="spec-val">6 Factions</span>
-              <span class="spec-lbl">Lore-Accurate Pieces</span>
-            </div>
-            <div>
-              <span class="spec-val">3"+ Vertical</span>
-              <span class="spec-lbl">Diving Charge Ready</span>
-            </div>
+          <nav class="type-links" aria-label="Terrain types">
+            <a data-browse href="?category=trench#catalog">
+              <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M2 23h28M4 22V9h24v13M3 9h26V5H3zm4 4h18M7 18h18M9 9v14M23 9v14M12 5v4m8-4v4"/></svg>
+              Trenchworks
+            </a>
+            <a data-browse href="?category=buildings#catalog">
+              <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 24h26M5 24V12L16 3l11 9v12M2 14 16 3l14 11M12 24V14h8v10M16 14v10M8 10V5h3v2"/></svg>
+              Buildings
+            </a>
+            <a data-browse href="?category=scatter#catalog">
+              <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M2 12h13v12H2zM2 12l13 12M15 12 2 24M10 12V4h13v7M10 4l9 8m4-8-9 8M20 12q5-3 9 0v11q-4 3-9 0zM20 12q5 3 9 0m-9 5q5 3 9 0"/></svg>
+              Scatter
+            </a>
+            <a data-browse href="?category=obstacles#catalog">
+              <svg viewBox="0 0 32 28" aria-hidden="true"><path d="m4 23 7-17 7 17H4zm11-7 6-12 8 19H18M11 6v17M21 4v19M2 23h28"/></svg>
+              Obstacles
+            </a>
+            <a data-browse href="?category=artillery#catalog">
+              <svg viewBox="0 0 32 28" aria-hidden="true"><circle cx="12" cy="18" r="6"/><circle cx="12" cy="18" r="1.2"/><path d="m10 12 15-9 3 5-12 6M5 17 2 23h5m11-6 8 6h4M2 24h28M22 5l3 5"/></svg>
+              Artillery
+            </a>
+            <a data-browse href="?category=objectives#catalog">
+              <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M9 24V3m0 2c6-5 10 5 18 0l-3 6 3 5c-8 5-12-5-18 0M4 24h11M9 8H5v8h4"/></svg>
+              Objectives
+            </a>
+          </nav>
+          <div class="set-links" role="navigation" aria-label="Terrain sets">
+            <span>Sets</span>
+            <a data-browse href="?category=farm#catalog">Cinderbrook Farm</a>
+            <a data-browse href="?category=abbey#catalog">Last Vigil Abbey</a>
+            <a data-browse href="?category=forest#catalog">Blasted Forest</a>
           </div>
         </div>
-
-        <figure class="hero-plate">
-          <img
-            src="previews/diorama_assembly.png"
-            alt="Battlefield assembly of Trench Crusade modular terrain STLs"
-            width="960"
-            height="620"
-          />
-          <figcaption>
-            <span>Modular Battlefield Preview · 46-STL Master Kit</span>
-            <span>Flat Z=0 · Zero Supports</span>
-          </figcaption>
-        </figure>
+        <a class="hero-plate" data-browse href="?category=farm#catalog">
+          <img src="previews/cinderbrook_farm.jpg" alt="Farmhouse, threshing barn and grain silo surrounding a yard" width="1200" height="960" />
+          <div class="feature-caption">
+            <div><span>New set · 3 STLs</span><strong>Cinderbrook Farm</strong></div>
+            <span>Explore →</span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -255,38 +256,46 @@
     </section>
 
     <!-- Full Catalog Gallery -->
-    <section id="catalog" class="section">
+    <section id="catalog" class="section" tabindex="-1">
       <div class="container">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Complete Modular Manifest</p>
-            <h2>All 46 Printable Pieces</h2>
-            <p class="section-sub">
-              Filter by battlefield role or browse all 46 pieces. Click any plate to load its
-              live mesh into the 3D STL Inspector or download directly.
-            </p>
-          </div>
-
-          <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter pieces by category">
-            <button class="chip-btn is-active" data-label="All" data-filter="all" type="button">All (46)</button>
-            <button class="chip-btn" data-label="Trenches" data-filter="trench" type="button">Trench Network (12)</button>
-            <button class="chip-btn" data-label="Centerpieces" data-filter="centerpiece" type="button">3"+ Centerpieces (6)</button>
-            <button class="chip-btn" data-label="Factions" data-filter="faction" type="button">Faction Terrain (8)</button>
-            <button class="chip-btn" data-label="Scatter" data-filter="scatter" type="button">Scatter &amp; Objectives (14)</button>
-            <button class="chip-btn" data-label="Forest" data-filter="forest" type="button">Blasted Forest (3)</button>
-            <button class="chip-btn" data-label="Abbey" data-filter="abbey" type="button">Last Vigil Abbey (3)</button>
-          </div>
+          <h2>Terrain catalog</h2>
+          <a id="hero-download-zip" class="btn btn-secondary btn-sm" href="trench_crusade_fdm_terrain_kit.zip" download>All 49 STLs · 17.83 MB</a>
         </div>
-
         <div class="catalog-tools">
-          <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain by name or number" autocomplete="off" />
-          <select id="category-select" aria-label="Filter by category"></select>
+          <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain" autocomplete="off" />
+          <select id="category-select" aria-label="Terrain type">
+            <option value="all">All types</option>
+            <option value="trench">Trenchworks</option>
+            <option value="buildings">Buildings</option>
+            <option value="scatter">Scatter</option>
+            <option value="obstacles">Obstacles</option>
+            <option value="artillery">Artillery</option>
+            <option value="objectives">Objectives</option>
+            <option value="centerpiece">Centerpieces</option>
+          </select>
+          <select id="collection-select" aria-label="Collection">
+            <option value="all">All collections</option>
+            <option value="farm">Cinderbrook Farm</option>
+            <option value="abbey">Last Vigil Abbey</option>
+            <option value="forest">Blasted Forest</option>
+            <option value="faction">Faction terrain</option>
+          </select>
+          <select id="sort-select" aria-label="Sort pieces">
+            <option value="number">Piece number</option>
+            <option value="newest">Newest first</option>
+            <option value="size">Smallest footprint</option>
+            <option value="height">Tallest first</option>
+          </select>
         </div>
         <div class="catalog-summary">
           <p id="result-count" role="status"></p>
+          <button type="button" id="reset-filters" hidden>Clear filters</button>
           <a id="forest-download" data-collection="forest" href="stl/blasted_forest.zip" download hidden>Download forest set (.zip)</a>
           <a data-collection="abbey" href="previews/last_vigil_abbey.jpg" target="_blank" rel="noopener" hidden>View layout</a>
           <a id="abbey-download" data-collection="abbey" href="stl/last_vigil_abbey.zip" download hidden>Download abbey (.zip)</a>
+          <a data-collection="farm" href="previews/cinderbrook_farm.jpg" target="_blank" rel="noopener" hidden>View layout</a>
+          <a id="farm-download" data-collection="farm" href="stl/cinderbrook_farm.zip" download hidden>Download farm (.zip)</a>
         </div>
         <div id="gallery-grid" class="gallery-grid"></div>
       </div>
@@ -380,6 +389,8 @@
               <a class="btn btn-secondary btn-sm" href="previews/sheet_7_obstacles_objectives.png" target="_blank" rel="noopener">Sheet 7</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_8_blasted_forest.png" target="_blank" rel="noopener">Sheet 8</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_9_last_vigil_abbey.png" target="_blank" rel="noopener">Sheet 9</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_10_cinderbrook_farm.png" target="_blank" rel="noopener">Sheet 10</a>
+              <a class="btn btn-secondary btn-sm" href="previews/diorama_assembly.png" target="_blank" rel="noopener">Trench layout</a>
             </div>
           </div>
         </div>

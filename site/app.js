@@ -563,6 +563,43 @@ const PIECES = [
     bed: '172.6 cm²',
     desc: 'Three arches lead to a ruined ward with two empty cots and a surviving chimney. Each arch clears a 32 mm base.',
   },
+  // Cinderbrook Farm (47–49)
+  {
+    id: '47',
+    file: '47_farm_farmhouse.stl',
+    preview: 'previews/47_farm_farmhouse.png',
+    title: 'The Old Farmhouse',
+    styleLabel: 'Cinderbrook Farm',
+    category: 'farm',
+    dims: '148 × 112 × 110 mm',
+    overhang: '0.00%',
+    bed: '165.8 cm²',
+    desc: 'Shuttered windows and a half-timbered gable frame the entrance. A 32 mm base can pass through the ruined kitchen and out into the yard.',
+  },
+  {
+    id: '48',
+    file: '48_farm_threshing_barn.stl',
+    preview: 'previews/48_farm_threshing_barn.png',
+    title: 'Threshing Barn',
+    styleLabel: 'Cinderbrook Farm',
+    category: 'farm',
+    dims: '144 × 148 × 107 mm',
+    overhang: '0.00%',
+    bed: '213.1 cm²',
+    desc: 'A splintered wagon bay opens onto bound hay bales and the remains of the loft. The central lane clears a 40 mm base.',
+  },
+  {
+    id: '49',
+    file: '49_farm_silo_feed_store.stl',
+    preview: 'previews/49_farm_silo_feed_store.png',
+    title: 'Grain Silo & Feed Store',
+    styleLabel: 'Cinderbrook Farm',
+    category: 'farm',
+    dims: '164 × 104 × 116 mm',
+    overhang: '0.00%',
+    bed: '170.6 cm²',
+    desc: 'A banded grain silo with a fixed ladder, access hatch and ribbed cap blocks sightlines. A 32 mm base fits through the loading bay beside the feed sacks.',
+  },
 ];
 
 const FILAMENTS = {
@@ -876,7 +913,75 @@ function loadPieceSTL(piece) {
 const pieceSelect = document.getElementById('piece-select');
 const categorySelect = document.getElementById('category-select');
 const search = document.getElementById('piece-search');
-const filters = document.querySelectorAll('#filter-bar .chip-btn');
+const collectionSelect = document.getElementById('collection-select');
+const sortSelect = document.getElementById('sort-select');
+const homeSearch = document.getElementById('home-search');
+const resetFilters = document.getElementById('reset-filters');
+let results = PIECES;
+
+// Terrain types overlap. A faction wall is also trenchwork, for example.
+function terrainTypes(p) {
+  const id = Number(p.id);
+  const types = [];
+  if (p.category === 'trench' || [26, 29, 39].includes(id)) types.push('trench');
+  if (['abbey', 'farm'].includes(p.category) || [20, 21, 22, 39].includes(id)) types.push('buildings');
+  if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33].includes(id)) types.push('scatter');
+  if ([8, 9, 10, 23, 30, 34, 35, 38, 41, 42, 43].includes(id)) types.push('obstacles');
+  if ([13, 24, 25].includes(id)) types.push('artillery');
+  if ([12, 14, 27, 28, 31, 32, 33, 36, 37, 40].includes(id)) types.push('objectives');
+  if (p.category === 'centerpiece') types.push('centerpiece');
+  return types;
+}
+
+function normalize(text) {
+  return text.toLowerCase().replace(/[-_]/g, ' ').trim();
+}
+
+const catalog = PIECES.map(piece => {
+  const types = terrainTypes(piece);
+  const labels = [...categorySelect.options].filter(o => types.includes(o.value)).map(o => o.text);
+  const [width, depth, height] = piece.dims.match(/[0-9.]+/g).map(Number);
+  const text = normalize([piece.title, piece.styleLabel, piece.desc, ...labels].join(' '));
+  return { piece, types, text, area: width * depth, height };
+});
+
+function matches(entry, word) {
+  if (/^#?\d+$/.test(word)) return Number(entry.piece.id) === Number(word.replace('#', ''));
+  const type = { trenchworks: 'trench', buildings: 'buildings', scatter: 'scatter',
+    obstacles: 'obstacles', objectives: 'objectives', artillery: 'artillery' }[word];
+  if (type) return entry.types.includes(type);
+  return entry.text.includes(word) || (word.length > 3 && word.endsWith('s') && entry.text.includes(word.slice(0, -1)));
+}
+
+function setOption(select, value) {
+  select.value = value;
+  if (select.selectedIndex < 0) select.selectedIndex = 0;
+}
+
+// Keep older ?category=abbey and ?category=forest links working.
+function readFilters() {
+  const params = new URLSearchParams(location.search);
+  const category = params.get('category');
+  setOption(categorySelect, category);
+  setOption(collectionSelect, params.get('set') || category);
+  setOption(sortSelect, params.get('sort'));
+  search.value = params.get('q') || '';
+  homeSearch.value = search.value;
+  renderGallery();
+}
+
+function saveFilters() {
+  const url = new URL(location.href);
+  for (const [key, value] of Object.entries({
+    category: categorySelect.value, set: collectionSelect.value, sort: sortSelect.value, q: search.value.trim()
+  })) {
+    if (!value || (key !== 'q' && (value === 'all' || value === 'number'))) url.searchParams.delete(key);
+    else url.searchParams.set(key, value);
+  }
+  history.replaceState(null, '', url);
+  homeSearch.value = search.value;
+}
+
 
 function updateInspectorUI(piece) {
   pieceSelect.value = piece.id;
@@ -948,25 +1053,29 @@ function renderSidebarList() {
 function renderGallery() {
   const grid = document.getElementById('gallery-grid');
   grid.innerHTML = '';
-  const filter = categorySelect.value;
+  const type = categorySelect.value;
+  const collection = collectionSelect.value;
   document.querySelectorAll('[data-collection]').forEach(link => {
-    link.hidden = link.dataset.collection !== filter;
+    link.hidden = link.dataset.collection !== collection;
   });
-  const query = search.value.trim().toLowerCase().replace(/^#/, '');
-  const list = PIECES.filter(p =>
-    (filter === 'all' || p.category === filter) &&
-    `${p.id} ${p.title} ${p.styleLabel}`.toLowerCase().includes(query)
+  const words = normalize(search.value).split(/\s+/).filter(Boolean);
+  const list = catalog.filter(entry =>
+    (type === 'all' || entry.types.includes(type)) &&
+    (collection === 'all' || entry.piece.category === collection) &&
+    words.every(word => matches(entry, word))
   );
-  document.getElementById('result-count').textContent = list.length
-    ? `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`
-    : 'No matches. Try another name or choose All.';
-  filters.forEach(btn => {
-    const active = btn.dataset.filter === filter;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-pressed', active);
-  });
-
-  list.forEach((p) => {
+  const compare = {
+    number: (a, b) => a.piece.id - b.piece.id,
+    newest: (a, b) => b.piece.id - a.piece.id,
+    size: (a, b) => a.area - b.area,
+    height: (a, b) => b.height - a.height,
+  };
+  results = list.sort(compare[sortSelect.value]).map(entry => entry.piece);
+  resetFilters.hidden = !words.length && type === 'all' && collection === 'all' && sortSelect.value === 'number';
+  document.getElementById('result-count').textContent = results.length
+    ? `${results.length} ${results.length === 1 ? 'piece' : 'pieces'}`
+    : 'No matching pieces';
+  results.forEach((p) => {
     const card = document.createElement('article');
     card.className = 'plate-card';
     card.innerHTML = `
@@ -1039,27 +1148,49 @@ function bindEvents() {
 
   pieceSelect.onchange = () => selectPiece(PIECES[pieceSelect.selectedIndex]);
   function stepPiece(delta) {
-    const index = (pieceSelect.selectedIndex + delta + PIECES.length) % PIECES.length;
-    selectPiece(PIECES[index]);
+    const pool = results.length > 1 && results.includes(activePiece) ? results : PIECES;
+    selectPiece(pool[(pool.indexOf(activePiece) + delta + pool.length) % pool.length]);
   }
   document.getElementById('piece-prev').onclick = () => stepPiece(-1);
   document.getElementById('piece-next').onclick = () => stepPiece(1);
 
-  filters.forEach(btn => {
-    categorySelect.add(new Option(btn.dataset.label, btn.dataset.filter));
-    btn.onclick = () => {
-      categorySelect.value = btn.dataset.filter;
-      renderGallery();
-    };
-  });
   function refreshResults() {
     const tools = document.querySelector('.catalog-tools');
     const pinned = tools.getBoundingClientRect().top <= document.querySelector('.site-header').offsetHeight;
+    saveFilters();
     renderGallery();
-    if (pinned) tools.scrollIntoView({ behavior: 'instant' });
+    if (pinned) document.getElementById('catalog').scrollIntoView({ behavior: 'instant' });
   }
-  categorySelect.onchange = refreshResults;
+  [categorySelect, collectionSelect, sortSelect].forEach(select => select.onchange = refreshResults);
   search.oninput = refreshResults;
+  resetFilters.onclick = () => {
+    categorySelect.value = collectionSelect.value = 'all';
+    sortSelect.value = 'number';
+    search.value = '';
+    refreshResults();
+  };
+
+  function browse(url) {
+    history.pushState(null, '', url);
+    readFilters();
+    const catalogSection = document.getElementById('catalog');
+    catalogSection.focus({ preventScroll: true });
+    catalogSection.scrollIntoView({ behavior: 'instant' });
+  }
+  document.querySelectorAll('[data-browse]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      browse(link.href);
+    });
+  });
+  document.getElementById('terrain-search').onsubmit = event => {
+    event.preventDefault();
+    const params = new URLSearchParams();
+    if (homeSearch.value.trim()) params.set('q', homeSearch.value.trim());
+    browse(`?${params}#catalog`);
+  };
+  window.addEventListener('popstate', readFilters);
 
   const tabs = [...document.querySelectorAll('.mobile-nav a')];
   const sections = tabs.map(tab => document.querySelector(tab.hash));
@@ -1079,9 +1210,7 @@ function bindEvents() {
 // Boot
 renderSidebarList();
 bindEvents();
-const category = new URLSearchParams(location.search).get('category');
-if ([...filters].some(btn => btn.dataset.filter === category)) categorySelect.value = category;
-renderGallery();
+readFilters();
 updateInspectorUI(PIECES[0]);
 studioFallbackImg.src = PIECES[0].preview;
 initThree().then(() => {

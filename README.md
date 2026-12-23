@@ -1,4 +1,4 @@
-# Trench Crusade — Complete Modular FDM Terrain Kit (46 STLs)
+# Trench Crusade — Complete Modular FDM Terrain Kit (49 STLs)
 
 A complete **32 mm heroic-scale** modular trench warfare terrain, centerpiece, faction shrine, and No-Man's-Land scatter collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
@@ -8,11 +8,11 @@ Every modular trench wall (`01–06`, `15–18`, `26`, `29`) shares an identical
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **46 STLs** and the master ZIP bundle.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **49 STLs** and the master ZIP bundle.
 
 ## Master Bundle & Contact Sheets
 
-- **Download all 46 High-Poly STLs (17.05 MB · 890,732 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download all 49 High-Poly STLs (17.83 MB · 957,442 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
 ![Part 1: Modular Walls & 90° Corner](previews/sheet_1_walls_and_corner.png)
@@ -23,9 +23,9 @@ Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 46-STL High-Polygon Audit Manifest
+## Complete 49-STL High-Polygon Audit Manifest
 
-All **46 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **49 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -75,6 +75,19 @@ All **46 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 44 | [`44_abbey_gatehouse.stl`](stl/44_abbey_gatehouse.stl) | Last Vigil Abbey | `23,128` | `158 × 96 × 118` | `151.7` | `0.00%` |
 | 45 | [`45_abbey_chapel.stl`](stl/45_abbey_chapel.stl) | Last Vigil Abbey | `16,708` | `124 × 146 × 122` | `181.0` | `0.00%` |
 | 46 | [`46_abbey_infirmary.stl`](stl/46_abbey_infirmary.stl) | Last Vigil Abbey | `15,468` | `166 × 104 × 106` | `172.6` | `0.00%` |
+| 47 | [`47_farm_farmhouse.stl`](stl/47_farm_farmhouse.stl) | Cinderbrook Farm | `15,092` | `148 × 112 × 110` | `165.8` | `0.00%` |
+| 48 | [`48_farm_threshing_barn.stl`](stl/48_farm_threshing_barn.stl) | Cinderbrook Farm | `25,270` | `144 × 148 × 107` | `213.1` | `0.00%` |
+| 49 | [`49_farm_silo_feed_store.stl`](stl/49_farm_silo_feed_store.stl) | Cinderbrook Farm | `26,348` | `164 × 104 × 116` | `170.6` | `0.00%` |
+
+## Cinderbrook Farm
+
+[Download the three buildings](stl/cinderbrook_farm.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=farm#catalog) · [Front and rear views](previews/sheet_10_cinderbrook_farm.png)
+
+![Half-timbered farmhouse, threshing barn and grain silo around a yard](previews/cinderbrook_farm.jpg)
+
+Face the open wagon bay and feed store toward the yard. The farmhouse has a 32 mm route through the kitchen. A 40 mm base fits in the barn entrance and a 32 mm base fits in the loading bay.
+
+Print each piece upright as supplied with supports off. Use a 0.4 mm nozzle and 0.16–0.20 mm layers. Run `python3 cinderbrook.py` to regenerate just the three farm buildings.
 
 ## Last Vigil Abbey
 
