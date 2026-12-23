@@ -489,6 +489,43 @@ const PIECES = [
     bed: '62.4 cm²',
     desc: 'A fifteen-pipe field organ with a candlelit shrine, foot pedals and armoured bellows. Use it as cover or an objective. Print upright as supplied, with supports off. Steepest overhang is 27.7° from vertical.',
   },
+  // Blasted Forest (41–43)
+  {
+    id: '41',
+    file: '41_forest_shattered_copse.stl',
+    preview: 'previews/41_forest_shattered_copse.png',
+    title: 'Shattered Copse',
+    styleLabel: 'Blasted Forest',
+    category: 'forest',
+    dims: '121 × 70 × 93 mm',
+    overhang: '0.00%',
+    bed: '65.0 cm²',
+    desc: 'Three blasted trees with torn crowns, exposed roots and a splintered stump. Place the copse along a trench to break up sightlines.',
+  },
+  {
+    id: '42',
+    file: '42_forest_shell_torn_clearing.stl',
+    preview: 'previews/42_forest_shell_torn_clearing.png',
+    title: 'Shell-Torn Clearing',
+    styleLabel: 'Blasted Forest',
+    category: 'forest',
+    dims: '123 × 105 × 49 mm',
+    overhang: '0.00%',
+    bed: '98.2 cm²',
+    desc: 'Five snapped trunks surround a shell crater. The flat centre holds a 32 mm base for an objective or a soldier.',
+  },
+  {
+    id: '43',
+    file: '43_forest_deadfall_barricade.stl',
+    preview: 'previews/43_forest_deadfall_barricade.png',
+    title: 'Deadfall Barricade',
+    styleLabel: 'Blasted Forest',
+    category: 'forest',
+    dims: '136 × 66 × 58 mm',
+    overhang: '0.00%',
+    bed: '68.5 cm²',
+    desc: 'Two fallen trunks lie between broken trees. Use the low stretch of cover to mark a path through the ruined woods.',
+  },
 ];
 
 const FILAMENTS = {
@@ -567,6 +604,7 @@ async function initThree() {
     webglAvailable = true;
   } catch (err) {
     webglAvailable = false;
+    btnMode3d.disabled = true;
     setViewMode('studio');
     return;
   }
@@ -636,9 +674,16 @@ async function initThree() {
   });
   resizeObserver.observe(canvasHost);
 
+  // Pause GPU work while the catalog or guide fills the screen.
+  let inView = true;
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+  });
+  visibility.observe(canvasHost);
   const animate = () => {
     requestAnimationFrame(animate);
-    if (turntable && currentMesh && viewMode === '3d') {
+    if (!inView || viewMode !== '3d') return;
+    if (turntable && currentMesh) {
       currentMesh.rotation.y += 0.0045;
     }
     controls.update();
@@ -707,8 +752,9 @@ function setCameraPreset(preset) {
   const size = new THREE.Vector3();
   box.getSize(size);
   const maxDim = Math.max(size.x, size.y, size.z, 60);
-  const dist = maxDim * 1.55;
-  const targetY = size.y * 0.42;
+  // Allow for tall silhouettes and the narrower horizontal field on phones.
+  const dist = maxDim * (size.y > maxDim * 0.75 ? 2.08 : 1.72) / Math.min(1, camera.aspect);
+  const targetY = size.y * 0.5;
 
   controls.target.set(0, targetY, 0);
   if (currentMesh) currentMesh.rotation.y = 0;
@@ -781,7 +827,13 @@ function loadPieceSTL(piece) {
   );
 }
 
+const pieceSelect = document.getElementById('piece-select');
+const categorySelect = document.getElementById('category-select');
+const search = document.getElementById('piece-search');
+const filters = document.querySelectorAll('#filter-bar .chip-btn');
+
 function updateInspectorUI(piece) {
+  pieceSelect.value = piece.id;
   inspCode.textContent = `${piece.id} · ${piece.styleLabel.toUpperCase()}`;
   inspTitle.textContent = piece.title;
   inspDesc.textContent = piece.desc;
@@ -803,7 +855,8 @@ function selectPiece(piece, scrollToWorkbench = false) {
   updateInspectorUI(piece);
   loadPieceSTL(piece);
   if (scrollToWorkbench) {
-    document.getElementById('workbench').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    location.hash = 'workbench';
+    document.getElementById('workbench').scrollIntoView();
   }
 }
 
@@ -829,6 +882,7 @@ function renderSidebarList() {
   const ul = document.getElementById('piece-list');
   ul.innerHTML = '';
   PIECES.forEach((p) => {
+    pieceSelect.add(new Option(`${p.id} · ${p.title}`, p.id));
     const li = document.createElement('li');
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -845,10 +899,24 @@ function renderSidebarList() {
   });
 }
 
-function renderGallery(filter = 'all') {
+function renderGallery() {
   const grid = document.getElementById('gallery-grid');
   grid.innerHTML = '';
-  const list = filter === 'all' ? PIECES : PIECES.filter((p) => p.category === filter);
+  const filter = categorySelect.value;
+  document.getElementById('forest-download').hidden = filter !== 'forest';
+  const query = search.value.trim().toLowerCase().replace(/^#/, '');
+  const list = PIECES.filter(p =>
+    (filter === 'all' || p.category === filter) &&
+    `${p.id} ${p.title} ${p.styleLabel}`.toLowerCase().includes(query)
+  );
+  document.getElementById('result-count').textContent = list.length
+    ? `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`
+    : 'No matches. Try another name or choose All.';
+  filters.forEach(btn => {
+    const active = btn.dataset.filter === filter;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active);
+  });
 
   list.forEach((p) => {
     const card = document.createElement('article');
@@ -920,18 +988,51 @@ function bindEvents() {
     });
   });
 
-  document.querySelectorAll('#filter-bar .chip-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#filter-bar .chip-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
-      renderGallery(btn.dataset.filter);
-    });
+  pieceSelect.onchange = () => selectPiece(PIECES[pieceSelect.selectedIndex]);
+  function stepPiece(delta) {
+    const index = (pieceSelect.selectedIndex + delta + PIECES.length) % PIECES.length;
+    selectPiece(PIECES[index]);
+  }
+  document.getElementById('piece-prev').onclick = () => stepPiece(-1);
+  document.getElementById('piece-next').onclick = () => stepPiece(1);
+
+  filters.forEach(btn => {
+    categorySelect.add(new Option(btn.dataset.label, btn.dataset.filter));
+    btn.onclick = () => {
+      categorySelect.value = btn.dataset.filter;
+      renderGallery();
+    };
   });
+  function refreshResults() {
+    const tools = document.querySelector('.catalog-tools');
+    const pinned = tools.getBoundingClientRect().top <= document.querySelector('.site-header').offsetHeight;
+    renderGallery();
+    if (pinned) tools.scrollIntoView({ behavior: 'instant' });
+  }
+  categorySelect.onchange = refreshResults;
+  search.oninput = refreshResults;
+
+  const tabs = [...document.querySelectorAll('.mobile-nav a')];
+  const sections = tabs.map(tab => document.querySelector(tab.hash));
+  function markSection() {
+    if (!tabs[0].offsetWidth) return;
+    const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= 85);
+    tabs.forEach((tab, index) => {
+      if (index === Math.max(0, active)) tab.setAttribute('aria-current', 'location');
+      else tab.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', markSection, { passive: true });
+  window.addEventListener('resize', markSection);
+  markSection();
 }
 
 // Boot
 renderSidebarList();
-renderGallery('all');
 bindEvents();
+const category = new URLSearchParams(location.search).get('category');
+if ([...filters].some(btn => btn.dataset.filter === category)) categorySelect.value = category;
+renderGallery();
 updateInspectorUI(PIECES[0]);
 studioFallbackImg.src = PIECES[0].preview;
 initThree().then(() => {

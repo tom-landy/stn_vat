@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trench Crusade — Complete 40-Piece Modular FDM Terrain Kit</title>
+  <title>Trench Crusade — Complete 43-Piece Modular FDM Terrain Kit</title>
   <meta
     name="description"
-    content="Interactive 3D STL viewer and download catalog for a complete 40-piece 32mm Trench Crusade FDM terrain kit: full modular trench network, 3-inch+ vertical centerpieces, all 6 faction shrines, and No-Man's-Land scatter."
+    content="Interactive 3D STL viewer and download catalog for a complete 43-piece 32mm Trench Crusade FDM terrain kit: full modular trench network, 3-inch+ vertical centerpieces, all 6 faction shrines, and No-Man's-Land scatter."
   />
   <link
     rel="icon"
@@ -46,7 +46,7 @@
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#workbench">3D Inspector</a>
-        <a href="#catalog">All 40 STLs</a>
+        <a href="#catalog">All 43 STLs</a>
         <a href="#slicer-guide">FDM Slicer Guide</a>
       </nav>
 
@@ -56,20 +56,39 @@
         href="trench_crusade_fdm_terrain_kit.zip"
         download
       >
-        Download Kit (.zip)
+        Download Kit <span class="zip-label">(.zip)</span>
       </a>
     </div>
   </header>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#top" aria-current="location">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>
+      Home
+    </a>
+    <a href="#workbench">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
+      Inspector
+    </a>
+    <a href="#catalog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+      Catalog
+    </a>
+    <a href="#slicer-guide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+      Print guide
+    </a>
+  </nav>
 
   <main id="top">
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">32 mm Heroic Scale · High-Poly Sculpted FDM · 40 Audited STLs</p>
+          <p class="eyebrow">32 mm Heroic Scale · High-Poly Sculpted FDM · 43 Audited STLs</p>
           <h1>Complete Trench Crusade Terrain Foundry</h1>
           <p class="hero-lead">
-            Forty freestanding, high-polygon single-shell watertight STL modules (792K+ triangles)
+            Forty-three freestanding, high-polygon single-shell watertight STL modules (835K+ triangles)
             engineered for zero-support FDM printing — covering complete zigzag trench networks, 3"+ vertical
             centerpieces for Diving Charges, all 6 factions, and No-Man's-Land scatter &amp; objectives.
           </p>
@@ -81,7 +100,7 @@
               href="trench_crusade_fdm_terrain_kit.zip"
               download
             >
-              Download All 40 STLs (.zip · 15.54 MB)
+              Download All 43 STLs (.zip · 16.43 MB)
             </a>
             <a class="btn btn-secondary" href="#workbench">
               Inspect Live in 3D
@@ -90,7 +109,7 @@
 
           <div class="hero-specs">
             <div>
-              <span class="spec-val">40 / 40</span>
+              <span class="spec-val">43 / 43</span>
               <span class="spec-lbl">Single-Shell Watertight</span>
             </div>
             <div>
@@ -112,7 +131,7 @@
             height="620"
           />
           <figcaption>
-            <span>Modular Battlefield Preview · 40-STL Master Kit</span>
+            <span>Modular Battlefield Preview · 43-STL Master Kit</span>
             <span>Flat Z=0 · Zero Supports</span>
           </figcaption>
         </figure>
@@ -133,6 +152,11 @@
           </div>
         </div>
 
+        <div class="piece-switcher">
+          <button type="button" id="piece-prev" class="chip-btn" aria-label="Previous piece">‹</button>
+          <select id="piece-select" aria-label="Choose a terrain piece"></select>
+          <button type="button" id="piece-next" class="chip-btn" aria-label="Next piece">›</button>
+        </div>
         <div class="workbench">
           <div class="viewport-shell">
             <div class="viewport-toolbar">
@@ -164,7 +188,8 @@
             </div>
 
             <div class="viewport-footer">
-              <span>Drag to orbit · Scroll to zoom · Right-drag to pan</span>
+              <span class="touch-hint">Drag to orbit · Pinch to zoom</span>
+              <span class="mouse-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</span>
               <div class="swatch-row" aria-label="Filament material preview">
                 <span class="tool-label">Filament</span>
                 <button class="swatch is-active" data-mat="clay" style="background:#b7ae9d" title="Warm Mud Clay PLA" aria-label="Warm Mud Clay PLA"></button>
@@ -235,22 +260,31 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Complete Modular Manifest</p>
-            <h2>All 40 Printable Pieces</h2>
+            <h2>All 43 Printable Pieces</h2>
             <p class="section-sub">
-              Filter by battlefield role or browse all 40 pieces. Click any plate to load its
+              Filter by battlefield role or browse all 43 pieces. Click any plate to load its
               live mesh into the 3D STL Inspector or download directly.
             </p>
           </div>
 
           <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter pieces by category">
-            <button class="chip-btn is-active" data-filter="all" type="button">All (40)</button>
-            <button class="chip-btn" data-filter="trench" type="button">Trench Network (12)</button>
-            <button class="chip-btn" data-filter="centerpiece" type="button">3"+ Centerpieces (6)</button>
-            <button class="chip-btn" data-filter="faction" type="button">Faction Terrain (8)</button>
-            <button class="chip-btn" data-filter="scatter" type="button">Scatter &amp; Objectives (14)</button>
+            <button class="chip-btn is-active" data-label="All" data-filter="all" type="button">All (43)</button>
+            <button class="chip-btn" data-label="Trenches" data-filter="trench" type="button">Trench Network (12)</button>
+            <button class="chip-btn" data-label="Centerpieces" data-filter="centerpiece" type="button">3"+ Centerpieces (6)</button>
+            <button class="chip-btn" data-label="Factions" data-filter="faction" type="button">Faction Terrain (8)</button>
+            <button class="chip-btn" data-label="Scatter" data-filter="scatter" type="button">Scatter &amp; Objectives (14)</button>
+            <button class="chip-btn" data-label="Forest" data-filter="forest" type="button">Blasted Forest (3)</button>
           </div>
         </div>
 
+        <div class="catalog-tools">
+          <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain by name or number" autocomplete="off" />
+          <select id="category-select" aria-label="Filter by category"></select>
+        </div>
+        <div class="catalog-summary">
+          <p id="result-count" role="status"></p>
+          <a id="forest-download" href="stl/blasted_forest.zip" download hidden>Download forest set (.zip)</a>
+        </div>
         <div id="gallery-grid" class="gallery-grid"></div>
       </div>
     </section>
@@ -341,6 +375,7 @@
               <a class="btn btn-secondary btn-sm" href="previews/sheet_5_centerpieces.png" target="_blank" rel="noopener">Sheet 5</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_6_faction_terrain.png" target="_blank" rel="noopener">Sheet 6</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_7_obstacles_objectives.png" target="_blank" rel="noopener">Sheet 7</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_8_blasted_forest.png" target="_blank" rel="noopener">Sheet 8</a>
             </div>
           </div>
         </div>
