@@ -131,8 +131,12 @@ def render_mesh_view(mesh, azim_deg, elev_deg, img_w=640, img_h=460,
     ao = 0.78 + 0.22 * (z_norm ** 0.5)
 
     # Combine warm/cool studio light into per-face RGB
-    br, bg, bb = [c / 255.0 for c in base_rgb]
     amb = 0.22
+    if isinstance(base_rgb, np.ndarray):
+        frgb = base_rgb[facing] / 255.0
+        br, bg, bb = frgb[:, 0], frgb[:, 1], frgb[:, 2]
+    else:
+        br, bg, bb = [c / 255.0 for c in base_rgb]
     r = (amb + 0.74 * nd_key + 0.20 * nd_fill + 0.14 * nd_rim) * br * ao
     g = (amb + 0.72 * nd_key + 0.19 * nd_fill + 0.16 * nd_rim) * bg * ao
     b = (amb + 0.67 * nd_key + 0.22 * nd_fill + 0.22 * nd_rim) * bb * ao
@@ -291,9 +295,13 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
             f"Shells: {a['components']}   |   OV>52°: {a['overhang_52_pct']:.2f}%"
         )
         draw.text((x_l, y_top + 8), header_txt, fill=(238, 224, 194), font=font_lbl)
-        use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm"))
-        lbl_l = "Front 3/4 View" if use_front_rear_labels else "Trench Interior View"
-        lbl_r = "Rear 3/4 View" if use_front_rear_labels else "No-Man's-Land Exterior View"
+        if "_fc_" in a["name"] and not any(k in a["name"] for k in ("floor", "bridge", "parapet_cap")):
+            lbl_l = "Trench Interior View"
+            lbl_r = "Rear 50mm Foam-Mating Face (Glue Keys)"
+        else:
+            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "floor", "bridge", "parapet_cap"))
+            lbl_l = "Front 3/4 View" if use_front_rear_labels else "Trench Interior View"
+            lbl_r = "Rear 3/4 View" if use_front_rear_labels else "No-Man's-Land Exterior View"
         draw.text((x_l + 8, y_top + label_h + 8), lbl_l, fill=(210, 214, 220), font=font_sub)
         draw.text((x_r + 8, y_top + label_h + 8), lbl_r, fill=(210, 214, 220), font=font_sub)
 
@@ -368,18 +376,130 @@ def render_diorama_assembly(stl_dir, out_path):
     print(f"Saved diorama assembly render: {out_path}")
 
 
+def render_foam_diorama_assembly(stl_dir, out_path):
+    """
+    Assemble a complete 50 mm XPS Foam-Core Sunken Trench Works tabletop layout!
+    Blue = standard 50 mm (2") XPS foam filler blocks; warm grey = FDM STLs (50-65).
+    """
+    def load(name):
+        return trimesh.load(os.path.join(stl_dir, name), force="mesh")
+
+    def rot_z(deg):
+        return trimesh.transformations.rotation_matrix(math.radians(deg), [0, 0, 1])
+
+    printed = []
+    foam_blocks = []
+
+    # 1) Main 240 x 120 x 50 mm XPS Foam Island at X=[46..286], Y=[46..166], Z=[0..50]
+    foam_main = trimesh.creation.box(extents=[240.0, 120.0, 50.0])
+    foam_main.apply_translation([46.0 + 120.0, 46.0 + 60.0, 25.0])
+    foam_blocks.append(foam_main)
+
+    c_fl = load("56_fc_corner_outer_90deg.stl")
+    printed.append(c_fl)
+
+    w_front = load("58_fc_bunker_dugout_facade.stl")
+    w_front.apply_translation([106.0, 0.0, 0.0])
+    printed.append(w_front)
+
+    c_fr = load("56_fc_corner_outer_90deg.stl")
+    c_fr.apply_transform(rot_z(90.0))
+    c_fr.apply_translation([332.0, 0.0, 0.0])
+    printed.append(c_fr)
+
+    c_rl = load("56_fc_corner_outer_90deg.stl")
+    c_rl.apply_transform(rot_z(-90.0))
+    c_rl.apply_translation([0.0, 212.0, 0.0])
+    printed.append(c_rl)
+
+    c_rr = load("56_fc_corner_outer_90deg.stl")
+    c_rr.apply_transform(rot_z(180.0))
+    c_rr.apply_translation([332.0, 212.0, 0.0])
+    printed.append(c_rr)
+
+    w_rear = load("59_fc_mg_firing_bay_embrasure.stl")
+    w_rear.apply_transform(rot_z(180.0))
+    w_rear.apply_translation([226.0, 212.0, 0.0])
+    printed.append(w_rear)
+
+    cap = load("64_fc_foam_top_parapet_cap.stl")
+    cap.apply_translation([106.0, 46.0, 50.0])
+    printed.append(cap)
+
+    # 2) Sunken Trench Floor Channel (Y = -90..0, Z = 0)
+    fl_1 = load("62_fc_trench_floor_straight_90mm.stl")
+    fl_1.apply_translation([106.0, -90.0, 0.0])
+    printed.append(fl_1)
+
+    fl_2 = load("62_fc_trench_floor_straight_90mm.stl")
+    fl_2.apply_translation([226.0, -90.0, 0.0])
+    printed.append(fl_2)
+
+    fl_j = load("63_fc_trench_floor_t_junction.stl")
+    fl_j.apply_translation([-14.0, -105.0, 0.0])
+    printed.append(fl_j)
+
+    # 3) Opposing 240 x 90 x 50 mm XPS Foam Bank across the sunken trench
+    foam_south = trimesh.creation.box(extents=[240.0, 90.0, 50.0])
+    foam_south.apply_translation([46.0 + 120.0, -136.0 - 45.0, 25.0])
+    foam_blocks.append(foam_south)
+
+    w_s1 = load("50_fc_wall_corrugated_revetment.stl")
+    w_s1.apply_transform(rot_z(180.0))
+    w_s1.apply_translation([166.0, -90.0, 0.0])
+    printed.append(w_s1)
+
+    w_s2 = load("60_fc_assault_stairs_exit.stl")
+    w_s2.apply_transform(rot_z(180.0))
+    w_s2.apply_translation([286.0, -90.0, 0.0])
+    printed.append(w_s2)
+
+    # 4) Heavy Armored Trench-Spanning Bridge (65) resting at Z=50 across sunken trench
+    bridge = load("65_fc_trench_span_bridge_heavy.stl")
+    bridge.apply_transform(rot_z(90.0))
+    bridge.apply_translation([278.0, -144.0, 50.0])
+    printed.append(bridge)
+
+    pla_mesh = trimesh.util.concatenate(printed)
+    foam_mesh = trimesh.util.concatenate(foam_blocks)
+    scene_mesh = trimesh.util.concatenate([pla_mesh, foam_mesh])
+
+    n_pla = len(pla_mesh.faces)
+    n_foam = len(foam_mesh.faces)
+    face_rgbs = np.empty((n_pla + n_foam, 3), dtype=np.float64)
+    face_rgbs[:n_pla] = (188.0, 178.0, 160.0)
+    face_rgbs[n_pla:] = (96.0, 148.0, 186.0)
+
+    img = render_mesh_view(scene_mesh, azim_deg=-134.0, elev_deg=34.0, img_w=960, img_h=620,
+                           base_rgb=face_rgbs, bg_rgb=(20, 23, 28))
+    draw = ImageDraw.Draw(img)
+    try:
+        font_t = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
+        font_s = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
+    except Exception:
+        font_t = font_s = ImageFont.load_default()
+    draw.text((20, 16), "Trench Crusade FC-50 — 50 mm XPS Foam-Core Sunken Trench Works", fill=(240, 228, 200), font=font_t)
+    draw.text((20, 44), "Blue = Standard 50 mm (2\") XPS Foam Filler Blocks   |   Warm Grey = Zero-Support High-Poly FDM Shells, Corners, Floors & Bridge",
+              fill=(180, 208, 228), font=font_s)
+    img.save(out_path)
+    print(f"Saved foam-core diorama render: {out_path}")
+
+
 def main():
     import sys
     from concurrent.futures import ProcessPoolExecutor
 
     only_expansion = "--expansion" in sys.argv
+    only_foam = "--foam" in sys.argv
     floorless = "--floorless" in sys.argv
     pattern = "floorless/*.stl" if floorless else "*.stl"
     paths = sorted(glob.glob(os.path.join(STL_DIR, pattern)))
     if not paths:
         raise SystemExit(f"Generate the STLs first ({pattern})")
-    if only_expansion:
-        paths = [p for p in paths if os.path.basename(p)[:2] >= "15"]
+    if only_foam:
+        paths = [p for p in paths if os.path.basename(p)[:2] >= "50"]
+    elif only_expansion:
+        paths = [p for p in paths if "15" <= os.path.basename(p)[:2] <= "49"]
 
     workers = min(len(paths), os.cpu_count() or 4)
     with ProcessPoolExecutor(max_workers=workers) as ex:
@@ -411,6 +531,10 @@ def main():
         (range(41, 44), "sheet_8_blasted_forest.png",         "Trench Crusade (Part 8: Blasted Forest)"),
         (range(44, 47), "sheet_9_last_vigil_abbey.png",       "Trench Crusade (Part 9: Last Vigil Abbey)"),
         (range(47, 50), "sheet_10_cinderbrook_farm.png",     "Trench Crusade (Part 10: Cinderbrook Farm)"),
+        (range(50, 54), "sheet_11_fc_revetment_walls.png",    "FC-50 Foam-Core Trench Works (Part 11: 50 mm Revetment Walls)"),
+        (range(54, 58), "sheet_12_fc_corners_spacers.png",    "FC-50 Foam-Core Trench Works (Part 12: 90°/45° Corners & 60 mm Ladder)"),
+        (range(58, 62), "sheet_13_fc_bunkers_breach.png",     "FC-50 Foam-Core Trench Works (Part 13: Dugout, MG Bay, Stairs & Breach)"),
+        (range(62, 66), "sheet_14_fc_floors_caps_bridge.png", "FC-50 Foam-Core Trench Works (Part 14: Floors, Parapet Cap & Bridge)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
@@ -428,7 +552,10 @@ def main():
                 title += " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
 
-    if not only_expansion and not floorless:
+    if only_foam or (not only_expansion and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
+        render_foam_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "foam_trench_diorama.png"))
+
+    if not only_expansion and not floorless and not only_foam:
         render_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "diorama_assembly.png"))
 
 
