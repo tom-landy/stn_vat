@@ -607,11 +607,204 @@ const PIECES = [
     bed: '170.6 cm²',
     desc: 'A banded grain silo with a fixed ladder, access hatch and ribbed cap blocks sightlines. A 32 mm base fits through the loading bay beside the feed sacks.',
   },
-  // The Crooked Line (50–52)
+  // --- 50 mm XPS Foam-Core Sunken Trench Works (50-65) ---
   {
     id: '50',
-    file: '50_trench_sally_port.stl',
-    preview: 'previews/50_trench_sally_port.png',
+    file: '50_fc_wall_corrugated_revetment.stl',
+    preview: 'previews/50_fc_wall_corrugated_revetment.png',
+    title: 'Corrugated Iron 50mm Foam-Core Wall',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 47 × 61 mm',
+    overhang: '1.35%',
+    bed: '55.1 cm²',
+    desc: 'High-poly sunken trench liner with overlapping dented corrugated sheets, timber posts, 42° braces, 32 mm firestep, burlap sandbags, and a dead-flat 50 mm rear face with PVA glue keying grooves for 50 mm XPS foam blocks.',
+  },
+  {
+    id: '51',
+    file: '51_fc_wall_timber_cribbing.stl',
+    preview: 'previews/51_fc_wall_timber_cribbing.png',
+    title: 'Timber Cribbing & Culvert 50mm Wall',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 48 × 68 mm',
+    overhang: '1.66%',
+    bed: '55.1 cm²',
+    desc: 'Rough-hewn horizontal timber logs, bolted vertical stanchions, vaulted firestep drainage culvert grate, recessed ammo cubby with standing brass shells, Pilgrim Cross, and flat 50 mm foam-mating rear.',
+  },
+  {
+    id: '52',
+    file: '52_fc_wall_riveted_steel_bulkhead.stl',
+    preview: 'previews/52_fc_wall_riveted_steel_bulkhead.png',
+    title: 'Riveted Steel Bulkhead 50mm Wall',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 46 × 62 mm',
+    overhang: '0.64%',
+    bed: '55.3 cm²',
+    desc: 'New Antioch industrial bolted steel bulkhead panels with battle-worn armor texture, double rivet rows, I-beam stanchions, tread-plate firestep, and sloped cast-iron gun-shield parapet with firing loopholes.',
+  },
+  {
+    id: '53',
+    file: '53_fc_wall_gothic_buttress_revetment.stl',
+    preview: 'previews/53_fc_wall_gothic_buttress_revetment.png',
+    title: 'Gothic Cast-Concrete 50mm Wall',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 46 × 63 mm',
+    overhang: '0.94%',
+    bed: '55.3 cm²',
+    desc: 'Chipped cast-concrete sunken trench lining with triple pointed Gothic lancets, central Patriarchal shrine cross with melted-wax votive candles, sloped buttresses, and crenellated stone parapet.',
+  },
+  {
+    id: '54',
+    file: '54_fc_wall_half_spacer_60mm.stl',
+    preview: 'previews/54_fc_wall_half_spacer_60mm.png',
+    title: '60 mm Half-Spacer & Assault Ladder',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '60 × 47 × 56 mm',
+    overhang: '0.81%',
+    bed: '27.5 cm²',
+    desc: 'Exact 60 mm half-module corrugated revetment with integrated support-free iron rung assault ladder so players can match any 60 mm XPS foam grid increment and climb onto No-Man\'s-Land.',
+  },
+  {
+    id: '55',
+    file: '55_fc_corner_inner_90deg.stl',
+    preview: 'previews/55_fc_corner_inner_90deg.png',
+    title: '90° Inner (Concave) 50mm Trench Elbow',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '106 × 106 × 60 mm',
+    overhang: '1.35%',
+    bed: '56.9 cm²',
+    desc: 'Concave 90° sunken trench corner matching the exact 32+14 mm profile on both ends, complete with wrapping planked firestep, corner wooden ammo crate, and mitered sandbags flush to 50 mm foam.',
+  },
+  {
+    id: '56',
+    file: '56_fc_corner_outer_90deg.stl',
+    preview: 'previews/56_fc_corner_outer_90deg.png',
+    title: '90° Outer Foam-Wrap Corner (60×60 Socket)',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '106 × 106 × 60 mm',
+    overhang: '0.18%',
+    bed: '76.1 cm²',
+    desc: 'Convex 90° bastion corner featuring an exact 60 × 60 mm rear foam socket — four of these wrap a 120 × 120 × 50 mm XPS foam cube (or combine with 120 mm walls around 240/360 mm islands) with zero gaps.',
+  },
+  {
+    id: '57',
+    file: '57_fc_corner_outer_45deg.stl',
+    preview: 'previews/57_fc_corner_outer_45deg.png',
+    title: '45° Chamfered Bastion 50mm Corner',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '121 × 83 × 60 mm',
+    overhang: '0.15%',
+    bed: '56.3 cm²',
+    desc: '45° mitered foam-wrap corner with planked firestep, corrugated armor, and double-course sandbags for building octagonal star-fort redoubts, beveled foam islands, and diagonal zigzag saps.',
+  },
+  {
+    id: '58',
+    file: '58_fc_bunker_dugout_facade.stl',
+    preview: 'previews/58_fc_bunker_dugout_facade.png',
+    title: 'Sunken Dugout Blast-Door 50mm Wall',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 46 × 62 mm',
+    overhang: '0.64%',
+    bed: '55.3 cm²',
+    desc: 'Vaulted concrete dugout portal recessed into the 50 mm foam wall with riveted steel blast door, spoked submarine locking wheel, armored ventilation louvers, Pilgrim Cross, and flush entry threshold.',
+  },
+  {
+    id: '59',
+    file: '59_fc_mg_firing_bay_embrasure.stl',
+    preview: 'previews/59_fc_mg_firing_bay_embrasure.png',
+    title: 'Armored MG / Sniper Firing Bay (50mm)',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 46 × 67 mm',
+    overhang: '0.34%',
+    bed: '55.3 cm²',
+    desc: 'Raised concrete & riveted steel firing casemate with a peaked 39° through-wall gun port looking out over the 50 mm XPS foam plateau, twin side vision slits, ammo crate, and standing shells.',
+  },
+  {
+    id: '60',
+    file: '60_fc_assault_stairs_exit.stl',
+    preview: 'previews/60_fc_assault_stairs_exit.png',
+    title: '50 mm Foam-Top Assault Stairwell',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 51 × 56 mm',
+    overhang: '0.46%',
+    bed: '58.4 cm²',
+    desc: 'Wide 7-step rough-hewn timber assault staircase climbing cleanly from the sunken trench floor (Z = 0) up to Z = 50 mm dead flush with the top of the XPS foam block for over-the-top charges.',
+  },
+  {
+    id: '61',
+    file: '61_fc_breached_collapsed_wall.stl',
+    preview: 'previews/61_fc_breached_collapsed_wall.png',
+    title: 'Shell-Collapsed 50mm Foam Breach',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 52 × 62 mm',
+    overhang: '0.55%',
+    bed: '60.1 cm²',
+    desc: 'Direct artillery strike blowing a 50 mm revetment wall inward into a sculpted mud, rubble boulder, shattered timber beam, and spilled-sandbag climbable ramp rising flush to the foam plateau.',
+  },
+  {
+    id: '62',
+    file: '62_fc_trench_floor_straight_90mm.stl',
+    preview: 'previews/62_fc_trench_floor_straight_90mm.png',
+    title: '90 mm Sunken Duckboard Trench Floor',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 90 × 8 mm',
+    overhang: '0.02%',
+    bed: '108.0 cm²',
+    desc: 'Drops cleanly into the sunken trench floor channel between facing 50 mm foam walls: sculpted muddy drainage trough, sleeper rails, 16 high-res wood-grained duckboard slats, nail heads, and gutter rubble.',
+  },
+  {
+    id: '63',
+    file: '63_fc_trench_floor_t_junction.stl',
+    preview: 'previews/63_fc_trench_floor_t_junction.png',
+    title: 'Trench Crossroads Sump & Cast-Iron Grate',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 120 × 8 mm',
+    overhang: '0.00%',
+    bed: '144.0 cm²',
+    desc: '120 × 120 mm T-junction and 4-way crossroads floor plate with a bolted cast-iron recessed drainage sump grate, four radiating wood-grained duckboard walkway approaches, and mud-caked rubble.',
+  },
+  {
+    id: '64',
+    file: '64_fc_foam_top_parapet_cap.stl',
+    preview: 'previews/64_fc_foam_top_parapet_cap.png',
+    title: 'Foam-Top Sandbag & Wire Parapet Cap',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '120 × 44 × 21 mm',
+    overhang: '0.82%',
+    bed: '52.8 cm²',
+    desc: 'Sits flat on top of a 50 mm XPS foam block right behind any 120 mm FC-50 wall to blend the seam onto No-Man\'s-Land with sculpted mud skirt, double-course burlap sandbags, barbed-wire pickets, and shells.',
+  },
+  {
+    id: '65',
+    file: '65_fc_trench_span_bridge_heavy.stl',
+    preview: 'previews/65_fc_trench_span_bridge_heavy.png',
+    title: '150 mm Heavy Armored Trench Bridge',
+    styleLabel: '50mm Foam-Core',
+    category: 'foam',
+    dims: '150 × 68 × 14 mm',
+    overhang: '0.00%',
+    bed: '102.0 cm²',
+    desc: 'Heavy timber-and-steel assault bridge engineered to span across a 90–130 mm sunken trench channel resting flat on opposing 50 mm XPS foam plateaus, with bolted wheel-guard curbs and beveled ramps.',
+  },
+  // The Crooked Line (66–68)
+  {
+    id: '66',
+    file: '66_trench_sally_port.stl',
+    preview: 'previews/66_trench_sally_port.png',
     title: 'Sally Port',
     styleLabel: 'The Crooked Line',
     category: 'crooked',
@@ -621,9 +814,9 @@ const PIECES = [
     desc: 'An arched gate through the trench wall. A 40 mm base passes from the duckboards to No-Man\'s-Land at ground level, with a half step up to the firestep on each side.',
   },
   {
-    id: '51',
-    file: '51_trench_bend_inner_45deg.stl',
-    preview: 'previews/51_trench_bend_inner_45deg.png',
+    id: '67',
+    file: '67_trench_bend_inner_45deg.stl',
+    preview: 'previews/67_trench_bend_inner_45deg.png',
     title: '45° Inner Trench Bend',
     styleLabel: 'The Crooked Line',
     category: 'crooked',
@@ -633,9 +826,9 @@ const PIECES = [
     desc: 'Turns the line 45° with the berm on the outside. It takes the place of any 120 mm wall, and two in a row make a wide 90° corner. Wrap craft wire round the screw pickets.',
   },
   {
-    id: '52',
-    file: '52_trench_bend_outer_45deg.stl',
-    preview: 'previews/52_trench_bend_outer_45deg.png',
+    id: '68',
+    file: '68_trench_bend_outer_45deg.stl',
+    preview: 'previews/68_trench_bend_outer_45deg.png',
     title: '45° Outer Trench Bend',
     styleLabel: 'The Crooked Line',
     category: 'crooked',
@@ -1013,9 +1206,9 @@ let results = PIECES;
 function terrainTypes(p) {
   const id = Number(p.id);
   const types = [];
-  if (['trench', 'crooked'].includes(p.category) || [26, 29, 39].includes(id)) types.push('trench');
-  if (['abbey', 'farm'].includes(p.category) || [20, 21, 22, 39].includes(id)) types.push('buildings');
-  if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33].includes(id)) types.push('scatter');
+  if (['trench', 'foam', 'crooked'].includes(p.category) || [26, 29, 39].includes(id)) types.push('trench');
+  if (['abbey', 'farm'].includes(p.category) || [20, 21, 22, 39, 58, 59].includes(id)) types.push('buildings');
+  if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33, 64].includes(id)) types.push('scatter');
   if ([8, 9, 10, 23, 30, 34, 35, 38, 41, 42, 43].includes(id)) types.push('obstacles');
   if ([13, 24, 25].includes(id)) types.push('artillery');
   if ([12, 14, 27, 28, 31, 32, 33, 36, 37, 40].includes(id)) types.push('objectives');
@@ -1177,12 +1370,16 @@ function renderGallery() {
     const p = edition(base);
     const card = document.createElement('article');
     card.className = 'plate-card';
+    const isFcWall = p.category === 'foam' && !['62','63','64','65'].includes(p.id);
+    const isClassicWall = ['01','02','03','04','05','06','15','16','17','18','26','29','66','67','68'].includes(p.id);
+    const leftLbl = (isFcWall || isClassicWall) ? 'Trench Interior' : 'Front 3/4 View';
+    const rightLbl = isFcWall ? '50mm Foam-Mating Rear' : (isClassicWall ? "No-Man's-Land Exterior" : 'Rear 3/4 View');
     card.innerHTML = `
       <div class="plate-media">
         <img src="${p.preview}" alt="${p.title} — front and rear preview" loading="lazy" />
         <div class="plate-angle-tags">
-          <span>${['01','02','03','04','05','06','15','16','17','18','26','29','50','51','52'].includes(p.id) ? 'Trench Interior' : 'Front 3/4 View'}</span>
-          <span>${['01','02','03','04','05','06','15','16','17','18','26','29','50','51','52'].includes(p.id) ? "No-Man's-Land Exterior" : 'Rear 3/4 View'}</span>
+          <span>${leftLbl}</span>
+          <span>${rightLbl}</span>
         </div>
       </div>
       <div class="plate-body">

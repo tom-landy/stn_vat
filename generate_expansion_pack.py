@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Trench Crusade - 38-Piece Lore & Gameplay Expansion Pack (STLs 15-52)
+Trench Crusade - 38-Piece Lore & Gameplay Expansion Pack (STLs 15-49 and 66-68)
 =====================================================================
 Researched and engineered for Trench Crusade v1.0.2 tabletop gameplay:
   - Verticality (>= 76 mm / 3" elevated platforms for Elevation & Diving Charge)
@@ -1618,7 +1618,7 @@ def main():
             for name, _ in collection:
                 zf.write(os.path.join(OUT_DIR, name), arcname=name)
 
-    # Rebuild master ZIP bundle with ALL STLs in stl/ (01 through 52!)
+    # Rebuild master ZIP bundle with ALL STLs in stl/ (01 through 68!)
     all_stls = sorted(glob.glob(os.path.join(OUT_DIR, "*.stl")))
     zip_path = os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip")
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:

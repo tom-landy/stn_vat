@@ -1,27 +1,28 @@
-# Trench Crusade — Complete Modular FDM Terrain Kit (52 STLs)
+# Trench Crusade — Complete Modular FDM & 50 mm Foam-Core Terrain Kit (68 STLs)
 
-A complete **32 mm heroic-scale** modular trench warfare terrain, centerpiece, faction shrine, and No-Man's-Land scatter collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
+A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, centerpiece, faction shrine, and No-Man's-Land scatter collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
-Every modular trench wall (`01–06`, `15–18`, `26`, `29`, `50–52`) shares an identical freestanding cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm) so styles mix freely end-to-end with zero clips or magnets.
+Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–68`) shares an identical cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm), while the new **`FC-50` 50 mm Foam-Core Sunken Trench Works (`50–65`)** wrap standard **50 mm (2") XPS foam blocks** on an exact `60 mm` cutting grid.
 
 ## Deploy Interactive 3D Showcase on Render
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **52 STLs** and the master ZIP bundle.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **68 STLs** and the master ZIP bundles.
 
 ## Building floors
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, both sets and the full kit. Your browser remembers it.
 
 - [All seven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46) and [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49).
-- [Complete 52-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) includes the other 45 models unchanged.
+- [Complete 68-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`28.97 MB`) includes the other 61 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
 ## Original Master Bundle & Contact Sheets
 
-- **Download all 52 High-Poly STLs (20.24 MB · 1,079,116 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download all 68 High-Poly STLs (29.92 MB · 1,504,030 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
 ![Part 1: Modular Walls & 90° Corner](previews/sheet_1_walls_and_corner.png)
@@ -32,9 +33,9 @@ Print upright as supplied. The walls sit directly on the mat. Fittings attach to
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 52-STL High-Polygon Audit Manifest
+## Complete 68-STL High-Polygon Audit Manifest
 
-All **52 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **68 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -87,21 +88,49 @@ All **52 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 47 | [`47_farm_farmhouse.stl`](stl/47_farm_farmhouse.stl) | Cinderbrook Farm | `15,092` | `148 × 112 × 110` | `165.8` | `0.00%` |
 | 48 | [`48_farm_threshing_barn.stl`](stl/48_farm_threshing_barn.stl) | Cinderbrook Farm | `25,270` | `144 × 148 × 107` | `213.1` | `0.00%` |
 | 49 | [`49_farm_silo_feed_store.stl`](stl/49_farm_silo_feed_store.stl) | Cinderbrook Farm | `26,348` | `164 × 104 × 116` | `170.6` | `0.00%` |
-| 50 | [`50_trench_sally_port.stl`](stl/50_trench_sally_port.stl) | The Crooked Line | `35,052` | `120 × 82 × 100` | `98.4` | `0.00%` |
-| 51 | [`51_trench_bend_inner_45deg.stl`](stl/51_trench_bend_inner_45deg.stl) | The Crooked Line | `44,416` | `136 × 114 × 57` | `103.2` | `0.12%` |
-| 52 | [`52_trench_bend_outer_45deg.stl`](stl/52_trench_bend_outer_45deg.stl) | The Crooked Line | `42,206` | `126 × 110 × 57` | `93.6` | `0.08%` |
+| 50 | [`50_fc_wall_corrugated_revetment.stl`](stl/50_fc_wall_corrugated_revetment.stl) | 50mm Foam-Core (Wall) | `35,746` | `120 × 47 × 61` | `55.1` | `1.35%` |
+| 51 | [`51_fc_wall_timber_cribbing.stl`](stl/51_fc_wall_timber_cribbing.stl) | 50mm Foam-Core (Wall) | `21,552` | `120 × 48 × 68` | `55.1` | `1.66%` |
+| 52 | [`52_fc_wall_riveted_steel_bulkhead.stl`](stl/52_fc_wall_riveted_steel_bulkhead.stl) | 50mm Foam-Core (Wall) | `14,256` | `120 × 46 × 62` | `55.3` | `0.64%` |
+| 53 | [`53_fc_wall_gothic_buttress_revetment.stl`](stl/53_fc_wall_gothic_buttress_revetment.stl) | 50mm Foam-Core (Wall) | `13,192` | `120 × 46 × 63` | `55.3` | `0.94%` |
+| 54 | [`54_fc_wall_half_spacer_60mm.stl`](stl/54_fc_wall_half_spacer_60mm.stl) | 50mm Foam-Core (60 mm Ladder) | `15,234` | `60 × 47 × 56` | `27.5` | `0.81%` |
+| 55 | [`55_fc_corner_inner_90deg.stl`](stl/55_fc_corner_inner_90deg.stl) | 50mm Foam-Core (Inner 90°) | `52,988` | `106 × 106 × 60` | `56.9` | `1.35%` |
+| 56 | [`56_fc_corner_outer_90deg.stl`](stl/56_fc_corner_outer_90deg.stl) | 50mm Foam-Core (Outer 90°) | `45,544` | `106 × 106 × 60` | `76.1` | `0.18%` |
+| 57 | [`57_fc_corner_outer_45deg.stl`](stl/57_fc_corner_outer_45deg.stl) | 50mm Foam-Core (Outer 45°) | `32,476` | `121 × 83 × 60` | `56.3` | `0.15%` |
+| 58 | [`58_fc_bunker_dugout_facade.stl`](stl/58_fc_bunker_dugout_facade.stl) | 50mm Foam-Core (Dugout Door) | `30,542` | `120 × 46 × 62` | `55.3` | `0.64%` |
+| 59 | [`59_fc_mg_firing_bay_embrasure.stl`](stl/59_fc_mg_firing_bay_embrasure.stl) | 50mm Foam-Core (MG Bay) | `27,732` | `120 × 46 × 67` | `55.3` | `0.34%` |
+| 60 | [`60_fc_assault_stairs_exit.stl`](stl/60_fc_assault_stairs_exit.stl) | 50mm Foam-Core (Assault Stairs) | `19,494` | `120 × 51 × 56` | `58.4` | `0.46%` |
+| 61 | [`61_fc_breached_collapsed_wall.stl`](stl/61_fc_breached_collapsed_wall.stl) | 50mm Foam-Core (Breach) | `20,128` | `120 × 52 × 62` | `60.1` | `0.55%` |
+| 62 | [`62_fc_trench_floor_straight_90mm.stl`](stl/62_fc_trench_floor_straight_90mm.stl) | 50mm Foam-Core (90 mm Floor) | `31,334` | `120 × 90 × 8` | `108.0` | `0.02%` |
+| 63 | [`63_fc_trench_floor_t_junction.stl`](stl/63_fc_trench_floor_t_junction.stl) | 50mm Foam-Core (Crossroads) | `28,704` | `120 × 120 × 8` | `144.0` | `0.00%` |
+| 64 | [`64_fc_foam_top_parapet_cap.stl`](stl/64_fc_foam_top_parapet_cap.stl) | 50mm Foam-Core (Foam Cap) | `13,136` | `120 × 44 × 21` | `52.8` | `0.82%` |
+| 65 | [`65_fc_trench_span_bridge_heavy.stl`](stl/65_fc_trench_span_bridge_heavy.stl) | 50mm Foam-Core (150 mm Bridge) | `22,856` | `150 × 68 × 14` | `102.0` | `0.00%` |
+| 66 | [`66_trench_sally_port.stl`](stl/66_trench_sally_port.stl) | The Crooked Line | `35,052` | `120 × 82 × 100` | `98.4` | `0.00%` |
+| 67 | [`67_trench_bend_inner_45deg.stl`](stl/67_trench_bend_inner_45deg.stl) | The Crooked Line | `44,416` | `136 × 114 × 57` | `103.2` | `0.12%` |
+| 68 | [`68_trench_bend_outer_45deg.stl`](stl/68_trench_bend_outer_45deg.stl) | The Crooked Line | `42,206` | `126 × 110 × 57` | `93.6` | `0.08%` |
 
 ## The Crooked Line
 
-[Download the three pieces](stl/crooked_line.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=crooked#catalog) · [Front and rear views](previews/sheet_11_crooked_line.png)
+[Download the three pieces](stl/crooked_line.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=crooked#catalog) · [Front and rear views](previews/sheet_15_crooked_line.png)
 
-![Zigzag trench line with a sally port, built from pieces 16, 51, 50, 52, 05, 52, 02, 51 and 17](previews/crooked_line.jpg)
+![Zigzag trench line with a sally port, built from pieces 16, 67, 66, 68, 05, 68, 02, 67 and 17](previews/crooked_line.jpg)
 
-The bends turn the line 45°. The inner bend (51) has its berm on the outside of the turn and the outer bend (52) has its firestep there. Each measures 120 mm along the wall face, the same as a straight section. Two of the same bend make a 90° corner and one of each brings the line back parallel.
+The bends turn the line 45°. The inner bend (67) has its berm on the outside of the turn and the outer bend (68) has its firestep there. Each measures 120 mm along the wall face, the same as a straight section. Two of the same bend make a 90° corner and one of each brings the line back parallel.
 
-The sally port (50) replaces a straight section and lets models walk through the wall. A 40 mm base clears the full passage.
+The sally port (66) replaces a straight section and lets models walk through the wall. A 40 mm base clears the full passage.
 
 Print upright as supplied with supports off. Use a 0.4 mm nozzle and 0.16–0.20 mm layers. Run `python3 crooked_line.py` to regenerate these three pieces and their ZIP.
+
+## `FC-50` 50 mm XPS Foam-Core Sunken Trench Works (`50–65`)
+
+[Download the 16 Foam-Core STLs](stl/foam_trench_works.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=foam#catalog) · [Sheets 11–14](previews/sheet_11_fc_revetment_walls.png)
+
+![50 mm XPS Foam-Core Sunken Trench Works Diorama](previews/foam_trench_diorama.png)
+
+Engineered specifically so you fill large raised No-Man's-Land plateaus and bastions with cheap **50 mm (2") XPS insulation foam blocks** cut on a simple **60 mm grid** (`120`, `180`, `240`, `300`, `360`… mm):
+- Every wall & corner (`50–61`) shares an identical **32 mm firestep** (`Z = 16 mm`) + **14 mm revetment shell** + **dead-flat `50.0 mm` vertical rear face** with recessed PVA/hot-glue keying grooves.
+- Four **Outer 90° Corners (`56`)** wrap a `120 × 120 × 50 mm` foam cube with zero gaps (`60 + 60 = 120 mm`); add `120 mm` straight walls (`50–53`, `58–61`) or the `60 mm` **Ladder Spacer (`54`)** to wrap any larger foam island.
+- Leave `90 mm` between facing firesteps (`154 mm` foam-to-foam) to drop in **Sunken Duckboard Floors (`62`)** and **Crossroads Sump Grates (`63`)**, blend the foam top seam with **Parapet Caps (`64`)**, and span across trenches with the **150 mm Heavy Bridge (`65`)**.
+- Run `python3 generate_foam_trench_works.py` to regenerate just these 16 STLs and update all ZIP bundles.
 
 ## Cinderbrook Farm
 
@@ -143,6 +172,7 @@ Use the organ as a field chapel objective or cover. Print it upright as supplied
 pip install numpy trimesh manifold3d scipy pillow
 python3 generate_trench_kit.py
 python3 generate_expansion_pack.py
+python3 generate_foam_trench_works.py
 python3 audit_and_render.py
 python3 audit_and_render.py --floorless
 ```

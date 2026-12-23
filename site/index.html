@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trench Crusade — Complete 52-Piece Modular FDM Terrain Kit</title>
+  <title>Trench Crusade — Complete 68-Piece Modular FDM &amp; Foam-Core Terrain Kit</title>
   <meta
     name="description"
-    content="Interactive 3D STL viewer and download catalog for a complete 52-piece 32mm Trench Crusade FDM terrain kit: full modular trench network, 3-inch+ vertical centerpieces, all 6 faction shrines, and No-Man's-Land scatter."
+    content="Interactive 3D STL viewer and download catalog for a complete 68-piece 32mm Trench Crusade FDM terrain kit: 50 mm XPS Foam-Core sunken trench works, modular trenches, 3-inch+ centerpieces, Cinderbrook Farm, Last Vigil Abbey, Blasted Forest, and all 6 faction shrines."
   />
   <link
     rel="icon"
@@ -46,8 +46,8 @@
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#workbench">3D Inspector</a>
-        <a data-browse href="?category=all#catalog">All 52 STLs</a>
-        <a href="#slicer-guide">FDM Slicer Guide</a>
+        <a data-browse href="?category=all#catalog">All 68 STLs</a>
+        <a href="#slicer-guide">FDM &amp; 50mm Foam Guide</a>
       </nav>
 
       <a
@@ -89,12 +89,12 @@
           <h1>Terrain Foundry</h1>
           <form id="terrain-search" role="search" action="#catalog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="home-search" name="q" type="search" placeholder="Search 52 pieces" aria-label="Search all terrain by name, number or keyword" enterkeyhint="search" />
+            <input id="home-search" name="q" type="search" placeholder="Search 68 pieces" aria-label="Search all terrain by name, number or keyword" enterkeyhint="search" />
             <button type="submit" class="btn btn-primary">Search</button>
           </form>
           <div class="browse-head">
             <h2>Browse by type</h2>
-            <a href="?category=all#catalog" data-browse>View all 52 →</a>
+            <a href="?category=all#catalog" data-browse>View all 68 →</a>
           </div>
           <nav class="type-links" aria-label="Terrain types">
             <a data-browse href="?category=trench#catalog">
@@ -125,15 +125,16 @@
           <div class="set-links" role="navigation" aria-label="Terrain sets">
             <span>Sets</span>
             <a data-browse href="?category=crooked#catalog">The Crooked Line</a>
+            <a data-browse href="?category=foam#catalog">50mm Foam-Core Works</a>
             <a data-browse href="?category=farm#catalog">Cinderbrook Farm</a>
             <a data-browse href="?category=abbey#catalog">Last Vigil Abbey</a>
             <a data-browse href="?category=forest#catalog">Blasted Forest</a>
           </div>
         </div>
-        <a class="hero-plate" data-browse href="?category=farm#catalog">
-          <img data-floor-preview src="previews/cinderbrook_farm_floorless.jpg" alt="Farmhouse, threshing barn and grain silo surrounding a yard" width="1200" height="960" />
+        <a class="hero-plate" data-browse href="?category=foam#catalog">
+          <img src="previews/foam_trench_diorama.png" alt="50 mm XPS Foam-Core Sunken Trench Works wrapped around 50 mm foam filler blocks" width="960" height="620" />
           <div class="feature-caption">
-            <div><span>New set · 3 STLs</span><strong>Cinderbrook Farm</strong></div>
+            <div><span>New set · 16 STLs · 50 mm XPS Foam-Core</span><strong>FC-50 Sunken Trench Works</strong></div>
             <span>Explore →</span>
           </div>
         </a>
@@ -266,7 +267,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Terrain catalog</h2>
-          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 52 STLs · ZIP</a>
+          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 68 STLs · ZIP</a>
         </div>
         <div class="catalog-tools">
           <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain" autocomplete="off" />
@@ -283,6 +284,7 @@
           <select id="collection-select" aria-label="Collection">
             <option value="all">All collections</option>
             <option value="crooked">The Crooked Line</option>
+            <option value="foam">50mm Foam-Core Works</option>
             <option value="farm">Cinderbrook Farm</option>
             <option value="abbey">Last Vigil Abbey</option>
             <option value="forest">Blasted Forest</option>
@@ -306,6 +308,8 @@
           <button type="button" id="reset-filters" hidden>Clear filters</button>
           <a data-collection="crooked" href="previews/crooked_line.jpg" target="_blank" rel="noopener" hidden>View layout</a>
           <a id="crooked-download" data-collection="crooked" href="stl/crooked_line.zip" download hidden>Download line (.zip)</a>
+          <a data-collection="foam" href="previews/foam_trench_diorama.png" target="_blank" rel="noopener" hidden>View 50mm foam layout</a>
+          <a id="foam-download" data-collection="foam" href="stl/foam_trench_works.zip" download hidden>Download 16 foam-core STLs (.zip)</a>
           <a id="forest-download" data-collection="forest" href="stl/blasted_forest.zip" download hidden>Download forest set (.zip)</a>
           <a data-collection="abbey" data-floor-preview href="previews/last_vigil_abbey_floorless.jpg" target="_blank" rel="noopener" hidden>View layout</a>
           <a id="abbey-download" data-collection="abbey" data-set-zip="last_vigil_abbey" href="stl/floorless/last_vigil_abbey.zip" download hidden>Download abbey (.zip)</a>
@@ -321,7 +325,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">FDM Production Profile</p>
+            <p class="eyebrow">FDM &amp; 50 mm XPS Foam Production Profile</p>
             <h2>Slicer Settings &amp; Modular Alignment</h2>
             <p class="section-sub">
               Tuned for standard 0.4 mm FDM nozzles in OrcaSlicer, Bambu Studio, PrusaSlicer, or Cura.
@@ -334,7 +338,7 @@
             <tbody>
               <tr>
                 <th>Supports</th>
-                <td><strong>None required (OFF)</strong> — gravity-settled sandbags, 37° underside corbels, 62° Gothic &amp; Saracenic arches, 40° peaked bunker slits, and cradled shell stacks.</td>
+                <td><strong>None required (OFF)</strong> — gravity-settled sandbags, 37° underside corbels, 62° Gothic &amp; Saracenic arches, 39° peaked bunker slits, and grounded duckboard slats.</td>
               </tr>
               <tr>
                 <th>Orientation</th>
@@ -349,52 +353,65 @@
                 <td><strong>2–3 walls</strong> · <strong>8–12% Lightning</strong> (fast, low filament on large bunkers/walls) or <strong>10% Gyroid</strong> (extra tabletop weight).</td>
               </tr>
               <tr>
-                <th>Trench Crusade Rules</th>
-                <td><strong>3"+ (77–79 mm) elevated decks</strong> on the Hex Pillbox, Ruined Chapel Balcony &amp; Watchtower enable Elevation &amp; Diving Charge bonuses.</td>
+                <th>50 mm Foam-Core Grid</th>
+                <td><strong>Cut standard 50 mm (2&quot;) XPS foam</strong> in any <strong>60 mm multiple</strong> (120, 180, 240, 300, 360 mm…). Four Outer 90° Corners (56) wrap a 120 × 120 × 50 mm foam cube with zero gaps; glue directly to the rear keying flutes.</td>
               </tr>
               <tr>
-                <th>Base Compatibility</th>
-                <td><strong>34 mm deep firestep</strong> &amp; <strong>58 mm crater basin</strong> fit standard 25 mm, 32 mm &amp; 40 mm Trench Crusade round bases.</td>
+                <th>Trench Crusade Rules</th>
+                <td><strong>50 mm sunken trenches</strong> (16 mm firestep → 34 mm firing parapet; floor = full LoS cover) plus <strong>3&quot;+ (77–79 mm) elevated decks</strong> for Elevation &amp; Diving Charge bonuses.</td>
               </tr>
             </tbody>
           </table>
 
           <div class="profile-box">
-            <h3>Shared Modular Cross-Section</h3>
+            <h3>Shared Modular Cross-Sections</h3>
             <p>
-              All straight walls (including Iron Sultanate &amp; Heretic Legion), bunkers, assault
-              steps, end-caps, 45° bends, the sally port, and inner/outer 90° corners share the exact 82 mm profile so styles
-              mix freely end-to-end.
+              <strong>FC-50 Foam-Core Works (50–61):</strong> 32 mm firestep (Z=16) + 14 mm revetment + dead-flat 50 mm rear face with glue grooves for 50 mm XPS foam.<br />
+              <strong>Freestanding Kit (01–39, 66–68):</strong> 34 mm firestep + 12 mm wall + 36 mm sloped outer mud berm (82 mm total).
             </p>
 
             <div class="profile-diagram">
-              <svg viewBox="0 0 360 140" width="100%" role="img" aria-label="Cross section diagram: 34mm firestep, 12mm wall core, 36mm outer mud berm">
+              <svg viewBox="0 0 360 140" width="100%" role="img" aria-label="Cross section diagram: 32mm firestep, 14mm FC-50 wall core, 50mm XPS foam filler block">
                 <line x1="16" y1="114" x2="344" y2="114" stroke="#8f8574" stroke-width="1" stroke-dasharray="3 3" />
                 <path
-                  d="M28 114 L28 84 L152 84 L152 28 L196 28 L206 34 L328 106 L328 114 Z"
-                  fill="rgba(197, 155, 87, 0.14)"
+                  d="M28 114 L28 84 L144 84 L144 26 L196 26 L196 114 Z"
+                  fill="rgba(197, 155, 87, 0.16)"
                   stroke="#c59b57"
                   stroke-width="2"
                 />
                 <path
-                  d="M156 28 Q162 12 174 12 Q186 12 192 28 Z"
+                  d="M148 26 Q156 12 170 12 Q184 12 194 26 Z"
                   fill="rgba(236, 228, 212, 0.16)"
                   stroke="#ece4d4"
                   stroke-width="1.5"
                 />
+                <rect
+                  x="198" y="26" width="132" height="88"
+                  fill="rgba(96, 148, 186, 0.18)"
+                  stroke="#6094ba"
+                  stroke-width="2"
+                  stroke-dasharray="5 3"
+                />
                 <g fill="#c6bba7" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">
-                  <text x="90" y="76">Firestep (34 mm)</text>
-                  <text x="90" y="102" fill="#8f8574">Z = 14 mm</text>
-                  <text x="174" y="56" fill="#ece4d4">Wall</text>
-                  <text x="174" y="69" fill="#8f8574">12 mm</text>
-                  <text x="272" y="64">Mud Berm (36 mm)</text>
-                  <text x="272" y="77" fill="#8f8574">~40° slope</text>
-                  <text x="178" y="131" fill="#c59b57">Total Freestanding Footprint: 82 mm</text>
+                  <text x="86" y="76">Firestep (32 mm)</text>
+                  <text x="86" y="102" fill="#8f8574">Z = 16 mm</text>
+                  <text x="170" y="56" fill="#ece4d4">Shell</text>
+                  <text x="170" y="69" fill="#8f8574">14 mm</text>
+                  <text x="264" y="64" fill="#8ec2e8">50 mm XPS Foam</text>
+                  <text x="264" y="78" fill="#8ec2e8">Filler Block (2")</text>
+                  <text x="178" y="131" fill="#c59b57">FC-50 Shell (46 mm) + Any 60 mm-Grid XPS Foam Island</text>
                 </g>
               </svg>
             </div>
 
             <div class="sheet-links">
+              <a class="btn btn-secondary btn-sm" href="previews/foam_trench_diorama.png" target="_blank" rel="noopener">Foam layout</a>
+              <a class="btn btn-secondary btn-sm" href="previews/diorama_assembly.png" target="_blank" rel="noopener">Trench layout</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_11_fc_revetment_walls.png" target="_blank" rel="noopener">Sheet 11</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_12_fc_corners_spacers.png" target="_blank" rel="noopener">Sheet 12</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_13_fc_bunkers_breach.png" target="_blank" rel="noopener">Sheet 13</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_14_fc_floors_caps_bridge.png" target="_blank" rel="noopener">Sheet 14</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_15_crooked_line.png" target="_blank" rel="noopener">Sheet 15</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_1_walls_and_corner.png" target="_blank" rel="noopener">Sheet 1</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_2_bunker_breach_scatter.png" target="_blank" rel="noopener">Sheet 2</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_3_no_mans_land_scatter.png" target="_blank" rel="noopener">Sheet 3</a>
@@ -405,8 +422,6 @@
               <a class="btn btn-secondary btn-sm" href="previews/sheet_8_blasted_forest.png" target="_blank" rel="noopener">Sheet 8</a>
               <a class="btn btn-secondary btn-sm" data-floor-preview href="previews/sheet_9_last_vigil_abbey_floorless.png" target="_blank" rel="noopener">Sheet 9</a>
               <a class="btn btn-secondary btn-sm" data-floor-preview href="previews/sheet_10_cinderbrook_farm_floorless.png" target="_blank" rel="noopener">Sheet 10</a>
-              <a class="btn btn-secondary btn-sm" href="previews/sheet_11_crooked_line.png" target="_blank" rel="noopener">Sheet 11</a>
-              <a class="btn btn-secondary btn-sm" href="previews/diorama_assembly.png" target="_blank" rel="noopener">Trench layout</a>
             </div>
           </div>
         </div>
