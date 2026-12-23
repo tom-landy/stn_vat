@@ -342,27 +342,45 @@ def render_diorama_assembly(stl_dir, out_path):
 
 
 def main():
+    import sys
+    only_expansion = "--expansion" in sys.argv
     paths = sorted(glob.glob(os.path.join(STL_DIR, "*.stl")))
+    if only_expansion:
+        paths = [p for p in paths if os.path.basename(p)[:2] >= "15"]
+
     audits = []
-    print(f"{'FILE':40s} | {'WT':3s} | {'COMP':4s} | {'BED cm2':7s} | {'OV>52%':6s} | {'SEV>65 mm2':10s}")
-    print("-" * 86)
+    print(f"{'FILE':44s} | {'WT':3s} | {'COMP':4s} | {'BED cm2':7s} | {'OV>52%':6s} | {'SEV>65 mm2':10s}")
+    print("-" * 90)
     for p in paths:
         a = audit_stl(p)
         audits.append(a)
         print(
-            f"{a['name']:40s} | {'OK' if a['watertight'] else 'NO':3s} | "
+            f"{a['name']:44s} | {'OK' if a['watertight'] else 'NO':3s} | "
             f"{a['components']:4d} | {a['bed_area_cm2']:7.1f} | "
             f"{a['overhang_52_pct']:5.2f}% | {a['severe_65_mm2']:10.1f}"
         )
 
-    make_contact_sheet(audits[:4], os.path.join(PREVIEW_DIR, "sheet_1_walls_and_corner.png"),
-                       "Trench Crusade FDM Kit (Part 1: Modular Walls & 90° Corner)")
-    make_contact_sheet(audits[4:8], os.path.join(PREVIEW_DIR, "sheet_2_bunker_breach_scatter.png"),
-                       "Trench Crusade FDM Kit (Part 2: Bunker, Breach, Duckboards & Barricade)")
-    if len(audits) > 8:
-        make_contact_sheet(audits[8:], os.path.join(PREVIEW_DIR, "sheet_3_no_mans_land_scatter.png"),
-                           "Trench Crusade FDM Kit (Part 3: No-Man's-Land Scatter Expansion)")
-    render_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "diorama_assembly.png"))
+    by_prefix = {a["name"][:2]: a for a in audits}
+
+    def pick(nums):
+        return [by_prefix[f"{n:02d}"] for n in nums if f"{n:02d}" in by_prefix]
+
+    sheets = [
+        (range(1, 5),   "sheet_1_walls_and_corner.png",       "Trench Crusade FDM Kit (Part 1: Modular Walls & 90° Corner)"),
+        (range(5, 9),   "sheet_2_bunker_breach_scatter.png",  "Trench Crusade FDM Kit (Part 2: Bunker, Breach, Duckboards & Barricade)"),
+        (range(9, 15),  "sheet_3_no_mans_land_scatter.png",   "Trench Crusade FDM Kit (Part 3: No-Man's-Land Scatter)"),
+        (range(15, 20), "sheet_4_trench_network.png",         "Trench Crusade Expansion (Part 4: Complete Trench Network & Traversal)"),
+        (range(20, 26), "sheet_5_centerpieces.png",           "Trench Crusade Expansion (Part 5: 3\"+ Verticality & Battlefield Centerpieces)"),
+        (range(26, 34), "sheet_6_faction_terrain.png",        "Trench Crusade Expansion (Part 6: Faction Shrines & Fortifications)"),
+        (range(34, 40), "sheet_7_obstacles_objectives.png",   "Trench Crusade Expansion (Part 7: Obstacles, Hazards & Scenario Objectives)"),
+    ]
+    for rng_nums, fname, title in sheets:
+        group = pick(rng_nums)
+        if group:
+            make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
+
+    if not only_expansion:
+        render_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "diorama_assembly.png"))
 
 
 if __name__ == "__main__":

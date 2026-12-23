@@ -493,8 +493,11 @@ def make_firestep(length=LEN, y_end=Y_STEP_END, height=H_STEP, seed=101, style="
         board_w = (y_end - 3.0) / 3.0
         for row in range(3):
             yc = 2.0 + row * (board_w + 0.5) + board_w * 0.5
-            split_x = rng.uniform(38.0, 82.0)
-            segs = [(0.5, split_x - 0.4), (split_x + 0.4, length - 0.5)]
+            if length > 55.0:
+                split_x = rng.uniform(length * 0.32, length * 0.68)
+                segs = [(0.5, split_x - 0.4), (split_x + 0.4, length - 0.5)]
+            else:
+                segs = [(0.5, length - 0.5)]
             for idx, (x0, x1) in enumerate(segs):
                 bl = x1 - x0
                 bh = 2.2 + rng.uniform(-0.15, 0.15)
@@ -515,7 +518,8 @@ def make_firestep(length=LEN, y_end=Y_STEP_END, height=H_STEP, seed=101, style="
         # Front riser boards with 38-deg bottom corbel (zero overhangs on riser!)
         for rz in [2.6, 7.2, 11.2]:
             parts.append(corbel_plate_y(length - 1.0, 0.9, 3.0, length * 0.5, 0.0, rz - 1.4, face_neg_y=True, top_bevel=0.45))
-        for px in [12.0, 44.0, 76.0, 108.0]:
+        n_pegs = max(2, int(round(length / 30.0)))
+        for px in np.linspace(min(10.0, length * 0.22), max(length - 10.0, length * 0.78), n_pegs):
             parts.append(m3d.Manifold.cylinder(height - 0.8, 2.0, 1.7, 8).translate([px, 0.7, 0.0]))
 
     elif style == "iron_concrete":
