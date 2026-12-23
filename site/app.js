@@ -1,6 +1,7 @@
 let THREE = null;
 let STLLoader = null;
 let OrbitControls = null;
+let toCreasedNormals = null;
 
 const PIECES = [
   // --- Modular Trench Network (01-07, 15-19) ---
@@ -12,7 +13,7 @@ const PIECES = [
     styleLabel: 'Trench Network',
     category: 'trench',
     dims: '120 × 82 × 57 mm',
-    overhang: '0.54%',
+    overhang: '0.53%',
     bed: '98.4 cm²',
     desc: 'Overlapping vertical corrugated panels, 37° corbeled retaining straps with rivets, heavy timber posts with 42° knee braces, planked firestep, and settled double-course sandbags.',
   },
@@ -24,7 +25,7 @@ const PIECES = [
     styleLabel: 'Trench Network',
     category: 'trench',
     dims: '120 × 83 × 57 mm',
-    overhang: '0.32%',
+    overhang: '0.29%',
     bed: '98.4 cm²',
     desc: 'Stacked rough-hewn horizontal timber beams, vertical log retention posts with bolted iron washers, planked firestep, settled sandbags, and a grimdark double-barred Pilgrim Cross on the outer berm.',
   },
@@ -36,7 +37,7 @@ const PIECES = [
     styleLabel: 'Trench Network',
     category: 'trench',
     dims: '120 × 83 × 60 mm',
-    overhang: '0.55%',
+    overhang: '0.57%',
     bed: '98.4 cm²',
     desc: 'Weathered concrete masonry with triple pointed Gothic lancet niches, central Patriarchal reliquary cross, riveted iron pilasters, armored tread-plate firestep, and crenellated stone parapet.',
   },
@@ -71,7 +72,7 @@ const PIECES = [
     title: 'Artillery-Breached Trench Wall',
     styleLabel: 'Trench Network',
     category: 'trench',
-    dims: '120 × 82 × 53 mm',
+    dims: '120 × 83 × 53 mm',
     overhang: '0.10%',
     bed: '98.4 cm²',
     desc: 'Corrugated iron and timber section blown open by a shell impact, featuring intact modular end caps, jagged breach walls, climbable rubble ramp, broken beams, and spilled sandbags.',
@@ -96,7 +97,7 @@ const PIECES = [
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
     dims: '88 × 37 × 30 mm',
-    overhang: '0.85%',
+    overhang: '0.90%',
     bed: '25.5 cm²',
     desc: 'Curved freestanding 3-course pyramidal burlap sandbag barricade reinforced with three chunky angled iron stakes on a sculpted flat-bottomed mud base.',
   },
@@ -108,8 +109,8 @@ const PIECES = [
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
     dims: '124 × 105 × 24 mm',
-    overhang: '0.64%',
-    bed: '94.5 cm²',
+    overhang: '0.41%',
+    bed: '94.7 cm²',
     desc: 'Asymmetric blown-out WWI shell crater with a flat playable inner mud basin (~58 mm diameter for 25–40 mm bases), jagged blast rim, half-buried broken planks, rubble, and a dud shell tail.',
   },
   {
@@ -120,8 +121,8 @@ const PIECES = [
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
     dims: '110 × 45 × 27 mm',
-    overhang: '0.63%',
-    bed: '39.1 cm²',
+    overhang: '0.33%',
+    bed: '39.2 cm²',
     desc: 'Sculpted mud strip with three X-crossed iron knife-rest posts, spiked cheval-de-frise spine, and two upright wire cable spools — print ready as-is or wrap with craft wire.',
   },
   {
@@ -131,9 +132,9 @@ const PIECES = [
     title: 'Trench Supply & Ammo Crate Stack',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '76 × 58 × 30 mm',
-    overhang: '0.33%',
-    bed: '34.2 cm²',
+    dims: '76 × 58 × 31 mm',
+    overhang: '0.44%',
+    bed: '34.4 cm²',
     desc: 'Three stacked wooden ammunition crates with plank grooves, corner battens, and corbeled latch clasps on a mud-caked pallet beside a jerrycan and two standing shells.',
   },
   {
@@ -144,8 +145,8 @@ const PIECES = [
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
     dims: '85 × 57 × 49 mm',
-    overhang: '0.11%',
-    bed: '37.3 cm²',
+    overhang: '0.07%',
+    bed: '37.4 cm²',
     desc: 'Rocky battlefield grave mound crowned by a tall double-barred Patriarchal iron cross, two flanking tilted crosses, a settled sandbag, and a Brodie trench helmet atop a memorial stake.',
   },
   {
@@ -156,8 +157,8 @@ const PIECES = [
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
     dims: '79 × 59 × 31 mm',
-    overhang: '0.35%',
-    bed: '36.0 cm²',
+    overhang: '0.34%',
+    bed: '36.1 cm²',
     desc: '3-2-1 pyramid stack of six heavy howitzer shells cradled between timber rack chocks on a planked ordnance deck, staged alongside three upright brass shells and a fuse crate.',
   },
   {
@@ -168,8 +169,8 @@ const PIECES = [
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
     dims: '70 × 65 × 56 mm',
-    overhang: '0.33%',
-    bed: '35.6 cm²',
+    overhang: '0.28%',
+    bed: '35.8 cm²',
     desc: 'Stepped octagonal Gothic stone plinth supporting a shell-shattered shrine corner pillar with a pointed lancet niche, raised double-barred cross, riveted buttress pier, and fallen masonry.',
   },
   // --- Expansion Pack: Trench Network & Traversal (15-19) ---
@@ -193,7 +194,7 @@ const PIECES = [
     styleLabel: 'Trench Network',
     category: 'trench',
     dims: '62 × 82 × 56 mm',
-    overhang: '0.21%',
+    overhang: '0.22%',
     bed: '48.4 cm²',
     desc: 'Tapered mud-and-sandbag terminus closing the left end of any straight trench line smoothly onto No-Man\'s-Land, with ramped firestep exit.',
   },
@@ -205,7 +206,7 @@ const PIECES = [
     styleLabel: 'Trench Network',
     category: 'trench',
     dims: '62 × 82 × 56 mm',
-    overhang: '0.21%',
+    overhang: '0.22%',
     bed: '48.4 cm²',
     desc: 'Mirror-matched tapered mud-and-sandbag terminus closing the right end of any modular trench line cleanly.',
   },
@@ -217,7 +218,7 @@ const PIECES = [
     styleLabel: 'Trench Network',
     category: 'trench',
     dims: '120 × 83 × 53 mm',
-    overhang: '0.36%',
+    overhang: '0.37%',
     bed: '98.4 cm²',
     desc: 'Modular wall section with a wide 5-step timber assault staircase and exit landing so models can storm over the parapet into No-Man\'s-Land.',
   },
@@ -228,8 +229,8 @@ const PIECES = [
     title: 'Heavy Timber Trench Crossing Bridge',
     styleLabel: 'Trench Network',
     category: 'trench',
-    dims: '130 × 56 × 11 mm',
-    overhang: '0.11%',
+    dims: '130 × 56 × 12 mm',
+    overhang: '0.24%',
     bed: '71.3 cm²',
     desc: '130 mm assault walkway plank with bolted transverse boards, wheel-guard curbs, and gentle approach ramps to span trenches or link elevated rooftops.',
   },
@@ -242,8 +243,8 @@ const PIECES = [
     styleLabel: '3"+ Centerpiece',
     category: 'centerpiece',
     dims: '144 × 144 × 90 mm',
-    overhang: '0.58%',
-    bed: '155.5 cm²',
+    overhang: '0.67%',
+    bed: '162.0 cm²',
     desc: 'Playable 77 mm (>3") roof deck for Trench Crusade Elevation & Diving Charge rules, with 3 peaked firing slits, rear armored door, and climbable ladder rungs.',
   },
   {
@@ -253,9 +254,9 @@ const PIECES = [
     title: 'Ruined Gothic Trench Chapel Apse (4.3")',
     styleLabel: '3"+ Centerpiece',
     category: 'centerpiece',
-    dims: '136 × 105 × 110 mm',
+    dims: '137 × 105 × 111 mm',
     overhang: '0.18%',
-    bed: '115.0 cm²',
+    bed: '115.3 cm²',
     desc: 'Towering LoS-blocking ruined church apse with 4 pointed Gothic lancet windows, playable 78 mm (>3") vaulted choir balcony, stone high altar, and Golgotha cross.',
   },
   {
@@ -266,8 +267,8 @@ const PIECES = [
     styleLabel: '3"+ Centerpiece',
     category: 'centerpiece',
     dims: '108 × 109 × 104 mm',
-    overhang: '0.72%',
-    bed: '91.3 cm²',
+    overhang: '0.65%',
+    bed: '91.8 cm²',
     desc: 'Battered concrete bastion rising to a 78 mm (>3") sandbagged firing deck (fits two 32 mm minis), rear iron ladder rungs, and armored cross radio mast.',
   },
   {
@@ -278,8 +279,8 @@ const PIECES = [
     styleLabel: '3"+ Centerpiece',
     category: 'centerpiece',
     dims: '132 × 85 × 61 mm',
-    overhang: '0.48%',
-    bed: '88.5 cm²',
+    overhang: '1.20%',
+    bed: '88.8 cm²',
     desc: 'Half-sunk WWI Mark-IV lozenge tank wreck in churned mud with riveted side sponsons, blown command hatch, track cleats, and welded Trench Pilgrim cross.',
   },
   {
@@ -289,9 +290,9 @@ const PIECES = [
     title: 'Sandbagged Heavy Trench Mortar Pit',
     styleLabel: '3"+ Centerpiece',
     category: 'centerpiece',
-    dims: '116 × 104 × 42 mm',
-    overhang: '1.48%',
-    bed: '94.7 cm²',
+    dims: '116 × 104 × 43 mm',
+    overhang: '1.22%',
+    bed: '94.9 cm²',
     desc: 'Horseshoe 3-course sandbag gun pit with planked floor, ammo crate, mortar bombs, and a hollow-bore siege mortar on a steel recoil baseplate.',
   },
   {
@@ -302,8 +303,8 @@ const PIECES = [
     styleLabel: '3"+ Centerpiece',
     category: 'centerpiece',
     dims: '118 × 74 × 61 mm',
-    overhang: '0.36%',
-    bed: '67.5 cm²',
+    overhang: '0.88%',
+    bed: '67.7 cm²',
     desc: 'Sloped gun-shielded WWI siege howitzer on a timber firing deck with artillery wheels, anchored split trails, breech carriage, and high-angle cannon barrel.',
   },
   // --- Expansion Pack: All 6 Factions (26-33) ---
@@ -315,7 +316,7 @@ const PIECES = [
     styleLabel: 'Iron Sultanate',
     category: 'faction',
     dims: '120 × 82 × 62 mm',
-    overhang: '0.37%',
+    overhang: '0.40%',
     bed: '98.4 cm²',
     desc: 'Exact 34 / 12 / 36 mm modular wall featuring pointed Saracenic ogee arch niches, 8-pointed Rub el Hizb geometric medallion, octagonal finials, and stepped Islamic merlons.',
   },
@@ -327,8 +328,8 @@ const PIECES = [
     styleLabel: 'Iron Sultanate',
     category: 'faction',
     dims: '78 × 78 × 66 mm',
-    overhang: '0.71%',
-    bed: '47.5 cm²',
+    overhang: '1.03%',
+    bed: '47.7 cm²',
     desc: 'Stepped octagonal stone dais with Saracenic arches and corner lantern pillars, crowned by a flared brass alchemical fire-basin and sculpted crucible flame.',
   },
   {
@@ -339,8 +340,8 @@ const PIECES = [
     styleLabel: 'Heretic Legions',
     category: 'faction',
     dims: '108 × 108 × 90 mm',
-    overhang: '0.02%',
-    bed: '91.8 cm²',
+    overhang: '0.03%',
+    bed: '92.3 cm²',
     desc: 'Brutalist 4-tier stepped basalt ziggurat with ritual stair flight, corner torture spikes, and an inverted-cross obelisk monolith (>3.5" tall LoS blocker).',
   },
   {
@@ -351,7 +352,7 @@ const PIECES = [
     styleLabel: 'Heretic Legions',
     category: 'faction',
     dims: '120 × 82 × 67 mm',
-    overhang: '0.23%',
+    overhang: '0.21%',
     bed: '98.4 cm²',
     desc: 'Exact 34 / 12 / 36 mm modular trench wall clad in brutalist armor slabs, triple recessed inverted-cross alcoves, riveted iron buttresses, and spiked parapet.',
   },
@@ -363,8 +364,8 @@ const PIECES = [
     styleLabel: 'Black Grail',
     category: 'faction',
     dims: '109 × 94 × 29 mm',
-    overhang: '0.24%',
-    bed: '78.4 cm²',
+    overhang: '0.35%',
+    bed: '78.5 cm²',
     desc: 'Dangerous Terrain mire zone rimmed with bloated plague pustules and bone-like horns around a central overflowing corrupted Black Grail chalice monument.',
   },
   {
@@ -374,9 +375,9 @@ const PIECES = [
     title: 'Black Grail Corrupted Ossuary Well',
     styleLabel: 'Black Grail',
     category: 'faction',
-    dims: '75 × 74 × 59 mm',
-    overhang: '0.60%',
-    bed: '42.9 cm²',
+    dims: '75 × 74 × 58 mm',
+    overhang: '0.58%',
+    bed: '43.1 cm²',
     desc: 'Circular weathered stone plague well choked with oozing blight clusters and crowned by a steep 62°-pitched Gothic stone belfry arch.',
   },
   {
@@ -387,8 +388,8 @@ const PIECES = [
     styleLabel: 'Trench Pilgrims',
     category: 'faction',
     dims: '84 × 76 × 98 mm',
-    overhang: '0.00%',
-    bed: '50.4 cm²',
+    overhang: '0.28%',
+    bed: '50.7 cm²',
     desc: 'Towering 98 mm monumental double-barred Golgotha Cross braced with iron struts on a 3-tier octagonal Calvary stone dais with votive candles and sandbags.',
   },
   {
@@ -399,8 +400,8 @@ const PIECES = [
     styleLabel: 'Court of the Serpent',
     category: 'faction',
     dims: '97 × 85 × 66 mm',
-    overhang: '0.70%',
-    bed: '63.1 cm²',
+    overhang: '0.93%',
+    bed: '63.3 cm²',
     desc: 'Stepped obsidian ritual podium with a flared central sacrificial slab, twin corner fire braziers, and three towering jagged horned basalt monoliths.',
   },
   // --- Expansion Pack: Obstacles, Hazards & Scenario Objectives (34-39) ---
@@ -413,7 +414,7 @@ const PIECES = [
     category: 'scatter',
     dims: '120 × 51 × 37 mm',
     overhang: '0.13%',
-    bed: '47.9 cm²',
+    bed: '48.0 cm²',
     desc: 'Five staggered battle-chipped concrete pyramid tank traps rooted in a churned mud strip with an exposed rebar stub for heavy cover and armor denial.',
   },
   {
@@ -423,9 +424,9 @@ const PIECES = [
     title: 'Twin Steel Czech Hedgehog Traps',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '108 × 47 × 32 mm',
-    overhang: '0.00%',
-    bed: '39.7 cm²',
+    dims: '108 × 47 × 33 mm',
+    overhang: '0.01%',
+    bed: '39.8 cm²',
     desc: 'Pair of chunky bolted steel-girder anti-tank hedgehogs (35° beam pitch -> zero supports!) anchored on mud mounds for Dangerous / Obstacle terrain.',
   },
   {
@@ -436,8 +437,8 @@ const PIECES = [
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
     dims: '78 × 66 × 70 mm',
-    overhang: '0.45%',
-    bed: '40.2 cm²',
+    overhang: '1.40%',
+    bed: '40.4 cm²',
     desc: 'Inspired by Trench Crusade\'s Radio Tower scenario: sandbag-shielded crate desk, vacuum-tube field transceiver with dials, battery bank, and 70 mm dipole mast.',
   },
   {
@@ -448,8 +449,8 @@ const PIECES = [
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
     dims: '58 × 54 × 40 mm',
-    overhang: '0.00%',
-    bed: '24.4 cm²',
+    overhang: '0.22%',
+    bed: '24.6 cm²',
     desc: '50 mm-class scenario Objective Marker: stepped Gothic stone pedestal holding a banded peaked reliquary casket crowned with a cross finial and four pillar candles.',
   },
   {
@@ -459,9 +460,9 @@ const PIECES = [
     title: 'Flooded Mud Sump & Sunken Duckboards',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '117 × 89 × 12 mm',
-    overhang: '0.13%',
-    bed: '74.3 cm²',
+    dims: '116 × 89 × 12 mm',
+    overhang: '0.25%',
+    bed: '74.5 cm²',
     desc: 'Difficult / Dangerous Terrain mire hazard with irregular slick mud banks, half-submerged tilted duckboard slats, sunken barrel rim, and rubble.',
   },
   {
@@ -472,7 +473,7 @@ const PIECES = [
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
     dims: '96 × 77 × 54 mm',
-    overhang: '0.94%',
+    overhang: '1.01%',
     bed: '70.9 cm²',
     desc: 'Earthwork hillside bunker entrance with recessed Gothic concrete portal, riveted steel blast door with locking wheel, 37° blast hood, timber posts, and sandbag crown.',
   },
@@ -531,14 +532,16 @@ function hideStatus() {
 
 async function initThree() {
   try {
-    const [threeMod, stlMod, orbitMod] = await Promise.all([
+    const [threeMod, stlMod, orbitMod, utilsMod] = await Promise.all([
       import('three'),
       import('three/addons/loaders/STLLoader.js'),
       import('three/addons/controls/OrbitControls.js'),
+      import('three/addons/utils/BufferGeometryUtils.js'),
     ]);
     THREE = threeMod;
     STLLoader = stlMod.STLLoader;
     OrbitControls = orbitMod.OrbitControls;
+    toCreasedNormals = utilsMod.toCreasedNormals;
     stlLoader = new STLLoader();
 
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -633,20 +636,28 @@ async function initThree() {
 }
 
 function buildOverhangColors(geometry, baseHex) {
-  // STL is oriented Z-up in file; we rotate -90 deg around X so +Z becomes +Y in Three.js!
-  // After applying geometry rotation, vertical up is +Y, so overhang faces have normal.y < -sin(52 deg) (-0.788) above y = 1.2mm!
   const pos = geometry.attributes.position;
-  const nrm = geometry.attributes.normal;
   const count = pos.count;
   const colors = new Float32Array(count * 3);
 
   const baseColor = new THREE.Color(baseHex);
   const warnColor = new THREE.Color(0xd94834);
+  const v0 = new THREE.Vector3();
+  const v1 = new THREE.Vector3();
+  const v2 = new THREE.Vector3();
+  const e1 = new THREE.Vector3();
+  const e2 = new THREE.Vector3();
+  const fn = new THREE.Vector3();
 
   for (let i = 0; i < count; i += 3) {
-    const cy = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2)) / 3;
-    const ny = (nrm.getY(i) + nrm.getY(i + 1) + nrm.getY(i + 2)) / 3;
-    const isOverhang = cy > 1.2 && ny < -0.788;
+    v0.fromBufferAttribute(pos, i);
+    v1.fromBufferAttribute(pos, i + 1);
+    v2.fromBufferAttribute(pos, i + 2);
+    const cy = (v0.y + v1.y + v2.y) / 3;
+    e1.subVectors(v1, v0);
+    e2.subVectors(v2, v0);
+    fn.crossVectors(e1, e2).normalize();
+    const isOverhang = cy > 1.2 && fn.y < -0.788;
     const c = isOverhang ? warnColor : baseColor;
     for (let k = 0; k < 3; k++) {
       colors[(i + k) * 3] = c.r;
@@ -674,7 +685,7 @@ function makeMaterial(geometry) {
     roughness: preset.roughness,
     metalness: preset.metalness,
     wireframe,
-    flatShading: true,
+    flatShading: false,
   });
 }
 
@@ -691,9 +702,6 @@ function setCameraPreset(preset) {
   if (currentMesh) currentMesh.rotation.y = 0;
 
   if (preset === 'front') {
-    // Trench interior faces +Z after -90 deg X rotation (wait: STL -Y maps to +Z? Let's check!)
-    // Rotation -90 deg around X: (x, y, z) -> (x, z, -y).
-    // So STL -Y (trench interior) maps to +Z! STL +Y (mud berm) maps to -Z!
     camera.position.set(-dist * 0.58, dist * 0.52, dist * 0.88);
   } else if (preset === 'rear') {
     camera.position.set(dist * 0.62, dist * 0.54, -dist * 0.86);
@@ -737,7 +745,6 @@ function loadPieceSTL(piece) {
   stlLoader.load(
     url,
     (rawGeo) => {
-      // Convert Z-up STL to Y-up Three.js: rotate -90 deg around X
       rawGeo.rotateX(-Math.PI / 2);
       rawGeo.computeBoundingBox();
       const box = rawGeo.boundingBox;
@@ -745,11 +752,13 @@ function loadPieceSTL(piece) {
       const cz = (box.min.z + box.max.z) * 0.5;
       const minY = box.min.y;
       rawGeo.translate(-cx, -minY, -cz);
-      rawGeo.computeBoundingBox();
-      rawGeo.computeVertexNormals();
-      geoCache.set(url, rawGeo);
+      // Smooth curved surfaces (<= 36 deg dihedral) while keeping sharp bricks, planks & rivets crisp!
+      const smoothGeo = toCreasedNormals ? toCreasedNormals(rawGeo, Math.PI / 5) : rawGeo;
+      if (smoothGeo !== rawGeo) rawGeo.dispose();
+      smoothGeo.computeBoundingBox();
+      geoCache.set(url, smoothGeo);
       if (activePiece.id === piece.id) {
-        displayGeometry(rawGeo);
+        displayGeometry(smoothGeo);
       }
     },
     undefined,

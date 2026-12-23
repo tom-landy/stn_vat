@@ -46,6 +46,9 @@ from generate_trench_kit import (
     extrude_x,
     extrude_y,
     make_rivet,
+    weather_stone,
+    weather_wood,
+    make_candle,
     make_sandbag,
     make_sandbag_parapet,
     make_earth_berm,
@@ -77,7 +80,6 @@ def make_inverted_cross(cx, cy, cz, height=22.0, width=13.0, thick=3.4, root_ext
         [-thick * 0.44, height],
     ]
     parts.append(extrude_y(shaft_prof, thick, y0=-thick * 0.5))
-    # Lower crossbar (inverted!) at height * 0.34 with 37-deg upward gusset
     bar_z = height * 0.34
     half_w = width * 0.5
     half_s = thick * 0.46
@@ -97,14 +99,13 @@ def make_inverted_cross(cx, cy, cz, height=22.0, width=13.0, thick=3.4, root_ext
 
 def make_sultanate_arch_prism(width, total_h, spring_h, depth):
     """
-    Pointed ogee / Saracenic arch prism for Iron Sultanate terrain.
+    High-res pointed ogee / Saracenic arch prism for Iron Sultanate terrain.
     Maintains >= 56 deg upward arch pitch for 100% support-free FDM printing!
     """
     hw = width * 0.5
     arch_h = total_h - spring_h
     pts = [[-hw, 0.0], [hw, 0.0], [hw, spring_h]]
-    n_arc = 14
-    # Pointed Islamic keel/ogee curve rising steeply to apex
+    n_arc = 28
     for i in range(1, n_arc + 1):
         t = i / n_arc
         px = hw * ((1.0 - t) ** 1.18)
@@ -120,14 +121,12 @@ def make_sultanate_arch_prism(width, total_h, spring_h, depth):
 
 def make_eight_point_star(cx, cy, cz, radius=8.5, thick=2.4):
     """Iron Sultanate Rub el Hizb (8-pointed Islamic geometric star medallion) facing -Y."""
-    # Two overlapping squares rotated 45 deg, with 37-deg bottom corbel support
     sq1 = box(radius * 1.42, thick, radius * 1.42, center_xy=True).translate([0, 0, -radius * 0.71])
     sq2 = sq1.rotate([0.0, 45.0, 0.0])
-    star = union_all([sq1, sq2])
-    # Center raised boss
-    boss = m3d.Manifold.cylinder(thick * 0.7, radius * 0.35, radius * 0.22, 8).rotate([90, 0, 0])
-    # Bevel back face so protrusion is shallow & self-supporting
-    return union_all([star, boss]).translate([cx, cy, cz])
+    inner1 = box(radius * 0.92, thick + 0.8, radius * 0.92, center_xy=True).translate([0, -0.35, -radius * 0.46])
+    inner2 = inner1.rotate([0.0, 45.0, 0.0])
+    boss = m3d.Manifold.cylinder(thick * 0.85, radius * 0.34, radius * 0.20, 20).rotate([90, 0, 0]).translate([0, -0.35, 0])
+    return union_all([sq1, sq2, inner1, inner2, boss]).translate([cx, cy, cz])
 
 
 def make_spike(height=14.0, base_r=2.2, segs=4):
@@ -136,7 +135,7 @@ def make_spike(height=14.0, base_r=2.2, segs=4):
 
 
 def make_pustule(radius=5.0, height=5.2, seed=0):
-    """Black Grail bloated plague blister (widest at base -> 0-deg overhang!)."""
+    """High-res Black Grail bloated plague blister (widest at base -> 0-deg overhang!)."""
     return make_sandbag(radius * 2.0, radius * 1.9, height, seed=seed)
 
 
@@ -146,66 +145,49 @@ def make_pustule(radius=5.0, height=5.2, seed=0):
 
 def build_15_corner_outer_90deg():
     """
-    110 x 110 x 57 mm Outer (Convex) 90-degree trench corner!
-    Lets players build true WWI zigzag fire-bays alongside piece 04 (inner corner).
-    Connecting ends at X=0 (Y in [0..82]) and Y=0 (X in [0..82]) match the exact
-    34/12/36 mm profile (firestep on the outside of the L, berm inside the corner)!
+    110 x 110 x 57 mm High-Res Outer (Convex) 90-degree trench corner!
     """
     S = 110.0
-    # Outer L firestep wraps [0..110] along X=0..34 and Y=0..34!
-    # Wall wraps [34..46] along X=34..110 and Y=34..110!
-    # Mud berm fills the interior corner [46..82] sloping down to [82..110] open!
-    # Wait: let's verify exact end match at X=110 (Y in [0..82]) and Y=110 (X in [0..82]):
-    # At X = S (110): Y=0..34 firestep, Y=34..46 wall, Y=46..82 berm!
-    # At Y = S (110): X=0..34 firestep, X=34..46 wall, X=46..82 berm!
-    # Open outer mud corner: [82..110] x [82..110] is outside the berm (Z=0, trimmed cleanly)!
     parts = []
 
-    # 1. Outer wrapping L-firestep (X=0..S, Y=0..34) union (X=0..34, Y=0..S)
     parts.append(box(S, Y_STEP_END + 2.0, H_STEP - 1.4, x=0.0, y=0.0, z=0.0))
     parts.append(box(Y_STEP_END + 2.0, S, H_STEP - 1.4, x=0.0, y=0.0, z=0.0))
 
     board_w = (Y_STEP_END - 3.0) / 3.0
     for row in range(3):
         off = 2.0 + row * (board_w + 0.5) + board_w * 0.5
-        # Planks running along X from off to S
         la = S - off + board_w * 0.4
-        parts.append(chamfered_box(la - 0.6, board_w - 0.7, 2.2, ch=0.45).translate([off - board_w * 0.4 + la * 0.5, off, H_STEP - 2.1]))
-        # Planks running along Y from off + board_w*0.5 to S
+        pa = weather_wood(chamfered_box(la - 0.6, board_w - 0.7, 2.2, ch=0.45), amp=0.24, axis="x", seed=1500 + row, max_edge=2.8)
+        parts.append(pa.translate([off - board_w * 0.4 + la * 0.5, off, H_STEP - 2.1]))
         lb = S - (off + board_w * 0.5)
         if lb > 4.0:
-            parts.append(chamfered_box(board_w - 0.7, lb - 0.6, 2.2, ch=0.45).translate([off, off + board_w * 0.5 + lb * 0.5, H_STEP - 2.1]))
+            pb = weather_wood(chamfered_box(board_w - 0.7, lb - 0.6, 2.2, ch=0.45), amp=0.24, axis="y", seed=1510 + row, max_edge=2.8)
+            parts.append(pb.translate([off, off + board_w * 0.5 + lb * 0.5, H_STEP - 2.1]))
 
-    # Riser boards on outer edges (Y=0 and X=0)
     for rz in [2.6, 7.2, 11.2]:
         parts.append(corbel_plate_y(S - 1.0, 0.9, 3.0, S * 0.5, 0.0, rz - 1.4, face_neg_y=True, top_bevel=0.45))
         rb = corbel_plate_y(S - 1.0, 0.9, 3.0, S * 0.5, 0.0, rz - 1.4, face_neg_y=True, top_bevel=0.45)
         parts.append(rb.transform(np.array([[0.0, 1.0, 0.0, 0.0], [-1.0, 0.0, 0.0, S], [0.0, 0.0, 1.0, 0.0]], dtype=np.float64)))
     for pos in [14.0, 52.0, 90.0]:
-        parts.append(m3d.Manifold.cylinder(H_STEP - 0.8, 2.0, 1.7, 8).translate([pos, 0.7, 0.0]))
-        parts.append(m3d.Manifold.cylinder(H_STEP - 0.8, 2.0, 1.7, 8).translate([0.7, pos, 0.0]))
+        parts.append(m3d.Manifold.cylinder(H_STEP - 0.8, 2.0, 1.7, 14).translate([pos, 0.7, 0.0]))
+        parts.append(m3d.Manifold.cylinder(H_STEP - 0.8, 2.0, 1.7, 14).translate([0.7, pos, 0.0]))
 
-    # 2. L-shaped structural wall core starting at (34, 34) running to X=S and Y=S
     wall_prof = [
         [Y_STEP_END, 0.0], [Y_WALL_OUT, 0.0],
         [Y_WALL_OUT + 3.0, H_WALL - 3.5], [Y_WALL_OUT + 3.0, H_WALL],
         [Y_STEP_END, H_WALL],
     ]
     parts.append(extrude_x(wall_prof, S - Y_STEP_END, x0=Y_STEP_END))
-    parts.append(extrude_x(wall_prof, S - Y_STEP_END, x0=Y_STEP_END).transform(np.array([
-        [0.0, 1.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]
-    ], dtype=np.float64)) if False else extrude_x(wall_prof, S - Y_STEP_END, x0=0.0).transform(np.array([
+    parts.append(extrude_x(wall_prof, S - Y_STEP_END, x0=0.0).transform(np.array([
         [0.0, 1.0, 0.0, 0.0], [-1.0, 0.0, 0.0, S], [0.0, 0.0, 1.0, 0.0]
     ], dtype=np.float64)))
 
-    # 3. Corrugated iron panels on BOTH outer trench faces (X in [34..S] at Y=34, Y in [34..S] at X=34)
     parts.append(make_corrugated_sheet(Y_STEP_END + 1.0, S, Y_STEP_END - 1.2, 13.0, H_WALL + 0.1, seed=151))
     sb = make_corrugated_sheet(0.0, S - Y_STEP_END - 1.0, 0.0, 13.0, H_WALL + 0.1, seed=152)
     parts.append(sb.transform(np.array([
         [0.0, 1.0, 0.0, Y_STEP_END - 1.2], [-1.0, 0.0, 0.0, S], [0.0, 0.0, 1.0, 0.0]
     ], dtype=np.float64)))
 
-    # 37-deg corbeled retaining straps on both outer faces
     for sz in [22.0, 38.5]:
         sa = corbel_plate_y(S - Y_STEP_END - 1.0, 2.6, 3.0, (Y_STEP_END + 1.0 + S) * 0.5, Y_STEP_END - 0.3, sz - 1.4, face_neg_y=True)
         parts.append(sa)
@@ -214,14 +196,12 @@ def build_15_corner_outer_90deg():
             [0.0, 1.0, 0.0, 0.0], [-1.0, 0.0, 0.0, S], [0.0, 0.0, 1.0, 0.0]
         ], dtype=np.float64)))
 
-    # Heavy corner timber post right at the convex corner (34, 34) + leg posts
     parts.append(make_timber_post(Y_STEP_END - 1.0, Y_STEP_END - 1.0, H_STEP - 2.0, H_WALL + 2.8, size=8.6, seed=153))
     parts.append(make_timber_post(70.0, Y_STEP_END - 2.0, H_STEP - 2.0, H_WALL + 2.4, size=7.2, seed=154))
     parts.append(make_timber_post(102.0, Y_STEP_END - 2.0, H_STEP - 2.0, H_WALL + 2.4, size=7.2, seed=155))
     parts.append(make_timber_post(Y_STEP_END - 2.0, 70.0, H_STEP - 2.0, H_WALL + 2.4, size=7.2, seed=156))
     parts.append(make_timber_post(Y_STEP_END - 2.0, 102.0, H_STEP - 2.0, H_WALL + 2.4, size=7.2, seed=157))
 
-    # 4. Inner concave mud berm [46..82] along both legs meeting inside the corner!
     berm_prof = [
         [Y_WALL_OUT - 1.5, 0.0], [Y_BERM_END, 0.0], [Y_BERM_END, 3.2],
         [Y_BERM_END - 8.0, 12.5], [Y_BERM_END - 18.5, 25.0], [Y_BERM_END - 28.0, 36.5],
@@ -231,7 +211,7 @@ def build_15_corner_outer_90deg():
     b_b = extrude_x(berm_prof, S - Y_WALL_OUT + 1.5, x0=0.0).transform(np.array([
         [0.0, 1.0, 0.0, 0.0], [-1.0, 0.0, 0.0, S], [0.0, 0.0, 1.0, 0.0]
     ], dtype=np.float64))
-    berm_u = union_all([b_a, b_b]).refine_to_length(3.8)
+    berm_u = union_all([b_a, b_b]).refine_to_length(2.4)
 
     def warp_inner_berm(pts):
         p = np.asarray(pts, dtype=np.float64).copy()
@@ -241,37 +221,30 @@ def build_15_corner_outer_90deg():
         out_m = smoothstep(Y_WALL_OUT, Y_WALL_OUT + 4.0, np.minimum(x, y))
         mask = end_m * bot_m * out_m
         n = fbm3(x * 0.055, y * 0.055, z * 0.055, octaves=3, seed=158)
-        p[:, 2] += n * 2.2 * mask
+        n2 = fbm3(x * 0.16, y * 0.16, z * 0.16, octaves=2, seed=159)
+        p[:, 2] += (n * 2.2 + n2 * 0.65) * mask
         p[:, 2] = np.maximum(0.0, p[:, 2])
         return p
 
     parts.append(berm_u.warp_batch(warp_inner_berm))
 
-    # 5. Wrapped zero-overhang sandbags along both crest legs + corner keystone!
     parts.extend(make_sandbag_parapet(Y_STEP_END + 6.0, S - 1.0, Y_STEP_END + 7.5, H_WALL, courses=2, seed=1510, bag_len=22.0, bag_w=12.4))
     sb_bags = make_sandbag_parapet(Y_STEP_END + 6.0, S - 1.0, 0.0, H_WALL, courses=2, seed=1520, bag_len=22.0, bag_w=12.4)
     for b in sb_bags:
         parts.append(b.rotate([0.0, 0.0, 90.0]).translate([Y_STEP_END + 7.5, 0.0, 0.0]))
-    # Corner sandbag cap at (41.5, 41.5)
     parts.append(make_sandbag(18.0, 12.6, 7.8, seed=1530).rotate([0, 0, -45.0]).translate([Y_STEP_END + 7.5, Y_STEP_END + 7.5, H_WALL - 0.8]))
     parts.append(make_sandbag(15.5, 10.2, 7.4, seed=1531).rotate([0, 0, -45.0]).translate([Y_STEP_END + 7.5, Y_STEP_END + 7.5, H_WALL + 3.2]))
 
     solid = union_all(parts)
-    # Trim cleanly to [0..S] x [0..S] and carve away open outer triangle/square beyond berm [82..110]x[82..110]
     solid = trim_to_module(solid, 0.0, S, 0.0, S, 80.0)
     cut_outer = box(S - Y_BERM_END + 2.0, S - Y_BERM_END + 2.0, 90.0, x=Y_BERM_END, y=Y_BERM_END, z=-1.0)
     return diff_all(solid, [cut_outer])
 
 
 def _build_trench_endcap(mirror_x=False):
-    """
-    64 x 82 x 57 mm tapered trench wall terminus / end-cap!
-    Connects flush at X=64 (or X=0 when mirrored) with exact 34/12/36 profile
-    and slopes cleanly down into a mud & sandbag nose so trench lines end naturally!
-    """
+    """64 x 82 x 57 mm High-Res tapered trench wall terminus / end-cap!"""
     L_CAP = 64.0
     parts = []
-    # Main tapered wall & earth berm nose sloping down cleanly from X=34 to X=0
     wall_prof = [
         [Y_STEP_END, 0.0], [Y_WALL_OUT, 0.0],
         [Y_WALL_OUT + 3.0, H_WALL - 3.5], [Y_WALL_OUT + 3.0, H_WALL],
@@ -280,7 +253,6 @@ def _build_trench_endcap(mirror_x=False):
     w_seg = extrude_x(wall_prof, 34.0, x0=30.0)
     parts.append(w_seg)
 
-    # Sloped end-cap earthwork cone tapering from X=34 down to X=0 (<=40 deg!)
     nose_pts = [
         [2.0, Y_STEP_END - 4.0, 0.0], [2.0, Y_BERM_END - 8.0, 0.0],
         [34.0, Y_STEP_END, 0.0], [34.0, Y_BERM_END, 0.0],
@@ -288,31 +260,27 @@ def _build_trench_endcap(mirror_x=False):
         [34.0, Y_BERM_END, 3.2],
         [16.0, Y_STEP_END + 6.0, 22.0], [16.0, Y_WALL_OUT + 8.0, 20.0],
     ]
-    nose = m3d.Manifold.hull_points(np.array(nose_pts, dtype=np.float64)).refine_to_length(3.5)
+    nose = m3d.Manifold.hull_points(np.array(nose_pts, dtype=np.float64)).refine_to_length(2.2)
     nose = nose.warp_batch(lambda pts: np.asarray(pts, dtype=np.float64) +
                            np.column_stack([np.zeros(len(pts)), np.zeros(len(pts)),
-                                            fbm3(pts[:, 0]*0.07, pts[:, 1]*0.07, pts[:, 2]*0.07, 2, 1601) * 1.8 * smoothstep(1.0, 5.0, pts[:, 2]) * smoothstep(L_CAP, 36.0, pts[:, 0])]))
+                                            fbm3(pts[:, 0]*0.08, pts[:, 1]*0.08, pts[:, 2]*0.08, 3, 1601) * 1.9 * smoothstep(1.0, 5.0, pts[:, 2]) * smoothstep(L_CAP, 36.0, pts[:, 0])]))
     parts.append(nose)
 
-    # Connecting earth berm from X=30..64 matching exact end profile at X=64
     berm = make_earth_berm(34.0, Y_WALL_OUT - 1.5, Y_BERM_END, H_WALL - 0.5, seed=1602).translate([30.0, 0.0, 0.0])
     parts.append(berm)
 
-    # Firestep from X=28..64 with tapered ramp down to ground at X=6..28!
     parts.append(make_firestep(36.0, Y_STEP_END, H_STEP, seed=1603, style="planks").translate([28.0, 0.0, 0.0]))
     step_ramp = [
         [6.0, 0.0], [30.0, 0.0], [30.0, H_STEP - 0.5], [14.0, H_STEP - 0.5], [6.0, 2.0],
     ]
-    parts.append(extrude_y(step_ramp, Y_STEP_END, y0=0.0))
+    parts.append(weather_wood(extrude_y(step_ramp, Y_STEP_END, y0=0.0), amp=0.22, axis="x", seed=1609, max_edge=2.6))
 
-    # Corrugated panel + timber end-post on the intact 34mm wall face
     parts.append(make_corrugated_sheet(30.0, L_CAP, Y_STEP_END - 1.2, 13.0, H_WALL + 0.1, seed=1604))
     for sz in [22.0, 38.5]:
         parts.append(corbel_plate_y(33.5, 2.6, 3.0, 47.0, Y_STEP_END - 0.3, sz - 1.4, face_neg_y=True))
     parts.append(make_timber_post(33.0, Y_STEP_END - 2.2, H_STEP - 2.0, H_WALL + 2.6, size=7.6, seed=1605))
     parts.append(make_timber_post(58.0, Y_STEP_END - 2.2, H_STEP - 2.0, H_WALL + 2.2, size=7.2, seed=1606))
 
-    # Zero-overhang sandbags crowning the wall + stepped lower sandbag buttressing the nose!
     parts.extend(make_sandbag_parapet(31.0, L_CAP - 1.0, Y_STEP_END + 7.5, H_WALL, courses=2, seed=1610, bag_len=21.0, bag_w=12.4))
     parts.append(make_sandbag(20.0, 12.0, 7.6, seed=1615).rotate([0, 0, 82.0]).translate([17.0, Y_STEP_END + 10.0, 16.5]))
 
@@ -333,13 +301,9 @@ def build_17_trench_endcap_right():
 
 def build_18_trench_assault_steps():
     """
-    120 x 82 x 56 mm Modular Trench Exit Steps / Assault Ramp Wall!
-    Matches the exact 34/12/36 end profiles at X=0 and X=120, with a wide
-    central timber assault staircase climbing cleanly from the trench floor
-    up over the parapet so miniatures can vault straight into No-Man's-Land!
+    120 x 82 x 56 mm High-Res Modular Trench Exit Steps / Assault Ramp Wall!
     """
     parts = []
-    # Intact flanking wall shoulders at X=0..30 and X=90..120
     wall_prof = [
         [Y_STEP_END, 0.0], [Y_WALL_OUT, 0.0],
         [Y_WALL_OUT + 3.0, H_WALL - 3.5], [Y_WALL_OUT + 3.0, H_WALL],
@@ -348,16 +312,13 @@ def build_18_trench_assault_steps():
     parts.append(extrude_x(wall_prof, 30.0, x0=0.0))
     parts.append(extrude_x(wall_prof, 30.0, x0=90.0))
 
-    # Flanking firesteps + outer berm across full 120mm
     parts.append(make_firestep(30.0, Y_STEP_END, H_STEP, seed=1801, style="planks"))
     parts.append(make_firestep(30.0, Y_STEP_END, H_STEP, seed=1802, style="planks").translate([90.0, 0.0, 0.0]))
     berm = make_earth_berm(LEN, Y_WALL_OUT - 1.5, Y_BERM_END, H_WALL - 1.0, seed=1803)
-    # Trim central berm crest slightly to Z=40 so assault exit platform opens cleanly onto No-Man's-Land
     cut_exit = extrude_y([[28.0, 50.0], [34.0, 41.0], [86.0, 41.0], [92.0, 50.0], [92.0, 70.0], [28.0, 70.0]],
                          50.0, y0=Y_WALL_OUT - 2.0)
     parts.append(diff_all(berm, [cut_exit]))
 
-    # Flanking corrugated panels, straps, posts & sandbags
     for x0, x1, sd in [(0.0, 30.0, 181), (90.0, LEN, 182)]:
         parts.append(make_corrugated_sheet(x0, x1, Y_STEP_END - 1.2, 13.0, H_WALL + 0.1, seed=sd))
         for sz in [22.0, 38.5]:
@@ -367,24 +328,24 @@ def build_18_trench_assault_steps():
     parts.extend(make_sandbag_parapet(1.0, 29.0, Y_STEP_END + 7.5, H_WALL, courses=2, seed=1810, bag_len=21.0, bag_w=12.4))
     parts.extend(make_sandbag_parapet(91.0, LEN - 1.0, Y_STEP_END + 7.5, H_WALL, courses=2, seed=1820, bag_len=21.0, bag_w=12.4))
 
-    # Central Wide Timber Assault Staircase (X=30..90, climbing from Y=0, Z=0 up to Y=46, Z=41!)
-    # 5 generous treads (each 9mm deep x 8.2mm rise) solidly grounded to Z=0 -> 0% overhangs!
     n_steps = 5
     for i in range(n_steps):
         y_start = i * 9.0
         z_top = (i + 1) * 8.2
         parts.append(box(60.0, Y_WALL_OUT - y_start + 4.0, z_top - 1.2, x=30.0, y=y_start, z=0.0))
-        # Individual heavy chamfered timber tread plank on top of each step
-        parts.append(chamfered_box(58.0, 8.6, 2.2, ch=0.45).translate([60.0, y_start + 4.5, z_top - 2.2]))
-    # Top exit duckboard landing platform at Z=41 (Y=45..52)
-    parts.append(chamfered_box(58.0, 11.0, 2.2, ch=0.45).translate([60.0, Y_WALL_OUT + 1.5, 39.2]))
-    # Heavy side timber stringer cheek walls framing the stairs (X=31 and X=89)
+        tread = weather_wood(chamfered_box(58.0, 8.6, 2.2, ch=0.45), amp=0.25, axis="x", seed=1830 + i, max_edge=2.4)
+        parts.append(tread.translate([60.0, y_start + 4.5, z_top - 2.2]))
+        for nx in [36.0, 60.0, 84.0]:
+            parts.append(m3d.Manifold.cylinder(0.45, 0.75, 0.45, 12).translate([nx, y_start + 4.5, z_top - 0.1]))
+    landing = weather_wood(chamfered_box(58.0, 11.0, 2.2, ch=0.45), amp=0.25, axis="x", seed=1840, max_edge=2.4)
+    parts.append(landing.translate([60.0, Y_WALL_OUT + 1.5, 39.2]))
+
     st_prof = [
         [0.0, 0.0], [Y_WALL_OUT + 2.0, 0.0],
         [Y_WALL_OUT + 2.0, 44.5], [0.0, 10.0],
     ]
-    parts.append(extrude_x(st_prof, 4.5, x0=30.0))
-    parts.append(extrude_x(st_prof, 4.5, x0=85.5))
+    parts.append(weather_wood(extrude_x(st_prof, 4.5, x0=30.0), amp=0.24, axis="y", seed=1845, max_edge=2.6))
+    parts.append(weather_wood(extrude_x(st_prof, 4.5, x0=85.5), amp=0.24, axis="y", seed=1846, max_edge=2.6))
 
     solid = union_all(parts)
     return trim_to_module(solid, 0.0, LEN, 0.0, Y_BERM_END + 1.5, 75.0)
@@ -392,43 +353,43 @@ def build_18_trench_assault_steps():
 
 def build_19_trench_crossing_bridge():
     """
-    130 x 56 x 11 mm Heavy Timber Trench Crossing Bridge / Assault Walkway!
-    Spans open trench channels or elevated rooftops (fits 32mm & 40mm bases!).
-    Flat Z=0 base with gentle approach ramps, bolted transverse planks, and
-    heavy wheel-guard side curbs — 0.00% overhangs!
+    130 x 56 x 11 mm High-Res Heavy Timber Trench Crossing Bridge / Assault Walkway!
+    Wood-grained transverse planks, timber deck stringers, bolted iron wheel-guard
+    curbs with domed hex-bolt plates and nail studs — 0.00% overhangs!
     """
     L, W = 130.0, 56.0
     parts = []
-    # Solid lower stringer deck slab with beveled approach ramps at both ends (flat Z=0!)
     deck_prof = [
         [-L * 0.5, 0.0], [L * 0.5, 0.0],
         [L * 0.5, 2.2], [L * 0.5 - 12.0, 6.2],
         [-L * 0.5 + 12.0, 6.2], [-L * 0.5, 2.2],
     ]
-    parts.append(extrude_y(deck_prof, W - 4.0, y0=-(W - 4.0) * 0.5))
+    deck = weather_wood(extrude_y(deck_prof, W - 4.0, y0=-(W - 4.0) * 0.5), amp=0.20, axis="x", seed=1900, max_edge=2.6)
+    parts.append(deck)
 
-    # Transverse heavy weathered deck planks across the flat bridge span
     rng = np.random.default_rng(1901)
     n_planks = 14
     span_x = L - 28.0
     pitch = span_x / n_planks
     for i in range(n_planks):
         px = -span_x * 0.5 + (i + 0.5) * pitch
-        pw = pitch - rng.uniform(1.0, 1.5)
-        pl = chamfered_box(pw, W - 2.0, 2.4, ch=0.45)
+        pw = pitch - rng.uniform(1.0, 1.45)
+        pl = weather_wood(chamfered_box(pw, W - 2.0, 2.4, ch=0.45), amp=0.26, axis="y", seed=1910 + i, max_edge=2.2)
         parts.append(pl.rotate([0, 0, rng.uniform(-1.0, 1.0)]).translate([px, 0.0, 5.4]))
+        for ny in [-16.0, 0.0, 16.0]:
+            parts.append(m3d.Manifold.cylinder(0.45, 0.7, 0.45, 12).translate([px, ny, 7.7]))
 
-    # Heavy bolted side wheel-guard timber curbs along Y = ±(W/2 - 3.2)
     for side in [-1.0, 1.0]:
         curb_prof = [
             [-L * 0.5 + 4.0, 0.0], [L * 0.5 - 4.0, 0.0],
             [L * 0.5 - 4.0, 4.5], [L * 0.5 - 14.0, 10.6],
             [-L * 0.5 + 14.0, 10.6], [-L * 0.5 + 4.0, 4.5],
         ]
-        parts.append(extrude_y(curb_prof, 6.2, y0=side * (W * 0.5 - 3.6) - 3.1))
-        # Iron bolt plates along the curb top
-        for bx in [-42.0, -14.0, 14.0, 42.0]:
-            parts.append(chamfered_box(5.0, 6.8, 1.4, ch=0.35).translate([bx, side * (W * 0.5 - 3.6), 9.8]))
+        curb = weather_wood(extrude_y(curb_prof, 6.2, y0=side * (W * 0.5 - 3.6) - 3.1), amp=0.25, axis="x", seed=1950 if side < 0 else 1951, max_edge=2.4)
+        parts.append(curb)
+        for bx in [-42.0, -21.0, 0.0, 21.0, 42.0]:
+            parts.append(chamfered_box(5.4, 7.0, 1.5, ch=0.35).translate([bx, side * (W * 0.5 - 3.6), 9.8]))
+            parts.append(m3d.Manifold.cylinder(0.85, 1.35, 0.95, 16).translate([bx, side * (W * 0.5 - 3.6), 11.2]))
 
     solid = union_all(parts)
     return trim_to_module(solid, -L * 0.5 - 2.0, L * 0.5 + 2.0, -W * 0.5 - 2.0, W * 0.5 + 2.0, 20.0)
@@ -440,32 +401,25 @@ def build_19_trench_crossing_bridge():
 
 def build_20_hex_pillbox_bunker():
     """
-    134 x 124 x 86 mm New Antioch Hexagonal Machine-Gun Pillbox!
-    Provides a full 3"+ (Z=77mm) playable roof deck for Trench Crusade
-    Elevation & Diving Charge bonuses! Features 3 peaked 40-deg vaulted firing
-    embrasures, armored rear hatch, riveted iron ribs, and mud glacis apron.
+    134 x 124 x 86 mm High-Res New Antioch Hexagonal Machine-Gun Pillbox!
+    Playable 3"+ (Z=77mm) roof deck, shotcrete-pitted concrete walls, 3 peaked
+    40-deg firing embrasures with armored brows, riveted rear blast door with
+    locking wheel, corner buttresses, and 44-seg sandbag roof clusters.
     """
     parts = []
     cutters = []
     R_OUT = 62.0
-    H_ROOF = 77.0  # > 3 inches (76.2 mm) for Trench Crusade Diving Charge!
+    H_ROOF = 77.0
 
-    # Hexagonal armored concrete pillbox body tapering slightly inward from base to roof
-    hex_body = m3d.Manifold.cylinder(H_ROOF, R_OUT, R_OUT * 0.91, 6)
-    # Mud & rubble glacis skirt around the base (Z=0..18mm)
-    glacis = m3d.Manifold.cylinder(18.0, R_OUT + 10.0, R_OUT - 1.0, 12).refine_to_length(4.5)
+    hex_body = weather_stone(m3d.Manifold.cylinder(H_ROOF, R_OUT, R_OUT * 0.91, 6), amp=0.38, freq=0.12, seed=2002, max_edge=2.8)
+    glacis = m3d.Manifold.cylinder(18.0, R_OUT + 10.0, R_OUT - 1.0, 36).refine_to_length(2.4)
     glacis = glacis.warp_batch(lambda pts: np.asarray(pts, dtype=np.float64) +
                                np.column_stack([np.zeros(len(pts)), np.zeros(len(pts)),
-                                                fbm3(pts[:, 0]*0.06, pts[:, 1]*0.06, pts[:, 2]*0.08, 2, 2001)*2.0 * smoothstep(1.0, 6.0, pts[:, 2])]))
+                                                fbm3(pts[:, 0]*0.06, pts[:, 1]*0.06, pts[:, 2]*0.08, 3, 2001)*2.1 * smoothstep(1.0, 6.0, pts[:, 2])]))
 
     bunker_mass = union_all([hex_body, glacis])
 
-    # Carve 3 deep peaked 40-deg vaulted firing embrasures on the 3 front hex faces (angles 30, 90, 150 deg)!
-    # Wait: hex vertices are at 0, 60, 120... so flat faces face 30, 90, 150, 210, 270, 330 deg!
-    # Put 3 front firing slits facing -90 (south/-Y), -30, -150 deg!
     for deg in [-90.0, -30.0, -150.0]:
-        rad = math.radians(deg)
-        # Peaked chevron embrasure cutter recessed 18mm into concrete (40-deg roof -> 0 overhang!)
         w_out, w_in = 32.0, 18.0
         zb_out, zb_in = 34.0, 38.0
         sh_out, sh_in = 42.0, 41.0
@@ -476,38 +430,43 @@ def build_20_hex_pillbox_bunker():
         emb = m3d.Manifold.hull_points(np.array(e_ring(-68.0, w_out, zb_out, sh_out) + e_ring(-36.0, w_in, zb_in, sh_in), dtype=np.float64))
         cutters.append(emb.rotate([0.0, 0.0, deg + 90.0]))
 
-    # Carve recessed rear armored blast-doorway niche facing +90 deg (+Y) with pointed Gothic arch!
     door_cut = make_gothic_arch_prism(26.0, 42.0, 25.0, depth=14.0).translate([0.0, 44.0, 6.0])
     cutters.append(door_cut)
 
-    # Recessed rooftop parapet depression so miniatures stand safely at Z=77mm behind a 9mm lip!
     roof_well = m3d.Manifold.cylinder(14.0, R_OUT * 0.77, R_OUT * 0.77, 6).translate([0.0, 0.0, H_ROOF])
-
-    # Extend parapet rim up to Z=86mm first, then carve roof_well!
-    parapet = m3d.Manifold.cylinder(10.0, R_OUT * 0.91, R_OUT * 0.90, 6).translate([0.0, 0.0, H_ROOF - 1.0])
+    parapet = weather_stone(m3d.Manifold.cylinder(10.0, R_OUT * 0.91, R_OUT * 0.90, 6).translate([0.0, 0.0, H_ROOF - 1.0]),
+                            amp=0.34, freq=0.14, seed=2003, max_edge=2.6)
     bunker_full = union_all([bunker_mass, parapet])
     bunker_carved = diff_all(bunker_full, cutters + [roof_well])
     parts.append(bunker_carved)
 
-    # Armored steel rear blast door inside the +Y doorway niche + rivets
+    # Detailed riveted armored rear blast door with locking wheel & horizontal cross-bars
     parts.append(chamfered_box(22.0, 4.0, 34.0, ch=0.6).translate([0.0, 49.0, 6.0]))
+    for bz in [14.0, 26.0]:
+        parts.append(corbel_plate_y(18.0, 1.3, 2.8, 0.0, 50.8, bz, face_neg_y=False))
+    parts.append(m3d.Manifold.cylinder(2.2, 3.6, 2.8, 20).rotate([90, 0, 0]).translate([5.5, 52.8, 21.0]))
+    for rz in [10.0, 18.0, 26.0, 34.0]:
+        parts.append(make_rivet(0.9, 0.75).rotate([0, 0, 180]).translate([-8.5, 51.0, rz]))
+        parts.append(make_rivet(0.9, 0.75).rotate([0, 0, 180]).translate([8.5, 51.0, rz]))
 
-    # Heavy riveted concrete/iron vertical corner buttress ribs at all 6 hex corners
+    # Armored corbel visor sills above the 3 front firing slits
+    for deg in [-90.0, -30.0, -150.0]:
+        visor = corbel_plate_y(30.0, 2.2, 3.0, 0.0, -R_OUT * 0.80, 52.5, face_neg_y=True, top_bevel=0.6)
+        parts.append(visor.rotate([0.0, 0.0, deg + 90.0]))
+
+    # Heavy weathered concrete/iron vertical corner buttress ribs + rivets
     for k in range(6):
         ang = math.radians(k * 60.0)
         cx, cy = (R_OUT * 0.93) * math.cos(ang), (R_OUT * 0.93) * math.sin(ang)
-        rib = chamfered_box(9.0, 9.0, H_ROOF + 6.0, ch=1.0).rotate([0, 0, k * 60.0]).translate([cx, cy, 0.0])
-        parts.append(rib)
+        rib = weather_stone(chamfered_box(9.0, 9.0, H_ROOF + 6.0, ch=1.0), amp=0.30, freq=0.14, seed=2040 + k, max_edge=2.8)
+        parts.append(rib.rotate([0, 0, k * 60.0]).translate([cx, cy, 0.0]))
 
-    # New Antioch Iron Cross relief above the central front firing slit (-Y face)!
     parts.append(make_iron_cross(0.0, -R_OUT * 0.84, 58.0, height=16.0, width=10.5, thick=3.0, double_bar=True))
 
-    # Climbable timber/iron rear access ladder rungs (37-deg corbeled steps!) on the +30 deg face
     for rz in [18.0, 30.0, 42.0, 54.0, 66.0]:
         rung = corbel_plate_y(16.0, 2.4, 2.6, 0.0, R_OUT * 0.81, rz, face_neg_y=False, top_bevel=0.5)
         parts.append(rung.rotate([0.0, 0.0, -60.0]))
 
-    # Settled sandbag clusters crowning two front roof parapet edges!
     for deg in [-90.0, -30.0, -150.0]:
         b = make_sandbag(28.0, 9.5, 6.2, seed=2010 + int(abs(deg))).translate([0.0, -R_OUT * 0.78, H_ROOF + 7.2])
         parts.append(b.rotate([0.0, 0.0, deg + 90.0]))
@@ -518,50 +477,52 @@ def build_20_hex_pillbox_bunker():
 
 def build_21_ruined_chapel_apse():
     """
-    138 x 106 x 110 mm Ruined Gothic Trench Chapel Apse!
-    Major LoS-blocking centerpiece with 3 tall pointed Gothic lancet windows
-    (64-deg arch pitch -> 0 overhangs!), playable 2nd-story ruined choir balcony
-    at Z=78mm (>3" for Trench Crusade Diving Charge!), stone altar, and rubble.
+    138 x 106 x 110 mm High-Res Ruined Gothic Trench Chapel Apse!
+    Chipped ashlar stone walls, double-stepped 28-seg Gothic lancet windows,
+    jagged artillery-shattered roofline, playable 3"+ choir balcony (Z=78mm),
+    weathered stone altar with melted-wax pillar candles, and fractured rubble.
     """
     parts = []
     cutters = []
 
-    # Ground rubble & flagstone foundation pad (flat Z=0)
-    parts.append(make_organic_pad(68.0, 52.0, height=4.2, n_pts=36, seed=2101, wobble=0.05))
-    parts.append(chamfered_box(116.0, 82.0, 5.5, ch=1.2).translate([0.0, 4.0, 0.0]))
+    parts.append(make_organic_pad(68.0, 52.0, height=4.2, n_pts=64, seed=2101, wobble=0.05))
+    parts.append(weather_stone(chamfered_box(116.0, 82.0, 5.5, ch=1.2), amp=0.30, freq=0.14, seed=2102, max_edge=2.8).translate([0.0, 4.0, 0.0]))
 
-    # L-Shaped Cathedral Apse Walls (Main Nave Wall along X=-54..54 at Y=28..42,
-    # Return Wing Wall along Y=-28..42 at X=-54..-40) rising to 110mm!
     wall_main = box(108.0, 14.0, 108.0, x=-54.0, y=26.0, z=4.0)
     wall_wing = box(14.0, 68.0, 92.0, x=-54.0, y=-28.0, z=4.0)
     wall_stub = box(14.0, 34.0, 62.0, x=40.0, y=6.0, z=4.0)
-    chapel_walls = union_all([wall_main, wall_wing, wall_stub]).refine_to_length(5.5)
+    chapel_walls = weather_stone(union_all([wall_main, wall_wing, wall_stub]), amp=0.40, freq=0.13, seed=2103, max_edge=2.8)
 
-    # Diagonal artillery-blasted ruin profile across top of main wall (peaking at central gable Z=110!)
     ruin_main_prof = [
         [-60.0, 84.0], [-36.0, 94.0], [-14.0, 110.0], [10.0, 106.0],
         [28.0, 86.0], [46.0, 66.0], [60.0, 54.0],
         [60.0, 125.0], [-60.0, 125.0],
     ]
-    cutters.append(extrude_y(ruin_main_prof, 30.0, y0=18.0))
+    rm_cut = extrude_y(ruin_main_prof, 30.0, y0=18.0).refine_to_length(2.4)
+    rm_cut = rm_cut.warp_batch(lambda pts: np.asarray(pts, dtype=np.float64) +
+                               np.column_stack([np.zeros(len(pts)), np.zeros(len(pts)),
+                                                fbm3(pts[:, 0]*0.14, pts[:, 1]*0.14, pts[:, 2]*0.14, 3, 2104)*2.2]))
+    cutters.append(rm_cut)
 
-    # Diagonal ruin descent on the left return wing (descending cleanly toward -Y)
     ruin_wing_prof = [
         [-34.0, 32.0], [-14.0, 54.0], [6.0, 74.0], [26.0, 88.0], [44.0, 96.0],
         [44.0, 120.0], [-34.0, 120.0],
     ]
-    cutters.append(extrude_x(ruin_wing_prof, 26.0, x0=-60.0))
+    rw_cut = extrude_x(ruin_wing_prof, 26.0, x0=-60.0).refine_to_length(2.4)
+    rw_cut = rw_cut.warp_batch(lambda pts: np.asarray(pts, dtype=np.float64) +
+                               np.column_stack([np.zeros(len(pts)), np.zeros(len(pts)),
+                                                fbm3(pts[:, 0]*0.14, pts[:, 1]*0.14, pts[:, 2]*0.14, 3, 2105)*2.0]))
+    cutters.append(rw_cut)
 
-    # 3 Tall Pointed Gothic Lancet Windows through the main wall (64-deg pitch -> 0 overhang!)
+    # 3 Double-stepped recessed Pointed Gothic Lancet Windows through the main wall!
     for wx in [-24.0, 0.0, 24.0]:
         wh = 44.0 if wx == 0.0 else 36.0
         ww = 15.0 if wx == 0.0 else 13.0
         cutters.append(make_gothic_arch_prism(ww, wh, wh * 0.56, depth=24.0).translate([wx, 21.0, 22.0]))
-    # 1 Tall Gothic lancet window through the left wing wall (rotated 90 deg!)
+        cutters.append(make_gothic_arch_prism(ww + 4.4, wh + 3.0, wh * 0.56 + 0.5, depth=5.5).translate([wx, 23.0, 21.0]))
     w_side = make_gothic_arch_prism(14.0, 34.0, 19.0, depth=24.0).rotate([0, 0, 90.0]).translate([-34.0, 0.0, 18.0])
     cutters.append(w_side)
 
-    # Horizontal 38-deg ashlar stone courses on interior wall face
     for mz in [18.0, 32.0, 46.0, 60.0, 74.0]:
         vp = [[-1.4, mz], [0.0, mz - 0.9], [1.0, mz], [0.0, mz + 1.3]]
         cutters.append(extrude_x(vp, 102.0, x0=-51.0).translate([0.0, 26.2, 0.0]))
@@ -569,33 +530,26 @@ def build_21_ruined_chapel_apse():
     walls_carved = diff_all(chapel_walls, cutters)
     parts.append(walls_carved)
 
-    # Playable 2nd-Story Ruined Choir Balcony at Z = 77 mm (>3" for Diving Charge!!)
-    # Supported from below by a sweeping 38-deg Gothic vaulted stone corbel bracket -> ZERO overhangs!
     balc_prof = [
-        [27.0, 42.0],   # deep corbel root at Z=42 -> dz=35 over dy=28 -> 38.6 deg!
-        [-2.0, 74.0],   # front edge of balcony (29mm deep -> fits 25mm/32mm sniper!)
-        [-2.0, 78.5],
-        [27.0, 78.5],
+        [27.0, 42.0], [-2.0, 74.0], [-2.0, 78.5], [27.0, 78.5],
     ]
-    balcony = extrude_x(balc_prof, 48.0, x0=-42.0)
-    # Also corbel-support the balcony's +X open edge at 38 deg back into the wall
+    balcony = weather_stone(extrude_x(balc_prof, 48.0, x0=-42.0), amp=0.30, freq=0.14, seed=2108, max_edge=2.8)
     parts.append(balcony)
-    # Low ruined stone balustrade along front edge of the choir balcony
-    parts.append(chamfered_box(34.0, 3.8, 7.5, ch=0.6).translate([-24.0, 0.5, 77.5]))
+    parts.append(weather_stone(chamfered_box(34.0, 3.8, 7.5, ch=0.6), amp=0.30, seed=2109, max_edge=2.4).translate([-24.0, 0.5, 77.5]))
 
-    # Heavy external Gothic buttress piers framing the main wall
-    for bx in [-48.0, -12.0, 12.0, 46.0]:
+    for idx_b, bx in enumerate([-48.0, -12.0, 12.0, 46.0]):
         bh = 82.0 if bx < 20 else 56.0
-        parts.append(chamfered_box(8.5, 8.0, bh, ch=1.0).translate([bx, 41.0, 4.0]))
+        parts.append(weather_stone(chamfered_box(8.5, 8.0, bh, ch=1.0), amp=0.32, seed=2110 + idx_b, max_edge=2.8).translate([bx, 41.0, 4.0]))
 
-    # Ruined Stone High Altar & Golgotha Cross standing inside the chapel nave!
-    parts.append(chamfered_box(32.0, 16.0, 13.0, ch=1.0).translate([2.0, 10.0, 4.5]))
-    parts.append(chamfered_box(35.0, 18.0, 2.8, ch=0.7).translate([2.0, 10.0, 16.0]))
+    # Weathered High Altar + Votive Pillar Candles + Golgotha Cross!
+    parts.append(weather_stone(chamfered_box(32.0, 16.0, 13.0, ch=1.0), amp=0.34, seed=2115, max_edge=2.4).translate([2.0, 10.0, 4.5]))
+    parts.append(weather_stone(chamfered_box(35.0, 18.0, 2.8, ch=0.7), amp=0.25, seed=2116, max_edge=2.4).translate([2.0, 10.0, 16.0]))
+    for cx, cy, ch, sd in [(-11.0, 12.5, 8.5, 2140), (-7.5, 13.5, 6.2, 2141), (14.5, 12.5, 7.8, 2142)]:
+        parts.append(make_candle(height=ch, radius=1.7, segs=24, seed=sd).translate([cx, cy, 18.2]))
     parts.append(make_iron_cross(2.0, 25.0, 74.0, height=24.0, width=14.0, thick=3.2, double_bar=True))
 
-    # Fallen masonry blocks & rubble pile inside the ruined nave
-    parts.append(chamfered_box(16.0, 11.0, 7.5, ch=0.8).rotate([0, 0, 22.0]).translate([28.0, -6.0, 4.0]))
-    parts.append(chamfered_box(13.0, 9.5, 6.2, ch=0.8).rotate([0, 0, -35.0]).translate([-20.0, -18.0, 4.0]))
+    parts.append(weather_stone(chamfered_box(16.0, 11.0, 7.5, ch=0.8), amp=0.40, seed=2118, max_edge=2.2).rotate([0, 0, 22.0]).translate([28.0, -6.0, 4.0]))
+    parts.append(weather_stone(chamfered_box(13.0, 9.5, 6.2, ch=0.8), amp=0.38, seed=2119, max_edge=2.2).rotate([0, 0, -35.0]).translate([-20.0, -18.0, 4.0]))
     parts.extend(make_rubble_stones(-56, 56, -38, 42, lambda x, y: 4.5, count=20, seed=2121,
                                     scale_range=(2.2, 4.5), root_depth=4.5))
 
@@ -605,54 +559,53 @@ def build_21_ruined_chapel_apse():
 
 def build_22_sniper_watchtower():
     """
-    108 x 108 x 104 mm Fortified Trench Observation & Sniper Watchtower!
-    Solid armored timber-and-concrete bastion rising to a 3.1" (Z=79mm)
-    playable sandbagged firing deck (fits two 32mm minis!), with 33-deg corbeled
-    deck flare, climbable rear timber rungs, and a sturdy armored comms mast.
+    108 x 108 x 104 mm High-Res Fortified Trench Observation & Sniper Watchtower!
+    Weathered concrete bastion shaft, horizontal ashlar mortar grooves, wood-grained
+    corner timber beams & planked 3"+ firing deck (Z=78mm), 44-seg sandbags, and
+    24-seg armored comms mast.
     """
     parts = []
     H_DECK = 78.0
 
-    # Wide flat mud pad + solidly grounded stepped concrete plinth (Z=0 -> 0 base overhang!)
-    parts.append(make_organic_pad(54.0, 54.0, height=4.2, n_pts=32, seed=2201, wobble=0.05))
-    parts.append(chamfered_box(76.0, 76.0, 15.0, ch=1.5).translate([0.0, 0.0, 0.0]))
+    parts.append(make_organic_pad(54.0, 54.0, height=4.2, n_pts=64, seed=2201, wobble=0.05))
+    parts.append(weather_stone(chamfered_box(76.0, 76.0, 15.0, ch=1.5), amp=0.34, freq=0.14, seed=2202, max_edge=2.8).translate([0.0, 0.0, 0.0]))
 
-    # Tapered battered concrete tower shaft (Z=13..63mm) with recessed Gothic arches
-    shaft = m3d.Manifold.cylinder(52.0, 41.5, 35.5, 4).rotate([0, 0, 45.0]).translate([0.0, 0.0, 13.0])
+    shaft = weather_stone(m3d.Manifold.cylinder(56.0, 41.5, 35.5, 4).rotate([0, 0, 45.0]).translate([0.0, 0.0, 11.0]),
+                          amp=0.34, freq=0.13, seed=2203, max_edge=2.8, z_floor=15.0)
     cutters = []
     for deg in [0.0, 90.0, 180.0, 270.0]:
         arch = make_gothic_arch_prism(20.0, 32.0, 16.0, depth=6.5).translate([0.0, -29.0, 19.0])
         cutters.append(arch.rotate([0, 0, deg]))
+        for mz in [24.0, 36.0, 48.0]:
+            vp = [[-1.3, mz], [0.0, mz - 0.85], [0.95, mz], [0.0, mz + 1.25]]
+            cutters.append(extrude_x(vp, 42.0, x0=-21.0).translate([0.0, -27.5, 0.0]).rotate([0, 0, deg]))
     parts.append(diff_all(shaft, cutters))
 
-    # 4 Heavy vertical timber corner bracing beams grounded cleanly to plinth (Z=0..68)
-    for sx in [-1.0, 1.0]:
-        for sy in [-1.0, 1.0]:
-            parts.append(chamfered_box(8.5, 8.5, 68.0, ch=0.9).translate([sx * 24.2, sy * 24.2, 0.0]))
+    for idx_p, (sx, sy) in enumerate([(-1.0, -1.0), (1.0, -1.0), (-1.0, 1.0), (1.0, 1.0)]):
+        post = weather_wood(chamfered_box(8.5, 8.5, 68.0, ch=0.9), amp=0.28, axis="z", seed=2205 + idx_p, max_edge=2.8)
+        parts.append(post.translate([sx * 24.2, sy * 24.2, 0.0]))
 
-    # 33-deg Flared Armored Observation Deck Corbel (cleanly overlaps shaft & top deck -> WT=YES!)
-    deck_corbel = m3d.Manifold.cylinder(17.0, 34.5, 49.5, 4).rotate([0, 0, 45.0]).translate([0.0, 0.0, H_DECK - 16.5])
+    deck_corbel = m3d.Manifold.cylinder(18.0, 34.0, 49.5, 4).rotate([0, 0, 45.0]).translate([0.0, 0.0, H_DECK - 17.5])
     parts.append(deck_corbel)
 
-    # Playable planked top platform at Z=78mm (68 x 68 mm open floor)
+    # Playable wood-grained planked top platform at Z=78mm (embedded cleanly into deck!)
     parts.append(chamfered_box(68.0, 68.0, 3.6, ch=0.6).translate([0.0, 0.0, H_DECK - 2.4]))
+    for idx_dk, dy in enumerate(np.linspace(-23.0, 23.0, 7)):
+        plk = weather_wood(chamfered_box(60.0, 5.8, 2.2, ch=0.35), amp=0.18, axis="x", seed=2240 + idx_dk, max_edge=2.8)
+        parts.append(plk.translate([0.0, dy, H_DECK - 0.5]))
 
-    # Low armored firing parapet around 3 sides (leaving rear access gap!)
-    parts.append(chamfered_box(67.6, 7.5, 12.2, ch=0.8).translate([0.0, -30.0, H_DECK - 0.5]))
-    parts.append(chamfered_box(7.5, 60.0, 12.2, ch=0.8).translate([-30.0, 2.0, H_DECK - 0.5]))
-    parts.append(chamfered_box(7.5, 60.0, 12.2, ch=0.8).translate([30.0, 2.0, H_DECK - 0.5]))
-    parts.append(chamfered_box(20.0, 7.5, 11.2, ch=0.8).translate([-23.8, 30.0, H_DECK - 0.5]))
-    parts.append(chamfered_box(20.0, 7.5, 11.2, ch=0.8).translate([23.8, 30.0, H_DECK - 0.5]))
+    parts.append(weather_stone(chamfered_box(67.6, 7.5, 12.2, ch=0.8), amp=0.28, seed=2250, max_edge=2.6).translate([0.0, -30.0, H_DECK - 0.8]))
+    parts.append(weather_stone(chamfered_box(7.5, 60.0, 12.2, ch=0.8), amp=0.28, seed=2251, max_edge=2.6).translate([-30.0, 2.0, H_DECK - 0.8]))
+    parts.append(weather_stone(chamfered_box(7.5, 60.0, 12.2, ch=0.8), amp=0.28, seed=2252, max_edge=2.6).translate([30.0, 2.0, H_DECK - 0.8]))
+    parts.append(weather_stone(chamfered_box(20.0, 7.5, 11.2, ch=0.8), amp=0.28, seed=2253, max_edge=2.6).translate([-23.8, 30.0, H_DECK - 0.8]))
+    parts.append(weather_stone(chamfered_box(20.0, 7.5, 11.2, ch=0.8), amp=0.28, seed=2254, max_edge=2.6).translate([23.8, 30.0, H_DECK - 0.8]))
 
-    # Settled sandbags crowning the front parapet (tucked strictly inside 7.5mm parapet!)
     for sx in [-19.0, 0.0, 19.0]:
         parts.append(make_sandbag(19.0, 7.2, 5.8, seed=2210 + int(sx)).translate([sx, -30.0, H_DECK + 10.6]))
 
-    # Sturdy Armored Radio Mast / Cross Finial rising from back-left corner to Z=104mm!
-    parts.append(m3d.Manifold.cylinder(26.0, 3.4, 2.0, 8).translate([-26.0, 26.0, H_DECK]))
+    parts.append(m3d.Manifold.cylinder(26.0, 3.4, 2.0, 24).translate([-26.0, 26.0, H_DECK]))
     parts.append(make_iron_cross(-26.0, 26.0, H_DECK + 10.0, height=16.0, width=10.5, thick=2.6, double_bar=True))
 
-    # Climbable corbeled iron access ladder rungs on rear (+Y) face!
     for rz in [18.0, 28.0, 38.0, 48.0, 58.0, 68.0]:
         parts.append(corbel_plate_y(16.0, 2.6, 2.4, 0.0, 25.8, rz, face_neg_y=False, top_bevel=0.45))
 
@@ -665,13 +618,13 @@ def build_22_sniper_watchtower():
 
 def build_23_derelict_tank_wreck():
     """
-    134 x 86 x 58 mm "Steel Necropolis" Derelict WWI Mark-IV Lozenge Tank Wreck!
-    Half-sunk at a dramatic angle in churned No-Man's-Land mud with armored
-    lozenge track hulls, riveted side sponsons, blown-open top cupola, and an
-    improvised Trench Pilgrim cross welded onto the glacis! 100% support-free!
+    134 x 86 x 58 mm High-Res "Steel Necropolis" Derelict WWI Mark-IV Tank Wreck!
+    Full armor rivet rows along lozenge hulls & cab, track grouser cleats front/top/rear,
+    recessed hull armor seams, 28-seg sponson gun barrels with mantlet collars,
+    mud-crusted treads, and welded Trench Pilgrim cross! 100% support-free!
     """
     parts = []
-    parts.append(make_organic_pad(66.0, 42.0, height=6.5, n_pts=38, seed=2301, wobble=0.07))
+    parts.append(make_organic_pad(66.0, 42.0, height=6.5, n_pts=64, seed=2301, wobble=0.07))
 
     lozenge_prof = [
         [-52.0, 0.0], [50.0, 0.0],
@@ -680,22 +633,55 @@ def build_23_derelict_tank_wreck():
     ]
     for side in [-1.0, 1.0]:
         y_base = side * 22.0 - 7.5
-        parts.append(extrude_y(lozenge_prof, 15.0, y0=y_base))
-        for tx in np.linspace(-34.0, 36.0, 11):
+        t_hull = extrude_y(lozenge_prof, 15.0, y0=y_base)
+        # Subtle battle pitting & recessed armor plate seam on outer track hull face
+        t_hull = weather_stone(t_hull, amp=0.18, freq=0.15, seed=2305 if side < 0 else 2306, max_edge=3.0)
+        parts.append(t_hull)
+
+        # Raised top, front-slope & rear-slope caterpillar track grouser cleats!
+        for tx in np.linspace(-34.0, 38.0, 13):
             zt = 36.0 + 3.5 * math.cos((tx - 8.0) / 36.0)
-            parts.append(chamfered_box(3.2, 15.6, 2.2, ch=0.45).translate([tx, side * 22.0, zt - 0.5]))
+            parts.append(chamfered_box(3.0, 15.8, 2.2, ch=0.45).translate([tx, side * 22.0, zt - 0.5]))
+        for frac in [0.25, 0.55, 0.82]:
+            fx = 58.0 + (44.0 - 58.0) * frac
+            fz = 16.0 + (36.0 - 16.0) * frac
+            parts.append(chamfered_box(2.6, 15.8, 2.6, ch=0.4).rotate([0, 35.0, 0]).translate([fx, side * 22.0, fz]))
+            rx = -56.0 + (-36.0 + 56.0) * frac
+            rz = 18.0 + (36.0 - 18.0) * frac
+            parts.append(chamfered_box(2.6, 15.8, 2.6, ch=0.4).rotate([0, -42.0, 0]).translate([rx, side * 22.0, rz]))
+
+        # Rivet rows along the outer lozenge side armor skirt!
+        y_out = side * 29.4
+        rot_r = 0.0 if side < 0 else 180.0
+        for rx in np.linspace(-42.0, 42.0, 11):
+            for rz in [14.0, 26.0]:
+                parts.append(make_rivet(0.85, 0.7).rotate([0, 0, rot_r]).translate([rx, y_out, rz]))
+
+        # Raised mud-chute access hatch plate on side hull
+        parts.append(corbel_plate_y(14.0, 1.4, 10.0, -24.0, y_out, 16.0, face_neg_y=(side < 0)))
 
     hull_prof = [
         [-44.0, 0.0], [44.0, 0.0],
         [44.0, 24.0], [26.0, 35.0], [-28.0, 35.0], [-44.0, 22.0],
     ]
-    parts.append(extrude_y(hull_prof, 34.0, y0=-17.0))
+    hull = weather_stone(extrude_y(hull_prof, 34.0, y0=-17.0), amp=0.18, freq=0.15, seed=2307, max_edge=3.0)
+    parts.append(hull)
+
+    # Rear engine exhaust muffler pipe & louvered radiator grille on rear hull deck!
+    parts.append(chamfered_box(18.0, 22.0, 2.4, ch=0.5).translate([-26.0, 0.0, 34.2]))
+    for gx in np.linspace(-33.0, -19.0, 5):
+        parts.append(chamfered_box(1.4, 18.0, 1.2, ch=0.3).translate([gx, 0.0, 36.2]))
 
     cab = chamfered_box(36.0, 26.0, 14.0, ch=1.5).translate([6.0, 0.0, 32.0])
     hatch_cut = box(16.0, 14.0, 8.0, x=-2.0, y=-7.0, z=41.0)
     parts.append(diff_all(cab, [hatch_cut]))
+    # Raised armored cupola rim + rivet studs around cab roof
+    for rx in [-9.0, 0.0, 9.0, 18.0]:
+        for sy in [-11.5, 11.5]:
+            parts.append(m3d.Manifold.cylinder(0.65, 0.9, 0.55, 12).translate([rx, sy, 45.8]))
     parts.append(corbel_plate_y(24.0, 2.0, 8.0, 26.0, -16.5, 22.0, face_neg_y=True))
 
+    # Detailed side sponsons with mantlet collars & smooth 28-seg 6-pounder cannon barrels!
     for side in [-1.0, 1.0]:
         sp_prof = [
             [side * 28.0, 4.0], [side * 38.0, 16.0],
@@ -703,8 +689,10 @@ def build_23_derelict_tank_wreck():
             [side * 20.0, 33.0], [side * 20.0, 4.0],
         ]
         parts.append(extrude_x(sp_prof, 26.0, x0=-8.0))
-        gun = m3d.Manifold.cylinder(15.0, 2.6, 2.0, 10).rotate([0.0, 72.0, 0.0]).translate([14.0, side * 34.0, 22.0])
-        parts.append(gun)
+        # Armored gun mantlet & elevated 52-deg cannon barrel (38 deg up -> print-safe!)
+        mantlet = m3d.Manifold.cylinder(9.0, 4.2, 3.4, 24).rotate([0.0, 54.0, 0.0]).translate([11.0, side * 34.0, 20.5])
+        gun = m3d.Manifold.cylinder(15.5, 2.4, 1.85, 28).rotate([0.0, 54.0, 0.0]).translate([14.0, side * 34.0, 22.0])
+        parts.extend([mantlet, gun])
 
     mud_front = make_sandbag(34.0, 56.0, 14.0, seed=2310).translate([44.0, 0.0, 1.5])
     mud_rear = make_sandbag(30.0, 52.0, 12.0, seed=2311).translate([-44.0, 0.0, 1.5])
@@ -720,20 +708,20 @@ def build_23_derelict_tank_wreck():
 
 def build_24_mortar_emplacement():
     """
-    114 x 104 x 42 mm Sandbagged Heavy Trench Mortar Pit!
-    Horseshoe-shaped 3-course gravity-settled sandbag gun pit with planked
-    floor, ammo crate niche, and a heavy siege trench mortar elevated at 56 deg
-    on a steel recoil baseplate (<0.5% overhangs!).
+    114 x 104 x 42 mm High-Res Sandbagged Heavy Trench Mortar Pit!
+    44-seg pyramidal sandbag horseshoe, wood-grained plank floor, 36-seg machined
+    siege mortar barrel with recoil rings & aiming handwheel, ammo crate, and
+    32-seg mortar shells!
     """
     parts = []
-    parts.append(make_organic_pad(58.0, 52.0, height=4.5, n_pts=40, seed=2401, wobble=0.04))
+    parts.append(make_organic_pad(58.0, 52.0, height=4.5, n_pts=64, seed=2401, wobble=0.04))
 
-    parts.append(m3d.Manifold.cylinder(5.2, 34.0, 33.5, 24).translate([0.0, 2.0, 0.0]))
-    for sy in np.linspace(-22.0, 24.0, 8):
-        parts.append(chamfered_box(52.0, 5.2, 1.6, ch=0.35).translate([0.0, sy, 4.6]))
+    parts.append(m3d.Manifold.cylinder(5.2, 34.0, 33.5, 48).translate([0.0, 2.0, 0.0]))
+    for idx_p, sy in enumerate(np.linspace(-22.0, 24.0, 8)):
+        plk = weather_wood(chamfered_box(52.0, 5.2, 1.6, ch=0.35), amp=0.20, axis="x", seed=2450 + idx_p, max_edge=2.6)
+        parts.append(plk.translate([0.0, sy, 4.6]))
 
-    # Solid pyramidal earthen backing berm under the horseshoe sandbags (zero overhanging bag skirts!)
-    ring_angles = np.linspace(-132.0, 132.0, 13)
+    ring_angles = np.linspace(-132.0, 132.0, 17)
     for i in range(len(ring_angles) - 1):
         a0, a1 = math.radians(ring_angles[i] - 90.0), math.radians(ring_angles[i + 1] - 90.0)
         pts = []
@@ -746,7 +734,6 @@ def build_24_mortar_emplacement():
             ])
         parts.append(m3d.Manifold.hull_points(np.array(pts, dtype=np.float64)))
 
-    # 3 Pyramidal gravity-settled sandbag courses seated solidly onto the horseshoe berm!
     for ci, (r_off, z_b, bw, bh, bl) in enumerate([
         (40.0, 1.8, 14.2, 8.2, 23.0),
         (40.0, 7.0, 11.4, 7.6, 21.5),
@@ -761,23 +748,34 @@ def build_24_mortar_emplacement():
             bag = make_sandbag(bl, bw, bh, seed=2410 + ci * 30 + bi * 5)
             parts.append(bag.rotate([0, 0, deg]).translate([bx, by, z_b]))
 
+    # Heavy riveted recoil baseplate & elevation cradle
     parts.append(chamfered_box(22.0, 24.0, 3.8, ch=0.7).translate([0.0, 0.0, 5.4]))
-    parts.append(chamfered_box(12.0, 14.0, 9.0, ch=0.9).translate([0.0, 4.0, 8.0]))
+    for rx in [-8.0, 8.0]:
+        for ry in [-9.0, 9.0]:
+            parts.append(m3d.Manifold.cylinder(0.7, 1.1, 0.65, 14).translate([rx, ry, 9.1]))
+    parts.append(chamfered_box(12.0, 14.0, 9.5, ch=0.9).translate([0.0, 4.0, 8.0]))
+
+    # High-res 36-seg heavy siege mortar barrel with 37-deg beveled reinforcement bands & hollow bore!
     barrel = union_all([
-        m3d.Manifold.cylinder(34.0, 5.6, 4.8, 16),
-        m3d.Manifold.cylinder(3.2, 6.4, 5.8, 16).translate([0, 0, 10.0]),
-        m3d.Manifold.cylinder(3.0, 5.9, 5.6, 16).translate([0, 0, 29.0]),
+        m3d.Manifold.cylinder(34.0, 5.8, 4.8, 36),
+        m3d.Manifold.cylinder(6.5, 6.5, 6.2, 36).translate([0, 0, 0.0]),
+        m3d.Manifold.cylinder(1.4, 5.5, 6.2, 36).translate([0, 0, 9.5]),
+        m3d.Manifold.cylinder(1.4, 6.2, 5.4, 36).translate([0, 0, 10.9]),
+        m3d.Manifold.cylinder(1.6, 5.0, 5.7, 36).translate([0, 0, 28.0]),
+        m3d.Manifold.cylinder(2.2, 5.7, 5.4, 36).translate([0, 0, 29.6]),
     ])
-    bore = m3d.Manifold.cylinder(8.0, 3.4, 3.4, 14).translate([0, 0, 28.0])
-    barrel = diff_all(barrel, [bore]).rotate([34.0, 0.0, 0.0]).translate([0.0, 5.5, 11.5])
+    bore = m3d.Manifold.cylinder(9.0, 3.5, 3.5, 32).translate([0, 0, 27.5])
+    barrel = diff_all(barrel, [bore]).rotate([30.0, 0.0, 0.0]).translate([0.0, 5.0, 11.2])
     parts.append(barrel)
+
     for side in [-1.0, 1.0]:
-        leg = chamfered_box(3.4, 3.4, 21.0, ch=0.5).rotate([-16.0, side * 18.0, 0.0]).translate([side * 7.5, -6.5, 7.0])
+        leg = chamfered_box(3.4, 3.4, 21.5, ch=0.5).rotate([-16.0, side * 18.0, 0.0]).translate([side * 7.5, -6.0, 7.0])
         parts.append(leg)
+    parts.append(m3d.Manifold.cylinder(1.6, 3.2, 2.4, 24).rotate([0, 90, 0]).translate([6.2, 2.0, 13.5]))
 
     parts.append(make_ammo_crate(19.0, 12.5, 9.5).rotate([0, 0, -20.0]).translate([-18.5, 12.0, 5.4]))
-    parts.append(make_standing_shell(radius=3.8, height=16.5).translate([17.0, 10.0, 5.4]))
-    parts.append(make_standing_shell(radius=3.8, height=16.5).translate([22.5, 15.0, 5.4]))
+    parts.append(make_standing_shell(radius=3.8, height=16.5, segs=32).translate([17.0, 10.0, 5.4]))
+    parts.append(make_standing_shell(radius=3.8, height=16.5, segs=32).translate([22.5, 15.0, 5.4]))
 
     parts.extend(make_rubble_stones(-50, 50, -44, 44, lambda x, y: 4.0, count=12, seed=2440,
                                     scale_range=(2.0, 3.6), root_depth=4.5))
@@ -788,67 +786,75 @@ def build_24_mortar_emplacement():
 
 def build_25_artillery_howitzer():
     """
-    118 x 76 x 54 mm New Antioch Heavy Field Howitzer Emplacement!
-    Armored gun-shielded WWI field cannon resting on a timber & mud firing pad,
-    with solid-webbed artillery wheels, trail spades, breech carriage, and
-    38-deg elevated howitzer barrel (supported cleanly underneath -> support-free!).
+    118 x 76 x 54 mm High-Res New Antioch Heavy Field Howitzer Emplacement!
+    Wood-grained plank firing deck, 40-seg spoked artillery wheels (outer steel tire,
+    beveled dished wheel web, 10 raised radial spokes & bolted hub cap — <0.8% overhang!),
+    riveted sloped gun shield, 36-seg siege barrel with breech & recoil cradle!
     """
     parts = []
-    parts.append(make_organic_pad(58.0, 37.0, height=4.4, n_pts=36, seed=2501, wobble=0.05))
+    parts.append(make_organic_pad(58.0, 37.0, height=4.4, n_pts=64, seed=2501, wobble=0.05))
 
-    # Heavy planked gun carriage firing deck
-    parts.append(chamfered_box(84.0, 54.0, 5.6, ch=0.7).translate([0.0, 0.0, 0.0]))
+    parts.append(chamfered_box(84.0, 54.0, 4.6, ch=0.7).translate([0.0, 0.0, 0.0]))
+    for idx_pl, py in enumerate(np.linspace(-22.0, 22.0, 8)):
+        plk = weather_wood(chamfered_box(82.0, 5.2, 1.8, ch=0.35), amp=0.20, axis="x", seed=2540 + idx_pl, max_edge=2.8)
+        parts.append(plk.translate([0.0, py, 4.2]))
 
-    # Twin Heavy Armored Split-Trail Legs extending backward (+X) into anchored earth spades
     for side in [-1.0, 1.0]:
         trail = chamfered_box(50.0, 6.5, 9.5, ch=0.8).rotate([0, 0, side * 11.0]).translate([18.0, side * 12.0, 4.5])
         parts.append(trail)
-        spade = chamfered_box(7.0, 11.0, 12.0, ch=0.9).translate([42.0, side * 17.0, 4.0])
+        spade = chamfered_box(7.5, 11.5, 12.5, ch=0.9).translate([42.0, side * 17.0, 4.0])
         parts.append(spade)
 
-    # Main Central Carriage Axle & Recoil Pedestal (grounded solidly to deck -> 0 overhang!)
     parts.append(chamfered_box(24.0, 38.0, 16.0, ch=1.2).translate([-10.0, 0.0, 5.0]))
 
-    # Twin Heavy Artillery Wheels (solid armored hubs with raised spoke relief -> 0 wheel overhangs!)
+    # High-Res 40-seg Detailed 10-Spoke Artillery Wheels (beveled dish -> crisp relief, low overhang!)
     for side in [-1.0, 1.0]:
-        wheel = m3d.Manifold.cylinder(6.5, 16.5, 16.5, 20).rotate([90.0, 0.0, 0.0]).translate([-10.0, side * 22.0 + 3.25, 19.5])
-        # Ground mud wheel-chock pedestal directly beneath each wheel so the circular rim never hangs!
-        chock = chamfered_box(26.0, 8.0, 11.5, ch=1.0).translate([-10.0, side * 22.0, 4.5])
-        hub = m3d.Manifold.cylinder(9.0, 4.8, 3.6, 10).rotate([90.0, 0.0, 0.0]).translate([-10.0, side * 23.0 + 4.5, 19.5])
-        parts.extend([wheel, chock, hub])
+        wy = side * 22.0
+        tire = m3d.Manifold.cylinder(6.6, 16.6, 16.6, 40).rotate([90.0, 0.0, 0.0]).translate([-10.0, wy + 3.3, 19.5])
+        # Conical beveled shallow dish (1.3mm deep) so inner rim bevels cleanly at ~38 deg!
+        if side > 0:
+            dish_cut = m3d.Manifold.cylinder(1.6, 13.6, 12.2, 40).rotate([90.0, 0.0, 0.0]).translate([-10.0, wy + 3.5, 19.5])
+        else:
+            dish_cut = m3d.Manifold.cylinder(1.6, 12.2, 13.6, 40).rotate([90.0, 0.0, 0.0]).translate([-10.0, wy - 1.9, 19.5])
+        wheel = diff_all(tire, [dish_cut])
+        spokes = []
+        sp_y = wy + side * 2.4
+        for k in range(10):
+            ang = k * 36.0
+            sp = chamfered_box(1.9, 1.6, 13.0, ch=0.35).translate([0.0, 0.0, 1.5]).rotate([0.0, ang, 0.0]).translate([-10.0, sp_y, 19.5])
+            spokes.append(sp)
+        hub = m3d.Manifold.cylinder(9.2, 4.8, 3.4, 28).rotate([90.0, 0.0, 0.0]).translate([-10.0, wy + 4.6, 19.5])
+        chock = chamfered_box(26.0, 8.2, 11.5, ch=1.0).translate([-10.0, wy, 4.5])
+        parts.extend([wheel, chock, hub] + spokes)
 
-    # Iconic Sloped Armored Gun Shield (X = -22, facing -X enemy direction!)
+    # Iconic Sloped Armored Gun Shield with vision port frame & crisp rivet rows
     shield_prof = [
         [-22.0, 5.0], [-16.0, 5.0], [-12.0, 42.0], [-17.5, 42.0],
     ]
     parts.append(extrude_y(shield_prof, 40.0, y0=-20.0))
-    # Rivets along front face of gun shield
-    for ry in [-15.0, -9.0, 9.0, 15.0]:
-        for rz in [18.0, 30.0, 38.0]:
-            parts.append(chamfered_box(1.6, 1.8, 1.8, ch=0.4).translate([-19.5 + rz * 0.14, ry, rz]))
+    for ry in [-16.0, -10.5, -5.0, 5.0, 10.5, 16.0]:
+        for rz in [14.0, 24.0, 34.0, 39.5]:
+            parts.append(chamfered_box(1.6, 1.6, 1.6, ch=0.38).translate([-19.8 + rz * 0.14, ry, rz]))
 
-    # Heavy Elevated Siege Howitzer Barrel & Recoil Recuperator (elevated at 36 deg -> printed with solid cradle!)
-    # Build barrel + recuperator cradle rising cleanly from carriage pedestal
+    # High-Res 36-seg Siege Howitzer Barrel with breech block, recoil sleeves & muzzle collar
     barrel_len = 56.0
     b_tube = union_all([
-        m3d.Manifold.cylinder(barrel_len, 5.4, 3.8, 16),
-        m3d.Manifold.cylinder(14.0, 6.2, 5.6, 16),  # thick armored breech jacket
-        m3d.Manifold.cylinder(4.0, 4.8, 4.5, 16).translate([0, 0, barrel_len - 4.0]),  # muzzle brake collar
+        m3d.Manifold.cylinder(barrel_len, 5.4, 3.8, 36),
+        m3d.Manifold.cylinder(15.0, 6.4, 5.6, 36),
+        m3d.Manifold.cylinder(3.2, 5.6, 5.2, 36).translate([0, 0, 22.0]),
+        m3d.Manifold.cylinder(4.2, 4.9, 4.6, 36).translate([0, 0, barrel_len - 4.2]),
+        # Parallel under-barrel recoil recuperator cylinder!
+        m3d.Manifold.cylinder(30.0, 2.8, 2.5, 24).translate([4.5, 0.0, 4.0]),
     ])
-    bore = m3d.Manifold.cylinder(8.0, 2.8, 2.8, 14).translate([0, 0, barrel_len - 6.0])
-    # Angle barrel 52 deg from vertical (38 deg elevation) pointing toward -X, supported by recoil cradle!
-    # Wait: 52 deg from vertical has bottom at 52 deg — let's elevate to 48 deg from horizontal (42 deg from vertical!)
-    # -> Classic siege howitzer high-angle firing pose AND strictly 42-deg print-safe!!
+    bore = m3d.Manifold.cylinder(9.0, 2.9, 2.9, 32).translate([0, 0, barrel_len - 6.5])
     b_final = diff_all(b_tube, [bore]).rotate([0.0, -42.0, 0.0]).translate([2.0, 0.0, 16.0])
     parts.append(b_final)
 
-    # Solid armored elevation cradle & recuperator cylinder underneath breech
     cradle = chamfered_box(18.0, 12.0, 16.0, ch=1.0).translate([-4.0, 0.0, 12.0])
     parts.append(cradle)
 
-    # Stacked shells & ammo crate tucked neatly behind the gun shield
-    parts.append(make_standing_shell(radius=4.2, height=19.0).translate([12.0, -22.0, 4.5]))
-    parts.append(make_standing_shell(radius=4.2, height=19.0).translate([20.0, -21.0, 4.5]))
+    parts.append(make_standing_shell(radius=4.2, height=19.0, segs=32).translate([12.0, -22.0, 4.5]))
+    parts.append(make_standing_shell(radius=4.2, height=19.0, segs=32).translate([20.0, -21.0, 4.5]))
 
     parts.extend(make_rubble_stones(-50, 50, -30, 30, lambda x, y: 4.0, count=10, seed=2525,
                                     scale_range=(2.0, 3.6), root_depth=4.5))
@@ -863,18 +869,18 @@ def build_25_artillery_howitzer():
 
 def build_26_sultanate_iron_wall():
     """
-    120 x 82 x 62 mm Iron Sultanate ("The Sultanate of the Iron Wall") Modular Trench Wall!
-    Exact 34/12/36 modular cross-section! Features pointed Saracenic ogee arches,
-    central 8-pointed Rub el Hizb geometric medallion, riveted bronze-capped
-    pilasters, and scalloped Islamic merlon crenellations!
+    120 x 82 x 62 mm High-Res Iron Sultanate Modular Trench Wall!
+    Exact 34/12/36 modular cross-section with weathered sandstone masonry,
+    28-seg Saracenic ogee arches, layered Rub el Hizb medallion, 20-seg
+    bronze-capped pilasters, and weathered Islamic merlon crenellations!
     """
     parts = []
     cutters = []
     H_SULT = 50.0
 
     wall_core = box(LEN, Y_WALL_OUT - Y_STEP_END + 3.0, H_SULT, x=0.0, y=Y_STEP_END - 2.0, z=0.0)
+    wall_core = weather_stone(wall_core, amp=0.34, freq=0.14, seed=2604, max_edge=2.5, keep_x_ends=(0.0, LEN))
 
-    # 3 Recessed Pointed Saracenic Ogee Arch Niches (>= 58 deg pitch -> 0 overhang!)
     for idx, ax in enumerate([24.0, 60.0, 96.0]):
         w_o = 25.0 if idx == 1 else 21.0
         h_o = 28.5 if idx == 1 else 25.0
@@ -887,17 +893,14 @@ def build_26_sultanate_iron_wall():
 
     parts.append(diff_all(wall_core, cutters))
 
-    # Central 8-Pointed Geometric Star Medallion (Iron Sultanate emblem!) inside main niche
     parts.append(make_eight_point_star(60.0, Y_STEP_END + 3.0, H_STEP + 16.0, radius=7.5, thick=2.8))
     parts.append(corbel_plate_y(24.0, 2.2, 2.6, 60.0, Y_STEP_END - 2.0, H_STEP + 1.2, face_neg_y=True))
 
-    # Octagonal Bronze-Capped Iron Pilasters framing the 3 bays
     for px in [6.0, 42.0, 78.0, 114.0]:
-        parts.append(m3d.Manifold.cylinder(H_SULT - H_STEP + 2.0, 4.8, 4.4, 8).translate([px, Y_STEP_END - 2.4, H_STEP - 0.5]))
-        # Pointed finial dome cap on top of each pilaster!
-        parts.append(m3d.Manifold.cylinder(7.0, 4.8, 0.6, 8).translate([px, Y_STEP_END - 2.4, H_SULT + 1.2]))
+        parts.append(m3d.Manifold.cylinder(H_SULT - H_STEP + 2.0, 4.8, 4.4, 16).translate([px, Y_STEP_END - 2.4, H_STEP - 0.5]))
+        parts.append(m3d.Manifold.cylinder(1.4, 5.2, 4.9, 16).translate([px, Y_STEP_END - 2.4, H_SULT + 0.5]))
+        parts.append(m3d.Manifold.cylinder(7.5, 4.8, 0.5, 20).translate([px, Y_STEP_END - 2.4, H_SULT + 1.6]))
 
-    # Corbeled Islamic coping ledge + Stepped Merlon Crenellations (Z=50..62mm)
     coping_prof = [
         [Y_STEP_END - 2.0, H_SULT - 3.6], [Y_WALL_OUT - 0.5, H_SULT - 3.6],
         [Y_WALL_OUT + 1.8, H_SULT - 0.5], [Y_WALL_OUT + 1.8, H_SULT + 1.0],
@@ -905,14 +908,15 @@ def build_26_sultanate_iron_wall():
     ]
     parts.append(extrude_x(coping_prof, LEN, x0=0.0))
 
-    # Iconic stepped Moorish/Sultanate pointed battlements along top crest!
-    for mx in [16.0, 40.0, 60.0, 80.0, 104.0]:
+    for idx_m, mx in enumerate([16.0, 40.0, 60.0, 80.0, 104.0]):
         merlon_prof = [
             [-9.5, 0.0], [9.5, 0.0],
             [9.5, 5.0], [5.8, 5.0], [5.8, 8.8], [0.0, 12.2],
             [-5.8, 8.8], [-5.8, 5.0], [-9.5, 5.0],
         ]
-        parts.append(extrude_y(merlon_prof, 13.5, y0=Y_STEP_END - 1.5).translate([mx, 0.0, H_SULT]))
+        merlon = weather_stone(extrude_y(merlon_prof, 13.5, y0=Y_STEP_END - 1.5).translate([mx, 0.0, H_SULT]),
+                               amp=0.28, freq=0.16, seed=2620 + idx_m, max_edge=2.4)
+        parts.append(merlon)
 
     parts.append(make_firestep(LEN, Y_STEP_END, H_STEP, seed=2601, style="iron_concrete"))
     parts.append(make_earth_berm(LEN, Y_WALL_OUT - 1.5, Y_BERM_END, H_WALL - 0.5, seed=2602))
@@ -925,44 +929,55 @@ def build_26_sultanate_iron_wall():
 
 def build_27_sultanate_alchemical_brazier():
     """
-    78 x 78 x 66 mm Iron Sultanate Alchemical Brazier & Domed Shrine!
-    Stepped octagonal stone dais with recessed Saracenic arches, crowned by a
-    flared brass alchemical fire-basin & geometric flame/cupola centerpiece.
+    78 x 78 x 66 mm High-Res Iron Sultanate Alchemical Brazier & Domed Shrine!
+    Chipped octagonal sandstone dais with 28-seg Saracenic arches, 40-seg fluted
+    brass fire-basin with raised decorative ribs, curling 3-octave alchemical flame,
+    and 16-seg corner lantern pillars!
     """
     parts = []
     cutters = []
-    parts.append(make_organic_pad(39.0, 39.0, height=3.8, n_pts=32, seed=2701, wobble=0.05))
+    parts.append(make_organic_pad(39.0, 39.0, height=3.8, n_pts=64, seed=2701, wobble=0.05))
 
-    # Stepped octagonal dais (Z=0..16mm -> 0 overhang!)
-    parts.append(m3d.Manifold.cylinder(8.0, 34.0, 33.0, 8).translate([0, 0, 2.0]))
-    parts.append(m3d.Manifold.cylinder(6.5, 27.0, 26.2, 8).translate([0, 0, 9.5]))
+    parts.append(weather_stone(m3d.Manifold.cylinder(8.0, 34.0, 33.0, 8), amp=0.32, freq=0.15, seed=2702, max_edge=2.2).translate([0, 0, 2.0]))
+    parts.append(weather_stone(m3d.Manifold.cylinder(6.5, 27.0, 26.2, 8), amp=0.30, freq=0.15, seed=2703, max_edge=2.2).translate([0, 0, 9.5]))
 
-    # Central octagonal alchemical shrine pedestal (Z=15..42mm)
-    ped = m3d.Manifold.cylinder(27.0, 20.0, 18.5, 8).translate([0, 0, 15.0])
+    ped = weather_stone(m3d.Manifold.cylinder(27.0, 20.0, 18.5, 8).translate([0, 0, 15.0]), amp=0.32, freq=0.15, seed=2704, max_edge=2.2)
     for k in range(4):
         arch = make_sultanate_arch_prism(12.5, 19.0, 8.5, depth=8.0).translate([0.0, -21.0, 18.0])
         cutters.append(arch.rotate([0, 0, k * 90.0]))
     parts.append(diff_all(ped, cutters))
 
-    # 35-deg Flared Ribbed Brass Alchemical Fire-Basin Bowl (Z=40..54mm -> 0 overhang!)
-    parts.append(m3d.Manifold.cylinder(11.0, 13.0, 21.0, 16).translate([0, 0, 41.0]))
-    bowl_top = m3d.Manifold.cylinder(4.0, 21.0, 20.0, 16).translate([0, 0, 51.5])
-    # Sculpted bubbling alchemical flame / crucible core rising from the basin to Z=66mm!
-    flame = m3d.Manifold.cylinder(15.0, 14.0, 1.5, 16).refine_to_length(3.0).translate([0, 0, 51.0])
-    flame = flame.warp_batch(lambda pts: np.asarray(pts, dtype=np.float64) +
-                             np.column_stack([
-                                 np.sin(pts[:, 2] * 0.45) * 1.6 * smoothstep(52.0, 62.0, pts[:, 2]),
-                                 np.cos(pts[:, 2] * 0.45) * 1.6 * smoothstep(52.0, 62.0, pts[:, 2]),
-                                 fbm3(pts[:, 0]*0.25, pts[:, 1]*0.25, pts[:, 2]*0.25, 2, 2705) * 2.2 * smoothstep(52.0, 60.0, pts[:, 2])
-                             ]))
-    parts.extend([bowl_top, flame])
+    # 40-seg Smooth Fluted Brass Alchemical Fire-Basin Bowl (35-deg flare -> 0 overhang!)
+    bowl = m3d.Manifold.cylinder(11.0, 13.0, 21.0, 40).refine_to_length(2.0).translate([0, 0, 41.0])
+    def flute_bowl(pts):
+        p = np.asarray(pts, dtype=np.float64).copy()
+        th = np.arctan2(p[:, 1], p[:, 0])
+        m = smoothstep(42.0, 45.0, p[:, 2]) * smoothstep(52.0, 50.0, p[:, 2])
+        flute = 1.0 + 0.045 * np.cos(16.0 * th) * m
+        p[:, 0] *= flute
+        p[:, 1] *= flute
+        return p
+    parts.append(bowl.warp_batch(flute_bowl))
+    bowl_top = m3d.Manifold.cylinder(4.0, 21.2, 20.2, 40).translate([0, 0, 51.5])
+    # Sculpted high-res curling alchemical flame rising to Z=66mm!
+    flame = m3d.Manifold.cylinder(15.5, 14.2, 1.2, 32).refine_to_length(1.6).translate([0, 0, 51.0])
+    def warp_flame(pts):
+        p = np.asarray(pts, dtype=np.float64).copy()
+        th = np.arctan2(p[:, 1], p[:, 0])
+        zf = smoothstep(51.5, 64.0, p[:, 2])
+        swirl = 1.0 + 0.22 * np.sin(5.0 * th + p[:, 2] * 0.35) * smoothstep(51.5, 58.0, p[:, 2])
+        p[:, 0] = p[:, 0] * swirl + np.sin(p[:, 2] * 0.45) * 1.7 * zf
+        p[:, 1] = p[:, 1] * swirl + np.cos(p[:, 2] * 0.45) * 1.7 * zf
+        p[:, 2] += fbm3(p[:, 0]*0.26, p[:, 1]*0.26, p[:, 2]*0.26, 3, 2705) * 2.4 * zf
+        return p
+    parts.extend([bowl_top, flame.warp_batch(warp_flame)])
 
-    # 4 Octagonal Corner Lantern Pillars framing the dais
     for k in range(4):
         ang = math.radians(k * 90.0 + 45.0)
         px, py = 24.0 * math.cos(ang), 24.0 * math.sin(ang)
-        parts.append(m3d.Manifold.cylinder(22.0, 3.8, 3.2, 8).translate([px, py, 9.5]))
-        parts.append(m3d.Manifold.cylinder(6.5, 3.8, 0.5, 8).translate([px, py, 31.0]))
+        parts.append(m3d.Manifold.cylinder(22.0, 3.8, 3.2, 16).translate([px, py, 9.5]))
+        parts.append(m3d.Manifold.cylinder(1.5, 4.2, 3.8, 16).translate([px, py, 30.2]))
+        parts.append(m3d.Manifold.cylinder(6.8, 3.8, 0.4, 20).translate([px, py, 31.4]))
 
     solid = union_all(parts)
     return trim_to_module(solid, -44.0, 44.0, -44.0, 44.0, 75.0)
@@ -970,24 +985,26 @@ def build_27_sultanate_alchemical_brazier():
 
 def build_28_heretic_obelisk_pyramid():
     """
-    102 x 102 x 88 mm Heretic Legion Stepped Hell-Pyramid & Inverted Cross Obelisk!
-    Brutalist stepped basalt/iron ziggurat (>3" tall LoS blocker!) crowned by
-    a monolithic spike-flanked inverted-cross obelisk. ~0% overhangs!
+    102 x 102 x 88 mm High-Res Heretic Legion Stepped Hell-Pyramid & Obelisk!
+    Chipped cracked obsidian ziggurat tiers, weathered monolith obelisk with
+    ritual border grooves, inverted iron crosses, and faceted corner spikes!
     """
     parts = []
-    parts.append(make_organic_pad(54.0, 54.0, height=4.0, n_pts=32, seed=2801, wobble=0.05))
+    parts.append(make_organic_pad(54.0, 54.0, height=4.0, n_pts=64, seed=2801, wobble=0.05))
 
-    # 4 Brutalist Stepped Ziggurat Tiers (Tier 1 grounded to Z=0 -> 0 base overhang!)
     tiers = [(78.0, 13.0, 0.0), (62.0, 10.0, 12.0), (48.0, 9.5, 21.0), (36.0, 9.0, 29.5)]
-    for sz, sh, zb in tiers:
-        parts.append(chamfered_box(sz, sz, sh, ch=1.4).translate([0.0, 0.0, zb]))
+    for idx_t, (sz, sh, zb) in enumerate(tiers):
+        t_blk = weather_stone(chamfered_box(sz, sz, sh, ch=1.4), amp=0.38, freq=0.14, seed=2810 + idx_t, max_edge=2.4)
+        parts.append(t_blk.translate([0.0, 0.0, zb]))
 
-    # Front sacrificial stair flight climbing the ziggurat (-Y face)
     for i in range(6):
-        parts.append(chamfered_box(18.0, 6.0, (i + 1) * 5.8 + 2.0, ch=0.45).translate([0.0, -40.0 + i * 4.5, 0.0]))
+        st = weather_stone(chamfered_box(18.0, 6.0, (i + 1) * 5.8 + 2.0, ch=0.45), amp=0.22, freq=0.16, seed=2830 + i, max_edge=2.4)
+        parts.append(st.translate([0.0, -40.0 + i * 4.5, 0.0]))
 
-    obelisk = m3d.Manifold.cylinder(42.0, 14.5, 9.0, 4).rotate([0, 0, 45.0]).translate([0.0, 0.0, 37.0])
-    pyram_tip = m3d.Manifold.cylinder(11.0, 9.0, 0.8, 4).rotate([0, 0, 45.0]).translate([0.0, 0.0, 78.5])
+    obelisk = weather_stone(m3d.Manifold.cylinder(42.0, 14.5, 9.0, 4).rotate([0, 0, 45.0]).translate([0.0, 0.0, 37.0]),
+                            amp=0.36, freq=0.15, seed=2840, max_edge=2.2)
+    pyram_tip = weather_stone(m3d.Manifold.cylinder(11.0, 9.0, 0.8, 4).rotate([0, 0, 45.0]).translate([0.0, 0.0, 78.5]),
+                              amp=0.26, freq=0.18, seed=2841, max_edge=2.0)
     parts.extend([obelisk, pyram_tip])
 
     parts.append(make_inverted_cross(0.0, -9.2, 43.0, height=26.0, width=14.0, thick=3.0))
@@ -1007,21 +1024,25 @@ def build_28_heretic_obelisk_pyramid():
 
 def build_29_heretic_trench_wall():
     """
-    120 x 82 x 62 mm Heretic Legion Modular Trench Wall!
-    Exact 34/12/36 modular cross-section! Features brutalist bolted armor slabs,
-    recessed inverted-cross niches, heavy iron buttresses, and a spiked armored
-    parapet crest!
+    120 x 82 x 62 mm High-Res Heretic Legion Modular Trench Wall!
+    Exact 34/12/36 modular cross-section with pitted brutalist concrete slabs,
+    recessed inverted-cross niches, double-riveted iron buttresses, and weathered
+    spiked armor parapet merlons!
     """
     parts = []
     cutters = []
     H_HER = 50.0
 
     wall_core = box(LEN, Y_WALL_OUT - Y_STEP_END + 3.0, H_HER, x=0.0, y=Y_STEP_END - 2.0, z=0.0)
+    wall_core = weather_stone(wall_core, amp=0.36, freq=0.14, seed=2905, max_edge=2.5, keep_x_ends=(0.0, LEN))
     for ax in [24.0, 60.0, 96.0]:
         rec_prof = [
             [-10.0, 0.0], [10.0, 0.0], [10.0, 16.0], [0.0, 27.0], [-10.0, 16.0],
         ]
         cutters.append(extrude_y(rec_prof, 6.5, y0=Y_STEP_END - 3.5).translate([ax, 0.0, H_STEP + 3.0]))
+    for mz in [22.0, 32.0, 42.0]:
+        vp = [[-1.4, mz], [0.0, mz - 0.9], [1.0, mz], [0.0, mz + 1.3]]
+        cutters.append(extrude_x(vp, LEN - 4.0, x0=2.0).translate([0.0, Y_STEP_END - 1.8, 0.0]))
     parts.append(diff_all(wall_core, cutters))
 
     for ax in [24.0, 60.0, 96.0]:
@@ -1030,15 +1051,16 @@ def build_29_heretic_trench_wall():
     for px in [6.0, 42.0, 78.0, 114.0]:
         parts.append(chamfered_box(8.8, 6.4, H_HER - H_STEP + 2.0, ch=0.9).translate([px, Y_STEP_END - 2.6, H_STEP - 0.5]))
         for rz in [20.0, 29.0, 38.0, 45.0]:
-            parts.append(make_rivet(1.0, 0.8).translate([px, Y_STEP_END - 5.8, rz]))
+            parts.append(make_rivet(0.95, 0.8).translate([px - 2.2, Y_STEP_END - 5.8, rz]))
+            parts.append(make_rivet(0.95, 0.8).translate([px + 2.2, Y_STEP_END - 5.8, rz]))
         parts.append(make_spike(13.0, 3.2, 4).translate([px, Y_STEP_END - 1.5, H_HER + 0.5]))
 
-    for x0, x1 in [(11.0, 37.0), (47.0, 73.0), (83.0, 109.0)]:
+    for idx_m, (x0, x1) in enumerate([(11.0, 37.0), (47.0, 73.0), (83.0, 109.0)]):
         m_prof = [
             [Y_STEP_END - 2.0, H_HER - 0.5], [Y_WALL_OUT + 1.8, H_HER - 0.5],
             [Y_WALL_OUT + 1.0, H_HER + 8.5], [Y_STEP_END - 1.0, H_HER + 8.5],
         ]
-        parts.append(extrude_x(m_prof, x1 - x0, x0=x0))
+        parts.append(weather_stone(extrude_x(m_prof, x1 - x0, x0=x0), amp=0.30, seed=2920 + idx_m, max_edge=2.4))
         cx = (x0 + x1) * 0.5
         parts.append(make_spike(10.0, 2.4, 4).rotate([-22.0, 0.0, 0.0]).translate([cx - 6.0, Y_WALL_OUT - 1.0, H_HER + 7.5]))
         parts.append(make_spike(10.0, 2.4, 4).rotate([-22.0, 0.0, 0.0]).translate([cx + 6.0, Y_WALL_OUT - 1.0, H_HER + 7.5]))
@@ -1054,12 +1076,12 @@ def build_29_heretic_trench_wall():
 
 def build_30_black_grail_blight_pool():
     """
-    108 x 98 x 29 mm Cult of the Black Grail — Plague Sump & Pustule Mound!
-    Dangerous Terrain zone: sunken toxic mire surrounded by bulbous blight
-    pustules, bone-like spikes, and a central corrupted Grail chalice altar!
+    108 x 98 x 29 mm High-Res Cult of the Black Grail — Plague Sump & Pustule Mound!
+    72-seg sculpted toxic mire with bubbling concentric sludge ripples, smooth
+    36-seg corrupted Grail chalice, 44-seg bloated blight pustules, and bone horns!
     """
     parts = []
-    disk = m3d.Manifold.cylinder(9.0, 50.0, 50.0, 44).refine_to_length(3.4)
+    disk = m3d.Manifold.cylinder(9.0, 50.0, 50.0, 72).refine_to_length(2.0)
 
     def sculpt_sump(pts):
         p = np.asarray(pts, dtype=np.float64).copy()
@@ -1073,18 +1095,24 @@ def build_30_black_grail_blight_pool():
         rim = 2.4 + 9.2 * np.exp(-((r_e - 35.0) / 9.5) ** 2)
         fade = 1.0 - 0.55 * smoothstep(43.0, 50.0, r_e)
         n = fbm3(p[:, 0] * 0.09, p[:, 1] * 0.09, np.zeros_like(x), octaves=3, seed=3001)
-        tz = rim * fade + n * 1.8 * smoothstep(16.0, 30.0, r_e)
-        p[:, 2] = np.where(z > 0.5, np.maximum(1.6, tz * is_top + z * (1.0 - is_top) * 0.25), 0.0)
+        n_fine = fbm3(p[:, 0] * 0.26, p[:, 1] * 0.26, np.ones_like(x), octaves=2, seed=3002)
+        ripples = 0.35 * np.sin(r_e * 0.75) * (1.0 - smoothstep(14.0, 26.0, r_e))
+        tz = rim * fade + (n * 1.85 + n_fine * 0.45) * smoothstep(16.0, 30.0, r_e) + ripples
+        z_frac = np.clip(z / 9.0, 0.0, 1.0)
+        p[:, 2] = z_frac * np.maximum(1.8, tz)
         return p
 
     parts.append(disk.warp_batch(sculpt_sump))
 
-    parts.append(m3d.Manifold.cylinder(7.0, 15.0, 9.0, 14).translate([0, 0, 1.5]))
-    parts.append(m3d.Manifold.cylinder(8.0, 5.2, 4.4, 12).translate([0, 0, 7.5]))
-    parts.append(m3d.Manifold.cylinder(9.5, 4.4, 11.2, 16).translate([0, 0, 15.0]))
+    # Smooth 36-seg Corrupted Black Grail Chalice with 37-deg beveled stem collar & rim molding
+    parts.append(m3d.Manifold.cylinder(7.0, 15.0, 9.0, 36).translate([0, 0, 1.5]))
+    parts.append(m3d.Manifold.cylinder(8.0, 5.2, 4.4, 32).translate([0, 0, 7.5]))
+    parts.append(m3d.Manifold.cylinder(1.5, 4.8, 6.0, 32).translate([0, 0, 10.0]))
+    parts.append(m3d.Manifold.cylinder(1.4, 6.0, 4.6, 32).translate([0, 0, 11.4]))
+    parts.append(m3d.Manifold.cylinder(9.5, 4.4, 11.4, 36).translate([0, 0, 15.0]))
+    parts.append(m3d.Manifold.cylinder(1.5, 11.4, 11.0, 36).translate([0, 0, 24.0]))
     parts.append(make_pustule(10.4, 5.6, seed=3010).translate([0, 0, 23.6]))
 
-    # Pustules kept cleanly inside the rim (rad 19..34, grounded down to Z=0.5 -> 0 overhang!)
     rng = np.random.default_rng(3020)
     for i in range(18):
         ang = 2.0 * math.pi * (i / 18.0) + rng.uniform(-0.12, 0.12)
@@ -1098,7 +1126,7 @@ def build_30_black_grail_blight_pool():
     for deg in [25, 115, 205, 295]:
         rad = math.radians(deg)
         px, py = 33.0 * math.cos(rad), 30.0 * math.sin(rad)
-        horn = m3d.Manifold.cylinder(16.0, 3.0, 0.6, 6).rotate([20.0, 0.0, deg + 90.0]).translate([px, py, 4.5])
+        horn = m3d.Manifold.cylinder(16.0, 3.0, 0.55, 16).rotate([20.0, 0.0, deg + 90.0]).translate([px, py, 4.5])
         parts.append(horn)
 
     solid = union_all(parts)
@@ -1107,16 +1135,26 @@ def build_30_black_grail_blight_pool():
 
 def build_31_black_grail_ossuary_well():
     """
-    74 x 74 x 56 mm Black Grail Corrupted Ossuary Well & Stone Belfry Frame!
-    Circular weathered stone plague well choked with swollen blight growths and
-    crowned by a steep 62-deg pointed Gothic stone belfry arch (0% overhang!).
+    74 x 74 x 56 mm High-Res Black Grail Corrupted Ossuary Well & Belfry Frame!
+    Weathered 40-seg circular cobblestone well with 36-deg V-beveled stone course
+    grooves (0% ceiling overhangs!), swollen 44-seg blight growths, and chipped
+    Gothic stone belfry arch!
     """
     parts = []
-    parts.append(make_organic_pad(37.0, 37.0, height=4.0, n_pts=32, seed=3101, wobble=0.06))
+    parts.append(make_organic_pad(37.0, 37.0, height=4.0, n_pts=64, seed=3101, wobble=0.06))
 
-    well_out = m3d.Manifold.cylinder(20.0, 26.0, 24.5, 16).translate([0, 0, 1.5])
-    well_in = m3d.Manifold.cylinder(14.0, 18.0, 18.0, 16).translate([0, 0, 11.0])
-    parts.append(diff_all(well_out, [well_in]))
+    well_out = weather_stone(m3d.Manifold.cylinder(20.0, 26.0, 24.5, 40).translate([0, 0, 1.5]),
+                             amp=0.38, freq=0.16, seed=3102, max_edge=2.0)
+    well_in = m3d.Manifold.cylinder(14.0, 18.0, 18.0, 36).translate([0, 0, 11.0])
+    # Carve 36-deg V-beveled cobblestone course rings (zero flat horizontal overhangs!)
+    well_cutters = [well_in]
+    for gz, r_wall in [(8.5, 25.5), (14.5, 25.0)]:
+        # Outer bounding ring minus double-cone inner core = sharp 36-deg V-groove cutter!
+        outer_r = m3d.Manifold.cylinder(2.6, 28.5, 28.5, 36).translate([0, 0, gz - 1.0])
+        cone_bot = m3d.Manifold.cylinder(1.05, r_wall + 0.6, r_wall - 1.0, 36).translate([0, 0, gz - 1.05])
+        cone_top = m3d.Manifold.cylinder(1.65, r_wall - 1.0, r_wall + 0.6, 36).translate([0, 0, gz - 0.02])
+        well_cutters.append(diff_all(outer_r, [union_all([cone_bot, cone_top])]))
+    parts.append(diff_all(well_out, well_cutters))
 
     for bx, by, br, bh, sd in [
         (0.0, 0.0, 10.5, 9.5, 3110), (-9.0, 6.0, 6.8, 7.2, 3111),
@@ -1124,10 +1162,8 @@ def build_31_black_grail_ossuary_well():
     ]:
         parts.append(make_pustule(br, bh, seed=sd).translate([bx, by, 10.0]))
 
-    # Twin Stone Belfry Arch Frame grounded down to Z=2.0 inside well wall + steep 62-deg lancet opening!
-    arch_frame = box(46.0, 10.0, 50.0, x=-23.0, y=-5.0, z=2.0)
+    arch_frame = weather_stone(box(46.0, 10.0, 50.0, x=-23.0, y=-5.0, z=2.0), amp=0.36, freq=0.14, seed=3105, max_edge=2.2)
     arch_top_cut = extrude_y([[-28.0, 40.0], [0.0, 53.0], [28.0, 40.0], [28.0, 64.0], [-28.0, 64.0]], 16.0, y0=-8.0)
-    # Steep lancet arch: width=24 (hw=12), spring_h=12, total_h=30 (arch_h=18 -> 62 deg pitch -> 0 overhang!)
     arch_open = make_gothic_arch_prism(24.0, 30.0, 12.0, depth=16.0).translate([0.0, -8.0, 14.0])
     parts.append(diff_all(arch_frame, [arch_top_cut, arch_open]))
     parts.append(make_spike(8.0, 2.2, 4).translate([0.0, 0.0, 50.5]))
@@ -1141,25 +1177,28 @@ def build_31_black_grail_ossuary_well():
 
 def build_32_pilgrim_calvary_cross():
     """
-    84 x 76 x 98 mm Trench Pilgrims Monumental Golgotha Calvary Cross!
-    Towering 3.85" grimdark religious battlefield centerpiece: stepped rocky
-    stone dais, votive pillar candles, settled sandbags, and a massive double-barred
-    scarred iron-and-timber Golgotha Cross with 38-deg arm gussets!
+    84 x 76 x 98 mm High-Res Trench Pilgrims Monumental Golgotha Calvary Cross!
+    Chipped 3-tier octagonal stone dais, 24-seg melted-wax pillar candles, 44-seg
+    sandbags, and a weathered double-barred timber-and-iron Golgotha Cross with
+    bolted iron cross-junction plates!
     """
     parts = []
-    parts.append(make_organic_pad(42.0, 38.0, height=4.4, n_pts=36, seed=3201, wobble=0.07))
+    parts.append(make_organic_pad(42.0, 38.0, height=4.4, n_pts=64, seed=3201, wobble=0.07))
 
-    # 3-Tier Octagonal Stepped Calvary Stone Dais (Z=0..22mm -> 0 overhangs!)
-    parts.append(m3d.Manifold.cylinder(8.0, 34.0, 32.5, 8).translate([0, 0, 2.0]))
-    parts.append(m3d.Manifold.cylinder(7.0, 25.5, 24.0, 8).translate([0, 0, 9.5]))
-    parts.append(m3d.Manifold.cylinder(7.5, 17.0, 15.0, 8).translate([0, 0, 16.0]))
+    parts.append(weather_stone(m3d.Manifold.cylinder(8.0, 34.0, 32.5, 8), amp=0.36, freq=0.14, seed=3202, max_edge=2.2).translate([0, 0, 2.0]))
+    parts.append(weather_stone(m3d.Manifold.cylinder(7.0, 25.5, 24.0, 8), amp=0.34, freq=0.14, seed=3203, max_edge=2.2).translate([0, 0, 9.5]))
+    parts.append(weather_stone(m3d.Manifold.cylinder(7.5, 17.0, 15.0, 8), amp=0.32, freq=0.14, seed=3204, max_edge=2.2).translate([0, 0, 16.0]))
 
-    # Monumental Double-Barred Trench Crusade Golgotha Cross (Z=20..98mm -> 98mm tall!)
     cross = make_iron_cross(0.0, 0.0, 20.0, height=78.0, width=42.0, thick=8.0, double_bar=True, root_ext=12.0)
+    cross = weather_wood(cross, amp=0.32, axis="z", seed=3205, max_edge=2.4)
     parts.append(cross)
-    # Chunky bolted iron collar plates binding the cross base to the stone dais
+    # Bolted iron junction straps & collar plates binding the Golgotha cross!
     parts.append(chamfered_box(16.0, 14.0, 10.0, ch=1.2).translate([0.0, 0.0, 21.0]))
-    # Diagonal iron buttress struts bracing the cross shaft (40-deg angle -> 0 overhang!)
+    for bz in [26.0, 66.0, 82.0]:
+        parts.append(corbel_plate_y(9.2, 1.3, 4.6, 0.0, -3.8, bz - 2.3, face_neg_y=True))
+        parts.append(corbel_plate_y(9.2, 1.3, 4.6, 0.0, 3.8, bz - 2.3, face_neg_y=False))
+        parts.append(make_rivet(1.1, 0.9).translate([0.0, -5.0, bz]))
+
     for side in [-1.0, 1.0]:
         strut_prof = [
             [side * 16.0, 16.0], [side * 4.0, 16.0],
@@ -1167,9 +1206,8 @@ def build_32_pilgrim_calvary_cross():
         ]
         parts.append(extrude_y(strut_prof, 4.6, y0=-2.3))
 
-    # Votive wax pillar candle clusters & settled sandbags flanking the dais steps
-    for cx, cy, ch in [(-14.0, -16.0, 11.0), (-9.5, -18.0, 8.5), (13.0, -16.0, 10.0), (17.0, -13.0, 7.5)]:
-        parts.append(m3d.Manifold.cylinder(ch, 2.1, 1.8, 8).translate([cx, cy, 9.0]))
+    for idx_c, (cx, cy, ch) in enumerate([(-14.0, -16.0, 11.0), (-9.5, -18.0, 8.5), (13.0, -16.0, 10.0), (17.0, -13.0, 7.5)]):
+        parts.append(make_candle(height=ch, radius=2.1, segs=24, seed=3240 + idx_c).translate([cx, cy, 9.0]))
     parts.append(make_sandbag(22.0, 11.5, 7.5, seed=3210).rotate([0, 0, 18.0]).translate([-20.0, 18.0, 3.0]))
     parts.append(make_sandbag(20.0, 11.0, 7.2, seed=3211).rotate([0, 0, -24.0]).translate([20.0, 18.0, 3.0]))
 
@@ -1182,45 +1220,50 @@ def build_32_pilgrim_calvary_cross():
 
 def build_33_court_infernal_altar():
     """
-    96 x 84 x 66 mm Court of the Seven-Headed Serpent — Infernal Sacrificial Altar!
-    Stepped obsidian ritual dais with central iron sacrificial slab, flanked by
-    jagged curving horned basalt monoliths and corner flame braziers.
+    96 x 84 x 66 mm High-Res Court of the Seven-Headed Serpent — Infernal Altar!
+    Fractured weathered obsidian podium & sacrificial slab, stratified jagged
+    volcanic basalt monoliths, and smooth 32-seg fluted ritual fire braziers!
     """
     parts = []
-    parts.append(make_organic_pad(48.0, 42.0, height=4.2, n_pts=36, seed=3301, wobble=0.06))
+    parts.append(make_organic_pad(48.0, 42.0, height=4.2, n_pts=64, seed=3301, wobble=0.06))
 
-    # Stepped brutalist ritual podium (Z=0..16mm)
-    parts.append(chamfered_box(76.0, 62.0, 8.0, ch=2.5).translate([0.0, 0.0, 2.0]))
-    parts.append(chamfered_box(60.0, 46.0, 7.5, ch=2.0).translate([0.0, 2.0, 9.0]))
+    parts.append(weather_stone(chamfered_box(76.0, 62.0, 8.0, ch=2.5), amp=0.36, freq=0.14, seed=3302, max_edge=2.4).translate([0.0, 0.0, 2.0]))
+    parts.append(weather_stone(chamfered_box(60.0, 46.0, 7.5, ch=2.0), amp=0.34, freq=0.14, seed=3303, max_edge=2.4).translate([0.0, 2.0, 9.0]))
 
-    # Central Infernal Sacrificial Slab Table (Z=15..29mm, 37-deg flared pedestal -> 0 overhang!)
-    parts.append(chamfered_box(24.0, 14.0, 11.0, ch=1.2).translate([0.0, 0.0, 15.0]))
+    parts.append(weather_stone(chamfered_box(24.0, 14.0, 11.0, ch=1.2), amp=0.32, freq=0.16, seed=3304, max_edge=2.2).translate([0.0, 0.0, 15.0]))
     slab_prof = [
         [-12.0, 24.0], [12.0, 24.0], [17.0, 28.5], [17.0, 31.5], [-17.0, 31.5], [-17.0, 28.5],
     ]
-    parts.append(extrude_y(slab_prof, 18.0, y0=-9.0))
+    parts.append(weather_stone(extrude_y(slab_prof, 18.0, y0=-9.0), amp=0.30, freq=0.16, seed=3305, max_edge=2.2))
 
-    # 3 Towering Jagged Horned Basalt Monoliths forming an infernal semi-circle behind the altar!
+    # 3 Towering Fractured Volcanic Basalt Monoliths (high-res jagged stone strata!)
     monoliths = [
-        (0.0, 22.0, 56.0, 16.0, 10.0, [0.0, 0.0, 0.0]),
-        (-28.0, 14.0, 46.0, 13.0, 9.0, [0.0, -14.0, 25.0]),
-        (28.0, 14.0, 46.0, 13.0, 9.0, [0.0, 14.0, -25.0]),
+        (0.0, 22.0, 56.0, 16.0, 10.0, [0.0, 0.0, 0.0], 3340),
+        (-28.0, 14.0, 46.0, 13.0, 9.0, [0.0, -14.0, 25.0], 3341),
+        (28.0, 14.0, 46.0, 13.0, 9.0, [0.0, 14.0, -25.0], 3342),
     ]
-    for mx, my, mh, mw, md, rot in monoliths:
+    for mx, my, mh, mw, md, rot, msd in monoliths:
         m_prof = [
             [-mw * 0.5, 0.0], [mw * 0.5, 0.0],
             [mw * 0.40, mh * 0.72], [0.0, mh], [-mw * 0.36, mh * 0.78],
         ]
-        mono = extrude_y(m_prof, md, y0=-md * 0.5).rotate(rot).translate([mx, my, 10.0])
-        parts.append(mono)
-        # Crown horn spikes
+        mono = weather_stone(extrude_y(m_prof, md, y0=-md * 0.5), amp=0.52, freq=0.16, seed=msd, max_edge=2.0)
+        parts.append(mono.rotate(rot).translate([mx, my, 10.0]))
         parts.append(make_spike(12.0, 2.6, 4).translate([mx, my, 10.0 + mh * 0.78]))
 
-    # Twin Front Ritual Fire Braziers flanking the altar steps (35-deg flared bowls -> 0 overhang!)
+    # Twin 32-seg Fluted Ritual Fire Braziers with curling sculpted hellfire!
     for side in [-1.0, 1.0]:
-        parts.append(m3d.Manifold.cylinder(11.0, 4.6, 3.8, 6).translate([side * 24.0, -16.0, 9.0]))
-        parts.append(m3d.Manifold.cylinder(6.5, 3.8, 7.8, 8).translate([side * 24.0, -16.0, 19.5]))
-        parts.append(make_pustule(6.6, 5.5, seed=3310 if side < 0 else 3311).translate([side * 24.0, -16.0, 25.5]))
+        parts.append(m3d.Manifold.cylinder(11.0, 4.6, 3.8, 16).translate([side * 24.0, -16.0, 9.0]))
+        parts.append(m3d.Manifold.cylinder(6.5, 3.8, 7.8, 32).translate([side * 24.0, -16.0, 19.5]))
+        parts.append(m3d.Manifold.cylinder(1.4, 8.0, 7.5, 32).translate([side * 24.0, -16.0, 25.5]))
+        fl = m3d.Manifold.cylinder(8.5, 6.2, 0.8, 24).refine_to_length(1.6).translate([side * 24.0, -16.0, 26.0])
+        fl = fl.warp_batch(lambda pts, _s=3310 if side < 0 else 3311: np.asarray(pts, dtype=np.float64) +
+                           np.column_stack([
+                               fbm3(pts[:, 0]*0.3, pts[:, 1]*0.3, pts[:, 2]*0.3, 2, _s) * 1.1 * smoothstep(26.5, 32.0, pts[:, 2]),
+                               fbm3(pts[:, 0]*0.3, pts[:, 1]*0.3, pts[:, 2]*0.3, 2, _s+5) * 1.1 * smoothstep(26.5, 32.0, pts[:, 2]),
+                               fbm3(pts[:, 0]*0.3, pts[:, 1]*0.3, pts[:, 2]*0.3, 2, _s+9) * 1.4 * smoothstep(26.5, 32.0, pts[:, 2]),
+                           ]))
+        parts.append(fl)
 
     parts.extend(make_rubble_stones(-42, 42, -36, 36, lambda x, y: 4.0, count=12, seed=3330,
                                     scale_range=(2.0, 3.8), root_depth=4.5))
@@ -1235,14 +1278,13 @@ def build_33_court_infernal_altar():
 
 def build_34_dragons_teeth_row():
     """
-    120 x 52 x 34 mm Concrete Anti-Tank Dragon's Teeth Row!
-    5 staggered truncated concrete pyramids (cracked & chipped) rooted in a mud
-    bank with protruding iron rebar stubs. Heavy cover & vehicle barrier!
+    120 x 52 x 34 mm High-Res Concrete Anti-Tank Dragon's Teeth Row!
+    5 staggered heavily chipped & cracked concrete pyramids (`max_edge=1.8 mm`)
+    rooted in a 64-seg sculpted mud bank with protruding iron rebar stubs!
     """
     parts = []
-    parts.append(make_organic_pad(60.0, 25.5, height=4.5, n_pts=38, seed=3401, wobble=0.06))
+    parts.append(make_organic_pad(60.0, 25.5, height=4.5, n_pts=64, seed=3401, wobble=0.06))
 
-    # 5 Staggered Truncated Concrete Pyramids (2 front row, 3 back row -> 0% overhangs!)
     teeth = [
         (-40.0,  6.5, 29.0, 23.0,  4.0, 3410),
         (  0.0,  7.0, 31.0, 24.0, -3.0, 3411),
@@ -1251,17 +1293,12 @@ def build_34_dragons_teeth_row():
         ( 20.0, -9.0, 26.0, 21.0,  4.0, 3414),
     ]
     for tx, ty, th, tw, yaw, sd in teeth:
-        tooth = m3d.Manifold.cylinder(th, tw * 0.68, tw * 0.22, 4).rotate([0, 0, 45.0 + yaw]).refine_to_length(4.0)
-        tooth = tooth.warp_batch(lambda pts, _s=sd: np.asarray(pts, dtype=np.float64) +
-                                 np.column_stack([
-                                     fbm3(pts[:, 0]*0.15, pts[:, 1]*0.15, pts[:, 2]*0.15, 2, _s) * 0.65 * smoothstep(2.0, 8.0, pts[:, 2]),
-                                     fbm3(pts[:, 0]*0.15, pts[:, 1]*0.15, pts[:, 2]*0.15, 2, _s+1) * 0.65 * smoothstep(2.0, 8.0, pts[:, 2]),
-                                     np.zeros(len(pts)),
-                                 ]))
+        tooth = m3d.Manifold.cylinder(th, tw * 0.68, tw * 0.22, 4).rotate([0, 0, 45.0 + yaw])
+        tooth = weather_stone(tooth, amp=0.58, freq=0.17, seed=sd, max_edge=1.8, z_floor=2.0)
         parts.append(tooth.translate([tx, ty, 2.5]))
 
-    # Battle-chipped rebar spike stub poking out of the middle damaged tooth!
-    parts.append(make_spike(8.0, 1.5, 6).rotate([18.0, -14.0, 0.0]).translate([1.5, 7.0, 29.5]))
+    parts.append(make_spike(8.0, 1.5, 12).rotate([18.0, -14.0, 0.0]).translate([1.5, 7.0, 29.5]))
+    parts.append(make_spike(6.2, 1.3, 12).rotate([-16.0, 12.0, 0.0]).translate([-40.8, 6.2, 27.5]))
 
     parts.extend(make_rubble_stones(-52, 52, -18, 18, lambda x, y: 4.2, count=14, seed=3430,
                                     scale_range=(1.8, 3.6), root_depth=4.5))
@@ -1272,26 +1309,36 @@ def build_34_dragons_teeth_row():
 
 def build_35_czech_hedgehogs():
     """
-    108 x 48 x 35 mm Twin Steel Czech Hedgehog Anti-Tank Traps!
-    Two heavy riveted steel-girder hedgehogs rooted cleanly into a churned mud
-    strip — every beam tilted at <= 36 deg from vertical for 100% support-free FDM!
+    108 x 48 x 35 mm High-Res Twin Steel Czech Hedgehog Anti-Tank Traps!
+    True recessed steel H-beam / I-beam girder profiles (tilted <=35 deg for
+    100% support-free FDM!), bolted gusset hub collars with rivets, and high-res
+    mud anchor mounds!
     """
     parts = []
-    parts.append(make_organic_pad(54.0, 23.5, height=4.4, n_pts=36, seed=3501, wobble=0.06))
+    parts.append(make_organic_pad(54.0, 23.5, height=4.4, n_pts=64, seed=3501, wobble=0.06))
+
+    # True steel I-beam / H-beam cross-section profile (5.8 x 5.8 mm with 1.8 mm flange & 2.2 mm web)
+    hw, fl, wb = 2.9, 1.3, 1.0
+    hbeam_pts = [
+        [-hw, -hw], [hw, -hw], [hw, -hw + fl], [wb, -hw + fl],
+        [wb, hw - fl], [hw, hw - fl], [hw, hw], [-hw, hw],
+        [-hw, hw - fl], [-wb, hw - fl], [-wb, -hw + fl], [-hw, -hw + fl],
+    ]
+    hbeam_cs = m3d.CrossSection([ensure_ccw(hbeam_pts)])
 
     for hx, rot_z in [(-25.0, 14.0), (25.0, -18.0)]:
-        # Central raised mud mound anchoring the hedgehog hub
         parts.append(make_sandbag(22.0, 20.0, 9.0, seed=3510 + int(hx + 30)).translate([hx, 0.0, 2.0]))
-        # 3 Chunky Intersecting Steel Girder Beams meeting at a central bolted hub (each tilted 35 deg!)
         for k in range(3):
             az = k * 120.0 + rot_z
-            beam = chamfered_box(5.4, 5.4, 38.0, ch=0.7)
-            # Tilt 35 deg from vertical -> 100% support-free!
+            beam = m3d.Manifold.extrude(hbeam_cs, 38.0)
             b_rot = beam.rotate([35.0, 0.0, az]).translate([hx - 7.0 * math.sin(math.radians(az)),
                                                             7.0 * math.cos(math.radians(az)), 0.0])
             parts.append(b_rot)
-        # Heavy bolted center gusset collar clamping the 3 girders
-        parts.append(chamfered_box(11.0, 11.0, 9.5, ch=1.2).rotate([0, 0, rot_z]).translate([hx, 0.0, 8.5]))
+        # Heavy bolted center gusset collar + rivets clamping the 3 H-beams!
+        parts.append(chamfered_box(11.6, 11.6, 9.8, ch=1.2).rotate([0, 0, rot_z]).translate([hx, 0.0, 8.5]))
+        for deg_r in [0.0, 90.0, 180.0, 270.0]:
+            rv = make_rivet(1.0, 0.85).translate([0.0, -5.8, 13.5]).rotate([0, 0, rot_z + deg_r]).translate([hx, 0.0, 0.0])
+            parts.append(rv)
 
     parts.extend(make_rubble_stones(-46, 46, -16, 16, lambda x, y: 4.0, count=12, seed=3530,
                                     scale_range=(1.8, 3.2), root_depth=4.5))
@@ -1302,39 +1349,45 @@ def build_35_czech_hedgehogs():
 
 def build_36_field_radio_post():
     """
-    78 x 66 x 70 mm Field Radio & Telegraph Comms Post!
-    Directly inspired by Trench Crusade's Radio Tower scenario! Sandbag-shielded
-    timber desk & battery crate station with a chunky WWI field radio unit,
-    telephone handset box, and a sturdy tapered comms mast (70mm tall!).
+    78 x 66 x 70 mm High-Res Field Radio & Telegraph Comms Post!
+    Wood-grained timber platform, 44-seg sandbag parapet shield, weathered supply
+    crates, detailed WWI radio console with recessed speaker grille & 20-seg dials,
+    and 24-seg tapered steel antenna mast!
     """
     parts = []
-    parts.append(make_organic_pad(39.0, 33.0, height=4.0, n_pts=34, seed=3601, wobble=0.05))
-    parts.append(chamfered_box(56.0, 44.0, 5.4, ch=0.6).translate([0.0, 0.0, 0.0]))
+    parts.append(make_organic_pad(39.0, 33.0, height=4.0, n_pts=64, seed=3601, wobble=0.05))
+    parts.append(chamfered_box(56.0, 44.0, 4.6, ch=0.6).translate([0.0, 0.0, 0.0]))
+    for idx_pl, py in enumerate(np.linspace(-18.0, 18.0, 7)):
+        plk = weather_wood(chamfered_box(54.0, 5.2, 1.4, ch=0.3), amp=0.20, axis="x", seed=3640 + idx_pl, max_edge=2.6)
+        parts.append(plk.translate([0.0, py, 4.2]))
 
-    # Protective curved 2-course sandbag shield wall along the front (-Y) edge (with tucked bedding core!)
     parts.append(chamfered_box(36.0, 7.5, 9.2, ch=0.9).translate([0.0, -17.8, 0.0]))
     for sx, sy, yaw in [(-18.0, -16.0, 18.0), (0.0, -19.0, 0.0), (18.0, -16.0, -18.0)]:
         parts.append(make_sandbag(21.0, 11.5, 7.6, seed=3610 + int(sx + 20)).rotate([0, 0, yaw]).translate([sx, sy, 3.8]))
     for sx, sy, yaw in [(-9.0, -17.5, 8.0), (9.0, -17.5, -8.0)]:
         parts.append(make_sandbag(18.0, 8.8, 6.6, seed=3620 + int(sx + 20)).rotate([0, 0, yaw]).translate([sx, sy, 8.2]))
 
-    # Heavy Crate Desk & Field Radio Transceiver Console (Z=5..26mm)
     parts.append(make_ammo_crate(30.0, 18.0, 12.5).translate([-4.0, -1.0, 4.8]))
-    # WWI Vacuum-Tube Field Radio Box seated cleanly on top of the desk crate
+    # Detailed WWI Vacuum-Tube Field Radio Console with speaker grille ribs, dials & handset!
     radio_box = chamfered_box(21.0, 13.0, 11.0, ch=0.7).translate([-4.0, -1.5, 16.8])
     parts.append(radio_box)
-    # Chunky tuning dials & gauge bezels on rear (+Y operator side)
-    for dx in [-10.0, -4.0, 2.0]:
-        parts.append(make_rivet(1.6, 1.3).rotate([0, 0, 180.0]).translate([dx, 4.9, 22.5]))
+    # Recessed-look speaker grille slats on left operator face (+Y)
+    for gz in [19.5, 21.5, 23.5, 25.5]:
+        parts.append(corbel_plate_y(6.8, 0.7, 0.9, -10.0, 4.8, gz, face_neg_y=False, top_bevel=0.25))
+    # Beveled frequency gauge & 3 tuning dials on operator face (+Y, 37-deg underside bevel -> 0% overhang!)
+    parts.append(make_rivet(2.4, 1.3).rotate([0, 0, 180.0]).translate([0.5, 4.9, 24.0]))
+    for dx in [-4.0, 0.0, 4.0]:
+        parts.append(make_rivet(1.3, 1.0).rotate([0, 0, 180.0]).translate([dx, 4.9, 19.8]))
+    # Top carrying strap & vacuum tube cage cover
+    parts.append(chamfered_box(16.0, 7.0, 1.4, ch=0.35).translate([-4.0, -1.5, 27.6]))
 
-    # Battery Bank Crate to the left
     parts.append(make_ammo_crate(14.0, 12.0, 9.5).rotate([0, 0, 12.0]).translate([-20.0, 11.0, 4.8]))
 
-    # Sturdy Tapered Steel Telegraph / Radio Antenna Mast anchored in a heavy tripod base (Z=5..70mm!)
     mx, my = 18.5, 4.5
     parts.append(chamfered_box(13.0, 13.0, 12.0, ch=1.2).translate([mx, my, 4.8]))
-    parts.append(m3d.Manifold.cylinder(55.0, 3.6, 1.8, 8).translate([mx, my, 15.0]))
-    # Horizontal dipole crossbar near mast top with strict 37-deg underside gussets (0 overhang!)
+    parts.append(m3d.Manifold.cylinder(55.0, 3.6, 1.8, 24).translate([mx, my, 15.0]))
+    parts.append(m3d.Manifold.cylinder(1.8, 3.0, 4.1, 24).translate([mx, my, 30.5]))
+    parts.append(m3d.Manifold.cylinder(1.4, 4.1, 2.9, 24).translate([mx, my, 32.3]))
     parts.append(make_iron_cross(mx, my, 48.0, height=22.0, width=18.0, thick=2.6, double_bar=True))
 
     parts.extend(make_rubble_stones(-33, 33, -27, 27, lambda x, y: 3.8, count=10, seed=3630,
@@ -1346,37 +1399,43 @@ def build_36_field_radio_post():
 
 def build_37_reliquary_chest_shrine():
     """
-    58 x 54 x 39 mm Sacred Reliquary Chest & Votive Objective Marker!
-    Ideal 50mm-class Trench Crusade scenario objective: stepped Gothic stone
-    pedestal holding a banded iron-and-gold peaked reliquary casket flanked by
-    thick votive pillar candles and a miniature iron cross finial!
+    58 x 54 x 39 mm High-Res Sacred Reliquary Chest & Votive Objective Marker!
+    Chipped Gothic stone pedestals, cathedral-shaped reliquary casket with
+    carved pointed-arch side arcades & riveted iron straps, 24-seg melted-wax
+    votive pillar candles, and Patriarchal cross finial!
     """
     parts = []
-    parts.append(make_organic_pad(29.0, 27.0, height=3.8, n_pts=30, seed=3701, wobble=0.05))
+    parts.append(make_organic_pad(29.0, 27.0, height=3.8, n_pts=64, seed=3701, wobble=0.05))
 
-    # 2-Step Gothic Stone Objective Pedestal
-    parts.append(chamfered_box(42.0, 36.0, 6.5, ch=1.4).translate([0.0, 0.0, 2.0]))
-    parts.append(chamfered_box(33.0, 26.0, 5.5, ch=1.0).translate([0.0, 0.0, 7.8]))
+    parts.append(weather_stone(chamfered_box(42.0, 36.0, 6.5, ch=1.4), amp=0.34, freq=0.16, seed=3702, max_edge=2.0).translate([0.0, 0.0, 2.0]))
+    parts.append(weather_stone(chamfered_box(33.0, 26.0, 5.5, ch=1.0), amp=0.30, freq=0.16, seed=3703, max_edge=2.0).translate([0.0, 0.0, 7.8]))
 
-    # Peaked Gothic Reliquary Casket (medieval cathedral-shaped shrine box -> 0 overhang!)
+    # Peaked Gothic Reliquary Casket with carved pointed-arch arcade panels on both long sides!
     chest_prof = [
         [-9.0, 0.0], [9.0, 0.0], [9.0, 11.0], [0.0, 18.5], [-9.0, 11.0],
     ]
     chest = extrude_x(chest_prof, 25.0, x0=-12.5).translate([0.0, 0.0, 12.6])
-    parts.append(chest)
-    # Raised iron reinforcement bands wrapping the reliquary chest
+    c_cuts = []
+    for ax in [-4.8, 4.8]:
+        c_cuts.append(make_gothic_arch_prism(5.4, 8.6, 4.8, depth=2.6).translate([ax, -9.8, 13.8]))
+        c_cuts.append(make_gothic_arch_prism(5.4, 8.6, 4.8, depth=2.6).translate([ax, 7.2, 13.8]))
+    parts.append(diff_all(chest, c_cuts))
+
     for bx in [-9.5, 0.0, 9.5]:
         band_prof = [[-9.7, 0.0], [9.7, 0.0], [9.7, 11.3], [0.0, 19.3], [-9.7, 11.3]]
         parts.append(extrude_x(band_prof, 2.6, x0=bx - 1.3).translate([0.0, 0.0, 12.6]))
+        for rz in [16.0, 21.5]:
+            parts.append(make_rivet(0.75, 0.65).translate([bx, -9.7, rz]))
+            parts.append(make_rivet(0.75, 0.65).rotate([0, 0, 180]).translate([bx, 9.7, rz]))
 
-    # Miniature Trench Crusade Double-Barred Cross finial crowning the casket ridge!
     parts.append(make_iron_cross(0.0, 0.0, 29.5, height=10.5, width=6.5, thick=2.0, double_bar=True, root_ext=3.0))
 
-    # 4 Thick Votive Pillar Candles at the corners of the pedestal
+    idx_c = 0
     for sx in [-1.0, 1.0]:
         for sy in [-1.0, 1.0]:
             ch = 9.5 if (sx * sy > 0) else 7.5
-            parts.append(m3d.Manifold.cylinder(ch, 2.1, 1.8, 8).translate([sx * 16.5, sy * 13.0, 7.5]))
+            parts.append(make_candle(height=ch, radius=2.1, segs=24, seed=3720 + idx_c).translate([sx * 16.5, sy * 13.0, 7.5]))
+            idx_c += 1
 
     solid = union_all(parts)
     return trim_to_module(solid, -34.0, 34.0, -32.0, 32.0, 46.0)
@@ -1384,12 +1443,11 @@ def build_37_reliquary_chest_shrine():
 
 def build_38_mud_sump_duckboard():
     """
-    106 x 88 x 15 mm Flooded Mud Sump & Sunken Duckboard Hazard!
-    Classic Difficult / Dangerous Terrain zone: asymmetric sunken mire pool
-    rimmed by churned mud banks, with a half-submerged broken duckboard walkway
-    and rubble boulders. Pure heightfield -> ~0.00% overhangs!
+    106 x 88 x 15 mm High-Res Flooded Mud Sump & Sunken Duckboard Hazard!
+    72-seg sculpted mud mire (`1.8 mm` resolution) with stagnant water ripples,
+    wood-grained broken sunken duckboard slats, and a 32-seg hooped wooden barrel!
     """
-    disk = m3d.Manifold.cylinder(8.0, 50.0, 50.0, 44).refine_to_length(3.4)
+    disk = m3d.Manifold.cylinder(8.0, 50.0, 50.0, 72).refine_to_length(1.8)
 
     def sculpt_mire(pts):
         p = np.asarray(pts, dtype=np.float64).copy()
@@ -1399,29 +1457,34 @@ def build_38_mud_sump_duckboard():
         wob = 1.0 + 0.09 * np.sin(2 * th + 0.4) + 0.06 * np.cos(4 * th - 0.8)
         r_e = r / wob
         p[:, 0], p[:, 1] = x * wob, y * wob
-        is_top = smoothstep(0.8, 6.8, z)
-        # Low smooth mud-pool center (z=2.0mm) with irregular churned bank peaking around r=37mm (z=9.5mm)
         bank = 2.0 + 7.2 * np.exp(-((r_e - 37.0) / 10.5) ** 2)
         fade = 1.0 - 0.55 * smoothstep(43.0, 50.0, r_e)
         n = fbm3(p[:, 0] * 0.08, p[:, 1] * 0.08, np.zeros_like(x), octaves=3, seed=3801)
+        n2 = fbm3(p[:, 0] * 0.24, p[:, 1] * 0.24, np.ones_like(x), octaves=2, seed=3802)
         calm = 0.15 + 0.85 * smoothstep(18.0, 30.0, r_e)
-        tz = bank * fade + n * 2.0 * calm
-        p[:, 2] = np.where(z > 0.5, np.maximum(1.5, tz * is_top + z * (1.0 - is_top) * 0.25), 0.0)
+        tz = bank * fade + (n * 2.0 + n2 * 0.45) * calm
+        z_frac = np.clip(z / 8.0, 0.0, 1.0)
+        p[:, 2] = z_frac * np.maximum(1.8, tz)
         return p
 
     parts = [disk.warp_batch(sculpt_mire)]
 
-    # Half-submerged broken duckboard slats bridging part of the mire (grounded to Z=0 -> 0 overhang!)
     rng = np.random.default_rng(3810)
     for i, sx in enumerate(np.linspace(-26.0, 22.0, 8)):
         if i == 4:
-            continue  # missing sunken slat!
-        slat = chamfered_box(5.2, 26.0 + rng.uniform(-3.0, 3.0), 4.6, ch=0.45)
+            continue
+        slat = weather_wood(chamfered_box(5.2, 26.0 + rng.uniform(-3.0, 3.0), 4.6, ch=0.45), amp=0.26, axis="y", seed=3840 + i, max_edge=2.2)
         slat = slat.rotate([rng.uniform(-4, 4), rng.uniform(-4, 4), rng.uniform(-8, 8) + 12.0])
         parts.append(slat.translate([sx, rng.uniform(-3.0, 3.0), 0.2]))
 
-    # Sunken wooden barrel/wheel rim & rubble boulders along the mire banks
-    parts.append(m3d.Manifold.cylinder(8.5, 6.8, 6.4, 12).rotate([18.0, -14.0, 25.0]).translate([24.0, -18.0, 1.5]))
+    # High-res 32-seg sunken ribbed wooden supply barrel with iron hoops
+    barrel = union_all([
+        m3d.Manifold.cylinder(8.8, 6.9, 6.4, 32),
+        m3d.Manifold.cylinder(1.1, 7.1, 6.95, 32).translate([0, 0, 3.2]),
+        m3d.Manifold.cylinder(1.1, 6.8, 6.65, 32).translate([0, 0, 6.4]),
+    ]).rotate([18.0, -14.0, 25.0]).translate([24.0, -18.0, 1.5])
+    parts.append(barrel)
+
     mire_z = lambda x, y: 2.2 + 6.8 * math.exp(-((math.hypot(x, y) - 37.0) / 11.0) ** 2)
     parts.extend(make_rubble_stones(-44, 44, -36, 36, mire_z, count=14, seed=3820,
                                     scale_range=(2.0, 4.0), root_depth=5.0))
@@ -1432,16 +1495,14 @@ def build_38_mud_sump_duckboard():
 
 def build_39_trench_dugout_entrance():
     """
-    96 x 72 x 54 mm Reinforced Trench Dugout / Catacomb Blast Door!
-    Earthwork hillside bunker entrance with recessed riveted-steel armored blast
-    door, heavy Gothic concrete portal frame, 38-deg chamfered blast hood,
-    timber shoring posts, and sandbag roof crown — place against any trench wall
-    or board edge as a scenario reinforcement entry point!
+    96 x 72 x 54 mm High-Res Reinforced Trench Dugout / Catacomb Blast Door!
+    High-res hillside mud mound (`2.2 mm`), weathered concrete portal frame,
+    28-seg Gothic alcove, riveted steel blast door with 24-seg spoked hatch
+    locking wheel, hewn timber posts, and 44-seg sandbag crown!
     """
     parts = []
     cutters = []
 
-    # Earthwork hillside mound sloping down cleanly toward +Y, -X, +X (flat Z=0!)
     mound_pts = [
         [-48.0, -12.0, 0.0], [48.0, -12.0, 0.0],
         [-48.0,  58.0, 0.0], [48.0,  58.0, 0.0],
@@ -1449,47 +1510,41 @@ def build_39_trench_dugout_entrance():
         [-28.0,  18.0, 46.0], [28.0,  18.0, 46.0],
         [-38.0,  46.0, 14.0], [38.0,  46.0, 14.0],
     ]
-    mound = m3d.Manifold.hull_points(np.array(mound_pts, dtype=np.float64)).refine_to_length(4.0)
+    mound = m3d.Manifold.hull_points(np.array(mound_pts, dtype=np.float64)).refine_to_length(2.2)
     mound = mound.warp_batch(lambda pts: np.asarray(pts, dtype=np.float64) +
                              np.column_stack([
                                  np.zeros(len(pts)), np.zeros(len(pts)),
-                                 fbm3(pts[:, 0]*0.06, pts[:, 1]*0.06, pts[:, 2]*0.06, 3, 3901) * 2.2 *
+                                 (fbm3(pts[:, 0]*0.06, pts[:, 1]*0.06, pts[:, 2]*0.06, 3, 3901) * 2.2 +
+                                  fbm3(pts[:, 0]*0.18, pts[:, 1]*0.18, pts[:, 2]*0.18, 2, 3902) * 0.55) *
                                  smoothstep(1.0, 6.0, pts[:, 2]) * smoothstep(-10.0, 4.0, pts[:, 1]),
                              ]))
 
-    # Heavy Armored Concrete Portal Facade block facing -Y
-    portal = box(64.0, 20.0, 47.0, x=-32.0, y=-14.0, z=0.0)
+    portal = weather_stone(box(64.0, 20.0, 47.0, x=-32.0, y=-14.0, z=0.0), amp=0.36, freq=0.14, seed=3903, max_edge=2.4)
     body = union_all([mound, portal])
 
-    # Recessed Pointed Gothic Blast-Door Alcove (60-deg arch pitch -> 0 overhang!)
     cutters.append(make_gothic_arch_prism(32.0, 40.0, 22.0, depth=11.0).translate([0.0, -16.0, 2.0]))
     body_carved = diff_all(body, cutters)
     parts.append(body_carved)
 
-    # Heavy Riveted Steel Armored Blast Door recessed inside the portal!
     parts.append(chamfered_box(28.0, 4.5, 34.0, ch=0.6).translate([0.0, -8.5, 2.0]))
-    # Diagonal steel reinforcement braces & chunky wheel-lock hatch handle on blast door!
     parts.append(corbel_plate_y(24.0, 1.4, 3.2, 0.0, -10.5, 11.0, face_neg_y=True))
     parts.append(corbel_plate_y(24.0, 1.4, 3.2, 0.0, -10.5, 23.0, face_neg_y=True))
-    # Hatch locking wheel boss
-    parts.append(m3d.Manifold.cylinder(2.2, 4.0, 3.2, 8).rotate([90, 0, 0]).translate([6.5, -10.5, 17.0]))
-    # Rivet rows along door border
+    # Smooth 24-seg submarine-style spoked hatch locking wheel!
+    parts.append(m3d.Manifold.cylinder(2.2, 4.2, 3.4, 24).rotate([90, 0, 0]).translate([6.5, -10.5, 17.0]))
+    parts.append(m3d.Manifold.cylinder(1.4, 1.6, 1.2, 16).rotate([90, 0, 0]).translate([6.5, -12.0, 17.0]))
     for rz in [6.0, 14.0, 22.0, 30.0]:
         parts.append(make_rivet(0.95, 0.8).translate([-11.0, -10.7, rz]))
         parts.append(make_rivet(0.95, 0.8).translate([11.0, -10.7, rz]))
 
-    # 37-deg Corbeled Concrete Blast Hood Brow above the doorway (0 overhang!)
     hood_prof = [
         [-14.0, 39.0], [-18.5, 45.0], [-18.5, 48.0], [-10.0, 48.0],
     ]
-    parts.append(extrude_x(hood_prof, 48.0, x0=-24.0))
+    parts.append(weather_stone(extrude_x(hood_prof, 48.0, x0=-24.0), amp=0.28, seed=3905, max_edge=2.4))
 
-    # Flanking Heavy Timber Portal Shoring Posts & Entry Threshold Step
     parts.append(make_timber_post(-25.0, -14.0, 0.0, 48.5, size=7.6, seed=3910))
     parts.append(make_timber_post(25.0, -14.0, 0.0, 48.5, size=7.6, seed=3911))
-    parts.append(chamfered_box(38.0, 10.0, 3.2, ch=0.6).translate([0.0, -14.0, 0.0]))
+    parts.append(weather_stone(chamfered_box(38.0, 10.0, 3.2, ch=0.6), amp=0.24, seed=3912, max_edge=2.4).translate([0.0, -14.0, 0.0]))
 
-    # Trench Crusade Iron Cross relief above the blast door hood + sandbag crown!
     parts.append(make_iron_cross(0.0, -16.8, 39.5, height=13.0, width=8.2, thick=2.4, double_bar=True))
     parts.extend(make_sandbag_parapet(-26.0, 26.0, -4.0, 46.5, courses=1, seed=3920, bag_len=21.0, bag_w=12.4, with_plinth=False))
 

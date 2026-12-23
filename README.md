@@ -12,7 +12,7 @@ Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a
 
 ## Master Bundle & Contact Sheets
 
-- **Download all 39 STLs (4.85 MB):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download all 39 High-Poly STLs (15.22 MB · 760,314 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
 ![Part 1: Modular Walls & 90° Corner](previews/sheet_1_walls_and_corner.png)
@@ -23,51 +23,51 @@ Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 39-STL Audit Manifest
+## Complete 39-STL High-Polygon Audit Manifest
 
 All **39 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
-| # | STL File | Category / Faction | Dimensions (mm) | Bed (cm²) | Overhang >52° |
-|---|---|---|---|---|---|
-| 01 | [`01_wall_corrugated_iron.stl`](stl/01_wall_corrugated_iron.stl) | Trench Network | `120 × 82 × 57` | `98.4` | `0.54%` |
-| 02 | [`02_wall_heavy_timber.stl`](stl/02_wall_heavy_timber.stl) | Trench Network | `120 × 83 × 57` | `98.4` | `0.32%` |
-| 03 | [`03_wall_gothic_concrete.stl`](stl/03_wall_gothic_concrete.stl) | Trench Network | `120 × 83 × 60` | `98.4` | `0.55%` |
-| 04 | [`04_corner_90deg_corrugated.stl`](stl/04_corner_90deg_corrugated.stl) | Trench Network | `110 × 110 × 57` | `111.8` | `0.43%` |
-| 05 | [`05_bunker_embrasure_wall.stl`](stl/05_bunker_embrasure_wall.stl) | Trench Network | `120 × 82 × 64` | `98.4` | `0.01%` |
-| 06 | [`06_wall_breached_damaged.stl`](stl/06_wall_breached_damaged.stl) | Trench Network | `120 × 82 × 53` | `98.4` | `0.10%` |
-| 07 | [`07_duckboard_floor_tile.stl`](stl/07_duckboard_floor_tile.stl) | Trench Network | `120 × 70 × 7` | `84.0` | `0.00%` |
-| 08 | [`08_scatter_sandbag_barricade.stl`](stl/08_scatter_sandbag_barricade.stl) | Scatter | `88 × 37 × 30` | `25.5` | `0.85%` |
-| 09 | [`09_scatter_shell_crater.stl`](stl/09_scatter_shell_crater.stl) | Scatter | `124 × 105 × 24` | `94.5` | `0.64%` |
-| 10 | [`10_scatter_barbed_wire_entanglement.stl`](stl/10_scatter_barbed_wire_entanglement.stl) | Scatter | `110 × 45 × 27` | `39.1` | `0.63%` |
-| 11 | [`11_scatter_ammo_crates_supply.stl`](stl/11_scatter_ammo_crates_supply.stl) | Scatter | `76 × 58 × 30` | `34.2` | `0.33%` |
-| 12 | [`12_scatter_grave_crosses_cairn.stl`](stl/12_scatter_grave_crosses_cairn.stl) | Scatter | `85 × 57 × 49` | `37.3` | `0.11%` |
-| 13 | [`13_scatter_artillery_shell_pile.stl`](stl/13_scatter_artillery_shell_pile.stl) | Scatter | `79 × 59 × 31` | `36.0` | `0.35%` |
-| 14 | [`14_scatter_ruined_shrine_pillar.stl`](stl/14_scatter_ruined_shrine_pillar.stl) | Scatter | `70 × 65 × 56` | `35.6` | `0.33%` |
-| 15 | [`15_trench_corner_outer_90deg.stl`](stl/15_trench_corner_outer_90deg.stl) | Trench Network | `110 × 110 × 57` | `113.2` | `0.19%` |
-| 16 | [`16_trench_endcap_left.stl`](stl/16_trench_endcap_left.stl) | Trench Network | `62 × 82 × 56` | `48.4` | `0.21%` |
-| 17 | [`17_trench_endcap_right.stl`](stl/17_trench_endcap_right.stl) | Trench Network | `62 × 82 × 56` | `48.4` | `0.21%` |
-| 18 | [`18_trench_assault_steps_ladder.stl`](stl/18_trench_assault_steps_ladder.stl) | Trench Network | `120 × 83 × 53` | `98.4` | `0.36%` |
-| 19 | [`19_trench_crossing_bridge.stl`](stl/19_trench_crossing_bridge.stl) | Trench Network | `130 × 56 × 11` | `71.3` | `0.11%` |
-| 20 | [`20_centerpiece_hex_pillbox_bunker.stl`](stl/20_centerpiece_hex_pillbox_bunker.stl) | 3"+ Centerpiece (New Antioch) | `144 × 144 × 90` | `155.5` | `0.58%` |
-| 21 | [`21_centerpiece_ruined_chapel_apse.stl`](stl/21_centerpiece_ruined_chapel_apse.stl) | 3"+ Centerpiece (Ruined Chapel) | `136 × 105 × 110` | `115.0` | `0.18%` |
-| 22 | [`22_centerpiece_sniper_watchtower.stl`](stl/22_centerpiece_sniper_watchtower.stl) | 3"+ Centerpiece (Watchtower) | `108 × 109 × 104` | `91.3` | `0.72%` |
-| 23 | [`23_centerpiece_derelict_tank_wreck.stl`](stl/23_centerpiece_derelict_tank_wreck.stl) | Centerpiece (Steel Necropolis) | `132 × 85 × 61` | `88.5` | `0.48%` |
-| 24 | [`24_centerpiece_mortar_emplacement.stl`](stl/24_centerpiece_mortar_emplacement.stl) | Centerpiece (Artillery) | `116 × 104 × 42` | `94.7` | `1.48%` |
-| 25 | [`25_centerpiece_artillery_howitzer.stl`](stl/25_centerpiece_artillery_howitzer.stl) | Centerpiece (New Antioch) | `118 × 74 × 61` | `67.5` | `0.36%` |
-| 26 | [`26_faction_sultanate_iron_wall.stl`](stl/26_faction_sultanate_iron_wall.stl) | Iron Sultanate | `120 × 82 × 62` | `98.4` | `0.37%` |
-| 27 | [`27_faction_sultanate_alchemical_brazier.stl`](stl/27_faction_sultanate_alchemical_brazier.stl) | Iron Sultanate | `78 × 78 × 66` | `47.5` | `0.71%` |
-| 28 | [`28_faction_heretic_obelisk_pyramid.stl`](stl/28_faction_heretic_obelisk_pyramid.stl) | Heretic Legions (3.5") | `108 × 108 × 90` | `91.8` | `0.02%` |
-| 29 | [`29_faction_heretic_trench_wall.stl`](stl/29_faction_heretic_trench_wall.stl) | Heretic Legions | `120 × 82 × 67` | `98.4` | `0.23%` |
-| 30 | [`30_faction_black_grail_blight_pool.stl`](stl/30_faction_black_grail_blight_pool.stl) | Cult of the Black Grail | `109 × 94 × 29` | `78.4` | `0.24%` |
-| 31 | [`31_faction_black_grail_ossuary_well.stl`](stl/31_faction_black_grail_ossuary_well.stl) | Cult of the Black Grail | `75 × 74 × 59` | `42.9` | `0.60%` |
-| 32 | [`32_faction_pilgrim_calvary_cross.stl`](stl/32_faction_pilgrim_calvary_cross.stl) | Trench Pilgrims (3.9") | `84 × 76 × 98` | `50.4` | `0.00%` |
-| 33 | [`33_faction_court_infernal_altar.stl`](stl/33_faction_court_infernal_altar.stl) | Court of the Serpent | `97 × 85 × 66` | `63.1` | `0.70%` |
-| 34 | [`34_obstacle_dragons_teeth_row.stl`](stl/34_obstacle_dragons_teeth_row.stl) | Obstacle | `120 × 51 × 37` | `47.9` | `0.13%` |
-| 35 | [`35_obstacle_czech_hedgehogs.stl`](stl/35_obstacle_czech_hedgehogs.stl) | Obstacle (Dangerous) | `108 × 47 × 32` | `39.7` | `0.00%` |
-| 36 | [`36_objective_field_radio_post.stl`](stl/36_objective_field_radio_post.stl) | Scenario Objective | `78 × 66 × 70` | `40.2` | `0.45%` |
-| 37 | [`37_objective_reliquary_chest_shrine.stl`](stl/37_objective_reliquary_chest_shrine.stl) | Scenario Objective | `58 × 54 × 40` | `24.4` | `0.00%` |
-| 38 | [`38_obstacle_mud_sump_duckboard.stl`](stl/38_obstacle_mud_sump_duckboard.stl) | Difficult / Dangerous | `117 × 89 × 12` | `74.3` | `0.13%` |
-| 39 | [`39_scatter_trench_dugout_entrance.stl`](stl/39_scatter_trench_dugout_entrance.stl) | Scatter / Spawn Portal | `96 × 77 × 54` | `70.9` | `0.94%` |
+| # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
+|---|---|---|---:|---|---:|---:|
+| 01 | [`01_wall_corrugated_iron.stl`](stl/01_wall_corrugated_iron.stl) | Trench Network | `38,948` | `120 × 82 × 57` | `98.4` | `0.53%` |
+| 02 | [`02_wall_heavy_timber.stl`](stl/02_wall_heavy_timber.stl) | Trench Network | `26,202` | `120 × 83 × 57` | `98.4` | `0.29%` |
+| 03 | [`03_wall_gothic_concrete.stl`](stl/03_wall_gothic_concrete.stl) | Trench Network | `16,046` | `120 × 83 × 60` | `98.4` | `0.57%` |
+| 04 | [`04_corner_90deg_corrugated.stl`](stl/04_corner_90deg_corrugated.stl) | Trench Network | `41,520` | `110 × 110 × 57` | `111.8` | `0.43%` |
+| 05 | [`05_bunker_embrasure_wall.stl`](stl/05_bunker_embrasure_wall.stl) | Trench Network | `13,854` | `120 × 82 × 64` | `98.4` | `0.01%` |
+| 06 | [`06_wall_breached_damaged.stl`](stl/06_wall_breached_damaged.stl) | Trench Network | `29,810` | `120 × 83 × 53` | `98.4` | `0.10%` |
+| 07 | [`07_duckboard_floor_tile.stl`](stl/07_duckboard_floor_tile.stl) | Trench Network | `19,488` | `120 × 70 × 7` | `84.0` | `0.00%` |
+| 08 | [`08_scatter_sandbag_barricade.stl`](stl/08_scatter_sandbag_barricade.stl) | Scatter | `9,870` | `88 × 37 × 30` | `25.5` | `0.90%` |
+| 09 | [`09_scatter_shell_crater.stl`](stl/09_scatter_shell_crater.stl) | Scatter | `15,960` | `124 × 105 × 24` | `94.7` | `0.41%` |
+| 10 | [`10_scatter_barbed_wire_entanglement.stl`](stl/10_scatter_barbed_wire_entanglement.stl) | Scatter | `12,100` | `110 × 45 × 27` | `39.2` | `0.33%` |
+| 11 | [`11_scatter_ammo_crates_supply.stl`](stl/11_scatter_ammo_crates_supply.stl) | Scatter | `15,868` | `76 × 58 × 31` | `34.4` | `0.44%` |
+| 12 | [`12_scatter_grave_crosses_cairn.stl`](stl/12_scatter_grave_crosses_cairn.stl) | Scatter | `10,188` | `85 × 57 × 49` | `37.4` | `0.07%` |
+| 13 | [`13_scatter_artillery_shell_pile.stl`](stl/13_scatter_artillery_shell_pile.stl) | Scatter | `16,220` | `79 × 59 × 31` | `36.1` | `0.34%` |
+| 14 | [`14_scatter_ruined_shrine_pillar.stl`](stl/14_scatter_ruined_shrine_pillar.stl) | Scatter | `13,672` | `70 × 65 × 56` | `35.8` | `0.28%` |
+| 15 | [`15_trench_corner_outer_90deg.stl`](stl/15_trench_corner_outer_90deg.stl) | Trench Network | `49,580` | `110 × 110 × 57` | `113.2` | `0.19%` |
+| 16 | [`16_trench_endcap_left.stl`](stl/16_trench_endcap_left.stl) | Trench Network | `13,034` | `62 × 82 × 56` | `48.4` | `0.22%` |
+| 17 | [`17_trench_endcap_right.stl`](stl/17_trench_endcap_right.stl) | Trench Network | `13,034` | `62 × 82 × 56` | `48.4` | `0.22%` |
+| 18 | [`18_trench_assault_steps_ladder.stl`](stl/18_trench_assault_steps_ladder.stl) | Trench Network | `25,162` | `120 × 83 × 53` | `98.4` | `0.37%` |
+| 19 | [`19_trench_crossing_bridge.stl`](stl/19_trench_crossing_bridge.stl) | Trench Network | `19,646` | `130 × 56 × 12` | `71.3` | `0.24%` |
+| 20 | [`20_centerpiece_hex_pillbox_bunker.stl`](stl/20_centerpiece_hex_pillbox_bunker.stl) | 3"+ Centerpiece (New Antioch) | `27,258` | `144 × 144 × 90` | `162.0` | `0.67%` |
+| 21 | [`21_centerpiece_ruined_chapel_apse.stl`](stl/21_centerpiece_ruined_chapel_apse.stl) | 3"+ Centerpiece (Ruined Chapel) | `36,124` | `137 × 105 × 111` | `115.3` | `0.18%` |
+| 22 | [`22_centerpiece_sniper_watchtower.stl`](stl/22_centerpiece_sniper_watchtower.stl) | 3"+ Centerpiece (Watchtower) | `28,388` | `108 × 109 × 104` | `91.8` | `0.65%` |
+| 23 | [`23_centerpiece_derelict_tank_wreck.stl`](stl/23_centerpiece_derelict_tank_wreck.stl) | Centerpiece (Steel Necropolis) | `15,690` | `132 × 85 × 61` | `88.8` | `1.20%` |
+| 24 | [`24_centerpiece_mortar_emplacement.stl`](stl/24_centerpiece_mortar_emplacement.stl) | Centerpiece (Artillery) | `31,544` | `116 × 104 × 43` | `94.9` | `1.22%` |
+| 25 | [`25_centerpiece_artillery_howitzer.stl`](stl/25_centerpiece_artillery_howitzer.stl) | Centerpiece (New Antioch) | `17,424` | `118 × 74 × 61` | `67.7` | `0.88%` |
+| 26 | [`26_faction_sultanate_iron_wall.stl`](stl/26_faction_sultanate_iron_wall.stl) | Iron Sultanate | `14,400` | `120 × 82 × 62` | `98.4` | `0.40%` |
+| 27 | [`27_faction_sultanate_alchemical_brazier.stl`](stl/27_faction_sultanate_alchemical_brazier.stl) | Iron Sultanate | `14,678` | `78 × 78 × 66` | `47.7` | `1.03%` |
+| 28 | [`28_faction_heretic_obelisk_pyramid.stl`](stl/28_faction_heretic_obelisk_pyramid.stl) | Heretic Legions (3.5") | `18,934` | `108 × 108 × 90` | `92.3` | `0.03%` |
+| 29 | [`29_faction_heretic_trench_wall.stl`](stl/29_faction_heretic_trench_wall.stl) | Heretic Legions | `13,880` | `120 × 82 × 67` | `98.4` | `0.21%` |
+| 30 | [`30_faction_black_grail_blight_pool.stl`](stl/30_faction_black_grail_blight_pool.stl) | Cult of the Black Grail | `20,020` | `109 × 94 × 29` | `78.5` | `0.35%` |
+| 31 | [`31_faction_black_grail_ossuary_well.stl`](stl/31_faction_black_grail_ossuary_well.stl) | Cult of the Black Grail | `16,828` | `75 × 74 × 58` | `43.1` | `0.58%` |
+| 32 | [`32_faction_pilgrim_calvary_cross.stl`](stl/32_faction_pilgrim_calvary_cross.stl) | Trench Pilgrims (3.9") | `14,750` | `84 × 76 × 98` | `50.7` | `0.28%` |
+| 33 | [`33_faction_court_infernal_altar.stl`](stl/33_faction_court_infernal_altar.stl) | Court of the Serpent | `17,010` | `97 × 85 × 66` | `63.3` | `0.93%` |
+| 34 | [`34_obstacle_dragons_teeth_row.stl`](stl/34_obstacle_dragons_teeth_row.stl) | Obstacle | `11,792` | `120 × 51 × 37` | `48.0` | `0.13%` |
+| 35 | [`35_obstacle_czech_hedgehogs.stl`](stl/35_obstacle_czech_hedgehogs.stl) | Obstacle (Dangerous) | `7,274` | `108 × 47 × 33` | `39.8` | `0.01%` |
+| 36 | [`36_objective_field_radio_post.stl`](stl/36_objective_field_radio_post.stl) | Scenario Objective | `15,700` | `78 × 66 × 70` | `40.4` | `1.40%` |
+| 37 | [`37_objective_reliquary_chest_shrine.stl`](stl/37_objective_reliquary_chest_shrine.stl) | Scenario Objective | `9,040` | `58 × 54 × 40` | `24.6` | `0.22%` |
+| 38 | [`38_obstacle_mud_sump_duckboard.stl`](stl/38_obstacle_mud_sump_duckboard.stl) | Difficult / Dangerous | `14,974` | `116 × 89 × 12` | `74.5` | `0.25%` |
+| 39 | [`39_scatter_trench_dugout_entrance.stl`](stl/39_scatter_trench_dugout_entrance.stl) | Scatter / Spawn Portal | `14,404` | `96 × 77 × 54` | `70.9` | `1.01%` |
 
 ## Regenerating Locally
 

@@ -161,10 +161,29 @@ def render_mesh_view(mesh, azim_deg, elev_deg, img_w=640, img_h=460,
     img[:] = np.clip(np.array(bg_rgb, dtype=np.float32)[None, None, :] * grad, 0, 255).astype(np.uint8)
 
     idxs = np.nonzero(valid)[0]
-    for i in idxs:
+    # Fast vectorized path for tiny <=2x2 px triangles (huge speedup on 30k-60k tri meshes!)
+    bw = bx1[idxs] - bx0[idxs]
+    bh = by1[idxs] - by0[idxs]
+    tiny_mask = (bw <= 1) & (bh <= 1)
+    tiny_idxs = idxs[tiny_mask]
+    big_idxs = idxs[~tiny_mask]
+
+    if len(tiny_idxs) > 0:
+        cx_t = np.clip(np.round((x0[tiny_idxs] + x1[tiny_idxs] + x2[tiny_idxs]) / 3.0).astype(np.int32), 0, img_w - 1)
+        cy_t = np.clip(np.round((y0[tiny_idxs] + y1[tiny_idxs] + y2[tiny_idxs]) / 3.0).astype(np.int32), 0, img_h - 1)
+        cz_t = ((z0[tiny_idxs] + z1[tiny_idxs] + z2[tiny_idxs]) / 3.0).astype(np.float32)
+        order = np.argsort(cz_t)  # Painter's back-to-front order so closer overwrites farther!
+        cx_t = cx_t[order]
+        cy_t = cy_t[order]
+        cz_t = cz_t[order]
+        cols_t = face_cols[tiny_idxs[order]]
+        # Write back-to-front directly into zbuf & img
+        zbuf[cy_t, cx_t] = np.maximum(zbuf[cy_t, cx_t], cz_t)
+        img[cy_t, cx_t] = cols_t
+
+    for i in big_idxs:
         ix0, ix1, iy0, iy1 = int(bx0[i]), int(bx1[i]), int(by0[i]), int(by1[i])
         inv_d = 1.0 / denom[i]
-        # Pixel grid for this triangle's tight bbox
         xs = np.arange(ix0, ix1 + 1, dtype=np.float64)[None, :] + 0.5
         ys = np.arange(iy0, iy1 + 1, dtype=np.float64)[:, None] + 0.5
 
@@ -186,13 +205,53 @@ def render_mesh_view(mesh, azim_deg, elev_deg, img_w=640, img_h=460,
     return Image.fromarray(img, mode="RGB")
 
 
+_TINTS = [
+    (182, 174, 160),
+    (186, 170, 148),
+    (174, 176, 180),
+    (182, 174, 160),
+    (170, 174, 178),
+    (184, 170, 154),
+    (182, 168, 148),
+    (188, 178, 156),
+]
+
+
+def _audit_and_render_one(args):
+    idx, path = args
+    w_view, h_view, pad = 500, 360, 16
+    a = audit_stl(path)
+    mesh = a.pop("mesh")
+    tint = _TINTS[idx % len(_TINTS)]
+    name = a["name"]
+    if "corner" in name:
+        az_front, el_front, az_rear, el_rear = -135.0, 32.0, 45.0, 32.0
+    elif "duckboard" in name or "crater" in name or "mud_sump" in name or "blight_pool" in name:
+        az_front, el_front, az_rear, el_rear = -125.0, 46.0, 55.0, 38.0
+    elif "barbed_wire" in name or "shell_pile" in name or "ammo" in name or "bridge" in name:
+        az_front, el_front, az_rear, el_rear = -118.0, 32.0, 58.0, 30.0
+    else:
+        az_front, el_front, az_rear, el_rear = -122.0, 26.0, 52.0, 26.0
+
+    img_front = render_mesh_view(mesh, az_front, el_front, w_view, h_view, base_rgb=tint)
+    img_rear = render_mesh_view(mesh, az_rear, el_rear, w_view, h_view, base_rgb=tint)
+
+    pair = Image.new("RGB", (w_view * 2 + pad, h_view), (20, 22, 26))
+    pair.paste(img_front, (0, 0))
+    pair.paste(img_rear, (w_view + pad, 0))
+    pair_path = os.path.join(PREVIEW_DIR, name.replace(".stl", ".png"))
+    pair.save(pair_path)
+    a["pair_path"] = pair_path
+    return a
+
+
 def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM Terrain Kit"):
     """Build a crisp 2-column visual sheet showing Front (Trench) + Rear (No-Man's-Land) per piece."""
     w_view, h_view = 500, 360
     pad = 16
     header_h = 56
     label_h = 34
-    cols = 2  # Left: Trench Interior View, Right: Exterior / Rear View
+    cols = 2
     rows = len(audits)
 
     canvas_w = pad + cols * (w_view + pad)
@@ -209,39 +268,11 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
 
     draw.text((pad, 15), title, fill=(235, 228, 212), font=font_title)
 
-    # Distinct subtle clay/resin/filament preview tints per style
-    tints = [
-        (182, 174, 160),  # 01 corrugated
-        (186, 170, 148),  # 02 timber
-        (174, 176, 180),  # 03 gothic concrete
-        (182, 174, 160),  # 04 corner
-        (170, 174, 178),  # 05 bunker
-        (184, 170, 154),  # 06 breached
-        (182, 168, 148),  # 07 duckboard
-        (188, 178, 156),  # 08 barricade
-    ]
-
     for idx, a in enumerate(audits):
         y_top = header_h + idx * (h_view + label_h + pad)
-        tint = tints[idx % len(tints)]
-        # Camera angles:
-        # Trench interior is -Y facing, so azim=-122 (front-left 3/4) shows interior firestep & wall detail!
-        # Exterior No-Man's-Land berm is +Y facing, so azim=52 (rear-right 3/4) shows outer slope & parapet!
-        if "corner" in a["name"]:
-            az_front, el_front = -135.0, 32.0
-            az_rear, el_rear = 45.0, 32.0
-        elif "duckboard" in a["name"] or "crater" in a["name"]:
-            az_front, el_front = -125.0, 46.0
-            az_rear, el_rear = 55.0, 38.0
-        elif "barbed_wire" in a["name"] or "shell_pile" in a["name"] or "ammo" in a["name"]:
-            az_front, el_front = -118.0, 32.0
-            az_rear, el_rear = 58.0, 30.0
-        else:
-            az_front, el_front = -122.0, 26.0
-            az_rear, el_rear = 52.0, 26.0
-
-        img_front = render_mesh_view(a["mesh"], az_front, el_front, w_view, h_view, base_rgb=tint)
-        img_rear = render_mesh_view(a["mesh"], az_rear, el_rear, w_view, h_view, base_rgb=tint)
+        pair = Image.open(a["pair_path"])
+        img_front = pair.crop((0, 0, w_view, h_view))
+        img_rear = pair.crop((w_view + pad, 0, w_view * 2 + pad, h_view))
 
         x_l = pad
         x_r = pad + w_view + pad
@@ -251,19 +282,14 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
         dims = a["bounds"][1] - a["bounds"][0]
         header_txt = (
             f"{a['name']}   |   {dims[0]:.0f} x {dims[1]:.0f} x {dims[2]:.0f} mm   |   "
-            f"Watertight: {'YES' if a['watertight'] else 'NO'}   |   "
-            f"Shells: {a['components']}   |   Bed: {a['bed_area_cm2']} cm²"
+            f"{a['tris']:,} tris   |   WT: {'YES' if a['watertight'] else 'NO'}   |   "
+            f"Shells: {a['components']}   |   OV>52°: {a['overhang_52_pct']:.2f}%"
         )
         draw.text((x_l, y_top + 8), header_txt, fill=(238, 224, 194), font=font_lbl)
         lbl_l = "Front 3/4 View" if "scatter" in a["name"] else "Trench Interior View"
         lbl_r = "Rear 3/4 View" if "scatter" in a["name"] else "No-Man's-Land Exterior View"
         draw.text((x_l + 8, y_top + label_h + 8), lbl_l, fill=(210, 214, 220), font=font_sub)
         draw.text((x_r + 8, y_top + label_h + 8), lbl_r, fill=(210, 214, 220), font=font_sub)
-
-        pair = Image.new("RGB", (w_view * 2 + pad, h_view), (20, 22, 26))
-        pair.paste(img_front, (0, 0))
-        pair.paste(img_rear, (w_view + pad, 0))
-        pair.save(os.path.join(PREVIEW_DIR, a["name"].replace(".stl", ".png")))
 
     canvas.save(out_path)
     print(f"Saved contact sheet: {out_path}")
@@ -284,12 +310,10 @@ def render_diorama_assembly(stl_dir, out_path):
     m_duck2  = load("07_duckboard_floor_tile.stl")
     m_barric = load("08_scatter_sandbag_barricade.stl")
 
-    # Arm X (going left from corner X=0)
     m_bunker.apply_translation([-120.0, 28.0, 0.0])
     m_corr.apply_translation([-240.0, 28.0, 0.0])
     m_breach.apply_translation([-360.0, 28.0, 0.0])
 
-    # Arm Y (going down from corner Y=0)
     rot_m90 = trimesh.transformations.rotation_matrix(-math.pi * 0.5, [0, 0, 1])
     m_gothic.apply_transform(rot_m90)
     m_gothic.apply_translation([28.0, 0.0, 0.0])
@@ -297,17 +321,14 @@ def render_diorama_assembly(stl_dir, out_path):
     m_timber.apply_transform(rot_m90)
     m_timber.apply_translation([28.0, -120.0, 0.0])
 
-    # Duckboard floor tiles right inside the trench
     m_duck1.apply_translation([-120.0, -44.0, 0.0])
     m_duck2.apply_translation([-240.0, -44.0, 0.0])
 
-    # Sandbag barricade inside the staging area
     m_barric.apply_transform(trimesh.transformations.rotation_matrix(math.radians(155), [0, 0, 1]))
     m_barric.apply_translation([-110.0, -110.0, 0.0])
 
     meshes = [m_corner, m_bunker, m_corr, m_breach, m_gothic, m_timber, m_duck1, m_duck2, m_barric]
 
-    # Add the 6 new No-Man's-Land scatter pieces (09-14) across the foreground & approach!
     scatter_placements = [
         ("09_scatter_shell_crater.stl",            -255.0, -162.0,  20.0),
         ("10_scatter_barbed_wire_entanglement.stl",-142.0, -215.0,  15.0),
@@ -334,8 +355,8 @@ def render_diorama_assembly(stl_dir, out_path):
         font_s = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
     except Exception:
         font_t = font_s = ImageFont.load_default()
-    draw.text((20, 16), "Trench Crusade FDM Kit — Full Modular Battlefield Assembly (All 14 STLs)", fill=(240, 228, 200), font=font_t)
-    draw.text((20, 44), "Modular Walls, Corner, Bunker & Breach + Duckboards, Shell Crater, Wire Posts, Ammo Crates, Grave Crosses, Shell Stack & Ruined Shrine",
+    draw.text((20, 16), "Trench Crusade FDM Kit — High-Poly Modular Battlefield Assembly", fill=(240, 228, 200), font=font_t)
+    draw.text((20, 44), "High-Polygon Sculpted Walls, Corner, Bunker & Breach + Duckboards, Shell Crater, Wire Posts, Ammo Crates, Grave Crosses, Shell Stack & Ruined Shrine",
               fill=(196, 202, 210), font=font_s)
     img_a.save(out_path)
     print(f"Saved diorama assembly render: {out_path}")
@@ -343,19 +364,22 @@ def render_diorama_assembly(stl_dir, out_path):
 
 def main():
     import sys
+    from concurrent.futures import ProcessPoolExecutor
+
     only_expansion = "--expansion" in sys.argv
     paths = sorted(glob.glob(os.path.join(STL_DIR, "*.stl")))
     if only_expansion:
         paths = [p for p in paths if os.path.basename(p)[:2] >= "15"]
 
-    audits = []
-    print(f"{'FILE':44s} | {'WT':3s} | {'COMP':4s} | {'BED cm2':7s} | {'OV>52%':6s} | {'SEV>65 mm2':10s}")
-    print("-" * 90)
-    for p in paths:
-        a = audit_stl(p)
-        audits.append(a)
+    workers = min(len(paths), os.cpu_count() or 4)
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        audits = list(ex.map(_audit_and_render_one, enumerate(paths)))
+
+    print(f"{'FILE':44s} | {'TRIS':8s} | {'WT':3s} | {'COMP':4s} | {'BED cm2':7s} | {'OV>52%':6s} | {'SEV>65 mm2':10s}")
+    print("-" * 101)
+    for a in audits:
         print(
-            f"{a['name']:44s} | {'OK' if a['watertight'] else 'NO':3s} | "
+            f"{a['name']:44s} | {a['tris']:8d} | {'OK' if a['watertight'] else 'NO':3s} | "
             f"{a['components']:4d} | {a['bed_area_cm2']:7.1f} | "
             f"{a['overhang_52_pct']:5.2f}% | {a['severe_65_mm2']:10.1f}"
         )
@@ -366,13 +390,13 @@ def main():
         return [by_prefix[f"{n:02d}"] for n in nums if f"{n:02d}" in by_prefix]
 
     sheets = [
-        (range(1, 5),   "sheet_1_walls_and_corner.png",       "Trench Crusade FDM Kit (Part 1: Modular Walls & 90° Corner)"),
-        (range(5, 9),   "sheet_2_bunker_breach_scatter.png",  "Trench Crusade FDM Kit (Part 2: Bunker, Breach, Duckboards & Barricade)"),
-        (range(9, 15),  "sheet_3_no_mans_land_scatter.png",   "Trench Crusade FDM Kit (Part 3: No-Man's-Land Scatter)"),
-        (range(15, 20), "sheet_4_trench_network.png",         "Trench Crusade Expansion (Part 4: Complete Trench Network & Traversal)"),
-        (range(20, 26), "sheet_5_centerpieces.png",           "Trench Crusade Expansion (Part 5: 3\"+ Verticality & Battlefield Centerpieces)"),
-        (range(26, 34), "sheet_6_faction_terrain.png",        "Trench Crusade Expansion (Part 6: Faction Shrines & Fortifications)"),
-        (range(34, 40), "sheet_7_obstacles_objectives.png",   "Trench Crusade Expansion (Part 7: Obstacles, Hazards & Scenario Objectives)"),
+        (range(1, 5),   "sheet_1_walls_and_corner.png",       "Trench Crusade High-Poly FDM Kit (Part 1: Modular Walls & 90° Corner)"),
+        (range(5, 9),   "sheet_2_bunker_breach_scatter.png",  "Trench Crusade High-Poly FDM Kit (Part 2: Bunker, Breach, Duckboards & Barricade)"),
+        (range(9, 15),  "sheet_3_no_mans_land_scatter.png",   "Trench Crusade High-Poly FDM Kit (Part 3: No-Man's-Land Scatter)"),
+        (range(15, 20), "sheet_4_trench_network.png",         "Trench Crusade High-Poly Expansion (Part 4: Complete Trench Network & Traversal)"),
+        (range(20, 26), "sheet_5_centerpieces.png",           "Trench Crusade High-Poly Expansion (Part 5: 3\"+ Verticality & Battlefield Centerpieces)"),
+        (range(26, 34), "sheet_6_faction_terrain.png",        "Trench Crusade High-Poly Expansion (Part 6: Faction Shrines & Fortifications)"),
+        (range(34, 40), "sheet_7_obstacles_objectives.png",   "Trench Crusade High-Poly Expansion (Part 7: Obstacles, Hazards & Scenario Objectives)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
