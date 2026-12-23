@@ -138,12 +138,12 @@ def bend_wall(turn, seed):
     return union_all(parts).trim_by_plane([0, 0, 1], 0)
 
 
-def build_51_inner_bend():
+def build_67_inner_bend():
     """Berm on the outside of the turn, like the 90-degree corner 04."""
     return bend_wall(-45, 5100)
 
 
-def build_52_outer_bend():
+def build_68_outer_bend():
     """Firestep on the outside of the turn, like the 90-degree corner 15."""
     return bend_wall(45, 5200)
 
@@ -161,7 +161,7 @@ def port_arch(width, spring, start, end, bottom=0.0):
     return extrude_y(outline, end-start, start).translate([MID, 0, 0])
 
 
-def build_50_sally_port():
+def build_66_sally_port():
     """Arched gate through the line. The 42 mm passage clears a 40 mm base."""
     sides = []
     sides.append(extrude_x(WALL, LEN))
@@ -231,9 +231,9 @@ def build_50_sally_port():
 
 
 CROOKED_LINE = [
-    ("50_trench_sally_port.stl", build_50_sally_port),
-    ("51_trench_bend_inner_45deg.stl", build_51_inner_bend),
-    ("52_trench_bend_outer_45deg.stl", build_52_outer_bend),
+    ("66_trench_sally_port.stl", build_66_sally_port),
+    ("67_trench_bend_inner_45deg.stl", build_67_inner_bend),
+    ("68_trench_bend_outer_45deg.stl", build_68_outer_bend),
 ]
 
 if __name__ == "__main__":
