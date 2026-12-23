@@ -51,8 +51,8 @@ def barrel(x, y):
     return union_all(parts) - lathe(20.9,3,5.9,5.9)
 
 
-def farmhouse():
-    parts = floor(148,112)
+def farmhouse(*, floorless=False):
+    parts = [] if floorless else floor(148,112)
     # Stone farmhouse with a half-timbered gable and paired shuttered windows.
     front = timber(47,[(-59,56),(-4,101),(4,101),(59,56)],
                    [-56,-21,0,21,56],
@@ -95,10 +95,13 @@ def farmhouse():
                 brick = relief(dx,5.6,edge,z,5,.82)
                 parts.append(brick.rotate([0,0,angle]).translate([-54,4,0]))
     # Bench, plank table and two casks beside the breached return.
-    parts.append(stone(35,4,2,18,32,13))
-    for x in (29,35,41):
+    table = 44 if floorless else 35
+    parts.append(stone(table,4,2,18,32,13))
+    for x in (table-6,table,table+6):
         parts.append(stone(x,4,14,5.5,31,2.5,.4))
-    parts.extend([stone(21,4,2,6,29,8),barrel(-32,-21),barrel(-34,-4)])
+    parts.append(stone(34 if floorless else 21,4,2,6,29,8))
+    casks = [(-32,-29),(-32,-16)] if floorless else [(-32,-21),(-34,-4)]
+    parts.extend(barrel(x,y) for x,y in casks)
     return union_all(parts)
 
 
@@ -114,8 +117,8 @@ def bale(x,y,z):
     return union_all(parts)
 
 
-def barn():
-    parts = floor(144,148)
+def barn(*, floorless=False):
+    parts = [] if floorless else floor(144,148)
     # A torn-open wagon entrance faces the surviving hayloft gable.
     gable = timber(481,[(-59,59),(-4,107),(4,107),(59,59)],
                    [-56,-26,-10,10,26,56],
@@ -138,11 +141,14 @@ def barn():
         parts.extend(debris(486+side,side*55,0,10,24))
         for y in [-56,56]:
             parts.append(stone(56*side,y,2,12,12,14))
+    stack = 40 if floorless else 35
     for y in (18,38):
-        parts.append(bale(-35,y,2))
-    parts.append(bale(-35,28,2))
-    parts.append(bale(-35,28,14))
-    parts.extend([bale(35,-35,2), barrel(40,39),barrel(27,27)])
+        parts.append(bale(-stack,y,2))
+    parts.append(bale(-stack,28,2))
+    parts.append(bale(-stack,28,14))
+    parts.append(bale(stack,-35,2))
+    casks = [(46,47),(32,47)] if floorless else [(40,39),(27,27)]
+    parts.extend(barrel(x,y) for x,y in casks)
     return union_all(parts)
 
 
@@ -174,9 +180,9 @@ def silo():
     return union_all(parts)
 
 
-def feed_store():
-    parts = floor(164,104)
-    parts.append(silo().translate([-44,0,0]))
+def feed_store(*, floorless=False):
+    parts = [] if floorless else floor(164,104)
+    parts.append(silo().translate([-41 if floorless else -44,0,0]))
     back = timber(491,[(-14,57),(21,57),(24,47),(29,52),(38,38),(44,42),
                        (53,36),(61,51),(69,47)],[-11,16,43,65],
                   [(-10,16,9,45),(16,43,45,11),(44,65,10,36)], [5,42])
@@ -188,9 +194,11 @@ def feed_store():
         parts.append(stone(x,-33,2,12,12,12))
     parts.append(timber(495,[(43,24),(47,29),(52,25),(59,31),(68,31)],
                         [46,65],[(46,65,5,20)],[5,20]).translate([0,-33,0]))
-    for i,(x,y) in enumerate([(48,19),(48,5),(48,-9),(48,-22)]):
+    x = 56 if floorless else 48
+    for i,y in enumerate([19,5,-9,-22]):
         parts.append(make_sandbag(24,13,10,496+i).translate([x,y,2]))
-    parts.extend([barrel(4,18),barrel(25,18)])
+    y = 26 if floorless else 18
+    parts.extend([barrel(4,y),barrel(25,y)])
     parts.extend(debris(499,65,20,8,18))
     return union_all(parts)
 

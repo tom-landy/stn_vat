@@ -10,7 +10,16 @@ Every modular trench wall (`01–06`, `15–18`, `26`, `29`) shares an identical
 
 Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **49 STLs** and the master ZIP bundle.
 
-## Master Bundle & Contact Sheets
+## Building floors
+
+The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, both sets and the full kit. Your browser remembers it.
+
+- [All seven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46) and [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49).
+- [Complete 49-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) includes the other 42 models unchanged.
+
+Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
+
+## Original Master Bundle & Contact Sheets
 
 - **Download all 49 High-Poly STLs (17.83 MB · 957,442 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 
@@ -120,4 +129,5 @@ pip install numpy trimesh manifold3d scipy pillow
 python3 generate_trench_kit.py
 python3 generate_expansion_pack.py
 python3 audit_and_render.py
+python3 audit_and_render.py --floorless
 ```

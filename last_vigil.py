@@ -127,8 +127,8 @@ def return_wall(seed, x, y, side, outline, windows=()):
     return facade(seed, outline, windows).rotate([0,0,90*side]).translate([x,y,0])
 
 
-def gatehouse():
-    parts = floor(158, 96)
+def gatehouse(*, floorless=False):
+    parts = [] if floorless else floor(158, 96)
     # A 44 mm clear entrance between two hollow guard rooms.
     parts.append(facade(44, [(-64,100),(-27,100),(-21,97),(-17,99),(-14,94),
                               (-7,104),(0,118),(8,104),(14,98),(20,99),(26,96),(64,96)],
@@ -155,8 +155,8 @@ def gatehouse():
     return union_all(parts)
 
 
-def chapel():
-    parts = floor(124, 146)
+def chapel(*, floorless=False):
+    parts = [] if floorless else floor(124, 146)
     # Broken western gable and triplet of lancets.
     front = [(-47,79),(-40,83),(-33,82),(-29,90),(-24,89),(-9,112),(-3,122),
              (4,122),(11,110),(16,111),(21,96),(26,93),(31,84),(36,85),(46,69)]
@@ -180,20 +180,20 @@ def chapel():
     # Two rows of surviving choir stalls flank a 38 mm central aisle.
     for side in (-1, 1):
         for y in [-7, 15]:
-            x = side*28
+            x = side*(32.5 if floorless else 28)
             parts.extend([stone(x,y,2,17,9,9),stone(x,y+3,9,17,2.6,11),
                           stone(x+side*7,y,9,2.6,7,6)])
         parts.extend(debris(540+side,side*39,41,12,29))
     # The altar and short votive lights face the surviving nave.
-    parts.extend([stone(0,-35,2,54,24,4),stone(0,-35,5,43,14,13,1),
+    parts.extend([stone(0,-37.5 if floorless else -35,2,54,24,4),stone(0,-35,5,43,14,13,1),
                   stone(0,-35,17,40,12,3)])
     for x,h in [(-17,7),(-12,4),(12,6),(17,9)]:
         parts.append(md.Manifold.cylinder(h,1.65,1.45,16).translate([x,-35,19]))
     return union_all(parts)
 
 
-def infirmary():
-    parts = floor(166, 104)
+def infirmary(*, floorless=False):
+    parts = [] if floorless else floor(166, 104)
     arcade = [(-70,78),(-58,78),(-54,75),(-42,77),(-34,73),(-31,76),
               (-22,78),(-16,73),(-11,74),(0,77),(8,75),(15,70),(19,72),
               (23,76),(45,76),(51,67),(58,74),(63,56),(70,53)]
@@ -217,12 +217,13 @@ def infirmary():
         parts.extend(emblem(x,-36,57))
     # Two empty recovery cots along the back wall. Solid plinths support
     # the rolled blankets, headboards and pillows all the way to the floor.
+    y = 24 if floorless else 17
     for x in (-35, 29):
-        parts.extend([stone(x,17,2,31,15,8),stone(x,17,9,28,14,4),
-                      stone(x-10,17,12,6,11,3),stone(x-14,17,9,2.5,15,9),
-                      stone(x+13,17,9,2.5,15,6)])
+        parts.extend([stone(x,y,2,31,15,8),stone(x,y,9,28,14,4),
+                      stone(x-10,y,12,6,11,3),stone(x-14,y,9,2.5,15,9),
+                      stone(x+13,y,9,2.5,15,6)])
         for dx in [4,7,10]:
-            parts.append(stone(x+dx,17,12,2.6,13,2.6))
+            parts.append(stone(x+dx,y,12,2.6,13,2.6))
     parts.extend(debris(468,57,26,13,28))
     parts.extend(debris(469,-49,28,10,22))
     return union_all(parts) - box(8,8,12,-64,16,97,center_xy=True)

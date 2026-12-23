@@ -53,7 +53,7 @@
       <a
         id="header-download-zip"
         class="btn btn-primary btn-sm"
-        href="trench_crusade_fdm_terrain_kit.zip"
+        data-kit href="stl/floorless/terrain_kit.zip"
         download
       >
         Download Kit <span class="zip-label">(.zip)</span>
@@ -130,7 +130,7 @@
           </div>
         </div>
         <a class="hero-plate" data-browse href="?category=farm#catalog">
-          <img src="previews/cinderbrook_farm.jpg" alt="Farmhouse, threshing barn and grain silo surrounding a yard" width="1200" height="960" />
+          <img data-floor-preview src="previews/cinderbrook_farm_floorless.jpg" alt="Farmhouse, threshing barn and grain silo surrounding a yard" width="1200" height="960" />
           <div class="feature-caption">
             <div><span>New set · 3 STLs</span><strong>Cinderbrook Farm</strong></div>
             <span>Explore →</span>
@@ -157,6 +157,11 @@
           <button type="button" id="piece-prev" class="chip-btn" aria-label="Previous piece">‹</button>
           <select id="piece-select" aria-label="Choose a terrain piece"></select>
           <button type="button" id="piece-next" class="chip-btn" aria-label="Next piece">›</button>
+        </div>
+        <div class="floor-choice" id="inspector-floors" role="group" aria-label="Building floors for previews and downloads" hidden>
+          <span>Buildings</span>
+          <button type="button" class="chip-btn" data-floor="off" aria-pressed="true">No floor</button>
+          <button type="button" class="chip-btn" data-floor="on" aria-pressed="false">With floor</button>
         </div>
         <div class="workbench">
           <div class="viewport-shell">
@@ -260,7 +265,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Terrain catalog</h2>
-          <a id="hero-download-zip" class="btn btn-secondary btn-sm" href="trench_crusade_fdm_terrain_kit.zip" download>All 49 STLs · 17.83 MB</a>
+          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 49 STLs · ZIP</a>
         </div>
         <div class="catalog-tools">
           <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain" autocomplete="off" />
@@ -288,14 +293,20 @@
             <option value="height">Tallest first</option>
           </select>
         </div>
+        <div class="floor-choice" id="catalog-floors" role="group" aria-label="Building floors for previews and downloads" hidden>
+          <span>Buildings</span>
+          <button type="button" class="chip-btn" data-floor="off" aria-pressed="true">No floor</button>
+          <button type="button" class="chip-btn" data-floor="on" aria-pressed="false">With floor</button>
+          <a id="floorless-pack" href="stl/floorless/buildings.zip" download="floorless_buildings.zip">All 7 floorless buildings ↓</a>
+        </div>
         <div class="catalog-summary">
           <p id="result-count" role="status"></p>
           <button type="button" id="reset-filters" hidden>Clear filters</button>
           <a id="forest-download" data-collection="forest" href="stl/blasted_forest.zip" download hidden>Download forest set (.zip)</a>
-          <a data-collection="abbey" href="previews/last_vigil_abbey.jpg" target="_blank" rel="noopener" hidden>View layout</a>
-          <a id="abbey-download" data-collection="abbey" href="stl/last_vigil_abbey.zip" download hidden>Download abbey (.zip)</a>
-          <a data-collection="farm" href="previews/cinderbrook_farm.jpg" target="_blank" rel="noopener" hidden>View layout</a>
-          <a id="farm-download" data-collection="farm" href="stl/cinderbrook_farm.zip" download hidden>Download farm (.zip)</a>
+          <a data-collection="abbey" data-floor-preview href="previews/last_vigil_abbey_floorless.jpg" target="_blank" rel="noopener" hidden>View layout</a>
+          <a id="abbey-download" data-collection="abbey" data-set-zip="last_vigil_abbey" href="stl/floorless/last_vigil_abbey.zip" download hidden>Download abbey (.zip)</a>
+          <a data-collection="farm" data-floor-preview href="previews/cinderbrook_farm_floorless.jpg" target="_blank" rel="noopener" hidden>View layout</a>
+          <a id="farm-download" data-collection="farm" data-set-zip="cinderbrook_farm" href="stl/floorless/cinderbrook_farm.zip" download hidden>Download farm (.zip)</a>
         </div>
         <div id="gallery-grid" class="gallery-grid"></div>
       </div>
@@ -384,12 +395,12 @@
               <a class="btn btn-secondary btn-sm" href="previews/sheet_2_bunker_breach_scatter.png" target="_blank" rel="noopener">Sheet 2</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_3_no_mans_land_scatter.png" target="_blank" rel="noopener">Sheet 3</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_4_trench_network.png" target="_blank" rel="noopener">Sheet 4</a>
-              <a class="btn btn-secondary btn-sm" href="previews/sheet_5_centerpieces.png" target="_blank" rel="noopener">Sheet 5</a>
+              <a class="btn btn-secondary btn-sm" data-floor-preview href="previews/sheet_5_centerpieces_floorless.png" target="_blank" rel="noopener">Sheet 5</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_6_faction_terrain.png" target="_blank" rel="noopener">Sheet 6</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_7_obstacles_objectives.png" target="_blank" rel="noopener">Sheet 7</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_8_blasted_forest.png" target="_blank" rel="noopener">Sheet 8</a>
-              <a class="btn btn-secondary btn-sm" href="previews/sheet_9_last_vigil_abbey.png" target="_blank" rel="noopener">Sheet 9</a>
-              <a class="btn btn-secondary btn-sm" href="previews/sheet_10_cinderbrook_farm.png" target="_blank" rel="noopener">Sheet 10</a>
+              <a class="btn btn-secondary btn-sm" data-floor-preview href="previews/sheet_9_last_vigil_abbey_floorless.png" target="_blank" rel="noopener">Sheet 9</a>
+              <a class="btn btn-secondary btn-sm" data-floor-preview href="previews/sheet_10_cinderbrook_farm_floorless.png" target="_blank" rel="noopener">Sheet 10</a>
               <a class="btn btn-secondary btn-sm" href="previews/diorama_assembly.png" target="_blank" rel="noopener">Trench layout</a>
             </div>
           </div>
@@ -402,7 +413,7 @@
     <div class="container footer-inner">
       <span>Trench Crusade Modular FDM Terrain Kit · Procedural CSG via manifold3d</span>
       <div class="footer-links">
-        <a href="trench_crusade_fdm_terrain_kit.zip" download>Download ZIP</a>
+        <a data-kit href="stl/floorless/terrain_kit.zip" download>Download ZIP</a>
         <a href="https://github.com/tom-landy/stn_vat" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </div>

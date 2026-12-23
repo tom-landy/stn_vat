@@ -29,6 +29,7 @@ import manifold3d as m3d
 from blasted_forest import FOREST
 from last_vigil import ABBEY
 from cinderbrook import FARM
+from floorless_buildings import main as build_floorless
 from war_organ import FILENAME as ORGAN_FILENAME, build_40_war_organ
 from generate_trench_kit import (
     BASE_DIR,
@@ -1622,6 +1623,7 @@ def main():
         for p in all_stls:
             zf.write(p, arcname=os.path.basename(p))
 
+    build_floorless()
     print(f"\nAll {len(builders)} expansion STLs generated in {time.time() - t_total:.1f}s!")
     print(f"Master ZIP ({len(all_stls)} STLs): {zip_path} ({os.path.getsize(zip_path) / (1024*1024):.2f} MB)")
 

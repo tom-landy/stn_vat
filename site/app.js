@@ -249,6 +249,7 @@ const PIECES = [
   },
   {
     id: '21',
+    floorless: { title: 'Ruined Gothic Trench Chapel Apse (4.2″)', dims: '110.1 × 73 × 106.8 mm', bed: '35.0 cm²' },
     file: '21_centerpiece_ruined_chapel_apse.stl',
     preview: 'previews/21_centerpiece_ruined_chapel_apse.png',
     title: 'Ruined Gothic Trench Chapel Apse (4.3")',
@@ -529,6 +530,7 @@ const PIECES = [
   // Last Vigil Abbey (44–46)
   {
     id: '44',
+    floorless: { dims: '151.6 × 83.7 × 114.8 mm', bed: '39.9 cm²' },
     file: '44_abbey_gatehouse.stl',
     preview: 'previews/44_abbey_gatehouse.png',
     title: 'West Gatehouse',
@@ -541,6 +543,7 @@ const PIECES = [
   },
   {
     id: '45',
+    floorless: { dims: '112.8 × 125.5 × 118.8 mm', bed: '60.5 cm²' },
     file: '45_abbey_chapel.stl',
     preview: 'previews/45_abbey_chapel.png',
     title: 'Chapel of the Vigil',
@@ -553,6 +556,7 @@ const PIECES = [
   },
   {
     id: '46',
+    floorless: { dims: '152.4 × 85.4 × 102.8 mm', bed: '44.6 cm²' },
     file: '46_abbey_infirmary.stl',
     preview: 'previews/46_abbey_infirmary.png',
     title: 'Cloister Infirmary',
@@ -566,6 +570,7 @@ const PIECES = [
   // Cinderbrook Farm (47–49)
   {
     id: '47',
+    floorless: { dims: '130 × 87.9 × 106.8 mm', bed: '35.9 cm²' },
     file: '47_farm_farmhouse.stl',
     preview: 'previews/47_farm_farmhouse.png',
     title: 'The Old Farmhouse',
@@ -578,6 +583,7 @@ const PIECES = [
   },
   {
     id: '48',
+    floorless: { dims: '133.8 × 124 × 103.8 mm', bed: '54.1 cm²' },
     file: '48_farm_threshing_barn.stl',
     preview: 'previews/48_farm_threshing_barn.png',
     title: 'Threshing Barn',
@@ -590,6 +596,7 @@ const PIECES = [
   },
   {
     id: '49',
+    floorless: { dims: '146.6 × 79.5 × 112.8 mm', bed: '60.8 cm²' },
     file: '49_farm_silo_feed_store.stl',
     preview: 'previews/49_farm_silo_feed_store.png',
     title: 'Grain Silo & Feed Store',
@@ -608,6 +615,49 @@ const FILAMENTS = {
   iron: { color: 0x6f747a, roughness: 0.45, metalness: 0.55 },
   charcoal: { color: 0x3b3a38, roughness: 0.68, metalness: 0.14 },
 };
+
+// Keep the catalog identities stable for Prev/Next while changing the printable file.
+let withFloor = false;
+try { withFloor = localStorage.getItem('buildingFloors') === 'on'; } catch { /* private browsing */ }
+
+function edition(piece) {
+  if (withFloor || !piece.floorless) return piece;
+  return {
+    ...piece, ...piece.floorless,
+    file: 'floorless/' + piece.file.replace('.stl', '_floorless.stl'),
+    preview: piece.preview.replace('.png', '_floorless.png'),
+    overhang: '0.00%',
+  };
+}
+
+function updateFloorControls() {
+  document.querySelectorAll('[data-floor]').forEach(button => {
+    const selected = (button.dataset.floor === 'on') === withFloor;
+    button.classList.toggle('is-active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  document.getElementById('floorless-pack').hidden = withFloor;
+  const kit = 'trench_crusade_fdm_terrain_kit';
+  document.querySelectorAll('[data-kit], [data-set-zip]').forEach(link => {
+    const name = link.dataset.setZip || kit;
+    const original = name === kit ? kit : 'stl/' + name;
+    const variant = name === kit ? 'terrain_kit' : name;
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip';
+    link.download = name + (withFloor ? '.zip' : '_floorless.zip');
+  });
+  document.querySelectorAll('[data-floor-preview]').forEach(el => {
+    const attr = el.tagName === 'IMG' ? 'src' : 'href';
+    const original = el.getAttribute(attr).replace('_floorless.', '.');
+    el.setAttribute(attr, withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1'));
+  });
+  document.querySelectorAll('.piece-list-btn').forEach((btn, i) => {
+    if (!PIECES[i].floorless) return;
+    const piece = edition(PIECES[i]);
+    btn.querySelector('.piece-dim-mini').textContent = piece.overhang;
+    btn.querySelector('.piece-name').textContent = piece.title;
+    pieceSelect.options[i].text = piece.id + ' · ' + piece.title;
+  });
+}
 
 // State
 let activePiece = PIECES[0];
@@ -867,7 +917,9 @@ function displayGeometry(geometry) {
   hideStatus();
 }
 
-function loadPieceSTL(piece) {
+function loadPieceSTL(base) {
+  const piece = edition(base);
+  const isCurrent = () => edition(activePiece).file === piece.file && viewMode === '3d';
   studioFallbackImg.src = piece.preview;
   studioFallbackImg.alt = `${piece.title} dual-angle studio preview`;
 
@@ -898,14 +950,15 @@ function loadPieceSTL(piece) {
       if (smoothGeo !== rawGeo) rawGeo.dispose();
       smoothGeo.computeBoundingBox();
       geoCache.set(url, smoothGeo);
-      if (activePiece.id === piece.id) {
+      if (isCurrent()) {
         displayGeometry(smoothGeo);
       }
     },
     undefined,
     () => {
+      if (!isCurrent()) return;
       showStatus('Live 3D unavailable — showing studio render');
-      setTimeout(() => setViewMode('studio'), 600);
+      setTimeout(() => { if (isCurrent()) setViewMode('studio'); }, 600);
     }
   );
 }
@@ -940,10 +993,15 @@ function normalize(text) {
 const catalog = PIECES.map(piece => {
   const types = terrainTypes(piece);
   const labels = [...categorySelect.options].filter(o => types.includes(o.value)).map(o => o.text);
-  const [width, depth, height] = piece.dims.match(/[0-9.]+/g).map(Number);
+
   const text = normalize([piece.title, piece.styleLabel, piece.desc, ...labels].join(' '));
-  return { piece, types, text, area: width * depth, height };
+  return { piece, types, text: text + (piece.floorless ? ' floorless no floor' : '') };
 });
+
+function sortable(entry) {
+  const [width, depth, height] = edition(entry.piece).dims.match(/[0-9.]+/g).map(Number);
+  return { ...entry, area: width * depth, height };
+}
 
 function matches(entry, word) {
   if (/^#?\d+$/.test(word)) return Number(entry.piece.id) === Number(word.replace('#', ''));
@@ -983,7 +1041,9 @@ function saveFilters() {
 }
 
 
-function updateInspectorUI(piece) {
+function updateInspectorUI(base) {
+  const piece = edition(base);
+  document.getElementById('inspector-floors').hidden = !base.floorless;
   pieceSelect.value = piece.id;
   inspCode.textContent = `${piece.id} · ${piece.styleLabel.toUpperCase()}`;
   inspTitle.textContent = piece.title;
@@ -992,7 +1052,7 @@ function updateInspectorUI(piece) {
   inspOv.textContent = piece.overhang;
   inspBed.textContent = piece.bed;
   inspDownload.href = `stl/${piece.file}`;
-  inspDownload.setAttribute('download', piece.file);
+  inspDownload.download = piece.file.split('/').pop();
   inspOpenRender.href = piece.preview;
 
   document.querySelectorAll('.piece-list-btn').forEach((btn) => {
@@ -1041,7 +1101,7 @@ function renderSidebarList() {
     btn.dataset.id = p.id;
     btn.setAttribute('role', 'option');
     btn.innerHTML = `
-      <span><span class="piece-num">${p.id}</span>${p.title}</span>
+      <span><span class="piece-num">${p.id}</span><span class="piece-name">${p.title}</span></span>
       <span class="piece-dim-mini">${p.overhang}</span>
     `;
     btn.addEventListener('click', () => selectPiece(p, false));
@@ -1070,12 +1130,14 @@ function renderGallery() {
     size: (a, b) => a.area - b.area,
     height: (a, b) => b.height - a.height,
   };
-  results = list.sort(compare[sortSelect.value]).map(entry => entry.piece);
+  results = list.map(sortable).sort(compare[sortSelect.value]).map(entry => entry.piece);
   resetFilters.hidden = !words.length && type === 'all' && collection === 'all' && sortSelect.value === 'number';
   document.getElementById('result-count').textContent = results.length
     ? `${results.length} ${results.length === 1 ? 'piece' : 'pieces'}`
     : 'No matching pieces';
-  results.forEach((p) => {
+  document.getElementById('catalog-floors').hidden = !results.some(p => p.floorless);
+  results.forEach(base => {
+    const p = edition(base);
     const card = document.createElement('article');
     card.className = 'plate-card';
     card.innerHTML = `
@@ -1093,25 +1155,38 @@ function renderGallery() {
         </div>
         <p class="plate-desc">${p.desc}</p>
         <div class="plate-meta-row">
+          ${p.floorless ? `<span><strong>${withFloor ? 'With floor' : 'No floor'}</strong></span>` : ''}
           <span>Size: <strong>${p.dims}</strong></span>
           <span>Bed: <strong>${p.bed}</strong></span>
           <span>&gt;52° Overhang: <strong>${p.overhang}</strong></span>
         </div>
         <div class="plate-actions">
           <button type="button" class="btn btn-secondary btn-sm btn-inspect-3d">Inspect in 3D</button>
-          <a class="btn btn-primary btn-sm" href="stl/${p.file}" download="${p.file}">Download .STL</a>
+          <a class="btn btn-primary btn-sm" href="stl/${p.file}" download="${p.file.split('/').pop()}">Download .STL</a>
         </div>
       </div>
     `;
     card.querySelector('.btn-inspect-3d').addEventListener('click', () => {
       setViewMode('3d');
-      selectPiece(p, true);
+      selectPiece(base, true);
     });
     grid.appendChild(card);
   });
 }
 
 function bindEvents() {
+  document.querySelectorAll('[data-floor]').forEach(button => {
+    button.addEventListener('click', () => {
+      const next = button.dataset.floor === 'on';
+      if (next === withFloor) return;
+      withFloor = next;
+      try { localStorage.setItem('buildingFloors', button.dataset.floor); } catch { /* session only */ }
+      updateFloorControls();
+      renderGallery();
+      if (activePiece.floorless) selectPiece(activePiece);
+    });
+  });
+
   btnMode3d.addEventListener('click', () => setViewMode('3d'));
   btnModeStudio.addEventListener('click', () => setViewMode('studio'));
 
@@ -1209,6 +1284,7 @@ function bindEvents() {
 
 // Boot
 renderSidebarList();
+updateFloorControls();
 bindEvents();
 readFilters();
 updateInspectorUI(PIECES[0]);

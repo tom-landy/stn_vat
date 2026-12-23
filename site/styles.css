@@ -1126,3 +1126,25 @@ html { scroll-padding-top: 70px; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.floor-choice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  background: var(--bg-iron);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: .4rem .65rem;
+  margin-top: .55rem;
+  color: var(--ink-parchment);
+  font-size: .88rem;
+}
+.floor-choice > span { margin-right: .25rem; }
+.floor-choice .chip-btn { min-height: 40px; font-size: .8rem; }
+#inspector-floors { margin: 0 0 .75rem; }
+#floorless-pack { margin-left: auto; color: var(--brass-bright); padding: .5rem 0; }
+@media (max-width: 540px) {
+  #floorless-pack { width: 100%; text-align: center; border-top: 1px solid var(--rule); }
+  .floor-choice .chip-btn { min-height: 44px; flex: 1; padding-inline: .25rem; }
+}

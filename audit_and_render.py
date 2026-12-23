@@ -373,13 +373,18 @@ def main():
     from concurrent.futures import ProcessPoolExecutor
 
     only_expansion = "--expansion" in sys.argv
-    paths = sorted(glob.glob(os.path.join(STL_DIR, "*.stl")))
+    floorless = "--floorless" in sys.argv
+    pattern = "floorless/*.stl" if floorless else "*.stl"
+    paths = sorted(glob.glob(os.path.join(STL_DIR, pattern)))
+    if not paths:
+        raise SystemExit(f"Generate the STLs first ({pattern})")
     if only_expansion:
         paths = [p for p in paths if os.path.basename(p)[:2] >= "15"]
 
     workers = min(len(paths), os.cpu_count() or 4)
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        audits = list(ex.map(_audit_and_render_one, enumerate(paths)))
+        jobs = ((int(os.path.basename(p)[:2])-1, p) for p in paths)
+        audits = list(ex.map(_audit_and_render_one, jobs))
 
     print(f"{'FILE':44s} | {'TRIS':8s} | {'WT':3s} | {'COMP':4s} | {'BED cm2':7s} | {'OV>52%':6s} | {'SEV>65 mm2':10s}")
     print("-" * 101)
@@ -410,9 +415,20 @@ def main():
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
         if group:
+            if floorless:
+                # Sheet 5 also includes unmodified centerpieces.
+                for n in rng_nums:
+                    if f"{n:02d}" not in by_prefix:
+                        path, = glob.glob(os.path.join(STL_DIR, f"{n:02d}_*.stl"))
+                        entry = audit_stl(path)
+                        entry["pair_path"] = os.path.join(PREVIEW_DIR, entry["name"].replace(".stl", ".png"))
+                        by_prefix[f"{n:02d}"] = entry
+                group = pick(rng_nums)
+                fname = fname.replace(".png", "_floorless.png")
+                title += " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
 
-    if not only_expansion:
+    if not only_expansion and not floorless:
         render_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "diorama_assembly.png"))
 
 
