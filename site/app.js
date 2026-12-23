@@ -540,7 +540,7 @@ let activePiece = PIECES[0];
 let viewMode = '3d'; // '3d' | 'studio'
 let wireframe = false;
 let overhangMode = false;
-let turntable = false;
+let turntable = true;
 let activeFilament = 'clay';
 let webglAvailable = false;
 
@@ -680,16 +680,19 @@ async function initThree() {
     inView = entry.isIntersecting;
   });
   visibility.observe(canvasHost);
-  const animate = () => {
+  let lastFrame = performance.now();
+  const animate = (now) => {
     requestAnimationFrame(animate);
+    const seconds = Math.min((now - lastFrame) / 1000, 0.1);
+    lastFrame = now;
     if (!inView || viewMode !== '3d') return;
     if (turntable && currentMesh) {
-      currentMesh.rotation.y += 0.0045;
+      currentMesh.rotation.y += 0.27 * seconds;
     }
     controls.update();
     renderer.render(scene, camera);
   };
-  animate();
+  requestAnimationFrame(animate);
 }
 
 function buildOverhangColors(geometry, baseHex) {
@@ -974,6 +977,7 @@ function bindEvents() {
   btnTurntable.addEventListener('click', () => {
     turntable = !turntable;
     btnTurntable.classList.toggle('is-active', turntable);
+    btnTurntable.setAttribute('aria-pressed', String(turntable));
   });
 
   document.getElementById('btn-cam-front').addEventListener('click', () => setCameraPreset('front'));
