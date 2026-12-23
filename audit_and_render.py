@@ -230,9 +230,12 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
         if "corner" in a["name"]:
             az_front, el_front = -135.0, 32.0
             az_rear, el_rear = 45.0, 32.0
-        elif "duckboard" in a["name"]:
-            az_front, el_front = -125.0, 48.0
-            az_rear, el_rear = 55.0, 42.0
+        elif "duckboard" in a["name"] or "crater" in a["name"]:
+            az_front, el_front = -125.0, 46.0
+            az_rear, el_rear = 55.0, 38.0
+        elif "barbed_wire" in a["name"] or "shell_pile" in a["name"] or "ammo" in a["name"]:
+            az_front, el_front = -118.0, 32.0
+            az_rear, el_rear = 58.0, 30.0
         else:
             az_front, el_front = -122.0, 26.0
             az_rear, el_rear = 52.0, 26.0
@@ -252,10 +255,11 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
             f"Shells: {a['components']}   |   Bed: {a['bed_area_cm2']} cm²"
         )
         draw.text((x_l, y_top + 8), header_txt, fill=(238, 224, 194), font=font_lbl)
-        draw.text((x_l + 8, y_top + label_h + 8), "Trench Interior View", fill=(210, 214, 220), font=font_sub)
-        draw.text((x_r + 8, y_top + label_h + 8), "No-Man's-Land Exterior View", fill=(210, 214, 220), font=font_sub)
+        lbl_l = "Front 3/4 View" if "scatter" in a["name"] else "Trench Interior View"
+        lbl_r = "Rear 3/4 View" if "scatter" in a["name"] else "No-Man's-Land Exterior View"
+        draw.text((x_l + 8, y_top + label_h + 8), lbl_l, fill=(210, 214, 220), font=font_sub)
+        draw.text((x_r + 8, y_top + label_h + 8), lbl_r, fill=(210, 214, 220), font=font_sub)
 
-        # Also save individual hi-res preview for each piece
         pair = Image.new("RGB", (w_view * 2 + pad, h_view), (20, 22, 26))
         pair.paste(img_front, (0, 0))
         pair.paste(img_rear, (w_view + pad, 0))
@@ -266,30 +270,26 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
 
 
 def render_diorama_assembly(stl_dir, out_path):
-    """Assemble all 8 modular STLs into a tabletop L-shaped trench line and render!"""
+    """Assemble all 14 modular STLs into a tabletop Trench Crusade battlefield diorama!"""
     def load(name):
         return trimesh.load(os.path.join(stl_dir, name), force="mesh")
 
-    m_corner = load("04_corner_90deg_corrugated.stl")   # [0..110] x [0..110], ends at X=0 (Y in 28..110) and Y=0 (X in 28..110)
-    m_corr   = load("01_wall_corrugated_iron.stl")      # [0..120] x [0..82]
-    m_bunker = load("05_bunker_embrasure_wall.stl")     # [0..120] x [0..82]
-    m_gothic = load("03_wall_gothic_concrete.stl")      # [0..120] x [0..82]
-    m_timber = load("02_wall_heavy_timber.stl")         # [0..120] x [0..82]
-    m_breach = load("06_wall_breached_damaged.stl")     # [0..120] x [0..82]
-    m_duck1  = load("07_duckboard_floor_tile.stl")      # [0..120] x [0..70]
+    m_corner = load("04_corner_90deg_corrugated.stl")
+    m_corr   = load("01_wall_corrugated_iron.stl")
+    m_bunker = load("05_bunker_embrasure_wall.stl")
+    m_gothic = load("03_wall_gothic_concrete.stl")
+    m_timber = load("02_wall_heavy_timber.stl")
+    m_breach = load("06_wall_breached_damaged.stl")
+    m_duck1  = load("07_duckboard_floor_tile.stl")
     m_duck2  = load("07_duckboard_floor_tile.stl")
     m_barric = load("08_scatter_sandbag_barricade.stl")
 
-    # Place corner at origin: connects at X=0 (Y in [28..110]) and Y=0 (X in [28..110])
-    # Arm X (going left from corner X=0):
+    # Arm X (going left from corner X=0)
     m_bunker.apply_translation([-120.0, 28.0, 0.0])
     m_corr.apply_translation([-240.0, 28.0, 0.0])
     m_breach.apply_translation([-360.0, 28.0, 0.0])
 
-    # Arm Y (going down from corner Y=0): rotate +90 deg around Z?
-    # Wait: straight wall has Y in [0..82] (interior at Y=0, outer berm at Y=82).
-    # Corner's Y=0 edge has interior at X=28, outer berm at X=110.
-    # So we want local (x, y) -> (28 + y, -x): rotation by -90 deg around Z maps (x, y) -> (y, -x)!
+    # Arm Y (going down from corner Y=0)
     rot_m90 = trimesh.transformations.rotation_matrix(-math.pi * 0.5, [0, 0, 1])
     m_gothic.apply_transform(rot_m90)
     m_gothic.apply_translation([28.0, 0.0, 0.0])
@@ -297,19 +297,36 @@ def render_diorama_assembly(stl_dir, out_path):
     m_timber.apply_transform(rot_m90)
     m_timber.apply_translation([28.0, -120.0, 0.0])
 
-    # Duckboard floor tiles right inside the trench in front of the firesteps!
+    # Duckboard floor tiles right inside the trench
     m_duck1.apply_translation([-120.0, -44.0, 0.0])
     m_duck2.apply_translation([-240.0, -44.0, 0.0])
 
-    # Standalone sandbag barricade placed across the trench lane / No-Man's-Land approach
+    # Sandbag barricade inside the staging area
     m_barric.apply_transform(trimesh.transformations.rotation_matrix(math.radians(155), [0, 0, 1]))
     m_barric.apply_translation([-110.0, -110.0, 0.0])
 
-    scene_mesh = trimesh.util.concatenate([
-        m_corner, m_bunker, m_corr, m_breach, m_gothic, m_timber, m_duck1, m_duck2, m_barric
-    ])
+    meshes = [m_corner, m_bunker, m_corr, m_breach, m_gothic, m_timber, m_duck1, m_duck2, m_barric]
 
-    img_a = render_mesh_view(scene_mesh, azim_deg=-132.0, elev_deg=34.0, img_w=960, img_h=620,
+    # Add the 6 new No-Man's-Land scatter pieces (09-14) across the foreground & approach!
+    scatter_placements = [
+        ("09_scatter_shell_crater.stl",            -255.0, -162.0,  20.0),
+        ("10_scatter_barbed_wire_entanglement.stl",-142.0, -215.0,  15.0),
+        ("11_scatter_ammo_crates_supply.stl",       -35.0, -108.0, -18.0),
+        ("12_scatter_grave_crosses_cairn.stl",      -42.0, -205.0, -25.0),
+        ("13_scatter_artillery_shell_pile.stl",     -25.0,  -45.0,  90.0),
+        ("14_scatter_ruined_shrine_pillar.stl",    -342.0, -102.0, -35.0),
+    ]
+    for fn, tx, ty, rot_deg in scatter_placements:
+        p = os.path.join(stl_dir, fn)
+        if os.path.exists(p):
+            sm = trimesh.load(p, force="mesh")
+            sm.apply_transform(trimesh.transformations.rotation_matrix(math.radians(rot_deg), [0, 0, 1]))
+            sm.apply_translation([tx, ty, 0.0])
+            meshes.append(sm)
+
+    scene_mesh = trimesh.util.concatenate(meshes)
+
+    img_a = render_mesh_view(scene_mesh, azim_deg=-132.0, elev_deg=35.0, img_w=960, img_h=620,
                              base_rgb=(184, 175, 158), bg_rgb=(22, 24, 28))
     draw = ImageDraw.Draw(img_a)
     try:
@@ -317,8 +334,8 @@ def render_diorama_assembly(stl_dir, out_path):
         font_s = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
     except Exception:
         font_t = font_s = ImageFont.load_default()
-    draw.text((20, 16), "Trench Crusade FDM Kit — Full Modular Tabletop Assembly (All 8 STLs)", fill=(240, 228, 200), font=font_t)
-    draw.text((20, 44), "Breached Wall + Corrugated Iron + Bunker Embrasure + 90° Corner + Gothic Concrete + Heavy Timber + Duckboards + Sandbag Barricade",
+    draw.text((20, 16), "Trench Crusade FDM Kit — Full Modular Battlefield Assembly (All 14 STLs)", fill=(240, 228, 200), font=font_t)
+    draw.text((20, 44), "Modular Walls, Corner, Bunker & Breach + Duckboards, Shell Crater, Wire Posts, Ammo Crates, Grave Crosses, Shell Stack & Ruined Shrine",
               fill=(196, 202, 210), font=font_s)
     img_a.save(out_path)
     print(f"Saved diorama assembly render: {out_path}")
@@ -327,21 +344,24 @@ def render_diorama_assembly(stl_dir, out_path):
 def main():
     paths = sorted(glob.glob(os.path.join(STL_DIR, "*.stl")))
     audits = []
-    print(f"{'FILE':36s} | {'WT':3s} | {'COMP':4s} | {'BED cm2':7s} | {'OV>52%':6s} | {'SEV>65 mm2':10s}")
-    print("-" * 82)
+    print(f"{'FILE':40s} | {'WT':3s} | {'COMP':4s} | {'BED cm2':7s} | {'OV>52%':6s} | {'SEV>65 mm2':10s}")
+    print("-" * 86)
     for p in paths:
         a = audit_stl(p)
         audits.append(a)
         print(
-            f"{a['name']:36s} | {'OK' if a['watertight'] else 'NO':3s} | "
+            f"{a['name']:40s} | {'OK' if a['watertight'] else 'NO':3s} | "
             f"{a['components']:4d} | {a['bed_area_cm2']:7.1f} | "
             f"{a['overhang_52_pct']:5.2f}% | {a['severe_65_mm2']:10.1f}"
         )
 
     make_contact_sheet(audits[:4], os.path.join(PREVIEW_DIR, "sheet_1_walls_and_corner.png"),
                        "Trench Crusade FDM Kit (Part 1: Modular Walls & 90° Corner)")
-    make_contact_sheet(audits[4:], os.path.join(PREVIEW_DIR, "sheet_2_bunker_breach_scatter.png"),
-                       "Trench Crusade FDM Kit (Part 2: Bunker, Breach, Duckboards & Scatter)")
+    make_contact_sheet(audits[4:8], os.path.join(PREVIEW_DIR, "sheet_2_bunker_breach_scatter.png"),
+                       "Trench Crusade FDM Kit (Part 2: Bunker, Breach, Duckboards & Barricade)")
+    if len(audits) > 8:
+        make_contact_sheet(audits[8:], os.path.join(PREVIEW_DIR, "sheet_3_no_mans_land_scatter.png"),
+                           "Trench Crusade FDM Kit (Part 3: No-Man's-Land Scatter Expansion)")
     render_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "diorama_assembly.png"))
 
 

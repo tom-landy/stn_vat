@@ -1452,6 +1452,512 @@ def build_08_scatter_sandbag_barricade():
 
 
 # ===========================================================================
+# Helper Primitives for No-Man's-Land Scatter (Pieces 09-14)
+# ===========================================================================
+
+def make_organic_pad(rx, ry, height=4.0, n_pts=32, seed=900, wobble=0.10):
+    """Flat-bottomed organic irregular mud base centered at (0, 0), Z=0..height."""
+    rng = np.random.default_rng(seed)
+    ph1, ph2, ph3 = rng.uniform(0, 2 * math.pi, 3)
+    pts = []
+    for i in range(n_pts):
+        th = 2.0 * math.pi * (i / n_pts)
+        r_mod = 1.0 + wobble * (0.55 * math.sin(3 * th + ph1) + 0.30 * math.cos(5 * th + ph2) + 0.15 * math.sin(7 * th + ph3))
+        pts.append([rx * r_mod * math.cos(th), ry * r_mod * math.sin(th)])
+    # Taper top slightly inward (40-deg outer mud bevel -> 0 overhangs, crisp grounded edge!)
+    bot = m3d.Manifold.extrude(m3d.CrossSection([ensure_ccw(pts)]), height * 0.45)
+    top_pts = [[x * 0.93, y * 0.93] for x, y in pts]
+    top = m3d.Manifold.extrude(m3d.CrossSection([ensure_ccw(top_pts)]), height * 0.55).translate([0.0, 0.0, height * 0.45])
+    pad = m3d.Manifold.batch_hull([bot, top]).refine_to_length(3.5)
+
+    def warp_pad(v):
+        p = np.asarray(v, dtype=np.float64).copy()
+        tm = smoothstep(0.8, height * 0.85, p[:, 2])
+        n = fbm3(p[:, 0] * 0.09, p[:, 1] * 0.09, p[:, 2] * 0.2, octaves=2, seed=seed)
+        p[:, 2] += n * 0.85 * tm
+        p[:, 2] = np.maximum(0.0, p[:, 2])
+        return p
+
+    return pad.warp_batch(warp_pad)
+
+
+def make_ammo_crate(lx=34.0, ly=21.0, lz=14.0):
+    """
+    Support-free WWI wooden ammunition crate centered in XY, Z=0..lz.
+    Features 38-deg beveled plank grooves, corner reinforcement battens,
+    raised lid, and corbeled iron clasp plates (0% overhangs!).
+    """
+    body = chamfered_box(lx, ly, lz, ch=0.6)
+    cutters = []
+    # Horizontal 38-deg plank seam grooves on all 4 vertical faces
+    for zf in [0.34, 0.68]:
+        gz = lz * zf
+        v_prof = [[-1.2, gz], [0.0, gz - 0.85], [0.9, gz], [0.0, gz + 1.15]]
+        cutters.append(extrude_x(v_prof, lx + 2.0, x0=-lx * 0.5 - 1.0).translate([0.0, -ly * 0.5 + 0.1, 0.0]))
+        v_prof_r = [[-0.9, gz], [0.0, gz - 0.85], [1.2, gz], [0.0, gz + 1.15]]
+        cutters.append(extrude_x(v_prof_r, lx + 2.0, x0=-lx * 0.5 - 1.0).translate([0.0, ly * 0.5 - 0.1, 0.0]))
+    crate = diff_all(body, cutters)
+
+    parts = [crate]
+    # Vertical corner wooden battens (full height -> 0 overhang!)
+    bw = 3.2
+    for sx in [-1.0, 1.0]:
+        for sy in [-1.0, 1.0]:
+            parts.append(chamfered_box(bw, bw, lz - 0.2, ch=0.45).translate([
+                sx * (lx * 0.5 - bw * 0.35), sy * (ly * 0.5 - bw * 0.35), 0.0
+            ]))
+    # Top reinforcement lid planks (flush with corner battens -> 0% lid overhang!)
+    parts.append(chamfered_box(lx, ly, 2.2, ch=0.55).translate([0.0, 0.0, lz - 2.2]))
+    for tx in [-lx * 0.32, lx * 0.32]:
+        parts.append(chamfered_box(3.4, ly - 0.4, 1.2, ch=0.35).translate([tx, 0.0, lz - 0.4]))
+    # Front/rear corbeled iron latch clasps (37-deg underside bevel -> zero overhang!)
+    for cx in [-lx * 0.22, lx * 0.22]:
+        parts.append(corbel_plate_y(2.6, 1.1, 4.2, cx, -ly * 0.5, lz - 5.2, face_neg_y=True, top_bevel=0.4))
+        parts.append(corbel_plate_y(2.6, 1.1, 4.2, cx, ly * 0.5, lz - 5.2, face_neg_y=False, top_bevel=0.4))
+
+    return union_all(parts)
+
+
+def make_standing_shell(radius=5.0, height=23.0, segs=16):
+    """Upright WWI heavy artillery shell (0-deg overhang!) centered in XY, Z=0..height."""
+    pts = [
+        [0.0, 0.0],
+        [radius * 1.08, 0.0],
+        [radius * 1.08, 1.8],
+        [radius * 1.00, 2.5],
+        [radius * 1.00, height * 0.22],
+        [radius * 1.09, height * 0.25],
+        [radius * 1.09, height * 0.34],
+        [radius * 1.00, height * 0.37],
+        [radius * 1.00, height * 0.62],
+        [radius * 0.84, height * 0.76],
+        [radius * 0.56, height * 0.88],
+        [radius * 0.28, height * 0.95],
+        [radius * 0.14, height],
+        [0.0, height],
+    ]
+    layers = []
+    for i in range(1, len(pts) - 1):
+        r0, z0 = pts[i]
+        r1, z1 = pts[i + 1]
+        if z1 > z0 + 1e-4:
+            layers.append(m3d.Manifold.cylinder(z1 - z0 + 0.05, max(r0, 0.2), max(r1, 0.2), segs).translate([0, 0, z0]))
+    return union_all(layers)
+
+
+def make_horizontal_shell(radius=5.2, length=31.0):
+    """
+    Support-free horizontal artillery shell oriented along +X, centered in X,
+    resting flat at Z=0..2*radius! Top 65% is a crisp round shell with copper
+    driving band & ogive fuse tip; lower base stays grounded at Z=0 with a
+    36-deg self-supporting cradle taper so stacked horizontal shells have ~0% overhangs!
+    """
+    def shell_ring(x_val, r):
+        pts = []
+        y_bot = r * 0.55
+        # Keep bottom flat at Z=0 all the way along the shell so nose never hovers!
+        z_floor = 0.0
+        pts.append([x_val, -y_bot, z_floor])
+        pts.append([x_val, y_bot, z_floor])
+        # Circular upper arc around (y=0, z=radius) clamped cleanly to >= 0
+        for deg in np.linspace(-10.0, 190.0, 11):
+            rad = math.radians(deg)
+            pts.append([x_val, r * math.cos(rad), max(0.0, radius + r * math.sin(rad))])
+        return pts
+
+    stations = [
+        (-length * 0.50, radius * 1.04),
+        (-length * 0.44, radius * 1.04),
+        (-length * 0.41, radius * 0.98),
+        (-length * 0.24, radius * 0.98),
+        (-length * 0.21, radius * 1.06),
+        (-length * 0.12, radius * 1.06),
+        (-length * 0.09, radius * 0.98),
+        (length * 0.16,  radius * 0.98),
+        (length * 0.30,  radius * 0.80),
+        (length * 0.42,  radius * 0.50),
+        (length * 0.50,  radius * 0.20),
+    ]
+    segs = []
+    for i in range(len(stations) - 1):
+        p0 = shell_ring(stations[i][0], stations[i][1])
+        p1 = shell_ring(stations[i + 1][0], stations[i + 1][1])
+        segs.append(m3d.Manifold.hull_points(np.array(p0 + p1, dtype=np.float64)))
+    return union_all(segs)
+
+
+# ===========================================================================
+# PIECE 9: Artillery Shell Crater & Muddy Blast Pit
+# ===========================================================================
+def build_09_shell_crater():
+    """
+    115 x 105 x 19 mm asymmetric No-Man's-Land shell crater with a flat
+    playable inner mud basin (~58 mm diameter for 25-40 mm bases), jagged
+    churned-earth blast rim, broken timbers, boulders, and a dud shell tail.
+    Pure heightfield base -> ~0.00% overhangs!
+    """
+    R_OUT = 55.0
+    # Start from a flat refined disk cylinder (H=10mm), then sculpt exact crater heightfield!
+    disk = m3d.Manifold.cylinder(10.0, R_OUT, R_OUT, 48).refine_to_length(3.4)
+
+    def sculpt_crater(pts):
+        p = np.asarray(pts, dtype=np.float64).copy()
+        x, y, z = p[:, 0], p[:, 1], p[:, 2]
+        # Asymmetric organic elongation (115 x 105 mm)
+        x_s = x * 1.04
+        y_s = y * 0.95
+        r = np.sqrt(x_s * x_s + y_s * y_s + 1e-9)
+        th = np.arctan2(y_s, x_s)
+
+        # Organic jagged outer perimeter wobble
+        edge_wob = 1.0 + 0.08 * np.sin(3 * th + 0.6) + 0.05 * np.cos(5 * th - 1.1) + 0.03 * np.sin(7 * th)
+        r_eff = r / edge_wob
+        p[:, 0] = x_s * edge_wob
+        p[:, 1] = y_s * edge_wob
+
+        # Heightfield target for top vertices (bottom vertices stay strictly at Z=0!)
+        is_top = smoothstep(1.0, 8.5, z)
+        # Inner playable mud floor (r_eff < 26): low ~2.6mm
+        # Raised blast rim peaking at r_eff ~ 37mm (~15.5mm tall, with radial blowouts!)
+        # Outer blast apron sloping gently down to ~1.6mm at r_eff = 55mm
+        rim_gauss = np.exp(-((r_eff - 37.0) / 10.2) ** 2)
+        rim_var = 0.78 + 0.34 * np.sin(2 * th - 0.5) + 0.22 * np.cos(4 * th + 1.2)
+        apron = 2.6 + 13.5 * rim_gauss * np.clip(rim_var, 0.55, 1.28)
+        # Taper outer skirt edge smoothly down to 1.6mm at perimeter
+        outer_fade = 1.0 - 0.55 * smoothstep(45.0, R_OUT, r_eff)
+        # Radial mud blast streaks + clod noise
+        n_clod = fbm3(p[:, 0] * 0.075, p[:, 1] * 0.075, np.zeros_like(x), octaves=3, seed=901)
+        n_fine = fbm3(p[:, 0] * 0.19, p[:, 1] * 0.19, np.ones_like(x), octaves=2, seed=902)
+        # Keep inner basin relatively smooth so miniatures stand flat!
+        basin_calm = 0.22 + 0.78 * smoothstep(20.0, 34.0, r_eff)
+        target_z = apron * outer_fade + (n_clod * 2.4 + n_fine * 0.85) * basin_calm
+
+        p[:, 2] = np.where(z > 0.5, np.maximum(1.5, target_z * is_top + z * (1.0 - is_top) * 0.25), 0.0)
+        return p
+
+    crater = disk.warp_batch(sculpt_crater)
+    parts = [crater]
+
+    # Half-buried splintered trench planks embedded solidly into the blast rim (0 overhangs!)
+    planks = [
+        (33.0, -14.0, 6.2, [10, -12, 28], 21.0, 6.0),
+        (-31.0, 18.0, 5.8, [-10, 10, -34], 20.0, 5.6),
+        (10.0, 35.0, 6.4, [12, 6, 76], 18.0, 5.2),
+    ]
+    for px, py, pz, rot, pl, pw in planks:
+        parts.append(chamfered_box(pl, pw, 7.2, ch=0.55).rotate(rot).translate([px, py, pz - 3.5]))
+
+    # Dud artillery shell tail sticking up at 18 deg from the mud rim!
+    dud = make_standing_shell(radius=4.8, height=22.0).rotate([18.0, -12.0, 35.0]).translate([-28.0, -25.0, 3.0])
+    parts.append(dud)
+
+    # Scattered rooted rubble boulders around the blast rim
+    crater_z = lambda x, y: 2.8 + 12.0 * math.exp(-((math.hypot(x, y) - 37.0) / 11.0) ** 2)
+    parts.extend(make_rubble_stones(-46, 46, -44, 44, crater_z, count=18, seed=909,
+                                    scale_range=(2.0, 4.2), root_depth=5.5))
+
+    solid = union_all(parts)
+    return trim_to_module(solid, -65.0, 65.0, -60.0, 60.0, 40.0)
+
+
+# ===========================================================================
+# PIECE 10: Barbed-Wire Spool Posts & Cheval-de-Frise Entanglement
+# ===========================================================================
+def build_10_barbed_wire_entanglement():
+    """
+    112 x 46 x 25 mm No-Man's-Land wire obstacle: sculpted mud strip, 3 chunky
+    X-crossed iron knife-rest posts (<=28 deg tilt), low mud-cradled timber
+    cheval-de-frise spine with bristling iron spikes, and 2 upright cable wire
+    spools seated on the mud flanks. Ready to paint as-is or wrap with craft wire!
+    """
+    parts = []
+    parts.append(make_organic_pad(55.0, 22.5, height=4.2, n_pts=36, seed=1001, wobble=0.07))
+
+    ridge_pts = [
+        [-44.0, -10.0, 0.0], [44.0, -10.0, 0.0],
+        [-44.0,  10.0, 0.0], [44.0,  10.0, 0.0],
+        [-38.0, -4.5, 9.2],  [38.0, -4.5, 9.2],
+        [-38.0,  4.5, 9.2],  [38.0,  4.5, 9.2],
+    ]
+    ridge = m3d.Manifold.hull_points(np.array(ridge_pts, dtype=np.float64)).refine_to_length(3.5)
+    ridge = ridge.warp_batch(lambda pts: np.asarray(pts, dtype=np.float64) +
+                             np.column_stack([np.zeros(len(pts)), np.zeros(len(pts)),
+                                              fbm3(pts[:, 0]*0.12, pts[:, 1]*0.15, pts[:, 2]*0.15, 2, 1002)*1.0 * smoothstep(1.0, 4.0, pts[:, 2])]))
+    parts.append(ridge)
+
+    parts.append(chamfered_box(82.0, 6.2, 5.2, ch=0.75).translate([0.0, 0.0, 6.8]))
+
+    # 3 Chunky X-Crossed Iron Knife-Rest / Screw-Picket Frames (<=27 deg tilt -> ZERO overhang!)
+    for idx, x_pos in enumerate([-32.0, 0.0, 32.0]):
+        for side in [-1.0, 1.0]:
+            post = chamfered_box(4.6, 4.6, 26.5, ch=0.65)
+            tip = m3d.Manifold.cylinder(4.0, 2.8, 0.5, 4).rotate([0, 0, 45]).translate([0, 0, 26.0])
+            hook = corbel_plate_y(4.8, 1.4, 2.2, 0.0, -2.1, 16.5, face_neg_y=True)
+            leg = union_all([post, tip, hook])
+            leg = leg.rotate([side * 27.0, 0.0, (idx - 1) * 5.0])
+            leg = leg.translate([x_pos, -side * 5.2, 0.0])
+            parts.append(leg)
+        parts.append(chamfered_box(7.2, 8.0, 6.4, ch=0.9).translate([x_pos, 0.0, 7.2]))
+
+    for sx in [-16.0, 16.0]:
+        for side in [-1.0, 1.0]:
+            spike = chamfered_box(3.8, 3.8, 17.5, ch=0.5)
+            tip = m3d.Manifold.cylinder(3.5, 2.3, 0.4, 4).rotate([0, 0, 45]).translate([0, 0, 17.0])
+            parts.append(union_all([spike, tip]).rotate([side * 24.0, side * 10.0, 0.0]).translate([sx, side * 2.5, 6.0]))
+
+    # 2 Half-Buried Upright Wooden Barbed-Wire Spools tucked cleanly inside mud pad (37-deg top flange!)
+    for sx, sy, rot_z in [(-39.0, -7.0, 18.0), (39.0, 7.0, -24.0)]:
+        f_bot = m3d.Manifold.cylinder(4.8, 7.6, 7.4, 12).translate([0, 0, 0.0])
+        core_ribbed = union_all([
+            m3d.Manifold.cylinder(8.2, 5.4, 5.4, 16).translate([0, 0, 4.4]),
+            m3d.Manifold.cylinder(1.4, 5.9, 5.6, 16).translate([0, 0, 5.8]),
+            m3d.Manifold.cylinder(1.4, 5.9, 5.6, 16).translate([0, 0, 8.2]),
+            m3d.Manifold.cylinder(3.0, 5.4, 7.5, 12).translate([0, 0, 9.8]),  # 35-deg flare into top flange!
+            m3d.Manifold.cylinder(2.0, 7.5, 7.1, 12).translate([0, 0, 12.7]),
+        ])
+        spool = union_all([f_bot, core_ribbed]).rotate([0, 0, rot_z]).translate([sx, sy, 0.0])
+        parts.append(spool)
+
+    parts.extend(make_rubble_stones(-46, 46, -15, 15, lambda x, y: 4.0, count=12, seed=1010,
+                                    scale_range=(1.8, 3.2), root_depth=4.2))
+
+    solid = union_all(parts)
+    return trim_to_module(solid, -62.0, 62.0, -28.0, 28.0, 40.0)
+
+
+# ===========================================================================
+# PIECE 11: Trench Supply & Ammunition Crate Stack (Objective / Cover)
+# ===========================================================================
+def build_11_ammo_crates_supply():
+    """
+    76 x 58 x 30 mm stacked wooden ammo crates on a mud-caked pallet skid,
+    accompanied by a ruggedized jerrycan and two upright artillery shells.
+    100% support-free!
+    """
+    parts = []
+    parts.append(make_organic_pad(38.0, 28.5, height=4.2, n_pts=32, seed=1101, wobble=0.06))
+
+    # Solidly grounded timber pallet deck (extends cleanly to Z=0 -> ZERO underside air gaps!)
+    parts.append(chamfered_box(58.0, 41.0, 5.4, ch=0.6).translate([-1.0, 0.0, 0.0]))
+    for sx in np.linspace(-25.0, 23.0, 7):
+        parts.append(chamfered_box(6.4, 40.5, 6.2, ch=0.45).translate([sx, 0.0, 0.0]))
+
+    # Crate A (large heavy base crate seated cleanly into pallet deck)
+    crate_a = make_ammo_crate(36.0, 22.0, 14.0).rotate([0, 0, 4.0]).translate([-6.0, -7.5, 5.0])
+    parts.append(crate_a)
+
+    # Crate B (second base crate nestled behind/beside)
+    crate_b = make_ammo_crate(30.0, 19.0, 12.5).rotate([0, 0, -8.0]).translate([5.5, 10.2, 5.0])
+    parts.append(crate_b)
+
+    # Crate C (top crate seated strictly inside Crate A's footprint -> 0 overhang!)
+    crate_c = make_ammo_crate(24.0, 15.5, 11.2).rotate([0, 0, -6.0]).translate([-6.2, -7.2, 18.2])
+    parts.append(crate_c)
+
+    # Rugged WWI Fuel/Water Jerrycan standing cleanly on the pallet (0 overhang!)
+    j_body = chamfered_box(13.0, 8.2, 14.8, ch=0.8)
+    j_top = chamfered_box(11.0, 6.2, 2.8, ch=0.7).translate([0.0, 0.0, 14.2])
+    j_cap = m3d.Manifold.cylinder(2.6, 2.0, 1.7, 10).translate([3.4, 0.0, 16.5])
+    jerry = union_all([j_body, j_top, j_cap]).rotate([0, 0, 14.0]).translate([20.5, -10.0, 5.0])
+    parts.append(jerry)
+
+    # 2 Standing brass artillery shells tucked beside the crates
+    parts.append(make_standing_shell(radius=4.2, height=20.0).translate([-23.5, 11.0, 4.8]))
+    parts.append(make_standing_shell(radius=4.2, height=20.0).translate([-14.5, 14.5, 4.8]))
+
+    parts.extend(make_rubble_stones(-32, 32, -23, 23, lambda x, y: 3.8, count=10, seed=1111,
+                                    scale_range=(1.8, 3.0), root_depth=4.0))
+
+    solid = union_all(parts)
+    return trim_to_module(solid, -44.0, 44.0, -34.0, 34.0, 45.0)
+
+
+# ===========================================================================
+# PIECE 12: No-Man's-Land Pilgrim Grave Crosses & Shrine Cairn
+# ===========================================================================
+def build_12_grave_crosses_cairn():
+    """
+    84 x 58 x 49 mm grimdark Trench Crusade battlefield grave mound: rocky
+    mud cairn with a tall central double-barred Patriarchal iron cross, two
+    flanking tilted battlefield crosses, a settled sandbag, and a Brodie-style
+    trench helmet resting on a low memorial stake.
+    """
+    parts = []
+    parts.append(make_organic_pad(41.5, 28.5, height=4.4, n_pts=36, seed=1201, wobble=0.08))
+
+    mound = m3d.Manifold.cylinder(11.5, 31.0, 16.0, 24).refine_to_length(3.5).translate([0.0, 2.0, 2.5])
+
+    def warp_cairn(pts):
+        p = np.asarray(pts, dtype=np.float64).copy()
+        tm = smoothstep(3.0, 12.0, p[:, 2])
+        n = fbm3(p[:, 0] * 0.08, p[:, 1] * 0.09, p[:, 2] * 0.12, octaves=3, seed=1202)
+        p[:, 0] *= 1.12
+        p[:, 1] *= 0.78
+        p[:, 2] += n * 2.2 * tm
+        return p
+
+    parts.append(mound.warp_batch(warp_cairn))
+    parts.append(chamfered_box(18.0, 12.0, 6.5, ch=0.9).translate([0.0, -8.0, 7.5]))
+
+    main_cross = make_iron_cross(0.0, 2.0, 12.0, height=37.0, width=18.5, thick=4.4, double_bar=True, root_ext=10.0)
+    parts.append(main_cross)
+    parts.append(chamfered_box(11.0, 9.5, 7.5, ch=1.1).translate([0.0, 2.0, 10.5]))
+
+    left_cross = make_iron_cross(0.0, 0.0, 0.0, height=25.0, width=13.0, thick=3.6, double_bar=False, root_ext=10.0)
+    left_cross = left_cross.rotate([4.0, -11.0, 12.0]).translate([-21.5, 4.5, 7.5])
+    parts.append(left_cross)
+
+    right_cross = make_iron_cross(0.0, 0.0, 0.0, height=22.0, width=11.5, thick=3.4, double_bar=False, root_ext=10.0)
+    right_cross = right_cross.rotate([-5.0, 13.0, -15.0]).translate([20.5, 6.0, 7.0])
+    parts.append(right_cross)
+
+    bag = make_sandbag(21.0, 11.5, 7.4, seed=1210).rotate([0, 0, -18.0]).translate([-16.0, -13.0, 3.2])
+    parts.append(bag)
+
+    stake = m3d.Manifold.cylinder(11.0, 2.6, 2.2, 8).translate([15.5, -11.5, 3.0])
+    brim_corbel = m3d.Manifold.cylinder(4.8, 2.2, 6.2, 16).translate([15.5, -11.5, 11.0])
+    dome = make_sandbag(11.5, 11.5, 5.2, seed=1220).translate([15.5, -11.5, 15.2])
+    parts.extend([stake, brim_corbel, dome])
+
+    cairn_z = lambda x, y: max(3.5, 13.5 - math.hypot(x * 0.85, (y - 2.0) * 1.2) * 0.32)
+    parts.extend(make_rubble_stones(-32, 32, -20, 20, cairn_z, count=18, seed=1230,
+                                    scale_range=(2.2, 4.4), root_depth=5.5))
+
+    solid = union_all(parts)
+    return trim_to_module(solid, -48.0, 48.0, -34.0, 34.0, 60.0)
+
+
+# ===========================================================================
+# PIECE 13: Artillery Shell Stack & Powder Casing Pile
+# ===========================================================================
+def build_13_artillery_shell_pile():
+    """
+    78 x 60 x 26 mm heavy howitzer ordnance dump: 3-2-1 pyramid stack of 6
+    support-free horizontal artillery shells nestled between stout timber rack
+    chocks, plus 3 standing brass shells and a wooden fuse box.
+    """
+    parts = []
+    parts.append(make_organic_pad(39.0, 29.5, height=4.2, n_pts=34, seed=1301, wobble=0.06))
+
+    # Solidly grounded timber ordnance deck (extends to Z=0 -> ZERO underside air gaps!)
+    parts.append(chamfered_box(39.0, 41.0, 5.6, ch=0.5).translate([-6.0, 0.0, 0.0]))
+    for sy in np.linspace(-16.0, 16.0, 5):
+        parts.append(chamfered_box(38.0, 6.2, 6.2, ch=0.4).translate([-6.0, sy, 0.0]))
+
+    # Side triangular timber chock stops holding the bottom row of shells in place
+    for side in [-1.0, 1.0]:
+        chock_prof = [
+            [side * 19.5, 4.5],
+            [side * 14.0, 4.5],
+            [side * 16.5, 11.2],
+            [side * 19.5, 11.2],
+        ]
+        parts.append(extrude_x(chock_prof, 32.0, x0=-22.0))
+
+    # 3-2-1 Horizontal Pyramid of 6 Heavy Artillery Shells (flat-grounded nose -> ZERO overhang!)
+    R = 5.2
+    L = 33.0
+    for y_sh in [-10.6, 0.0, 10.6]:
+        parts.append(make_horizontal_shell(radius=R, length=L).translate([-6.0, y_sh, 5.6]))
+    # Slim internal timber dunnage spacer tucked invisibly inside the valley under rows 2 & 3!
+    parts.append(chamfered_box(L - 3.0, 14.0, R * 1.45, ch=0.8).translate([-6.2, 0.0, 5.6]))
+    for y_sh in [-5.3, 5.3]:
+        parts.append(make_horizontal_shell(radius=R, length=L - 1.5).translate([-6.2, y_sh, 5.6 + R * 1.38]))
+    parts.append(chamfered_box(L - 5.0, 6.0, R * 1.45, ch=0.8).translate([-6.5, 0.0, 5.6 + R * 1.38]))
+    parts.append(make_horizontal_shell(radius=R, length=L - 3.0).translate([-6.5, 0.0, 5.6 + R * 2.74]))
+
+    # 3 Upright Standing Heavy Howitzer Shells staged to the right (+X side)
+    parts.append(make_standing_shell(radius=5.0, height=25.0).translate([22.5, -11.0, 3.2]))
+    parts.append(make_standing_shell(radius=5.0, height=25.0).translate([28.5, -2.5, 3.2]))
+    parts.append(make_standing_shell(radius=4.6, height=21.5).translate([19.0, 1.5, 3.2]))
+
+    # Small wooden fuse & primer crate beside the standing shells
+    parts.append(make_ammo_crate(17.0, 13.0, 9.5).rotate([0, 0, -14.0]).translate([21.5, 13.5, 3.2]))
+
+    parts.extend(make_rubble_stones(-33, 33, -24, 24, lambda x, y: 3.8, count=10, seed=1313,
+                                    scale_range=(1.8, 3.2), root_depth=4.0))
+
+    solid = union_all(parts)
+    return trim_to_module(solid, -44.0, 44.0, -34.0, 34.0, 40.0)
+
+
+# ===========================================================================
+# PIECE 14: Shattered Wayside Shrine / Ruined Gothic Pillar
+# ===========================================================================
+def build_14_ruined_shrine_pillar():
+    """
+    70 x 66 x 56 mm heavy No-Man's-Land scatter cover: stepped weathered Gothic
+    octagonal plinth supporting a shell-shattered shrine corner pillar with a
+    pointed lancet niche, raised Trench Crusade cross, riveted iron corner
+    strap, and fallen masonry rubble at the base.
+    """
+    parts = []
+    # Mud & rubble apron base (flat Z=0)
+    parts.append(make_organic_pad(35.0, 32.5, height=4.0, n_pts=32, seed=1401, wobble=0.07))
+
+    # Stepped Gothic Stone Foundation Plinth (octagonal chamfered steps -> 0 overhang!)
+    parts.append(chamfered_box(50.0, 46.0, 6.2, ch=3.5).translate([0.0, 0.0, 2.4]))
+    parts.append(chamfered_box(40.0, 36.0, 5.4, ch=2.8).translate([0.0, 1.0, 7.8]))
+
+    # L-Shaped Ruined Gothic Shrine Wall & Buttress Pier rising from Z=12..56 mm
+    shrine_wall = union_all([
+        box(32.0, 13.0, 44.0, x=-16.0, y=-2.0, z=12.0),   # main shrine facade (faces -Y)
+        box(12.0, 22.0, 40.0, x=-16.0, y=-10.0, z=12.0),  # left wing buttress
+        box(10.0, 17.0, 32.0, x=6.0, y=-5.0, z=12.0),     # shorter broken right wing
+    ]).refine_to_length(4.0)
+
+    # Diagonal jagged artillery-shattered ruin cut across the top (sloping cleanly, 0 undercuts!)
+    ruin_cut_prof = [
+        [-22.0, 58.0],
+        [-8.0,  55.0],
+        [4.0,   46.0],
+        [14.0,  34.0],
+        [24.0,  28.0],
+        [24.0,  72.0],
+        [-22.0, 72.0],
+    ]
+    ruin_cutter = extrude_y(ruin_cut_prof, 44.0, y0=-22.0).refine_to_length(4.0)
+    ruin_cutter = ruin_cutter.warp_batch(lambda pts: np.asarray(pts, dtype=np.float64) +
+                                         np.column_stack([np.zeros(len(pts)), np.zeros(len(pts)),
+                                                          fbm3(pts[:, 0]*0.15, pts[:, 1]*0.15, pts[:, 2]*0.15, 2, 1405)*2.0]))
+
+    cutters = [ruin_cutter]
+    # Recessed Pointed Gothic Lancet Niche on the front face (-Y) -> 62-deg pitch, 0 overhang!
+    cutters.append(make_gothic_arch_prism(16.0, 24.5, 13.0, depth=6.0).translate([1.0, -4.5, 15.5]))
+    cutters.append(make_gothic_arch_prism(12.0, 21.5, 12.0, depth=8.5).translate([1.0, -4.5, 16.5]))
+
+    # Horizontal 38-deg masonry block grooves across facade
+    for mz in [20.0, 27.5, 35.0, 42.5]:
+        v_prof = [[-1.5, mz], [0.0, mz - 0.9], [1.0, mz], [0.0, mz + 1.3]]
+        cutters.append(extrude_x(v_prof, 38.0, x0=-19.0).translate([0.0, -2.0, 0.0]))
+
+    shrine_carved = diff_all(shrine_wall, cutters)
+    parts.append(shrine_carved)
+
+    # Raised Trench Crusade Double-Barred Cross inside the ruined Gothic shrine niche!
+    parts.append(make_iron_cross(1.0, 2.2, 17.5, height=17.5, width=9.2, thick=2.8, double_bar=True, root_ext=2.5))
+    # Corbeled stone altar sill under the niche (37-deg underside bevel -> 0 overhang!)
+    parts.append(corbel_plate_y(16.5, 2.4, 2.5, 1.0, -2.0, 14.5, face_neg_y=True, top_bevel=0.5))
+
+    # Heavy riveted iron corner reinforcement buttress column on left pier
+    parts.append(chamfered_box(6.4, 5.2, 39.0, ch=0.7).translate([-13.5, -9.8, 12.0]))
+    for rz in [18.0, 26.0, 34.0, 42.0]:
+        parts.append(make_rivet(0.9, 0.75).translate([-13.5, -12.3, rz]))
+
+    # Fallen shattered stone masonry block & rubble boulders tumbled onto the plinth
+    fallen_blk = chamfered_box(16.0, 11.0, 8.2, ch=0.9).rotate([0, 0, 24.0]).translate([11.0, -14.5, 7.2])
+    parts.append(fallen_blk)
+    parts.append(chamfered_box(11.0, 8.5, 6.2, ch=0.8).rotate([0, 0, -32.0]).translate([-8.0, -17.0, 5.2]))
+
+    plinth_z = lambda x, y: 8.5 if (abs(x) < 20 and abs(y) < 18) else 3.8
+    parts.extend(make_rubble_stones(-30, 30, -26, 26, plinth_z, count=16, seed=1414,
+                                    scale_range=(2.0, 4.2), root_depth=5.0))
+
+    solid = union_all(parts)
+    return trim_to_module(solid, -40.0, 40.0, -38.0, 38.0, 65.0)
+
+
+# ===========================================================================
 # Main Driver
 # ===========================================================================
 def main():
@@ -1464,6 +1970,12 @@ def main():
         ("06_wall_breached_damaged.stl", build_06_breached_wall),
         ("07_duckboard_floor_tile.stl", build_07_duckboard_floor),
         ("08_scatter_sandbag_barricade.stl", build_08_scatter_sandbag_barricade),
+        ("09_scatter_shell_crater.stl", build_09_shell_crater),
+        ("10_scatter_barbed_wire_entanglement.stl", build_10_barbed_wire_entanglement),
+        ("11_scatter_ammo_crates_supply.stl", build_11_ammo_crates_supply),
+        ("12_scatter_grave_crosses_cairn.stl", build_12_grave_crosses_cairn),
+        ("13_scatter_artillery_shell_pile.stl", build_13_artillery_shell_pile),
+        ("14_scatter_ruined_shrine_pillar.stl", build_14_ruined_shrine_pillar),
     ]
 
     results = []
@@ -1477,7 +1989,7 @@ def main():
         info["elapsed_s"] = round(dt, 2)
         results.append(info)
         print(
-            f"  OK  {fname:36s} | tris={info['triangles']:7d} | "
+            f"  OK  {fname:40s} | tris={info['triangles']:7d} | "
             f"dims={info['dims_mm']} mm | vol={info['volume_cm3']:5.1f} cm3 | "
             f"watertight={info['watertight']} | {dt:.1f}s",
             flush=True,
@@ -1494,3 +2006,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

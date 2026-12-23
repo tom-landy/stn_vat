@@ -92,12 +92,84 @@ const PIECES = [
     file: '08_scatter_sandbag_barricade.stl',
     preview: 'previews/08_scatter_sandbag_barricade.png',
     title: 'Sandbag & Iron-Stake Barricade',
-    styleLabel: 'Floor & Scatter',
+    styleLabel: 'No-Man\'s-Land Scatter',
     category: 'scatter',
     dims: '88 × 37 × 30 mm',
     overhang: '0.85%',
     bed: '25.5 cm²',
     desc: 'Curved freestanding 3-course pyramidal burlap sandbag barricade reinforced with three chunky angled iron stakes on a sculpted flat-bottomed mud base.',
+  },
+  {
+    id: '09',
+    file: '09_scatter_shell_crater.stl',
+    preview: 'previews/09_scatter_shell_crater.png',
+    title: 'Artillery Shell Crater & Blast Pit',
+    styleLabel: 'No-Man\'s-Land Scatter',
+    category: 'scatter',
+    dims: '124 × 105 × 24 mm',
+    overhang: '0.64%',
+    bed: '94.5 cm²',
+    desc: 'Asymmetric blown-out WWI shell crater with a flat playable inner mud basin (~58 mm diameter for 25–40 mm bases), jagged blast rim, half-buried broken planks, rubble, and a dud shell tail.',
+  },
+  {
+    id: '10',
+    file: '10_scatter_barbed_wire_entanglement.stl',
+    preview: 'previews/10_scatter_barbed_wire_entanglement.png',
+    title: 'Barbed-Wire Spool Posts & Cheval-de-Frise',
+    styleLabel: 'No-Man\'s-Land Scatter',
+    category: 'scatter',
+    dims: '110 × 45 × 27 mm',
+    overhang: '0.63%',
+    bed: '39.1 cm²',
+    desc: 'Sculpted mud strip with three X-crossed iron knife-rest posts, spiked cheval-de-frise spine, and two upright wire cable spools — print ready as-is or wrap with craft wire.',
+  },
+  {
+    id: '11',
+    file: '11_scatter_ammo_crates_supply.stl',
+    preview: 'previews/11_scatter_ammo_crates_supply.png',
+    title: 'Trench Supply & Ammo Crate Stack',
+    styleLabel: 'No-Man\'s-Land Scatter',
+    category: 'scatter',
+    dims: '76 × 58 × 30 mm',
+    overhang: '0.33%',
+    bed: '34.2 cm²',
+    desc: 'Three stacked wooden ammunition crates with plank grooves, corner battens, and corbeled latch clasps on a mud-caked pallet beside a jerrycan and two standing shells.',
+  },
+  {
+    id: '12',
+    file: '12_scatter_grave_crosses_cairn.stl',
+    preview: 'previews/12_scatter_grave_crosses_cairn.png',
+    title: 'Pilgrim Grave Crosses & Shrine Cairn',
+    styleLabel: 'No-Man\'s-Land Scatter',
+    category: 'scatter',
+    dims: '85 × 57 × 49 mm',
+    overhang: '0.11%',
+    bed: '37.3 cm²',
+    desc: 'Rocky battlefield grave mound crowned by a tall double-barred Patriarchal iron cross, two flanking tilted crosses, a settled sandbag, and a Brodie trench helmet atop a memorial stake.',
+  },
+  {
+    id: '13',
+    file: '13_scatter_artillery_shell_pile.stl',
+    preview: 'previews/13_scatter_artillery_shell_pile.png',
+    title: 'Artillery Shell Stack & Ordnance Dump',
+    styleLabel: 'No-Man\'s-Land Scatter',
+    category: 'scatter',
+    dims: '79 × 59 × 31 mm',
+    overhang: '0.35%',
+    bed: '36.0 cm²',
+    desc: '3-2-1 pyramid stack of six heavy howitzer shells cradled between timber rack chocks on a planked ordnance deck, staged alongside three upright brass shells and a fuse crate.',
+  },
+  {
+    id: '14',
+    file: '14_scatter_ruined_shrine_pillar.stl',
+    preview: 'previews/14_scatter_ruined_shrine_pillar.png',
+    title: 'Shattered Wayside Shrine Pillar',
+    styleLabel: 'No-Man\'s-Land Scatter',
+    category: 'scatter',
+    dims: '70 × 65 × 56 mm',
+    overhang: '0.33%',
+    bed: '35.6 cm²',
+    desc: 'Stepped octagonal Gothic stone plinth supporting a shell-shattered shrine corner pillar with a pointed lancet niche, raised double-barred cross, riveted buttress pier, and fallen masonry.',
   },
 ];
 
@@ -459,8 +531,8 @@ function renderGallery(filter = 'all') {
       <div class="plate-media">
         <img src="${p.preview}" alt="${p.title} — trench interior and exterior preview" loading="lazy" />
         <div class="plate-angle-tags">
-          <span>Trench Interior</span>
-          <span>No-Man's-Land Exterior</span>
+          <span>${p.category === 'scatter' ? 'Front 3/4 View' : 'Trench Interior'}</span>
+          <span>${p.category === 'scatter' ? 'Rear 3/4 View' : "No-Man's-Land Exterior"}</span>
         </div>
       </div>
       <div class="plate-body">
