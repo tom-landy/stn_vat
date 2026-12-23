@@ -1,27 +1,27 @@
-# Trench Crusade — Complete Modular FDM & 50 mm Foam-Core Terrain Kit (65 STLs)
+# Trench Crusade — Complete Modular FDM & 50 mm Foam-Core Terrain Kit (68 STLs)
 
 A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, centerpiece, faction shrine, and No-Man's-Land scatter collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
-Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`) shares an identical cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm), while the new **`FC-50` 50 mm Foam-Core Sunken Trench Works (`50–65`)** wrap standard **50 mm (2") XPS foam blocks** on an exact `60 mm` cutting grid.
+Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–68`) shares an identical cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm), while the new **`FC-50` 50 mm Foam-Core Sunken Trench Works (`50–65`)** wrap standard **50 mm (2") XPS foam blocks** on an exact `60 mm` cutting grid.
 
 ## Deploy Interactive 3D Showcase on Render
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **65 STLs** and the master ZIP bundles.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **68 STLs** and the master ZIP bundles.
 
 ## Building floors
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, both sets and the full kit. Your browser remembers it.
 
 - [All seven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46) and [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49).
-- [Complete 65-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`26.44 MB`) includes the other 58 models unchanged.
+- [Complete 68-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`28.97 MB`) includes the other 61 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
 ## Original Master Bundle & Contact Sheets
 
-- **Download all 65 High-Poly STLs (27.39 MB · 1,382,356 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download all 68 High-Poly STLs (29.92 MB · 1,504,030 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 - **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
@@ -33,9 +33,9 @@ Print upright as supplied. The walls sit directly on the mat. Fittings attach to
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 65-STL High-Polygon Audit Manifest
+## Complete 68-STL High-Polygon Audit Manifest
 
-All **65 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **68 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -104,6 +104,21 @@ All **65 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 63 | [`63_fc_trench_floor_t_junction.stl`](stl/63_fc_trench_floor_t_junction.stl) | 50mm Foam-Core (Crossroads) | `28,704` | `120 × 120 × 8` | `144.0` | `0.00%` |
 | 64 | [`64_fc_foam_top_parapet_cap.stl`](stl/64_fc_foam_top_parapet_cap.stl) | 50mm Foam-Core (Foam Cap) | `13,136` | `120 × 44 × 21` | `52.8` | `0.82%` |
 | 65 | [`65_fc_trench_span_bridge_heavy.stl`](stl/65_fc_trench_span_bridge_heavy.stl) | 50mm Foam-Core (150 mm Bridge) | `22,856` | `150 × 68 × 14` | `102.0` | `0.00%` |
+| 66 | [`66_trench_sally_port.stl`](stl/66_trench_sally_port.stl) | The Crooked Line | `35,052` | `120 × 82 × 100` | `98.4` | `0.00%` |
+| 67 | [`67_trench_bend_inner_45deg.stl`](stl/67_trench_bend_inner_45deg.stl) | The Crooked Line | `44,416` | `136 × 114 × 57` | `103.2` | `0.12%` |
+| 68 | [`68_trench_bend_outer_45deg.stl`](stl/68_trench_bend_outer_45deg.stl) | The Crooked Line | `42,206` | `126 × 110 × 57` | `93.6` | `0.08%` |
+
+## The Crooked Line
+
+[Download the three pieces](stl/crooked_line.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=crooked#catalog) · [Front and rear views](previews/sheet_15_crooked_line.png)
+
+![Zigzag trench line with a sally port, built from pieces 16, 67, 66, 68, 05, 68, 02, 67 and 17](previews/crooked_line.jpg)
+
+The bends turn the line 45°. The inner bend (67) has its berm on the outside of the turn and the outer bend (68) has its firestep there. Each measures 120 mm along the wall face, the same as a straight section. Two of the same bend make a 90° corner and one of each brings the line back parallel.
+
+The sally port (66) replaces a straight section and lets models walk through the wall. A 40 mm base clears the full passage.
+
+Print upright as supplied with supports off. Use a 0.4 mm nozzle and 0.16–0.20 mm layers. Run `python3 crooked_line.py` to regenerate these three pieces and their ZIP.
 
 ## `FC-50` 50 mm XPS Foam-Core Sunken Trench Works (`50–65`)
 

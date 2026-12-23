@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trench Crusade — Complete 65-Piece Modular FDM &amp; Foam-Core Terrain Kit</title>
+  <title>Trench Crusade — Complete 68-Piece Modular FDM &amp; Foam-Core Terrain Kit</title>
   <meta
     name="description"
-    content="Interactive 3D STL viewer and download catalog for a complete 65-piece 32mm Trench Crusade FDM terrain kit: 50 mm XPS Foam-Core sunken trench works, modular trenches, 3-inch+ centerpieces, Cinderbrook Farm, Last Vigil Abbey, Blasted Forest, and all 6 faction shrines."
+    content="Interactive 3D STL viewer and download catalog for a complete 68-piece 32mm Trench Crusade FDM terrain kit: 50 mm XPS Foam-Core sunken trench works, modular trenches, 3-inch+ centerpieces, Cinderbrook Farm, Last Vigil Abbey, Blasted Forest, and all 6 faction shrines."
   />
   <link
     rel="icon"
@@ -46,7 +46,7 @@
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#workbench">3D Inspector</a>
-        <a data-browse href="?category=all#catalog">All 65 STLs</a>
+        <a data-browse href="?category=all#catalog">All 68 STLs</a>
         <a href="#slicer-guide">FDM &amp; 50mm Foam Guide</a>
       </nav>
 
@@ -89,12 +89,12 @@
           <h1>Terrain Foundry</h1>
           <form id="terrain-search" role="search" action="#catalog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="home-search" name="q" type="search" placeholder="Search 65 pieces" aria-label="Search all terrain by name, number or keyword" enterkeyhint="search" />
+            <input id="home-search" name="q" type="search" placeholder="Search 68 pieces" aria-label="Search all terrain by name, number or keyword" enterkeyhint="search" />
             <button type="submit" class="btn btn-primary">Search</button>
           </form>
           <div class="browse-head">
             <h2>Browse by type</h2>
-            <a href="?category=all#catalog" data-browse>View all 65 →</a>
+            <a href="?category=all#catalog" data-browse>View all 68 →</a>
           </div>
           <nav class="type-links" aria-label="Terrain types">
             <a data-browse href="?category=trench#catalog">
@@ -124,6 +124,7 @@
           </nav>
           <div class="set-links" role="navigation" aria-label="Terrain sets">
             <span>Sets</span>
+            <a data-browse href="?category=crooked#catalog">The Crooked Line</a>
             <a data-browse href="?category=foam#catalog">50mm Foam-Core Works</a>
             <a data-browse href="?category=farm#catalog">Cinderbrook Farm</a>
             <a data-browse href="?category=abbey#catalog">Last Vigil Abbey</a>
@@ -266,7 +267,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Terrain catalog</h2>
-          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 65 STLs · ZIP</a>
+          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 68 STLs · ZIP</a>
         </div>
         <div class="catalog-tools">
           <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain" autocomplete="off" />
@@ -282,6 +283,7 @@
           </select>
           <select id="collection-select" aria-label="Collection">
             <option value="all">All collections</option>
+            <option value="crooked">The Crooked Line</option>
             <option value="foam">50mm Foam-Core Works</option>
             <option value="farm">Cinderbrook Farm</option>
             <option value="abbey">Last Vigil Abbey</option>
@@ -304,6 +306,8 @@
         <div class="catalog-summary">
           <p id="result-count" role="status"></p>
           <button type="button" id="reset-filters" hidden>Clear filters</button>
+          <a data-collection="crooked" href="previews/crooked_line.jpg" target="_blank" rel="noopener" hidden>View layout</a>
+          <a id="crooked-download" data-collection="crooked" href="stl/crooked_line.zip" download hidden>Download line (.zip)</a>
           <a data-collection="foam" href="previews/foam_trench_diorama.png" target="_blank" rel="noopener" hidden>View 50mm foam layout</a>
           <a id="foam-download" data-collection="foam" href="stl/foam_trench_works.zip" download hidden>Download 16 foam-core STLs (.zip)</a>
           <a id="forest-download" data-collection="forest" href="stl/blasted_forest.zip" download hidden>Download forest set (.zip)</a>
@@ -363,7 +367,7 @@
             <h3>Shared Modular Cross-Sections</h3>
             <p>
               <strong>FC-50 Foam-Core Works (50–61):</strong> 32 mm firestep (Z=16) + 14 mm revetment + dead-flat 50 mm rear face with glue grooves for 50 mm XPS foam.<br />
-              <strong>Freestanding Kit (01–39):</strong> 34 mm firestep + 12 mm wall + 36 mm sloped outer mud berm (82 mm total).
+              <strong>Freestanding Kit (01–39, 66–68):</strong> 34 mm firestep + 12 mm wall + 36 mm sloped outer mud berm (82 mm total).
             </p>
 
             <div class="profile-diagram">
@@ -407,6 +411,7 @@
               <a class="btn btn-secondary btn-sm" href="previews/sheet_12_fc_corners_spacers.png" target="_blank" rel="noopener">Sheet 12</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_13_fc_bunkers_breach.png" target="_blank" rel="noopener">Sheet 13</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_14_fc_floors_caps_bridge.png" target="_blank" rel="noopener">Sheet 14</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_15_crooked_line.png" target="_blank" rel="noopener">Sheet 15</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_1_walls_and_corner.png" target="_blank" rel="noopener">Sheet 1</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_2_bunker_breach_scatter.png" target="_blank" rel="noopener">Sheet 2</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_3_no_mans_land_scatter.png" target="_blank" rel="noopener">Sheet 3</a>

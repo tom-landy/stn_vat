@@ -800,6 +800,43 @@ const PIECES = [
     bed: '102.0 cm²',
     desc: 'Heavy timber-and-steel assault bridge engineered to span across a 90–130 mm sunken trench channel resting flat on opposing 50 mm XPS foam plateaus, with bolted wheel-guard curbs and beveled ramps.',
   },
+  // The Crooked Line (66–68)
+  {
+    id: '66',
+    file: '66_trench_sally_port.stl',
+    preview: 'previews/66_trench_sally_port.png',
+    title: 'Sally Port',
+    styleLabel: 'The Crooked Line',
+    category: 'crooked',
+    dims: '120 × 82 × 100 mm',
+    overhang: '0.00%',
+    bed: '98.4 cm²',
+    desc: 'An arched gate through the trench wall. A 40 mm base passes from the duckboards to No-Man\'s-Land at ground level, with a half step up to the firestep on each side.',
+  },
+  {
+    id: '67',
+    file: '67_trench_bend_inner_45deg.stl',
+    preview: 'previews/67_trench_bend_inner_45deg.png',
+    title: '45° Inner Trench Bend',
+    styleLabel: 'The Crooked Line',
+    category: 'crooked',
+    dims: '136 × 114 × 57 mm',
+    overhang: '0.12%',
+    bed: '103.2 cm²',
+    desc: 'Turns the line 45° with the berm on the outside. It takes the place of any 120 mm wall, and two in a row make a wide 90° corner. Wrap craft wire round the screw pickets.',
+  },
+  {
+    id: '68',
+    file: '68_trench_bend_outer_45deg.stl',
+    preview: 'previews/68_trench_bend_outer_45deg.png',
+    title: '45° Outer Trench Bend',
+    styleLabel: 'The Crooked Line',
+    category: 'crooked',
+    dims: '126 × 110 × 57 mm',
+    overhang: '0.08%',
+    bed: '93.6 cm²',
+    desc: 'Turns the line 45° with the firestep on the outside. Alternate it with the inner bend for a zigzag trench, or use it to return to a straight line.',
+  },
 ];
 
 const FILAMENTS = {
@@ -1169,7 +1206,7 @@ let results = PIECES;
 function terrainTypes(p) {
   const id = Number(p.id);
   const types = [];
-  if (p.category === 'trench' || p.category === 'foam' || [26, 29, 39].includes(id)) types.push('trench');
+  if (['trench', 'foam', 'crooked'].includes(p.category) || [26, 29, 39].includes(id)) types.push('trench');
   if (['abbey', 'farm'].includes(p.category) || [20, 21, 22, 39, 58, 59].includes(id)) types.push('buildings');
   if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33, 64].includes(id)) types.push('scatter');
   if ([8, 9, 10, 23, 30, 34, 35, 38, 41, 42, 43].includes(id)) types.push('obstacles');
@@ -1334,7 +1371,7 @@ function renderGallery() {
     const card = document.createElement('article');
     card.className = 'plate-card';
     const isFcWall = p.category === 'foam' && !['62','63','64','65'].includes(p.id);
-    const isClassicWall = ['01','02','03','04','05','06','15','16','17','18','26','29'].includes(p.id);
+    const isClassicWall = ['01','02','03','04','05','06','15','16','17','18','26','29','66','67','68'].includes(p.id);
     const leftLbl = (isFcWall || isClassicWall) ? 'Trench Interior' : 'Front 3/4 View';
     const rightLbl = isFcWall ? '50mm Foam-Mating Rear' : (isClassicWall ? "No-Man's-Land Exterior" : 'Rear 3/4 View');
     card.innerHTML = `

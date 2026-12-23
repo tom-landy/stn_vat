@@ -497,9 +497,9 @@ def main():
     if not paths:
         raise SystemExit(f"Generate the STLs first ({pattern})")
     if only_foam:
-        paths = [p for p in paths if os.path.basename(p)[:2] >= "50"]
+        paths = [p for p in paths if "50" <= os.path.basename(p)[:2] <= "65"]
     elif only_expansion:
-        paths = [p for p in paths if "15" <= os.path.basename(p)[:2] <= "49"]
+        paths = [p for p in paths if os.path.basename(p)[:2] >= "15" and not "50" <= os.path.basename(p)[:2] <= "65"]
 
     workers = min(len(paths), os.cpu_count() or 4)
     with ProcessPoolExecutor(max_workers=workers) as ex:
@@ -535,6 +535,7 @@ def main():
         (range(54, 58), "sheet_12_fc_corners_spacers.png",    "FC-50 Foam-Core Trench Works (Part 12: 90°/45° Corners & 60 mm Ladder)"),
         (range(58, 62), "sheet_13_fc_bunkers_breach.png",     "FC-50 Foam-Core Trench Works (Part 13: Dugout, MG Bay, Stairs & Breach)"),
         (range(62, 66), "sheet_14_fc_floors_caps_bridge.png", "FC-50 Foam-Core Trench Works (Part 14: Floors, Parapet Cap & Bridge)"),
+        (range(66, 69), "sheet_15_crooked_line.png",          "Trench Crusade (Part 15: The Crooked Line)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
