@@ -1,0 +1,26 @@
+# Render Blueprint for Trench Crusade Modular FDM Terrain Kit Static Site
+# Deploy in 1 click: Render Dashboard -> New -> Blueprint -> connect tom-landy/stn_vat
+services:
+  - type: web
+    name: trench-crusade-terrain
+    runtime: static
+    branch: main
+    buildCommand: rm -rf dist && mkdir -p dist && cp -r site/. dist/ && cp -r stl previews trench_crusade_fdm_terrain_kit.zip dist/
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /stl/*
+        name: Content-Type
+        value: model/stl
+      - path: /stl/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /previews/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /*.zip
+        name: Content-Type
+        value: application/zip
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

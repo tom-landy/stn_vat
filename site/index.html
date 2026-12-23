@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trench Crusade — Modular FDM Terrain Kit (8 Support-Free STLs)</title>
+  <meta
+    name="description"
+    content="Interactive 3D STL viewer and download catalog for an 8-piece 32mm modular Trench Crusade FDM terrain kit: corrugated iron, heavy timber, Gothic concrete, bunker embrasure, corner, breach, duckboards, and sandbag barricade."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312110f'/%3E%3Cpath d='M14 3h4v26h-4zM8 11h16v3.5H8zM10.5 6.5h11v3h-11z' fill='%23c59b57'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M14 2h4v28h-4zM8 10h16v3.5H8zM10.5 5.5h11v3h-11z" fill="currentColor" />
+        </svg>
+        <div>
+          <span class="brand-title">Trench Crusade</span>
+          <span class="brand-sub">Modular FDM Terrain Foundry · 32 mm</span>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#workbench">3D Inspector</a>
+        <a href="#catalog">All 8 STLs</a>
+        <a href="#slicer-guide">FDM Slicer Guide</a>
+      </nav>
+
+      <a
+        id="header-download-zip"
+        class="btn btn-primary btn-sm"
+        href="trench_crusade_fdm_terrain_kit.zip"
+        download
+      >
+        Download Kit (.zip)
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">32 mm Heroic Scale · Support-Free FDM · v3 Audited</p>
+          <h1>Modular Trench Warfare Terrain</h1>
+          <p class="hero-lead">
+            Eight freestanding, single-shell watertight STL modules engineered for
+            zero-support FDM printing. Combine Corrugated Iron, Heavy Weathered Timber,
+            and Gothic Ecclesiastic Concrete sections seamlessly along an identical
+            34 / 12 / 36 mm trench cross-section.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              id="hero-download-zip"
+              class="btn btn-primary"
+              href="trench_crusade_fdm_terrain_kit.zip"
+              download
+            >
+              Download All 8 STLs (.zip · 1.84 MB)
+            </a>
+            <a class="btn btn-secondary" href="#workbench">
+              Inspect Live in 3D
+            </a>
+          </div>
+
+          <div class="hero-specs">
+            <div>
+              <span class="spec-val">0.00–0.85%</span>
+              <span class="spec-lbl">Overhangs &gt; 52°</span>
+            </div>
+            <div>
+              <span class="spec-val">8 / 8</span>
+              <span class="spec-lbl">Single-Shell Watertight</span>
+            </div>
+            <div>
+              <span class="spec-val">180 mm+</span>
+              <span class="spec-lbl">Fits Compact FDM Beds</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-plate">
+          <img
+            src="previews/diorama_assembly.png"
+            alt="Full L-shaped tabletop assembly of all 8 Trench Crusade modular terrain STLs"
+            width="960"
+            height="620"
+          />
+          <figcaption>
+            <span>Full L-Shaped Tabletop Assembly (All 8 Modules)</span>
+            <span>Flat Z=0 · Freestanding</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive 3D STL Workbench -->
+    <section id="workbench" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Interactive STL Verification</p>
+            <h2>3D Mesh Inspector</h2>
+            <p class="section-sub">
+              Orbit, zoom, and inspect every STL directly in your browser. Toggle the
+              Overhang Check (&gt;52°) to highlight steep downward faces in crimson before slicing.
+            </p>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <div class="viewport-shell">
+            <div class="viewport-toolbar">
+              <div class="tool-group" role="group" aria-label="View mode">
+                <span class="tool-label">Mode</span>
+                <button id="btn-mode-3d" class="chip-btn is-active" type="button">Live 3D</button>
+                <button id="btn-mode-studio" class="chip-btn" type="button">Studio Render</button>
+                <button id="btn-wireframe" class="chip-btn" type="button">Wireframe</button>
+                <button id="btn-overhang" class="chip-btn is-danger" type="button">Overhangs &gt;52°</button>
+              </div>
+
+              <div class="tool-group" role="group" aria-label="Camera presets">
+                <span class="tool-label">Camera</span>
+                <button id="btn-cam-front" class="chip-btn" type="button">Interior</button>
+                <button id="btn-cam-rear" class="chip-btn" type="button">Exterior</button>
+                <button id="btn-cam-top" class="chip-btn" type="button">Plan</button>
+                <button id="btn-turntable" class="chip-btn" type="button">Turntable</button>
+              </div>
+            </div>
+
+            <div class="viewport-stage">
+              <div id="stl-canvas-host" aria-label="Interactive 3D STL canvas"></div>
+              <div id="studio-fallback" class="studio-fallback">
+                <img id="studio-fallback-img" src="previews/01_wall_corrugated_iron.png" alt="Dual-angle studio render" />
+              </div>
+              <div id="viewer-status" class="viewer-status is-visible">
+                <span id="viewer-status-text">Loading 3D mesh...</span>
+              </div>
+            </div>
+
+            <div class="viewport-footer">
+              <span>Drag to orbit · Scroll to zoom · Right-drag to pan</span>
+              <div class="swatch-row" aria-label="Filament material preview">
+                <span class="tool-label">Filament</span>
+                <button class="swatch is-active" data-mat="clay" style="background:#b7ae9d" title="Warm Mud Clay PLA" aria-label="Warm Mud Clay PLA"></button>
+                <button class="swatch" data-mat="concrete" style="background:#9fa4a8" title="Gothic Concrete Grey" aria-label="Gothic Concrete Grey"></button>
+                <button class="swatch" data-mat="iron" style="background:#6c7075" title="Gunmetal Iron" aria-label="Gunmetal Iron"></button>
+                <button class="swatch" data-mat="charcoal" style="background:#3d3c3a" title="Matte Charcoal PLA" aria-label="Matte Charcoal PLA"></button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="inspector-panel" aria-label="Selected STL details">
+            <div class="inspector-header">
+              <span id="insp-code" class="inspector-code">01 · CORRUGATED IRON</span>
+              <h3 id="insp-title" class="inspector-title">Corrugated Iron Trench Wall</h3>
+              <p id="insp-desc" class="inspector-desc">
+                Overlapping vertical corrugated panels, 37° corbeled retaining straps, heavy timber posts with 42° knee braces, planked firestep, and settled sandbags.
+              </p>
+            </div>
+
+            <div class="inspector-metrics">
+              <div class="metric-cell">
+                <span class="metric-k">Dimensions</span>
+                <span id="insp-dims" class="metric-v">120 × 82 × 57 mm</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-k">Overhangs &gt; 52°</span>
+                <span id="insp-ov" class="metric-v ok">0.54%</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-k">Flat Bed Contact</span>
+                <span id="insp-bed" class="metric-v">98.4 cm²</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-k">Mesh Integrity</span>
+                <span id="insp-wt" class="metric-v ok">Watertight · 1 Shell</span>
+              </div>
+            </div>
+
+            <div class="inspector-actions">
+              <a
+                id="insp-download"
+                class="btn btn-primary btn-sm"
+                href="stl/01_wall_corrugated_iron.stl"
+                download
+              >
+                Download .STL
+              </a>
+              <a
+                id="insp-open-render"
+                class="btn btn-secondary btn-sm"
+                href="previews/01_wall_corrugated_iron.png"
+                target="_blank"
+                rel="noopener"
+              >
+                Full PNG
+              </a>
+            </div>
+
+            <ul id="piece-list" class="piece-list" role="listbox" aria-label="Select STL piece"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Catalog Gallery -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Complete Modular Manifest</p>
+            <h2>All 8 Printable Pieces</h2>
+            <p class="section-sub">
+              Every piece displays both the Trench Interior firing line and the No-Man's-Land
+              exterior slope. Click any plate to inspect its live mesh or download directly.
+            </p>
+          </div>
+
+          <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter pieces by style">
+            <button class="chip-btn is-active" data-filter="all" type="button">All (8)</button>
+            <button class="chip-btn" data-filter="iron" type="button">Corrugated Iron</button>
+            <button class="chip-btn" data-filter="timber" type="button">Heavy Timber</button>
+            <button class="chip-btn" data-filter="gothic" type="button">Gothic &amp; Bunker</button>
+            <button class="chip-btn" data-filter="scatter" type="button">Floor &amp; Scatter</button>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Slicer Guide & Cross-Section Spec -->
+    <section id="slicer-guide" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FDM Production Profile</p>
+            <h2>Slicer Settings &amp; Modular Alignment</h2>
+            <p class="section-sub">
+              Tuned for standard 0.4 mm FDM nozzles in OrcaSlicer, Bambu Studio, PrusaSlicer, or Cura.
+            </p>
+          </div>
+        </div>
+
+        <div class="specs-layout">
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th>Supports</th>
+                <td><strong>None required (OFF)</strong> — gravity-settled sandbags, 37° underside corbels, 62° Gothic arches, and 40° peaked bunker slits.</td>
+              </tr>
+              <tr>
+                <th>Orientation</th>
+                <td><strong>Flat on Z = 0</strong> as exported. No rotation or brim needed (25.5–111.8 cm² base contact).</td>
+              </tr>
+              <tr>
+                <th>Layer Height</th>
+                <td><strong>0.16 mm</strong> (sharpest rivets, burlap folds &amp; wood grain) or <strong>0.20 mm</strong> (fast batch walls).</td>
+              </tr>
+              <tr>
+                <th>Perimeters &amp; Infill</th>
+                <td><strong>2–3 walls</strong> · <strong>8–12% Lightning</strong> (fast, low filament) or <strong>10% Gyroid</strong> (extra tabletop weight).</td>
+              </tr>
+              <tr>
+                <th>Filament Usage</th>
+                <td><strong>~55–75 g</strong> per full wall section · <strong>~12 g</strong> duckboard tile · <strong>~9 g</strong> scatter barricade.</td>
+              </tr>
+              <tr>
+                <th>Base Compatibility</th>
+                <td><strong>34 mm deep firestep</strong> fits standard 25 mm &amp; 32 mm round Trench Crusade infantry bases cleanly.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="profile-box">
+            <h3>Shared Modular Cross-Section</h3>
+            <p>
+              Every straight wall, bunker, breached wall, and both legs of the 90° corner terminate
+              at the exact same 82 mm profile so styles mix freely end-to-end.
+            </p>
+
+            <div class="profile-diagram">
+              <svg viewBox="0 0 360 140" width="100%" role="img" aria-label="Cross section diagram: 34mm firestep, 12mm wall core, 36mm outer mud berm">
+                <!-- Ground line -->
+                <line x1="16" y1="114" x2="344" y2="114" stroke="#8f8574" stroke-width="1" stroke-dasharray="3 3" />
+                <!-- Profile polygon -->
+                <path
+                  d="M28 114 L28 84 L152 84 L152 28 L196 28 L206 34 L328 106 L328 114 Z"
+                  fill="rgba(197, 155, 87, 0.14)"
+                  stroke="#c59b57"
+                  stroke-width="2"
+                />
+                <!-- Settled sandbag cap -->
+                <path
+                  d="M156 28 Q162 12 174 12 Q186 12 192 28 Z"
+                  fill="rgba(236, 228, 212, 0.16)"
+                  stroke="#ece4d4"
+                  stroke-width="1.5"
+                />
+                <!-- Dimension guides -->
+                <g fill="#c6bba7" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">
+                  <text x="90" y="76">Firestep (34 mm)</text>
+                  <text x="90" y="102" fill="#8f8574">Z = 14 mm</text>
+                  <text x="174" y="56" fill="#ece4d4">Wall</text>
+                  <text x="174" y="69" fill="#8f8574">12 mm</text>
+                  <text x="272" y="64">Mud Berm (36 mm)</text>
+                  <text x="272" y="77" fill="#8f8574">~40° slope</text>
+                  <text x="178" y="131" fill="#c59b57">Total Freestanding Footprint: 82 mm</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="sheet-links">
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_1_walls_and_corner.png" target="_blank" rel="noopener">
+                Contact Sheet 1 (PNG)
+              </a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_2_bunker_breach_scatter.png" target="_blank" rel="noopener">
+                Contact Sheet 2 (PNG)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Trench Crusade Modular FDM Terrain Kit · Procedural CSG via manifold3d</span>
+      <div class="footer-links">
+        <a href="trench_crusade_fdm_terrain_kit.zip" download>Download ZIP</a>
+        <a href="https://github.com/tom-landy/stn_vat" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

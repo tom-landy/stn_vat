@@ -4,6 +4,15 @@ A complete **32 mm heroic-scale** modular trench warfare terrain set engineered 
 
 Every wall module shares an identical freestanding cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm, `120 mm` straight length) so sections line up seamlessly with zero clips or magnets.
 
+## Deploy Interactive 3D Showcase on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
+
+This repository includes a ready-to-deploy [`render.yaml`](render.yaml) Blueprint for a **free Render Static Site** featuring an interactive browser Three.js 3D STL viewer (with live `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for every STL and the ZIP bundle.
+
+1. Click **Deploy to Render** above (or go to **Render Dashboard → New → Blueprint** and select `tom-landy/stn_vat`).
+2. Render automatically reads `render.yaml`, builds `dist/` from `site/`, `stl/`, `previews/`, and the ZIP archive, and publishes the static site.
+
 ## Full Tabletop Assembly Preview
 
 ![Full Modular Tabletop Assembly](previews/diorama_assembly.png)
