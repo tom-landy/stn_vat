@@ -1,4 +1,4 @@
-# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (123 STLs)
+# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (126 STLs)
 
 A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, **5 magnetized lift-off Frontline Street & Syncretic Basilica buildings (`91–93`, `112–123`)**, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
@@ -8,7 +8,7 @@ Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **123 STLs** and the ZIP bundles.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **126 STLs** and the ZIP bundles.
 
 ## Building floors
 
@@ -28,7 +28,7 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 - **Download pieces `01–93` & `112–123` (83.76 MB · 4,105,580 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 - **Download Basilica of the Iron Word — 3-Story Syncretic Orthodox War-Basilica (`121–123`, 1.64 MB · 132,520 triangles):** [`stl/syncretic_basilica.zip`](stl/syncretic_basilica.zip)
 - **Download Frontline Street & Basilica — all 5 Magnetized Lift-Off Buildings (`91–93` & `112–123`, 6.68 MB · 508,266 triangles):** [`stl/frontline_street.zip`](stl/frontline_street.zip)
-- **Download The Deep Cut (`94–111`, 87.86 MB · 3,794,230 triangles):** [`stl/deep_cut.zip`](stl/deep_cut.zip). It has its own ZIP because one file holding everything would pass GitHub's 100 MB limit.
+- **Download The Deep Cut (`94–111`, 87.70 MB · 3,787,394 triangles):** [`stl/deep_cut.zip`](stl/deep_cut.zip), plus [its junction, sap head and footbridge](stl/deep_cut_links.zip) (`124–126`, 11.32 MB). It has its own ZIPs because one file holding everything would pass GitHub's 100 MB limit.
 - **Download Original Faction: The Order of the Iron Knell (`75–90`, 45.64 MB · 1,952,144 triangles):** [`stl/iron_knell.zip`](stl/iron_knell.zip)
 - **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
@@ -41,9 +41,9 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 123-STL High-Polygon Audit Manifest
+## Complete 126-STL High-Polygon Audit Manifest
 
-All **123 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **126 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -140,19 +140,19 @@ All **123 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 91 | [`91_townhouse_ground_floor.stl`](stl/91_townhouse_ground_floor.stl) | Fortified Townhouse (Ground · 6×2 Magnets) | `38,406` | `162 × 133 × 76` | `191.0` | `1.65%` |
 | 92 | [`92_townhouse_second_floor.stl`](stl/92_townhouse_second_floor.stl) | Fortified Townhouse (2nd Floor · 3.1" Deck) | `27,514` | `155 × 131 × 72` | `172.2` | `1.45%` |
 | 93 | [`93_townhouse_attic_roof.stl`](stl/93_townhouse_attic_roof.stl) | Fortified Townhouse (Ruined Attic · 6" Deck) | `30,320` | `156 × 129 × 116` | `141.8` | `1.58%` |
-| 94 | [`94_deep_straight_wattle.stl`](stl/94_deep_straight_wattle.stl) | The Deep Cut (Wattle Straight) | `210,768` | `120 × 60 × 50` | `71.3` | `1.37%` |
-| 95 | [`95_deep_straight_iron.stl`](stl/95_deep_straight_iron.stl) | The Deep Cut (Corrugated Iron Straight) | `243,788` | `120 × 60 × 50` | `71.3` | `0.99%` |
+| 94 | [`94_deep_straight_wattle.stl`](stl/94_deep_straight_wattle.stl) | The Deep Cut (Wattle Straight) | `210,382` | `120 × 60 × 50` | `71.3` | `1.36%` |
+| 95 | [`95_deep_straight_iron.stl`](stl/95_deep_straight_iron.stl) | The Deep Cut (Corrugated Iron Straight) | `243,810` | `120 × 60 × 50` | `71.3` | `0.99%` |
 | 96 | [`96_deep_straight_flooded.stl`](stl/96_deep_straight_flooded.stl) | The Deep Cut (Flooded Sandbag Straight) | `244,310` | `120 × 60 × 50` | `71.3` | `0.85%` |
-| 97 | [`97_deep_ladder_60mm.stl`](stl/97_deep_ladder_60mm.stl) | The Deep Cut (Ladder Section (60 mm)) | `140,666` | `60 × 60 × 56` | `35.6` | `1.23%` |
-| 98 | [`98_deep_corner.stl`](stl/98_deep_corner.stl) | The Deep Cut (Corner) | `289,546` | `120 × 120 × 50` | `106.9` | `0.94%` |
-| 99 | [`99_deep_dogleg.stl`](stl/99_deep_dogleg.stl) | The Deep Cut (Dog-Leg) | `262,472` | `120 × 120 × 50` | `106.9` | `0.92%` |
-| 100 | [`100_deep_t_junction.stl`](stl/100_deep_t_junction.stl) | The Deep Cut (T-Junction) | `293,196` | `120 × 120 × 50` | `107.1` | `0.74%` |
-| 101 | [`101_deep_steps.stl`](stl/101_deep_steps.stl) | The Deep Cut (Steps to Open Ground) | `246,444` | `120 × 60 × 50` | `71.1` | `0.83%` |
-| 102 | [`102_deep_fire_bay.stl`](stl/102_deep_fire_bay.stl) | The Deep Cut (Fire Bay) | `342,354` | `120 × 120 × 65` | `142.9` | `0.84%` |
-| 103 | [`103_deep_dugout.stl`](stl/103_deep_dugout.stl) | The Deep Cut (Dugout) | `341,484` | `120 × 120 × 50` | `142.9` | `1.23%` |
+| 97 | [`97_deep_ladder_60mm.stl`](stl/97_deep_ladder_60mm.stl) | The Deep Cut (Ladder Section (60 mm)) | `140,692` | `60 × 60 × 56` | `35.6` | `1.23%` |
+| 98 | [`98_deep_corner.stl`](stl/98_deep_corner.stl) | The Deep Cut (Corner) | `289,550` | `120 × 120 × 50` | `106.9` | `0.94%` |
+| 99 | [`99_deep_dogleg.stl`](stl/99_deep_dogleg.stl) | The Deep Cut (Dog-Leg) | `262,520` | `120 × 120 × 50` | `106.9` | `0.92%` |
+| 100 | [`100_deep_t_junction.stl`](stl/100_deep_t_junction.stl) | The Deep Cut (T-Junction) | `292,826` | `120 × 120 × 50` | `107.1` | `0.74%` |
+| 101 | [`101_deep_steps.stl`](stl/101_deep_steps.stl) | The Deep Cut (Steps to Open Ground) | `245,802` | `120 × 60 × 50` | `71.1` | `0.82%` |
+| 102 | [`102_deep_fire_bay.stl`](stl/102_deep_fire_bay.stl) | The Deep Cut (Fire Bay) | `341,608` | `120 × 120 × 65` | `142.9` | `0.83%` |
+| 103 | [`103_deep_dugout.stl`](stl/103_deep_dugout.stl) | The Deep Cut (Dugout) | `338,104` | `120 × 120 × 50` | `142.9` | `1.20%` |
 | 104 | [`104_deep_log_roof.stl`](stl/104_deep_log_roof.stl) | The Deep Cut (Log and Sandbag Roof) | `176,170` | `120 × 73 × 24` | `83.6` | `1.86%` |
-| 105 | [`105_deep_gun_pit.stl`](stl/105_deep_gun_pit.stl) | The Deep Cut (Gun Pit) | `319,118` | `120 × 120 × 50` | `142.8` | `0.96%` |
-| 106 | [`106_deep_cave_in.stl`](stl/106_deep_cave_in.stl) | The Deep Cut (Cave-In) | `247,312` | `120 × 60 × 50` | `71.3` | `0.93%` |
+| 105 | [`105_deep_gun_pit.stl`](stl/105_deep_gun_pit.stl) | The Deep Cut (Gun Pit) | `318,726` | `120 × 120 × 50` | `142.8` | `0.96%` |
+| 106 | [`106_deep_cave_in.stl`](stl/106_deep_cave_in.stl) | The Deep Cut (Cave-In) | `246,292` | `120 × 60 × 50` | `71.3` | `0.92%` |
 | 107 | [`107_deep_parapet_bags.stl`](stl/107_deep_parapet_bags.stl) | The Deep Cut (Sandbag Parapet (120 mm)) | `107,484` | `120 × 30 × 17` | `34.0` | `0.55%` |
 | 108 | [`108_deep_parapet_wire.stl`](stl/108_deep_parapet_wire.stl) | The Deep Cut (Wired Parapet (120 mm)) | `121,982` | `120 × 32 × 26` | `34.6` | `0.83%` |
 | 109 | [`109_deep_parapet_outer_corner.stl`](stl/109_deep_parapet_outer_corner.stl) | The Deep Cut (Outside Corner Parapet) | `61,042` | `33 × 33 × 19` | `10.7` | `0.73%` |
@@ -170,6 +170,9 @@ All **123 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 121 | [`121_basilica_ground_nave.stl`](stl/121_basilica_ground_nave.stl) | Basilica of the Iron Word (Ground Nave & Apse) | `54,664` | `210 × 173 × 76` | `283.0` | `2.56%` |
 | 122 | [`122_basilica_second_gallery.stl`](stl/122_basilica_second_gallery.stl) | Basilica of the Iron Word (3.1" Gallery Deck) | `45,672` | `208 × 160 × 72` | `206.0` | `2.63%` |
 | 123 | [`123_basilica_cupola_dome.stl`](stl/123_basilica_cupola_dome.stl) | Basilica of the Iron Word (Octagonal Dome & Dish) | `32,184` | `175 × 158 × 121` | `237.8` | `4.34%` |
+| 124 | [`124_deep_junction_fc50.stl`](stl/124_deep_junction_fc50.stl) | The Deep Cut (FC-50 Junction) | `240,878` | `180 × 46 × 55` | `81.1` | `0.87%` |
+| 125 | [`125_deep_sap_head.stl`](stl/125_deep_sap_head.stl) | The Deep Cut (Sap Head) | `144,404` | `60 × 60 × 50` | `35.5` | `0.90%` |
+| 126 | [`126_deep_footbridge.stl`](stl/126_deep_footbridge.stl) | The Deep Cut (Footbridge) | `105,774` | `45 × 108 × 22` | `46.2` | `0.57%` |
 
 ## Basilica of the Iron Word (`121–123`) — Byzantine-Romanesque Syncretic Church
 
@@ -197,9 +200,9 @@ Five **3-story detached, lift-off ruined street buildings** engineered on matchi
 - **Frontline Bell-Tower Gatehouse (`118–120`):** Square fortified civic watchtower (`116 × 116 mm`, `295 mm / 11.6"` tall) with `42 mm` pass-through Gothic street archway front-to-back, 45° corbeled stone watch-gallery ledges, breached rear guardroom, open Gothic belfry with cracked war bell in an oak cradle, shell-breached 52° 4-sided hipped slate spire & Patriarchal Cross finial (`16` magnets: `4 + 4` pairs).
 - **Thin `2.4 mm` dead-flat floors & recessed `6 × 2 mm` magnets:** Every single tier prints flat on `Z = 0` with **zero protruding lugs** and **supports OFF** (`6.3 × 2.3 mm` pockets with 45°-tapered self-supporting underside ceilings). Slice at `0.16–0.20 mm` layers, `2` walls, `10%` lightning/gyroid infill (`~300–520 g` PLA per 3-story building). Run `python3 townhouse.py`, `python3 frontline_street.py`, and `python3 syncretic_basilica.py` to regenerate.
 
-## The Deep Cut (`94–111`)
+## The Deep Cut (`94–111`, `124–126`)
 
-[Download all 18 STLs (`87.86 MB`)](stl/deep_cut.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=deep#catalog) · Contact sheets [23](previews/sheet_23_deep_straights.png), [24](previews/sheet_24_deep_turns.png), [25](previews/sheet_25_deep_positions.png), [26](previews/sheet_26_deep_parapets.png)
+[Download 94–111 (`87.70 MB`)](stl/deep_cut.zip) · [Download 124–126 (`11.32 MB`)](stl/deep_cut_links.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=deep#catalog) · Contact sheets [23](previews/sheet_23_deep_straights.png), [24](previews/sheet_24_deep_turns.png), [25](previews/sheet_25_deep_positions.png), [26](previews/sheet_26_deep_parapets.png), [31](previews/sheet_31_deep_links.png)
 
 ![A finished board of The Deep Cut](previews/deep_cut.jpg)
 
@@ -218,11 +221,12 @@ A trench for any faction, sunk into 50 mm foam so models stand below ground with
 
 | Squares | Pieces |
 | --- | --- |
-| 1 | Ladder `97` |
+| 1 | Ladder `97`, sap head `125` |
 | 2 in a row | Straights `94–96`, steps `101`, cave-in `106` |
 | 3 in an L | Corner `98`, dog-leg `99`, T-junction `100` |
 | 2 × 2 | Fire bay `102`, dugout `103`, gun pit `105` |
-| On top | Roof `104`, parapets `107–111` |
+| On top | Roof `104`, parapets `107–111`, footbridge `126` |
+| In an `FC-50` wall | Junction `124` |
 
 The board above is 840 × 540 mm. It uses one of each section and the roof, plus seven `107`, seven `108` and six each of `109`, `110` and `111`. Run `python3 deep_cut_layout.py --plan` to print its cutting plan, or without `--plan` to check that nothing on it collides.
 
@@ -232,13 +236,20 @@ The board above is 840 × 540 mm. It uses one of each section and the roof, plus
 - The cave-in (`106`) blocks its lane. Models climb over, or squeeze past on a 25 mm base.
 - The fire step is 26 mm up and takes a 32 mm base behind each of the three loopholes.
 - The roof (`104`) lifts off. It lids the dugout or covers any straight.
-- `FC-50` (`50–65`) uses the same foam and the same 60 mm grid, but its trench is 154 mm wide and its walls have a different profile. The two sets can share a board. They do not join end to end.
+- The sap head (`125`) ends a lane. A 32 mm base fits up to the foot of the mine entrance.
+- The footbridge (`126`) takes 32 mm bases. It lies across any straight lane, on the foam, in a 60 mm gap left between parapets. Seven stakes are drilled for wire or string.
+
+### Joining it to `FC-50`
+
+![A narrow lane opening off a wide FC-50 trench, with the sap head and footbridge](previews/deep_cut_links.jpg)
+
+Junction `124` stands in for 180 mm of `FC-50` wall (`50–54`) and has the same fire step, face and foam line at both ends. The 60 mm opening in its middle takes any Deep Cut section with a plain end. Cut the lane square to the back of the wall, 60 mm in from either end of the junction. Its duckboards are 6 mm up, level with the `FC-50` floor tiles.
 
 ### Printing
 
-Print upright as supplied with supports off, 0.16–0.20 mm layers and a 0.4 mm nozzle. Two or three walls and 10% infill are plenty, because the foam carries the walls. Nothing is larger than 120 × 120 mm. For `108`, thread thin craft wire through the holes in the stakes after painting.
+Print upright as supplied with supports off, 0.16–0.20 mm layers and a 0.4 mm nozzle. Two or three walls and 10% infill are plenty, because the foam carries the walls. Nothing is larger than 120 × 120 mm except the junction (`124`), which is 180 × 46 mm. For `108`, thread thin craft wire through the holes in the stakes after painting.
 
-Run `python3 deep_cut.py` to rebuild the set and its ZIP, or add a number to rebuild one piece. `python3 render_deep_cut.py` redraws the three pictures and needs `pip install bpy`.
+Run `python3 deep_cut.py` to rebuild the set and its ZIP, or add a number to rebuild one piece. `python3 render_deep_cut.py` redraws the four pictures and needs `pip install bpy`.
 
 ## Original Faction: The Order of the Iron Knell (`75–90`)
 
@@ -312,7 +323,7 @@ Print upright as supplied with supports off. Use a 0.4 mm nozzle and 0.16–0.20
 Engineered specifically so you fill large raised No-Man's-Land plateaus and bastions with cheap **50 mm (2") XPS insulation foam blocks** cut on a simple **60 mm grid** (`120`, `180`, `240`, `300`, `360`… mm):
 - Every wall & corner (`50–61`) shares an identical **32 mm firestep** (`Z = 16 mm`) + **14 mm revetment shell** + **dead-flat `50.0 mm` vertical rear face** with recessed PVA/hot-glue keying grooves.
 - Four **Outer 90° Corners (`56`)** wrap a `120 × 120 × 50 mm` foam cube with zero gaps (`60 + 60 = 120 mm`); add `120 mm` straight walls (`50–53`, `58–61`) or the `60 mm` **Ladder Spacer (`54`)** to wrap any larger foam island.
-- Leave `90 mm` between facing firesteps (`154 mm` foam-to-foam) to drop in **Sunken Duckboard Floors (`62`)** and **Crossroads Sump Grates (`63`)**, blend the foam top seam with **Parapet Caps (`64`)**, and span across trenches with the **150 mm Heavy Bridge (`65`)**.
+- Cut facing foam blocks `186 mm` apart: two `46 mm` walls, a `90 mm` floor and 2 mm of play each side for the walls' studs. Drop in **Sunken Duckboard Floors (`62`)** and **Crossroads Sump Grates (`63`)**, blend the foam top seam with **Parapet Caps (`64`)**, and span across trenches with the **150 mm Heavy Bridge (`65`)**.
 - Run `python3 generate_foam_trench_works.py` to regenerate just these 16 STLs and update all ZIP bundles.
 
 ## Cinderbrook Farm

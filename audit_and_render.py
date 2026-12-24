@@ -234,7 +234,7 @@ def _audit_and_render_one(args):
     name = a["name"]
     if "_deep_" in name:
         # Look down past the near wall into the trench.
-        view = (-82.0, 34.0) if "parapet" in name else (-62.0, 40.0) if "roof" in name else (-122.0, 50.0) if "gun_pit" in name else (-66.0, 47.0)
+        view = (-82.0, 34.0) if "parapet" in name else (-62.0, 40.0) if "roof" in name else (-75.0, 34.0) if "junction_fc50" in name else (-162.0, 50.0) if "sap_head" in name else (-122.0, 50.0) if "gun_pit" in name else (-66.0, 47.0)
         if "corner" in name or "dogleg" in name:
             view = (-135.0, 36.0 if "parapet" in name else 50.0)
         az_front, el_front, az_rear, el_rear = *view, view[0]+180.0, view[1]
@@ -787,6 +787,7 @@ def main():
         (range(115, 118), "sheet_28_black_chalice_tavern.png","Frontline Street (Part 28: The Black Chalice Fortified Tavern)"),
         (range(118, 121), "sheet_29_belltower_gatehouse.png", "Frontline Street (Part 29: Frontline Bell-Tower Gatehouse)"),
         (range(121, 124), "sheet_30_syncretic_basilica.png",  "Basilica of the Iron Word (Part 30: 3-Story Syncretic Orthodox War-Basilica)"),
+        (range(124, 127), "sheet_31_deep_links.png",         "The Deep Cut (Part 31: Junction, Sap Head and Footbridge)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)

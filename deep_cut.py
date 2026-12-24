@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Deep Cut (94-111): narrow drop-in trenches for boards built from 50 mm foam.
+"""The Deep Cut (94-111, 124-126): narrow drop-in trenches for boards built from 50 mm foam.
 
 Cut foam into multiples of 60 mm and leave 60 mm lanes between the blocks. Each lane
 piece fills one or more 60 mm cells with a floor and both walls, 50 mm deep, so its
@@ -389,11 +389,28 @@ def lantern():
     return blend(.12, *parts, rod((0, 0, .1), (0, 2.4, .8), .5))
 
 
+def fitted(text, width, size):
+    """Lettering centred on u and kept inside width: narrowed first, then made smaller."""
+    def drawn(size):
+        flat = lettering(text, size, SANS, .07)
+        ink = flat.lo[0]+np.flatnonzero((flat.img < 0).any(1))[[0, -1]]*flat.step
+        return flat, ink[0], ink[1]
+    flat, a, b = drawn(size)
+    if (b-a)*.78 > width:
+        flat, a, b = drawn(size*width/((b-a)*.78))
+    q, mid = min(1.0, width/(b-a)), (a+b)/2
+
+    def fn(u, v):
+        return flat(u/F(q)+F(mid), v)*F(q)
+    fn.lo, fn.hi = [(flat.lo[0]-mid)*q, flat.lo[1]], [(flat.hi[0]-mid)*q, flat.hi[1]]
+    return fn
+
+
 def sign(text, w, h=5.6, size=2.9, seed=0, tilt=0.0):
     """Stencilled board, standing 1.4 mm off the wall."""
     b = plank(w, 1.7, h, seed)
     board = block(w, 1.7, h, .15).carve(lambda x, y, z: F(-.22)*np.maximum(noise(x*F(.1), y, z, .7, 2, seed), 0), .3)
-    letters = slab(lettering(text, size, SANS, .16), 1.3, .05).at(0, -.75, (h-size)/2)
+    letters = slab(fitted(text, w-3.4, size), 1.3, .05).at(0, -.75, (h-size)/2)
     fix = [ball(.55).at(s*(w/2-1.1), -.85, h/2) for s in (-1, 1)]
     return blend(0, board, letters, *fix).rot(y=tilt)
 
@@ -773,7 +790,7 @@ def build_100():
     for z, text, dx in ((38, "FRONT", 6), (30.5, "STORES", -6.5), (23, "AID POST", 5)):
         half = 9.5
         tip = outline([(-half, 0), (half, 0), (half+(3.4 if dx > 0 else 0), 2.9), (half, 5.8), (-half, 5.8), (-half-(3.4 if dx < 0 else 0), 2.9)])
-        s.put(blend(0, slab(tip, 1.7, .15), slab(lettering(text, 2.9, SANS, .1), 1.2, .05).at(0, -.75, 1.45)).rot(y=dx*.35).at(30+dx, -5.0, z))
+        s.put(blend(0, slab(tip, 1.7, .15), slab(fitted(text, 18.0, 2.9), 1.2, .05).at(0, -.75, 1.45)).rot(y=dx*.35).at(30+dx, -5.0, z))
     s.put(crate(11, 5, 6, 12).at(103, -2.6, 4), [shell(1.7, 8).at(x, -3.2, 4) for x in (85, 89.6)])
     w["east"].put(lantern().at(32, -3.9, 36))
     w["west"].put(rat(2).rot(z=170).at(24, -3.2, 4.8), shovel(23).rot(x=-7, y=5).at(50, -4.2, 5))
@@ -945,8 +962,8 @@ def build_103():
     c.add(stove.rot(z=-60).at(108.4, 74.5, 5.6), rod((110.4, 76.5, 14), (112.3, 77, 52), 1.7), [ring(1.75, .45).at(110.4+.05*(z-14), 76.5, z) for z in (22, 34)])
     back.put([q.at(29, -.9, 31) for q in shelf(24, 71, "tbkcstb")], poster(11, 9, 6).at(72.8, -2.3, 30), lantern().at(87.5, -3.8, 38))
     west.put([rifle(24, 0).rot(x=-6, y=a).at(x, -4.1, 5.6) for x, a in ((9, 3), (14.5, 5), (20, 2))], block(20, 2.6, 1.7, .2).at(16, -1.6, 21))
-    n.put(sign("MIND YOUR HEAD", 32, 5.6, 2.6, 15, 0).at(100.6, -3.4, 15.5), lantern().at(30, -3.9, 35))
-    s.put(sign("WIPE YOUR FEET", 31, 5.6, 2.6, 16, -1.5).at(62, -3.4, 30), crate(12, 5.2, 6.6, 1070).at(104, -3.1, 4), shell(1.7, 8).at(93.6, -3, 4))
+    n.put(sign("MIND HEAD", 23, 5.6, 2.7, 15, 0).at(98.5, -3.4, 15.5), lantern().at(30, -3.9, 35))
+    s.put(sign("WIPE FEET", 23, 5.6, 2.7, 16, -1.5).at(62, -3.4, 30), crate(12, 5.2, 6.6, 1070).at(104, -3.1, 4), shell(1.7, 8).at(93.6, -3, 4))
     level(c)
     return c, 360_000, caster(SQUARE, ENDS)
 
@@ -1232,6 +1249,138 @@ def build_111():
     return c, 70_000, strip(c, 0, 60)
 
 
+# --- 124 to 126: ways in, across and nowhere ----------------------------------
+
+FC_STEP, FC_FACE, FC_BACK = 15.0, 32.0, 46.0      # section of the FC-50 walls, 50 to 61
+
+
+def build_124():
+    """Mouth of a lane in the side of an FC-50 trench. Takes the place of 180 mm of wall."""
+    c = Clay((-1.6, -1.6, 0), (181.6, FC_BACK+1.6, 62), .25)
+    c.brisk = True
+    region = union(rect(-10, -10, 190, FC_FACE), rect(65, 20, 115, 60))
+    shell_core(c, region, 1211)
+    left, right = Wall(c, 0, FC_FACE, 0, 60), Wall(c, 120, FC_FACE, 0, 60)
+    dress(left, 0, 62, ["bags", ("boards", "iron", 30)], 1212)
+    dress(right, -2, 60, [("boards", "wattle", 28), "bags"], 1213)
+    west, east = Wall(c, 65, FC_FACE, 90, 16), Wall(c, 115, 48, -90, 16)
+    dress(west, 0, 16, ["boards"], 1214, posts=False, rail=None)
+    dress(east, 0, 16, ["boards"], 1215, posts=False, rail=None)
+    for i, x in enumerate((65.5, 114.5)):
+        corner_post(c, x, FC_FACE+.5, 1216+i, 3.7)
+    # Fire steps stop either side of the mouth, faced with poles and boarded on top.
+    for i, (a, b) in enumerate(((-2, 62), (118, 182))):
+        c.add(block(b-a, 36, FC_STEP-.9, .2).at((a+b)/2, 19.6, 0))
+        for j, z in enumerate((2.0, 5.3, 8.6, 11.9)):
+            c.add(log(b-a, 1.7, 1220+i*9+j).rot(y=90).at(a, 1.75, z))
+            c.add(log(33, 1.7, 1240+i*9+j).rot(x=-90).at(62-.5 if i == 0 else 118.5, .6, z))
+        for x in np.arange(a+10, b-4, 17):
+            c.add(log(13.6, 1.25, int(1250+x)).at(x, .9, 0))
+        for j, x in enumerate(np.arange(a+2.7, b, 5.35)):
+            c.add(plank(29.5, 5.0, 1.5, 1260+i*20+j).rot(z=90+(.7 if j % 3 else -.9)).at(x, 17.2, FC_STEP-1.5))
+    way = rect(62, -10, 118, 60)
+    h = mud(c, way, 1218, box=((60, -2), (120, 48)), bank=1.2)
+    duckboard(c, (90, 0), (90, FC_BACK), 1219, snapped=(6,))
+    litter(c, way, h, 1220, 12, (63, 1, 117, 44), lambda x, y: abs(x-90) > 19)
+    # Finger boards on the posts. The low one points into the lane.
+    left.put(sign("FIRE TRENCH", 24.4, 5.6, 2.35, 21, 1.5).at(46.6, -3.7, 33))
+    right.put(sign("LOW ROAD", 21, 5.6, 2.7, 22, -2).at(13.2, -3.7, 31))
+    left.put([q.at(15, -.9, 32) for q in shelf(17, 23, "tbck")], rifle(24, 0).rot(x=-6, y=4).at(27, -4.0, FC_STEP-.2))
+    right.put(lantern().at(29, -3.9, 40), crate(12, 6.4, 7, 24).at(46, -3.6, FC_STEP-.3), helmet(2.7).at(46, -3.6, FC_STEP+7.4))
+    cable(right, 0, 60, 41, 25, 1, 28)
+    level(c)
+    # Crest of bags, as high as the caps on the walls either side.
+    for x0, seed in ((0, 1226), (120, 1227)):
+        bags_ = Wall(c, x0, 0, 0, 60)
+        rng = np.random.default_rng(seed)
+        for j in range(6):
+            if (x0, j) == (120, 2):
+                continue
+            u = (j+.5)*10
+            bags_.put(bag(10.9, 9.6, 5.6, int(rng.integers(1e6)), j == 4).rot(z=0 if j in (0, 5) else rng.uniform(-4, 4)).at(u, 38.4, RIM-.7), k=.15)
+
+    def fit(body):
+        plan = md.CrossSection.square((180, FC_BACK-.2)) + md.CrossSection.square((60-.4, 1)).translate((60.2, FC_BACK-1))
+        body = body ^ plan.extrude(62)
+        for x in (18, 42, 138, 162):
+            body = body - md.CrossSection([[(-2.6, 0), (0, -1.5), (2.6, 0), (0, 1.5)]]).translate((x, FC_BACK)).extrude(RIM-4).translate((0, 0, -1))
+        return max(body.decompose(), key=lambda m: m.volume())
+    return c, 260_000, fit
+
+
+def build_125():
+    """Sap head: the end of a lane, with a mine gallery started in the face."""
+    cells = [(0, 0)]
+    c = lane(cells, 51)
+    region = rect(-10, WALL, 51, 60-WALL)
+    shell_core(c, region, 1221)
+    n, s, e = Wall(c, 0, 60-WALL, 0, 51), Wall(c, 51, WALL, 180, 51), Wall(c, 51, 55, -90, 50)
+    dress(n, 0, 51, [("boards", "earth", 26), "bags"], 1222)
+    dress(s, 0, 51, ["bags", ("boards", "bags", 22)], 1223)
+    e.put(earth(-1, 51, 2, 51, 1224, -.1))
+    e.put(beam(56, 8.4, 3.4, 1225).rot(x=90).rot(z=90).at(-3, 2.3, RIM-1.6))
+    # The gallery: a black hole behind a pitched frame, so nothing needs support.
+    hole = outline([(-8.5, 0), (8.5, 0), (8.5, 18), (0, 26.5), (-8.5, 18)])
+    e.cut(slab(hole, 13, .1).at(25, 0, 5.6))
+    e.put([beam(24, 3.2, 3.4, 1226+i).at(25+q*10, -.6, 2) for i, q in enumerate((-1, 1))])
+    e.put([beam(17.4, 3.4, 3.4, 1236+q).along((-q*11.6, 0, 11.9)).at(25+q*11.8, -.7, 21.6) for q in (-1, 1)])
+    e.put([rod((25+q*7.6, 5.4, 4), (25+q*7.6, 5.4, 25.5), 1.0) for q in (-1, 1)])
+    # Broken face at the back, with the last candle and a wedge of spoil.
+    e.put([ball(3.4, 2.4, 2.8).rough(.7, 2.2, 1240+i).at(x, 6.8, z) for i, (x, z) in enumerate(((19, 8), (25.5, 11), (31, 8.5), (21.5, 15.5), (29, 17), (25, 21.5)))], k=.6)
+    e.put(candle(3.2, .85, 4).at(29.8, 3.0, 5.4), plank(13, 3.2, 1.3, 1246).rot(y=9).at(22.4, 2.2, 5.4))
+    h = mud(c, region, 1228)
+    duckboard(c, (0, 30), (40, 30), 1229, snapped=(3,))
+    litter(c, region, h, 1230, 14, (2, 2, 52, 58))
+    e.put(sign("SILENCE", 17, 5.6, 3.1, 26).at(25, -2.3, 38))
+    # Spoil going out, tools going in, and the canary.
+    c.add([bag(11, 7.4, 5, 1231+i, i == 2).rot(z=a).at(x, y, z) for i, (x, y, z, a) in enumerate(((44, 48.5, 4, 82), (36.5, 49.5, 4, 74), (41, 49, 8.4, 80)))], k=.15)
+    e.put(pick(22).rot(x=-6, y=-4).at(42.5, -3.4, 4.6))
+    s.put(shovel(22).rot(x=-7, y=4).at(17, -4.2, 5), candle(3.4, .9, 3).at(33.4, -2.0, 28.2), [q.at(35, -.9, 27) for q in shelf(12, 27, "tb")])
+    cage = lathe([(2.5, 0), (2.7, .4), (2.7, 5.2), (2.2, 6.8), (1.1, 8), (.5, 8.6), (0, 8.7)])
+    cage = cage.carve(lambda x, y, z: F(-.45)*(np.sin(np.arctan2(y, x)*F(9)) < .25)*(z > .9)*(z < 6.4), .5)
+    n.put(blend(.1, cage, ring(.8, .32).rot(x=90).at(0, 0, 9.3), rod((0, 0, 9.8), (0, 3.8, 11), .7)).at(39, -4.0, 27))
+    n.put(bucket(2.7, 5.6).at(9, -3.6, 4.3))
+    level(c)
+    return c, 150_000, caster(cells, [((0, 0), "w")])
+
+
+def build_126():
+    """Footbridge over a lane. Stands on the foam in a 60 mm gap in the parapets."""
+    c = Clay((-25, -1, 0), (25, 109, 24), .22)
+    c.brisk = True
+    half, length = 21.5, 108.0
+    # Solid under the boards, so the flat side goes on the bed and nothing bridges.
+    c.add(block(2*half, length-2, 2.6, .3).at(0, length/2, 0))
+    rng = np.random.default_rng(1231)
+    pitch = length/20
+    for i in range(20):
+        w, y = 2*half+rng.uniform(-1.2, 1.6), (i+.5)*pitch
+        s = plank(w, pitch*rng.uniform(.84, .91), 4.2, 1240+i).rot(z=rng.uniform(-1.3, 1.3)*(0 < i < 19)).at(rng.uniform(-.5, .5), y, rng.uniform(-.12, .12))
+        if i in (7, 13):         # boards broken off short at one side
+            q = rng.uniform(9, 14)*(1 if i == 7 else -1)
+            s = s - Shape(lambda x, yy, z, q=q: np.maximum((F(q)-x)*F(np.sign(q))+F(1.8)*noise(x, yy, z, 1.0, 2, 5), F(2.6)-z), [min(q, 40*np.sign(q))-3, y-5, 2], [max(q, 40*np.sign(q))+3, y+5, 9])
+        c.add(s)
+        c.add([ball(.5).at(x, y+rng.uniform(-.8, .8), 4.2) for x in (-15, 15)])
+    c.add([log(length-1, 1.7, 1262+i).rot(x=-90).at(q*(half-1.9), .5, 4.7) for i, q in enumerate((-1, 1))])
+    # Drilled stakes: thread wire or string through for the handrail.
+    for i, (q, y) in enumerate(((-1, 9), (-1, 39), (-1, 69), (-1, 99), (1, 9), (1, 39), (1, 99))):
+        top = 21.5+rng.uniform(-1.2, .8)
+        c.add(log(top, 1.9, 1270+i, .3).rot(x=rng.uniform(-1.5, 1.5)).at(q*(half-1.9), y, 0), [s.at(q*(half-1.9), y, 9.4) for s in lashing(2.1, 3)])
+        for z in (13.4, 18.2):
+            c.recess(rod((q*(half-1.9), y-3.4, z), (q*(half-1.9), y+3.4, z), .62))
+    # Ends bedded in the dirt with a bag at each corner.
+    for i, (x, y) in enumerate(((-13.6, 4.2), (13.6, 4.2), (-13.6, 103.8), (13.6, 103.8))):
+        if i != 1:
+            c.add(ball(6, 3.4, 1.6).rough(.4, 2, i).at(x*.6, y, 4), k=.8)
+    c.add(plank(24, 5, 1.4, 1290).rot(z=74).at(-6, 40, 4.0))
+    c.add([lathe([(.55, 0), (.55, 2.6), (.4, 3), (.4, 3.5), (0, 3.5)]).rot(y=90, z=a).at(x, y, 4.5) for x, y, a in ((4, 62, 20), (9, 66, 130), (-9, 74, 75))])
+
+    def fit(body):
+        body = body ^ md.Manifold.cube((50, length, 30)).translate((-25, 0, 0))
+        return max(body.decompose(), key=lambda m: m.volume())
+    return c, 110_000, fit
+
+
 DEEP = [
     ("94_deep_straight_wattle.stl", build_94),
     ("95_deep_straight_iron.stl", build_95),
@@ -1251,6 +1400,9 @@ DEEP = [
     ("109_deep_parapet_outer_corner.stl", build_109),
     ("110_deep_parapet_inner_corner.stl", build_110),
     ("111_deep_parapet_half.stl", build_111),
+    ("124_deep_junction_fc50.stl", build_124),
+    ("125_deep_sap_head.stl", build_125),
+    ("126_deep_footbridge.stl", build_126),
 ]
 
 

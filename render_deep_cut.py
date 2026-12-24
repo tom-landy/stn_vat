@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pictures of the Deep Cut. Needs Blender's Python module: pip install bpy.
 
-python3 render_deep_cut.py board|eye|foam ...     PREVIEW=.4 gives a quick draft
+python3 render_deep_cut.py board|eye|foam|links ...     PREVIEW=.4 gives a quick draft
 """
 import math
 import os
@@ -77,14 +77,14 @@ def put(piece, matrix, look):
     return obj
 
 
-def ground(foam, look, churned):
+def ground(foam, look, churned, south=0):
     """The foam blocks. Churned gives them the filler-and-grit skin of a finished board."""
     for i, j in foam:
         if not churned:
-            bpy.ops.mesh.primitive_cube_add(size=1, location=((i+.5)*CELL, (j+.5)*CELL, 25))
+            bpy.ops.mesh.primitive_cube_add(size=1, location=((i+.5)*CELL, (j+.5)*CELL+south, 25))
             bpy.context.object.scale = (CELL, CELL, 50)
         else:
-            bpy.ops.mesh.primitive_grid_add(x_subdivisions=70, y_subdivisions=70, size=CELL, location=((i+.5)*CELL, (j+.5)*CELL, 49.9))
+            bpy.ops.mesh.primitive_grid_add(x_subdivisions=70, y_subdivisions=70, size=CELL, location=((i+.5)*CELL, (j+.5)*CELL+south, 49.9))
             top = bpy.context.object
             top.data.materials.append(look)
             for scale, strength, name in ((30, 2.6, "roll"), (5, 1.5, "clod")):
@@ -93,7 +93,7 @@ def ground(foam, look, churned):
                 mod = top.modifiers.new(name, "DISPLACE")
                 mod.texture, mod.strength, mod.mid_level, mod.texture_coords = tex, strength, .35, "GLOBAL"
             bpy.ops.object.shade_smooth()
-            bpy.ops.mesh.primitive_cube_add(size=1, location=((i+.5)*CELL, (j+.5)*CELL, 24.5))
+            bpy.ops.mesh.primitive_cube_add(size=1, location=((i+.5)*CELL, (j+.5)*CELL+south, 24.5))
             bpy.context.object.scale = (CELL, CELL, 49)
         bpy.context.object.data.materials.append(look)
 
@@ -101,6 +101,20 @@ def ground(foam, look, churned):
 def aim(obj, spot, target):
     obj.location = spot
     obj.rotation_euler = (Vector(target)-Vector(spot)).to_track_quat("-Z", "Y").to_euler()
+
+
+def at(x, y, z=0, turn=0):
+    a = math.radians(turn)
+    return [[math.cos(a), -math.sin(a), 0, x], [math.sin(a), math.cos(a), 0, y], [0, 0, 1, z], [0, 0, 0, 1]]
+
+
+# An FC-50 trench along y = -94 to 0 with a lane let into its north side.
+LINKS = [(51, 0, 0, 0, 0), (124, 120, 0, 0, 0), (53, 300, 0, 0, 0), (54, 420, 0, 0, 0),
+         (50, 120, -94, 0, 180), (52, 240, -94, 0, 180), (59, 360, -94, 0, 180), (51, 480, -94, 0, 180),
+         *[(62, x, -92, 0, 0) for x in (0, 120, 240, 360)], (94, 240, 46, 0, 90), (125, 240, 166, 0, 90)]
+LINK_TOPS = [(111, 180, 46, 50, 90), (111, 240, 106, 50, -90), (110, 180, 226, 50, 90), (110, 240, 226, 50, 0)]
+LINK_FIGURES = [("75", 209, -48, 7.8, 40), ("84", 60, 14, 15, 180), ("85", 345, 14, 15, 178), ("86", 212, 30, 6, 95), ("88", 206, 150, 54.4, 90),
+                ("89", 213, 100, 6, 88), ("90", 330, -52, 7.8, 200)]
 
 
 def shoot(kind):
@@ -114,6 +128,9 @@ def shoot(kind):
     figure = paint("figure", (.17, .115, .05), (.6, .47, .25), .5)
     resin, blue = plain("print", (.36, .33, .29)), plain("foam", (.09, .3, .5), .8)
     diagram = kind == "foam"
+    links = kind == "links"
+    if links:
+        lanes, parapets, foam = [], [], set()
     for piece, m in lanes:
         if diagram and piece == 104:
             m = m.copy()
@@ -125,7 +142,17 @@ def shoot(kind):
             m[2, 3] += 32
         put(piece, m, resin if diagram else canvas)
     ground(foam, blue if diagram else earth, not diagram)
-    if not diagram:
+    if links:
+        for p, *spot in LINKS+LINK_TOPS:
+            put(p, at(*spot), canvas if spot[2] else timber)
+        put(126, at(156, 151, 50, -90), timber)
+        for p, *spot in LINK_FIGURES:
+            put(p, at(*spot), figure)
+        for p, *spot in (("09", 70, 150, 49.8, 25), ("10", 345, 130, 49.8, -12), ("43", 75, 262, 49.8, 8), ("08", 400, 225, 49.8, 40)):
+            put(p, at(*spot), timber)
+        for south, rows in ((46, [(i, j) for i in range(8) for j in range(4) if i != 3 or j > 2]), (-200, [(i, 0) for i in range(8)])):
+            ground(rows, earth, True, south)
+    elif not diagram:
         for f, x, y, z, turn in FIGURES:
             a = math.radians(turn)
             put(f, [[math.cos(a), -math.sin(a), 0, x], [math.sin(a), math.cos(a), 0, y], [0, 0, 1, z], [0, 0, 0, 1]], figure)
@@ -151,7 +178,10 @@ def shoot(kind):
     scene.camera = cam
     cam.data.clip_start, cam.data.clip_end = 1, 9999
     wide, high = 1800, 1125
-    if kind == "eye":
+    if links:
+        aim(cam, (165, -260, 700), (222, 72, 0))
+        cam.data.lens = 45
+    elif kind == "eye":
         aim(cam, (103, 389, 43), (300, 394, 30))
         cam.data.lens = 23
     else:
@@ -166,11 +196,11 @@ def shoot(kind):
     scene.view_settings.look = "AgX - Medium High Contrast"
     scene.render.image_settings.file_format = "JPEG"
     scene.render.image_settings.quality = 90
-    name = dict(board="deep_cut", eye="deep_cut_inside", foam="deep_cut_foam")[kind]
+    name = dict(board="deep_cut", eye="deep_cut_inside", foam="deep_cut_foam", links="deep_cut_links")[kind]
     scene.render.filepath = os.path.join(os.environ.get("OUT", os.path.join(HERE, "previews")), name+".jpg")
     bpy.ops.render.render(write_still=True)
 
 
 if __name__ == "__main__":
-    for k in sys.argv[1:] or ("board", "eye", "foam"):
+    for k in sys.argv[1:] or ("board", "eye", "foam", "links"):
         shoot(k)
