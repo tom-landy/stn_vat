@@ -917,6 +917,85 @@ const PIECES = [
     bed: '69.9 cm²',
     desc: 'A short yard locomotive with a banded boiler, spoked wheels and a shattered cab. Park the engine across a siding for cover or line it up with the wrecked coach.',
   },
+  // Original Faction: The Order of the Iron Knell (75–80)
+  {
+    id: '75',
+    file: '75_knell_bell_master_warden.stl',
+    preview: 'previews/75_knell_bell_master_warden.png',
+    title: 'Bell-Master Warden (32 mm Leader)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature leader bell master warden bronze diving helmet clapper maul saint barbara',
+    dims: '32 × 32 × 51 mm',
+    overhang: '1.33%',
+    bed: '8.0 cm²',
+    desc: 'Warband Leader of the Order of the Iron Knell on a 32 mm sculpted duckboard base. Clad in cast-bronze diving-bell armor with a Gothic visor slit, shoulder sanctum bell, tuning-fork banner backpack, and massive bell-clapper war-maul.',
+  },
+  {
+    id: '76',
+    file: '76_knell_clapper_penitent.stl',
+    preview: 'previews/76_knell_clapper_penitent.png',
+    title: 'Clapper-Penitent Sapper (25 mm Trooper)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature trooper sapper blunderbuss bell helmet trench coat saint barbara',
+    dims: '27 × 26 × 43 mm',
+    overhang: '1.34%',
+    bed: '4.9 cm²',
+    desc: 'Core infantry sapper on a 25 mm sculpted mud base. Features a flared brass bell-shroud gas mask, heavy wool trench coat with armored shoulder plates, dorsal acoustic chime tank, and wide-mouthed brass bell-blunderbuss.',
+  },
+  {
+    id: '77',
+    file: '77_knell_belfry_anchorite.stl',
+    preview: 'previews/77_knell_belfry_anchorite.png',
+    title: 'Belfry Anchorite Mech-Reliquary (50 mm)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature heavy elite mech shrine anchorite belfry organ cannon bell hammer 50mm',
+    dims: '50 × 50 × 80 mm',
+    overhang: '2.26%',
+    bed: '19.6 cm²',
+    desc: 'Heavy 80 mm walking cast-bronze reliquary on a 50 mm rubble base. Houses an armored cathedral-bell torso dome, Gothic belfry spire & twin boiler stacks, triple-barreled acoustic organ-cannon, and grounded bell-hammer.',
+  },
+  {
+    id: '78',
+    file: '78_knell_resonance_mortar_team.stl',
+    preview: 'previews/78_knell_resonance_mortar_team.png',
+    title: 'Resonance Bell-Mortar Emplacement (60 mm)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband artillery mortar gun inverted cathedral bell gunshield emplacement 60mm',
+    dims: '60 × 60 × 49 mm',
+    overhang: '1.44%',
+    bed: '28.2 cm²',
+    desc: 'Heavy acoustic artillery emplacement on a 60 mm planked gun-pit base: a 58°-elevated inverted cathedral bell barrel on heavy riveted cheeks behind a notched Gothic gunshield, flanked by brass acoustic shells and a crouching Loader.',
+  },
+  {
+    id: '79',
+    file: '79_knell_great_belfry_shrine.stl',
+    preview: 'previews/79_knell_great_belfry_shrine.png',
+    title: 'Fallen Great Belfry Shrine (3"+ Centerpiece)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction centerpiece terrain building shrine bell tower 3 inch elevated deck diving charge belfry',
+    dims: '112 × 108 × 119 mm',
+    overhang: '0.17%',
+    bed: '120.9 cm²',
+    desc: '3"+ verticality faction centerpiece: ruined stone bell-tower base with a 32 mm-friendly vaulted doorway, cracked Great Bronze Bell resting inside, rear access ladder, and an elevated 78 mm ringing gallery with bell-cross parapet.',
+  },
+  {
+    id: '80',
+    file: '80_knell_modular_belfry_wall.stl',
+    preview: 'previews/80_knell_modular_belfry_wall.png',
+    title: 'Iron Knell Belfry Trench Wall (FC-50)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction trench wall foam core fc50 50mm xps bronze chime relief parapet bell cross',
+    dims: '120 × 46 × 72 mm',
+    overhang: '0.63%',
+    bed: '55.3 cm²',
+    desc: 'Faction-themed 50 mm XPS foam-core revetment wall (matches FC-50 pieces 50–61 seamlessly): 32 mm planked firestep, cast-concrete Gothic bell-arch bays with recessed bronze warning chimes, crowned Tuning-Fork Cross, and flat glue-keyed rear.',
+  },
 ];
 
 const FILAMENTS = {
@@ -958,14 +1037,14 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=74b';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=80';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
     const attr = el.tagName === 'IMG' ? 'src' : 'href';
     const original = el.getAttribute(attr).split('?')[0].replace('_floorless.', '.');
     const path = withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1');
-    el.setAttribute(attr, path + '?v=74b');
+    el.setAttribute(attr, path + '?v=80');
   });
   document.querySelectorAll('.piece-list-btn').forEach((btn, i) => {
     if (!PIECES[i].floorless) return;
@@ -1298,13 +1377,14 @@ function hasThinWalls(piece) {
 function terrainTypes(p) {
   const id = Number(p.id);
   const types = [];
-  if (['trench', 'foam', 'crooked'].includes(p.category) || [26, 29, 39].includes(id)) types.push('trench');
-  if (hasThinWalls(p) || [20, 21, 22, 39, 58, 59].includes(id)) types.push('buildings');
+  if ([75, 76, 77, 78].includes(id)) types.push('warband');
+  if (['trench', 'foam', 'crooked'].includes(p.category) || [26, 29, 39, 80].includes(id)) types.push('trench');
+  if (hasThinWalls(p) || [20, 21, 22, 39, 58, 59, 79].includes(id)) types.push('buildings');
   if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33, 64, 72, 74].includes(id)) types.push('scatter');
   if ([8, 9, 10, 23, 30, 34, 35, 38, 41, 42, 43].includes(id)) types.push('obstacles');
-  if ([13, 24, 25].includes(id)) types.push('artillery');
-  if ([12, 14, 27, 28, 31, 32, 33, 36, 37, 40].includes(id)) types.push('objectives');
-  if (p.category === 'centerpiece' || id === 73) types.push('centerpiece');
+  if ([13, 24, 25, 78].includes(id)) types.push('artillery');
+  if ([12, 14, 27, 28, 31, 32, 33, 36, 37, 40, 79].includes(id)) types.push('objectives');
+  if (p.category === 'centerpiece' || [73, 79].includes(id)) types.push('centerpiece');
   return types;
 }
 
@@ -1316,7 +1396,9 @@ const catalog = PIECES.map(piece => {
   const types = terrainTypes(piece);
   const labels = [...categorySelect.options].filter(o => types.includes(o.value)).map(o => o.text);
 
-  const aliases = piece.category === 'rail' ? 'railway railroad rail yard train station depot goods yard' : '';
+  const aliases = piece.category === 'rail'
+    ? 'railway railroad rail yard train station depot goods yard'
+    : (piece.category === 'knell' ? 'order of the iron knell faction warband models miniatures' : '');
   const walls = hasThinWalls(piece) ? 'thin walls thinner' : '';
   const text = normalize([piece.title, piece.styleLabel, piece.desc, piece.aliases, aliases, walls, ...labels].join(' '));
   return { piece, types, text: text + (piece.floorless ? ' floorless no floor' : '') };
@@ -1329,7 +1411,8 @@ function sortable(entry) {
 
 function matches(entry, word) {
   if (/^#?\d+$/.test(word)) return Number(entry.piece.id) === Number(word.replace('#', ''));
-  const type = { trenchworks: 'trench', buildings: 'buildings', scatter: 'scatter',
+  const type = { warband: 'warband', miniatures: 'warband', models: 'warband',
+    trenchworks: 'trench', buildings: 'buildings', scatter: 'scatter',
     obstacles: 'obstacles', objectives: 'objectives', artillery: 'artillery' }[word];
   if (type) return entry.types.includes(type);
   return entry.text.includes(word) || (word.length > 3 && word.endsWith('s') && entry.text.includes(word.slice(0, -1)));
@@ -1467,7 +1550,7 @@ function renderGallery() {
     const p = edition(base);
     const card = document.createElement('article');
     card.className = 'plate-card';
-    const isFcWall = p.category === 'foam' && !['62','63','64','65'].includes(p.id);
+    const isFcWall = (p.category === 'foam' && !['62','63','64','65'].includes(p.id)) || p.id === '80';
     const isClassicWall = ['01','02','03','04','05','06','15','16','17','18','26','29','66','67','68'].includes(p.id);
     const leftLbl = (isFcWall || isClassicWall) ? 'Trench Interior' : 'Front 3/4 View';
     const rightLbl = isFcWall ? '50mm Foam-Mating Rear' : (isClassicWall ? "No-Man's-Land Exterior" : 'Rear 3/4 View');
