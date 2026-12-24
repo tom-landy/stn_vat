@@ -1518,6 +1518,45 @@ const PIECES = [
     bed: '131.7 cm²',
     desc: 'Towering belfry & 52° 4-sided hipped slate spire (295 mm / 11.6" assembled!) with thin 2.4 mm deck at 150.4 mm, wide Gothic bell arches & twin lancets, cracked war bell resting in an oak cradle, jagged spire shell breach, Patriarchal Cross finial, and 4 underside magnet pockets.',
   },
+  {
+    id: '121',
+    file: '121_basilica_ground_nave.stl',
+    preview: 'previews/121_basilica_ground_nave.png',
+    title: 'Basilica of the Iron Word — Ground Nave & Sanctuary',
+    styleLabel: 'Syncretic Basilica · Lift-Off Tier 1',
+    category: 'townhouse',
+    aliases: 'church basilica cathedral syncretic orthodox byzantine romanesque round arch iconostasis altar reliquary bunker stairs magnets 6x2',
+    dims: '210 × 173 × 76 mm',
+    overhang: '2.56%',
+    bed: '283.0 cm²',
+    desc: 'Large Byzantine-Romanesque war-basilica ground nave with thin 2.4 mm flagstone floor, round semi-circular stepped portals, WWI concrete window blast shields, 3-arch interior Iconostasis screen, semi-circular eastern apse housing a Saint\'s Reliquary Altar, interior stairs, and 6 top 6×2 mm magnet pockets.',
+  },
+  {
+    id: '122',
+    file: '122_basilica_second_gallery.stl',
+    preview: 'previews/122_basilica_second_gallery.png',
+    title: 'Basilica of the Iron Word — Triforium Gallery (3.1" Deck)',
+    styleLabel: 'Syncretic Basilica · Lift-Off Tier 2',
+    category: 'townhouse',
+    aliases: 'church basilica triforium balcony gallery apse conch half dome romanesque sandbags ladder magnets 6x2',
+    dims: '208 × 160 × 72 mm',
+    overhang: '2.63%',
+    bed: '206.0 cm²',
+    desc: 'U-shaped open Byzantine triforium gallery (78.4 mm / 3.09" deck) overlooking the nave below, with thin 2.4 mm plank walkways, round Romanesque arcade windows, shelled south-east sandbagged firing breach, rounded eastern apse half-dome conch, flush wall ladder, and 6 underside + 6 top magnet pockets.',
+  },
+  {
+    id: '123',
+    file: '123_basilica_cupola_dome.stl',
+    preview: 'previews/123_basilica_cupola_dome.png',
+    title: 'Basilica of the Iron Word — Byzantine Cupola & Synod Roof (6" Deck)',
+    styleLabel: 'Syncretic Basilica · Lift-Off Tier 3',
+    category: 'townhouse',
+    aliases: 'church basilica dome cupola drum syncretic orthodox cross synod listening dish radio sniper roof magnets 6x2',
+    dims: '175 × 158 × 121 mm',
+    overhang: '4.34%',
+    bed: '237.8 cm²',
+    desc: 'Fortified basilica roof terrace (150.4 mm / 5.92" deck) crowned by a broad ribbed hemispherical Byzantine dome on an 8-window octagonal drum, artillery-breached for sniper play, topped with a three-barred Syncretic Orthodox Cross, plus a Synod of Strategic Prophecy listening dish & 6 underside magnet pockets.',
+  },
 ];
 
 const FILAMENTS = {
@@ -1559,14 +1598,14 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=120';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=123';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
     const attr = el.tagName === 'IMG' ? 'src' : 'href';
     const original = el.getAttribute(attr).split('?')[0].replace('_floorless.', '.');
     const path = withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1');
-    el.setAttribute(attr, path + '?v=120');
+    el.setAttribute(attr, path + '?v=123');
   });
   document.querySelectorAll('.piece-list-btn').forEach((btn, i) => {
     if (!PIECES[i].floorless) return;
@@ -1922,7 +1961,7 @@ const catalog = PIECES.map(piece => {
     ? 'railway railroad rail yard train station depot goods yard'
     : (piece.category === 'knell'
       ? 'order of the iron knell faction warband models miniatures'
-      : (piece.category === 'townhouse' ? 'frontline street fortified townhouse apothecary tavern black chalice bell tower gatehouse strongpoint magnetized 6x2 lift off multi story ruin'
+      : (piece.category === 'townhouse' ? 'frontline street basilica church cathedral syncretic orthodox byzantine romanesque dome fortified townhouse apothecary tavern black chalice bell tower gatehouse strongpoint magnetized 6x2 lift off multi story ruin'
         : (piece.category === 'deep' ? 'deep cut foam sunken trench trenches xps drop in' : '')));
   const walls = hasThinWalls(piece) ? 'thin walls thinner' : '';
   const text = normalize([piece.title, piece.styleLabel, piece.desc, piece.aliases, aliases, walls, ...labels].join(' '));

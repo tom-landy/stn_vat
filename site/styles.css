@@ -1362,12 +1362,43 @@ html { scroll-padding-top: 70px; }
   flex: 1;
 }
 
+.building-card.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  border-color: rgba(197, 155, 87, 0.45);
+}
+
+.building-card.is-featured .building-media {
+  border-bottom: 0;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  background: #141311;
+}
+
+.building-card.is-featured .building-media img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
 @media (max-width: 1024px) {
   .mobile-nav {
     grid-template-columns: repeat(5, 1fr);
   }
   .street-specs-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .building-card.is-featured {
+    grid-template-columns: 1fr;
+  }
+  .building-card.is-featured .building-media {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .building-card.is-featured .building-media img {
+    aspect-ratio: 760 / 400;
   }
 }
 

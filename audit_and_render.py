@@ -313,7 +313,7 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
             lbl_l = "Trench Interior View"
             lbl_r = "Rear 50mm Foam-Mating Face (Glue Keys)"
         else:
-            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "_rail_", "_knell_", "townhouse", "apothecary", "tavern", "belltower", "_deep_", "floor", "bridge", "parapet_cap"))
+            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "_rail_", "_knell_", "townhouse", "apothecary", "tavern", "belltower", "basilica", "_deep_", "floor", "bridge", "parapet_cap"))
             lbl_l = "Front 3/4 View" if use_front_rear_labels else "Trench Interior View"
             lbl_r = "Rear 3/4 View" if use_front_rear_labels else "No-Man's-Land Exterior View"
         draw.text((x_l + 8, y_top + label_h + 8), lbl_l, fill=(210, 214, 220), font=font_sub)
@@ -646,6 +646,66 @@ def render_street_building_cards(stl_dir, preview_dir):
         print(f"Saved street building card: {out_path}")
 
 
+def render_basilica_showcase(stl_dir, preview_dir):
+    """Render both the full studio showcase (syncretic_basilica.png) and 760x400 site card (card_basilica.png)."""
+    def load(name):
+        return trimesh.load(os.path.join(stl_dir, name), force="mesh")
+
+    m1 = load("121_basilica_ground_nave.stl")
+    m2 = load("122_basilica_second_gallery.stl")
+    m3 = load("123_basilica_cupola_dome.stl")
+
+    m2_asm = m2.copy(); m2_asm.apply_translation([0.0, 0.0, 76.0])
+    m3_asm = m3.copy(); m3_asm.apply_translation([0.0, 0.0, 148.0])
+    assembled = trimesh.util.concatenate([m1, m2_asm, m3_asm])
+
+    m2_exp = m2.copy(); m2_exp.apply_translation([0.0, 0.0, 110.0])
+    m3_exp = m3.copy(); m3_exp.apply_translation([0.0, 0.0, 218.0])
+    exploded = trimesh.util.concatenate([m1, m2_exp, m3_exp])
+
+    # Full studio showcase (Assembled Front-South 3/4 | Exploded Stack | Rear-East Apse 3/4)
+    img_l = render_mesh_view(assembled, azim_deg=-124.0, elev_deg=21.0, img_w=460, img_h=540,
+                             base_rgb=(180, 172, 158), bg_rgb=(21, 22, 26))
+    img_m = render_mesh_view(exploded, azim_deg=-124.0, elev_deg=19.0, img_w=460, img_h=540,
+                             base_rgb=(180, 172, 158), bg_rgb=(21, 22, 26))
+    img_r = render_mesh_view(assembled, azim_deg=-42.0, elev_deg=22.0, img_w=460, img_h=540,
+                             base_rgb=(180, 172, 158), bg_rgb=(21, 22, 26))
+
+    pad, hdr = 14, 64
+    canvas = Image.new("RGB", (460 * 3 + pad * 4, hdr + 540 + pad * 2), (16, 17, 20))
+    canvas.paste(img_l, (pad, hdr + pad))
+    canvas.paste(img_m, (pad * 2 + 460, hdr + pad))
+    canvas.paste(img_r, (pad * 3 + 920, hdr + pad))
+    draw = ImageDraw.Draw(canvas)
+    try:
+        font_t = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 21)
+        font_s = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
+    except Exception:
+        font_t = font_s = ImageFont.load_default()
+    draw.text((pad, 13), "Basilica of the Iron Word (121–123) — 3-Story Syncretic Orthodox War-Basilica", fill=(242, 224, 184), font=font_t)
+    draw.text((pad, 41), "Byzantine-Romanesque arches & ribbed dome · Three-barred Syncretic Cross · Iconostasis & Reliquary Altar · Synod Dish · 2.4 mm flat floors · 24 × 6×2 mm magnets",
+              fill=(192, 198, 206), font=font_s)
+    draw.text((pad + 10, hdr + pad + 10), "West Portal & South Nave (269 mm tall)", fill=(228, 232, 238), font=font_s)
+    draw.text((pad * 2 + 470, hdr + pad + 10), "Exploded Lift-Off Stack (3.1\" & 5.9\" Decks)", fill=(228, 232, 238), font=font_s)
+    draw.text((pad * 3 + 930, hdr + pad + 10), "East Sanctuary Apse Conch & Breached Cupola", fill=(228, 232, 238), font=font_s)
+    out_show = os.path.join(preview_dir, "syncretic_basilica.png")
+    canvas.save(out_show)
+    print(f"Saved Syncretic Basilica showcase: {out_show}")
+
+    # Matching 760x400 card banner for the website section
+    pw, ph, gap_px = 374, 400, 12
+    c_l = render_mesh_view(assembled, azim_deg=-124.0, elev_deg=21.0, img_w=pw, img_h=ph,
+                           base_rgb=(180, 172, 158), bg_rgb=(21, 20, 18))
+    c_r = render_mesh_view(exploded, azim_deg=-124.0, elev_deg=19.0, img_w=pw, img_h=ph,
+                           base_rgb=(180, 172, 158), bg_rgb=(21, 20, 18))
+    card = Image.new("RGB", (pw * 2 + gap_px, ph), (16, 15, 13))
+    card.paste(c_l, (0, 0))
+    card.paste(c_r, (pw + gap_px, 0))
+    out_card = os.path.join(preview_dir, "card_basilica.png")
+    card.save(out_card)
+    print(f"Saved Syncretic Basilica card: {out_card}")
+
+
 def main():
     import sys
     from concurrent.futures import ProcessPoolExecutor
@@ -655,6 +715,7 @@ def main():
     only_knell = "--knell" in sys.argv
     only_townhouse = "--townhouse" in sys.argv
     only_street = "--street" in sys.argv
+    only_basilica = "--basilica" in sys.argv
     only_deep = "--deep" in sys.argv
     floorless = "--floorless" in sys.argv
     pattern = "floorless/*.stl" if floorless else "*.stl"
@@ -663,6 +724,8 @@ def main():
         raise SystemExit(f"Generate the STLs first ({pattern})")
     if only_deep:
         paths = [p for p in paths if "_deep_" in p]
+    elif only_basilica:
+        paths = [p for p in paths if 121 <= piece_number(p) <= 123]
     elif only_street:
         paths = [p for p in paths if 112 <= piece_number(p) <= 120]
     elif only_townhouse:
@@ -723,6 +786,7 @@ def main():
         (range(112, 115), "sheet_27_ruined_apothecary.png",   "Frontline Street (Part 27: Ruined Apothecary & Field Dressing Station)"),
         (range(115, 118), "sheet_28_black_chalice_tavern.png","Frontline Street (Part 28: The Black Chalice Fortified Tavern)"),
         (range(118, 121), "sheet_29_belltower_gatehouse.png", "Frontline Street (Part 29: Frontline Bell-Tower Gatehouse)"),
+        (range(121, 124), "sheet_30_syncretic_basilica.png",  "Basilica of the Iron Word (Part 30: 3-Story Syncretic Orthodox War-Basilica)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
@@ -740,17 +804,20 @@ def main():
                 title += " · Floorless hall" if rng_nums.start == 72 else " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
 
-    if only_street or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not floorless and any(f"{n:02d}" in by_prefix for n in range(112, 121))):
+    if only_basilica or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street and not floorless and any(f"{n:02d}" in by_prefix for n in range(121, 124))):
+        render_basilica_showcase(STL_DIR, PREVIEW_DIR)
+
+    if only_street or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_basilica and not floorless and any(f"{n:02d}" in by_prefix for n in range(112, 121))):
         render_frontline_street_showcase(STL_DIR, os.path.join(PREVIEW_DIR, "frontline_street.png"))
         render_street_building_cards(STL_DIR, PREVIEW_DIR)
 
-    if only_townhouse or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_street and not floorless and any(f"{n:02d}" in by_prefix for n in range(91, 94))):
+    if only_townhouse or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_street and not only_basilica and not floorless and any(f"{n:02d}" in by_prefix for n in range(91, 94))):
         render_townhouse_showcase(STL_DIR, os.path.join(PREVIEW_DIR, "fortified_townhouse.png"))
 
-    if only_foam or (not only_expansion and not only_knell and not only_deep and not only_townhouse and not only_street and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
+    if only_foam or (not only_expansion and not only_knell and not only_deep and not only_townhouse and not only_street and not only_basilica and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
         render_foam_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "foam_trench_diorama.png"))
 
-    if not only_expansion and not floorless and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street:
+    if not only_expansion and not floorless and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street and not only_basilica:
         render_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "diorama_assembly.png"))
 
 
