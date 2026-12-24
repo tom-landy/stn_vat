@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Trench Crusade - 41-Piece Lore & Gameplay Expansion Pack (STLs 15-49 and 66-71)
+Trench Crusade - 44-Piece Lore & Gameplay Expansion Pack (STLs 15-49 and 66-74)
 =====================================================================
 Researched and engineered for Trench Crusade v1.0.2 tabletop gameplay:
   - Verticality (>= 76 mm / 3" elevated platforms for Elevation & Diving Charge)
@@ -30,6 +30,7 @@ from blasted_forest import FOREST
 from last_vigil import ABBEY
 from cinderbrook import FARM
 from blackbell import YARD
+from blackbell_platform import PLATFORM
 from crooked_line import CROOKED_LINE
 from floorless_buildings import main as build_floorless
 from war_organ import FILENAME as ORGAN_FILENAME, build_40_war_organ
@@ -1563,7 +1564,7 @@ def build_39_trench_dugout_entrance():
 
 
 # ===========================================================================
-# Main Driver — Builds Pieces 15-49 and 66-71 & Rebuilds Master 71-STL ZIP Bundle
+# Main Driver — Builds Pieces 15-49 and 66-74 & Rebuilds Master 74-STL ZIP Bundle
 # ===========================================================================
 def main():
     builders = [
@@ -1598,6 +1599,7 @@ def main():
         *FARM,
         *CROOKED_LINE,
         *YARD,
+        *PLATFORM,
     ]
 
     t_total = time.time()
@@ -1616,12 +1618,13 @@ def main():
 
     for archive, collection in [("blasted_forest.zip", FOREST), ("last_vigil_abbey.zip", ABBEY),
                                 ("cinderbrook_farm.zip", FARM), ("crooked_line.zip", CROOKED_LINE),
-                                ("blackbell_junction.zip", YARD)]:
+                                ("blackbell_junction.zip", YARD),
+                                ("blackbell_platform.zip", PLATFORM)]:
         with zipfile.ZipFile(os.path.join(OUT_DIR, archive), "w", compression=zipfile.ZIP_DEFLATED) as zf:
             for name, _ in collection:
                 zf.write(os.path.join(OUT_DIR, name), arcname=name)
 
-    # Rebuild master ZIP bundle with ALL STLs in stl/ (01 through 71!)
+    # Rebuild master ZIP bundle with ALL STLs in stl/ (01 through 74!)
     all_stls = sorted(glob.glob(os.path.join(OUT_DIR, "*.stl")))
     zip_path = os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip")
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:

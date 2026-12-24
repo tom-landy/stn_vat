@@ -537,12 +537,13 @@ def main():
         (range(62, 66), "sheet_14_fc_floors_caps_bridge.png", "FC-50 Foam-Core Trench Works (Part 14: Floors, Parapet Cap & Bridge)"),
         (range(66, 69), "sheet_15_crooked_line.png",          "Trench Crusade (Part 15: The Crooked Line)"),
         (range(69, 72), "sheet_16_blackbell_junction.png",    "Trench Crusade (Part 16: Blackbell Junction)"),
+        (range(72, 75), "sheet_17_blackbell_platform.png",    "Blackbell Junction · The Last Train"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
         if group:
             if floorless:
-                # Sheet 5 also includes unmodified centerpieces.
+                # Sheets 5 and 17 also include unchanged models.
                 for n in rng_nums:
                     if f"{n:02d}" not in by_prefix:
                         path, = glob.glob(os.path.join(STL_DIR, f"{n:02d}_*.stl"))
@@ -551,7 +552,7 @@ def main():
                         by_prefix[f"{n:02d}"] = entry
                 group = pick(rng_nums)
                 fname = fname.replace(".png", "_floorless.png")
-                title += " · Floorless"
+                title += " · Floorless hall" if rng_nums.start == 72 else " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
 
     if only_foam or (not only_expansion and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):

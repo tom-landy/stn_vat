@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trench Crusade — Complete 71-Piece Modular FDM &amp; Foam-Core Terrain Kit</title>
+  <title>Trench Crusade — Complete 74-Piece Modular FDM &amp; Foam-Core Terrain Kit</title>
   <meta
     name="description"
-    content="Interactive 3D STL viewer and download catalog for a complete 71-piece 32mm Trench Crusade FDM terrain kit: 50 mm XPS Foam-Core sunken trench works, modular trenches, 3-inch+ centerpieces, Blackbell Junction, Cinderbrook Farm, Last Vigil Abbey, Blasted Forest, and all 6 faction shrines."
+    content="Interactive 3D STL viewer and download catalog for a complete 74-piece 32mm Trench Crusade FDM terrain kit: 50 mm XPS Foam-Core sunken trench works, modular trenches, 3-inch+ centerpieces, Blackbell Junction, Cinderbrook Farm, Last Vigil Abbey, Blasted Forest, and all 6 faction shrines."
   />
   <link
     rel="icon"
@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=71" />
+  <link rel="stylesheet" href="styles.css?v=74" />
 
   <script type="importmap">
     {
@@ -46,7 +46,7 @@
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#workbench">3D Inspector</a>
-        <a data-browse href="?category=all#catalog">All 71 STLs</a>
+        <a data-browse href="?category=all#catalog">All 74 STLs</a>
         <a href="#slicer-guide">FDM &amp; 50mm Foam Guide</a>
       </nav>
 
@@ -89,12 +89,12 @@
           <h1>Terrain Foundry</h1>
           <form id="terrain-search" role="search" action="#catalog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="home-search" name="q" type="search" placeholder="Search 71 pieces" aria-label="Search all terrain by name, number or keyword" enterkeyhint="search" />
+            <input id="home-search" name="q" type="search" placeholder="Search 74 pieces" aria-label="Search all terrain by name, number or keyword" enterkeyhint="search" />
             <button type="submit" class="btn btn-primary">Search</button>
           </form>
           <div class="browse-head">
             <h2>Browse by type</h2>
-            <a href="?category=all#catalog" data-browse>View all 71 →</a>
+            <a href="?category=all#catalog" data-browse>View all 74 →</a>
           </div>
           <nav class="type-links" aria-label="Terrain types">
             <a data-browse href="?category=trench#catalog">
@@ -124,7 +124,9 @@
           </nav>
           <div class="set-links" role="navigation" aria-label="Terrain sets">
             <span>Sets</span>
+            <a data-browse href="?category=platform#catalog">The Last Train</a>
             <a data-browse href="?category=rail#catalog">Blackbell Junction</a>
+            <a data-browse href="?q=blackbell#catalog">All railway pieces</a>
             <a data-browse href="?category=crooked#catalog">The Crooked Line</a>
             <a data-browse href="?category=foam#catalog">50mm Foam-Core Works</a>
             <a data-browse href="?category=farm#catalog">Cinderbrook Farm</a>
@@ -132,10 +134,10 @@
             <a data-browse href="?category=forest#catalog">Blasted Forest</a>
           </div>
         </div>
-        <a class="hero-plate" data-browse href="?category=rail#catalog">
-          <img data-floor-preview src="previews/blackbell_junction_floorless.jpg" alt="Clock station, freight shed and water tower at the ruined railway yard" width="1200" height="960" />
+        <a class="hero-plate" data-browse href="?category=platform#catalog">
+          <img data-floor-preview src="previews/blackbell_platform_floorless.jpg" alt="Bombed-out carriage and steam shunter in front of the ruined station concourse" width="1200" height="960" />
           <div class="feature-caption">
-            <div><span>New set · 3 STLs</span><strong>Blackbell Junction</strong></div>
+            <div><span>Blackbell Junction · 3 new STLs</span><strong>The Last Train</strong></div>
             <span>Explore →</span>
           </div>
         </a>
@@ -268,7 +270,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Terrain catalog</h2>
-          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 71 STLs · ZIP</a>
+          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 74 STLs · ZIP</a>
         </div>
         <div class="catalog-tools">
           <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain" autocomplete="off" />
@@ -284,6 +286,7 @@
           </select>
           <select id="collection-select" aria-label="Collection">
             <option value="all">All collections</option>
+            <option value="platform">The Last Train</option>
             <option value="rail">Blackbell Junction</option>
             <option value="crooked">The Crooked Line</option>
             <option value="foam">50mm Foam-Core Works</option>
@@ -303,7 +306,7 @@
           <span>Buildings</span>
           <button type="button" class="chip-btn" data-floor="off" aria-pressed="true">No floor</button>
           <button type="button" class="chip-btn" data-floor="on" aria-pressed="false">With floor</button>
-          <a id="floorless-pack" href="stl/floorless/buildings.zip?v=71" download="floorless_buildings.zip">All 10 floorless buildings ↓</a>
+          <a id="floorless-pack" href="stl/floorless/buildings.zip?v=74" download="floorless_buildings.zip">All 11 floorless buildings ↓</a>
         </div>
         <p id="wall-note" hidden>
           <strong>Thin walls</strong> · Blackbell, Cinderbrook and Last Vigil use 4.8 mm stone and 3.6 mm timber cores.
@@ -316,6 +319,8 @@
           <a id="crooked-download" data-collection="crooked" href="stl/crooked_line.zip" download hidden>Download line (.zip)</a>
           <a data-collection="foam" href="previews/foam_trench_diorama.png" target="_blank" rel="noopener" hidden>View 50mm foam layout</a>
           <a id="foam-download" data-collection="foam" href="stl/foam_trench_works.zip" download hidden>Download 16 foam-core STLs (.zip)</a>
+          <a data-collection="platform" data-floor-preview href="previews/blackbell_platform_floorless.jpg" target="_blank" rel="noopener" hidden>View layout</a>
+          <a id="platform-download" data-collection="platform" data-set-zip="blackbell_platform" href="stl/floorless/blackbell_platform.zip" download hidden>Download The Last Train (.zip)</a>
           <a data-collection="rail" data-floor-preview href="previews/blackbell_junction_floorless.jpg" target="_blank" rel="noopener" hidden>View layout</a>
           <a id="rail-download" data-collection="rail" data-set-zip="blackbell_junction" href="stl/floorless/blackbell_junction.zip" download hidden>Download rail yard (.zip)</a>
           <a id="forest-download" data-collection="forest" href="stl/blasted_forest.zip" download hidden>Download forest set (.zip)</a>
@@ -350,7 +355,11 @@
               </tr>
               <tr>
                 <th>Orientation</th>
-                <td><strong>Flat on Z = 0</strong> as exported. Fits compact 180 × 180 mm FDM beds.</td>
+                <td><strong>Flat on Z = 0</strong> as exported. Allow a larger bed for the 230 mm carriage and the Grand Concourse (up to 240 × 180 × 164 mm). Both fit the Centauri Carbon in one piece each.</td>
+              </tr>
+              <tr>
+                <th>Ruined buildings</th>
+                <td>The <a href="https://www.trenchcrusade.com/app/uploads/2026/12/Trench-Crusade-Digital-Rulebook.pdf#page=30" target="_blank" rel="noopener">rulebook (pp. 30–32)</a> allows any size and recommends up to 12″ across. In Decimated Ruins, a ruin over 8″ long or wide counts as two towards the minimum of six. That includes either version of the Grand Concourse.</td>
               </tr>
               <tr>
                 <th>Layer Height</th>
@@ -421,6 +430,7 @@
               <a class="btn btn-secondary btn-sm" href="previews/sheet_14_fc_floors_caps_bridge.png" target="_blank" rel="noopener">Sheet 14</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_15_crooked_line.png" target="_blank" rel="noopener">Sheet 15</a>
               <a class="btn btn-secondary btn-sm" data-floor-preview href="previews/sheet_16_blackbell_junction_floorless.png" target="_blank" rel="noopener">Sheet 16</a>
+              <a class="btn btn-secondary btn-sm" data-floor-preview href="previews/sheet_17_blackbell_platform_floorless.png" target="_blank" rel="noopener">Sheet 17</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_1_walls_and_corner.png" target="_blank" rel="noopener">Sheet 1</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_2_bunker_breach_scatter.png" target="_blank" rel="noopener">Sheet 2</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_3_no_mans_land_scatter.png" target="_blank" rel="noopener">Sheet 3</a>
@@ -448,6 +458,6 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=71"></script>
+  <script type="module" src="app.js?v=74"></script>
 </body>
 </html>

@@ -877,6 +877,44 @@ const PIECES = [
     bed: '121.0 cm²',
     desc: 'Two vaulted routes for 32 mm bases cross beneath a riveted tank. A service ladder leads to a lookout with room for a 40 mm base.',
   },
+  // Blackbell Junction · The Last Train (72–74)
+  {
+    id: '72',
+    file: '72_rail_bombed_carriage.stl',
+    preview: 'previews/72_rail_bombed_carriage.png',
+    title: 'Bombed-Out Passenger Carriage',
+    styleLabel: 'Blackbell Junction · The Last Train',
+    category: 'platform',
+    dims: '230 × 58.8 × 81 mm',
+    overhang: '0.00%',
+    bed: '102.4 cm²',
+    desc: 'A blast tore the roof off this train car and opened both sides. A 40 mm base fits on the exposed deck between the surviving rows of seats.',
+  },
+  {
+    id: '73',
+    floorless: { dims: '229.4 × 160.2 × 160.8 mm', bed: '79.8 cm²' },
+    file: '73_rail_grand_concourse.stl',
+    preview: 'previews/73_rail_grand_concourse.png',
+    title: 'Grand Concourse',
+    styleLabel: 'Blackbell Junction · The Last Train',
+    category: 'platform',
+    dims: '240 × 180 × 164 mm',
+    overhang: '0.00%',
+    bed: '432.0 cm²',
+    desc: 'Two routes for 40 mm bases cross inside the ruined station hall. Climb the rear ladder to the signal gallery for a view over the ticket counters.',
+  },
+  {
+    id: '74',
+    file: '74_rail_steam_shunter.stl',
+    preview: 'previews/74_rail_steam_shunter.png',
+    title: 'Steam Shunter',
+    styleLabel: 'Blackbell Junction · The Last Train',
+    category: 'platform',
+    dims: '166 × 58.8 × 112 mm',
+    overhang: '0.00%',
+    bed: '69.9 cm²',
+    desc: 'A short yard locomotive with a banded boiler, spoked wheels and a shattered cab. Park the engine across a siding for cover or line it up with the wrecked coach.',
+  },
 ];
 
 const FILAMENTS = {
@@ -891,12 +929,12 @@ let withFloor = false;
 try { withFloor = localStorage.getItem('buildingFloors') === 'on'; } catch { /* private browsing */ }
 
 function stlPath(piece) {
-  return 'stl/' + piece.file + (hasThinWalls(piece) ? '?v=71' : '');
+  return 'stl/' + piece.file + (hasThinWalls(piece) ? '?v=74' : '');
 }
 
 function edition(piece) {
   if (!piece.floorless) return piece;
-  const version = hasThinWalls(piece) ? '?v=71' : '';
+  const version = hasThinWalls(piece) ? '?v=74' : '';
   if (withFloor) return { ...piece, preview: piece.preview + version };
   return {
     ...piece, ...piece.floorless,
@@ -918,14 +956,14 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=71';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=74';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
     const attr = el.tagName === 'IMG' ? 'src' : 'href';
     const original = el.getAttribute(attr).split('?')[0].replace('_floorless.', '.');
     const path = withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1');
-    el.setAttribute(attr, path + '?v=71');
+    el.setAttribute(attr, path + '?v=74');
   });
   document.querySelectorAll('.piece-list-btn').forEach((btn, i) => {
     if (!PIECES[i].floorless) return;
@@ -1251,7 +1289,7 @@ let results = PIECES;
 
 
 function hasThinWalls(piece) {
-  return ['abbey', 'farm', 'rail'].includes(piece.category);
+  return ['abbey', 'farm', 'rail'].includes(piece.category) || piece.id === '73';
 }
 
 // Terrain types overlap. A faction wall is also trenchwork, for example.
@@ -1260,11 +1298,11 @@ function terrainTypes(p) {
   const types = [];
   if (['trench', 'foam', 'crooked'].includes(p.category) || [26, 29, 39].includes(id)) types.push('trench');
   if (hasThinWalls(p) || [20, 21, 22, 39, 58, 59].includes(id)) types.push('buildings');
-  if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33, 64].includes(id)) types.push('scatter');
+  if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33, 64, 72, 74].includes(id)) types.push('scatter');
   if ([8, 9, 10, 23, 30, 34, 35, 38, 41, 42, 43].includes(id)) types.push('obstacles');
   if ([13, 24, 25].includes(id)) types.push('artillery');
   if ([12, 14, 27, 28, 31, 32, 33, 36, 37, 40].includes(id)) types.push('objectives');
-  if (p.category === 'centerpiece') types.push('centerpiece');
+  if (p.category === 'centerpiece' || id === 73) types.push('centerpiece');
   return types;
 }
 
@@ -1276,7 +1314,7 @@ const catalog = PIECES.map(piece => {
   const types = terrainTypes(piece);
   const labels = [...categorySelect.options].filter(o => types.includes(o.value)).map(o => o.text);
 
-  const aliases = piece.category === 'rail' ? 'railway railroad rail yard train depot goods yard' : '';
+  const aliases = ['rail', 'platform'].includes(piece.category) ? 'railway railroad rail yard train depot goods yard' : '';
   const walls = hasThinWalls(piece) ? 'thin walls thinner' : '';
   const text = normalize([piece.title, piece.styleLabel, piece.desc, aliases, walls, ...labels].join(' '));
   return { piece, types, text: text + (piece.floorless ? ' floorless no floor' : '') };

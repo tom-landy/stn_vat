@@ -5,6 +5,7 @@ import zipfile
 import manifold3d as md
 
 from blackbell import YARD
+from blackbell_platform import HALL, PLATFORM
 from cinderbrook import FARM
 from generate_trench_kit import OUT_DIR, export_stl, extrude_x, union_all
 from last_vigil import ABBEY, emblem, facade, lancet, stone
@@ -49,7 +50,7 @@ def main():
     output = root / "floorless"
     output.mkdir(exist_ok=True)
     variants = {}
-    buildings = [("21_centerpiece_ruined_chapel_apse.stl", apse), *ABBEY, *FARM, *YARD]
+    buildings = [("21_centerpiece_ruined_chapel_apse.stl", apse), *ABBEY, *FARM, *YARD, *HALL]
     for name, build in buildings:
         solid = build() if build is apse else build(floorless=True)
         target = output / name.replace(".stl", "_floorless.stl")
@@ -65,6 +66,7 @@ def main():
     archive("last_vigil_abbey.zip", [name for name, _ in ABBEY])
     archive("cinderbrook_farm.zip", [name for name, _ in FARM])
     archive("blackbell_junction.zip", [name for name, _ in YARD])
+    archive("blackbell_platform.zip", [name for name, _ in PLATFORM])
     archive("buildings.zip", variants)
     archive("terrain_kit.zip", sorted(p.name for p in root.glob("*.stl")))
 

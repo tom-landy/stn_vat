@@ -1,4 +1,4 @@
-# Trench Crusade — Complete Modular FDM & 50 mm Foam-Core Terrain Kit (71 STLs)
+# Trench Crusade — Complete Modular FDM & 50 mm Foam-Core Terrain Kit (74 STLs)
 
 A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, centerpiece, faction shrine, and No-Man's-Land scatter collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
@@ -8,14 +8,14 @@ Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **71 STLs** and the master ZIP bundles.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **74 STLs** and the master ZIP bundles.
 
 ## Building floors
 
-The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, all three building sets and the full kit. Your browser remembers it.
+The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
 
-- [All ten floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71).
-- [Complete 71-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`29.55 MB`) includes the other 61 models unchanged.
+- [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49), [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71) and the [Grand Concourse](stl/floorless/73_rail_grand_concourse_floorless.stl) (73).
+- [Complete 74-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`30.38 MB`) includes the other 63 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
@@ -25,7 +25,7 @@ The Abbey, Farm and Blackbell buildings use 4.8 mm stone cores and 3.6 mm timber
 
 ## Master Bundle with Floors & Contact Sheets
 
-- **Download all 71 High-Poly STLs (30.55 MB · 1,564,216 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download all 74 High-Poly STLs (31.43 MB · 1,645,170 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 - **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
@@ -37,9 +37,9 @@ The Abbey, Farm and Blackbell buildings use 4.8 mm stone cores and 3.6 mm timber
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 71-STL High-Polygon Audit Manifest
+## Complete 74-STL High-Polygon Audit Manifest
 
-All **71 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **74 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -114,6 +114,21 @@ All **71 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 69 | [`69_rail_station.stl`](stl/69_rail_station.stl) | Blackbell Junction | `16,164` | `168 × 104 × 132` | `174.7` | `0.00%` |
 | 70 | [`70_rail_freight_shed.stl`](stl/70_rail_freight_shed.stl) | Blackbell Junction | `27,298` | `148 × 160 × 105` | `236.8` | `0.00%` |
 | 71 | [`71_rail_water_tower.stl`](stl/71_rail_water_tower.stl) | Blackbell Junction | `13,290` | `110 × 110 × 113` | `121.0` | `0.00%` |
+| 72 | [`72_rail_bombed_carriage.stl`](stl/72_rail_bombed_carriage.stl) | The Last Train | `21,690` | `230 × 58.8 × 81` | `102.4` | `0.00%` |
+| 73 | [`73_rail_grand_concourse.stl`](stl/73_rail_grand_concourse.stl) | The Last Train | `43,048` | `240 × 180 × 164` | `432.0` | `0.00%` |
+| 74 | [`74_rail_steam_shunter.stl`](stl/74_rail_steam_shunter.stl) | The Last Train | `16,216` | `166 × 58.8 × 112` | `69.9` | `0.00%` |
+
+## Blackbell Junction · The Last Train
+
+[Set with floorless hall](stl/floorless/blackbell_platform.zip) · [Set with tiled floor](stl/blackbell_platform.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=platform#catalog) · [Front and rear views](previews/sheet_17_blackbell_platform_floorless.png)
+
+![The bombed-out carriage and steam shunter outside the Grand Concourse](previews/blackbell_platform_floorless.jpg)
+
+Set the wrecked carriage beside one of the side exits. A 40 mm base fits on its open deck, on the signal gallery and through both routes across the ticket hall. The steam shunter makes a shorter block of cover at the other end of the platform.
+
+Print each piece separately, upright as supplied with supports off. The train decks are integral to the vehicles. The floorless hall measures 229.4 × 160.2 × 160.8 mm. The tiled version leaves 8 mm on either end when centred on a [256 mm Centauri Carbon bed](https://www.elegoo.com/products/centauri-carbon). The hall and carriage exceed the compact 180 mm bed target.
+
+The [Trench Crusade rulebook, p. 30](https://www.trenchcrusade.com/app/uploads/2026/12/Trench-Crusade-Digital-Rulebook.pdf#page=30) allows ruins of any size or height and recommends a maximum span of 12″. Even the tiled hall measures just 300 mm (11.81″) corner to corner. Both versions exceed 8″ in length, so either counts as two buildings towards the minimum of six in [Decimated Ruins, p. 32](https://www.trenchcrusade.com/app/uploads/2026/12/Trench-Crusade-Digital-Rulebook.pdf#page=32).
 
 ## Blackbell Junction
 
