@@ -1,6 +1,6 @@
-# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (111 STLs)
+# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (120 STLs)
 
-A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, **3-story magnetized lift-off Fortified Townhouse (`91–93`)**, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
+A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, **4 magnetized lift-off Frontline Street buildings (`91–93`, `112–120`)**, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
 Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–68`) shares an identical cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm), while the **`FC-50` 50 mm Foam-Core Sunken Trench Works (`50–65`, plus Iron Knell Belfry Wall `80`)** wrap standard **50 mm (2") XPS foam blocks** on an exact `60 mm` cutting grid.
 
@@ -8,25 +8,25 @@ Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **111 STLs** and the ZIP bundles.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **120 STLs** and the ZIP bundles.
 
 ## Building floors
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
 
 - [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and the four buildings from [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71 and 73).
-- [Pieces 01–93 with floorless buildings](stl/floorless/terrain_kit.zip) (`77.37 MB`) includes the other 82 models unchanged.
+- [Pieces 01–93 & 112–120 with floorless buildings](stl/floorless/terrain_kit.zip) (`81.06 MB`) includes the other 91 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
 ### Thinner exterior walls
 
-The Abbey, Farm, Blackbell and Fortified Townhouse buildings use 4.8 mm stone cores and 3.6 mm timber cores, plus raised detail. The tank, buttresses and corner posts have their own dimensions. The changes leave the modular trench joints and firesteps untouched. For matching older prints, [download the earlier Abbey and Farm buildings](stl/original_farm_abbey.zip) with 8 mm stone and 6 mm timber cores, both with and without floors.
+The Abbey, Farm, Blackbell and Frontline Street buildings (`91–93`, `112–120`) use 4.8 mm stone cores and 3.6 mm timber cores, plus raised detail. The tank, buttresses and corner posts have their own dimensions. The changes leave the modular trench joints and firesteps untouched. For matching older prints, [download the earlier Abbey and Farm buildings](stl/original_farm_abbey.zip) with 8 mm stone and 6 mm timber cores, both with and without floors.
 
 ## Master Bundle with Floors & Contact Sheets
 
-- **Download pieces `01–93` (78.42 MB · 3,693,554 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
-- **Download 3-Story Magnetized Fortified Townhouse (`91–93`, 1.35 MB · 96,240 triangles):** [`stl/fortified_townhouse.zip`](stl/fortified_townhouse.zip)
+- **Download pieces `01–93` & `112–120` (82.12 MB · 3,973,060 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download Frontline Town Street — all 4 Magnetized Lift-Off Buildings (`91–93` & `112–120`, 5.04 MB · 375,746 triangles):** [`stl/frontline_street.zip`](stl/frontline_street.zip) (or [Fortified Townhouse `91–93` alone](stl/fortified_townhouse.zip), `1.35 MB`)
 - **Download The Deep Cut (`94–111`, 87.86 MB · 3,794,230 triangles):** [`stl/deep_cut.zip`](stl/deep_cut.zip). It has its own ZIP because one file holding everything would pass GitHub's 100 MB limit.
 - **Download Original Faction: The Order of the Iron Knell (`75–90`, 45.64 MB · 1,952,144 triangles):** [`stl/iron_knell.zip`](stl/iron_knell.zip)
 - **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
@@ -40,9 +40,9 @@ The Abbey, Farm, Blackbell and Fortified Townhouse buildings use 4.8 mm stone co
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 111-STL High-Polygon Audit Manifest
+## Complete 120-STL High-Polygon Audit Manifest
 
-All **111 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **120 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -157,18 +157,28 @@ All **111 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 109 | [`109_deep_parapet_outer_corner.stl`](stl/109_deep_parapet_outer_corner.stl) | The Deep Cut (Outside Corner Parapet) | `61,042` | `33 × 33 × 19` | `10.7` | `0.73%` |
 | 110 | [`110_deep_parapet_inner_corner.stl`](stl/110_deep_parapet_inner_corner.stl) | The Deep Cut (Inside Corner Parapet) | `80,938` | `56 × 56 × 16` | `23.4` | `1.23%` |
 | 111 | [`111_deep_parapet_half.stl`](stl/111_deep_parapet_half.stl) | The Deep Cut (Sandbag Parapet (60 mm)) | `65,156` | `60 × 30 × 21` | `17.0` | `0.82%` |
+| 112 | [`112_apothecary_ground_floor.stl`](stl/112_apothecary_ground_floor.stl) | Frontline Street · Apothecary (Ground) | `36,322` | `132 × 159 × 76` | `177.9` | `1.67%` |
+| 113 | [`113_apothecary_second_floor.stl`](stl/113_apothecary_second_floor.stl) | Frontline Street · Apothecary (3.1" Deck) | `24,126` | `123 × 156 × 72` | `159.7` | `1.51%` |
+| 114 | [`114_apothecary_attic_roof.stl`](stl/114_apothecary_attic_roof.stl) | Frontline Street · Apothecary (Stepped Gable) | `27,768` | `121 × 156 × 100` | `136.2` | `1.56%` |
+| 115 | [`115_tavern_ground_floor.stl`](stl/115_tavern_ground_floor.stl) | Frontline Street · Black Chalice Tavern (Ground) | `42,350` | `182 × 127 × 76` | `208.3` | `1.92%` |
+| 116 | [`116_tavern_second_floor.stl`](stl/116_tavern_second_floor.stl) | Frontline Street · Black Chalice Tavern (3.1" Deck) | `29,824` | `179 × 123 × 72` | `188.8` | `1.76%` |
+| 117 | [`117_tavern_attic_roof.stl`](stl/117_tavern_attic_roof.stl) | Frontline Street · Black Chalice Tavern (Dormer Loft) | `31,140` | `180 × 122 × 102` | `158.1` | `1.73%` |
+| 118 | [`118_belltower_ground_arch.stl`](stl/118_belltower_ground_arch.stl) | Frontline Street · Bell-Tower Gatehouse (Arch) | `30,370` | `126 × 127 × 76` | `139.8` | `1.56%` |
+| 119 | [`119_belltower_second_guardroom.stl`](stl/119_belltower_second_guardroom.stl) | Frontline Street · Bell-Tower Gatehouse (3.1" Deck) | `21,516` | `125 × 125 × 72` | `125.4` | `1.62%` |
+| 120 | [`120_belltower_belfry_spire.stl`](stl/120_belltower_belfry_spire.stl) | Frontline Street · Bell-Tower Gatehouse (Spire) | `36,090` | `125 × 125 × 147` | `131.7` | `1.86%` |
 
-## Fortified Frontline Townhouse Strongpoint (`91–93`)
+## Frontline Town Street — 4 Magnetized Lift-Off Buildings (`91–93` & `112–120`)
 
-[Download all 3 magnetized floors (`1.35 MB`)](stl/fortified_townhouse.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=townhouse#catalog) · [Contact Sheet 22](previews/sheet_22_fortified_townhouse.png)
+[Download all 4 buildings — 12 STLs (`5.04 MB`)](stl/frontline_street.zip) · [Townhouse alone (`1.35 MB`)](stl/fortified_townhouse.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=townhouse#catalog) · Contact sheets [22](previews/sheet_22_fortified_townhouse.png), [27](previews/sheet_27_ruined_apothecary.png), [28](previews/sheet_28_black_chalice_tavern.png), [29](previews/sheet_29_belltower_gatehouse.png)
 
-![3-Story Fortified Frontline Townhouse Strongpoint — Assembled and Exploded Lift-Off Stack](previews/fortified_townhouse.png)
+![Frontline Town Street — 4 Magnetized Lift-Off Buildings Assembled and Exploded](previews/frontline_street.png)
 
-A **3-story detached, lift-off ruined townhouse strongpoint** engineered for low-filament FDM printing and full interior skirmish play:
-- **Thin `2.4 mm` floors on all 3 stories** (dead-flat `Z = 0` on every module, zero protruding alignment lugs) paired with `4.8 mm` coursed chipped ashlar ground walls and `3.6 mm` half-timber upper walls.
-- **Recessed `6 × 2 mm` magnet pockets** (`6.3 mm` dia × `2.3 mm` deep; 45°-tapered self-supporting ceilings on underside pockets) snap Ground (`91`) → Second Floor (`92`, deck at `78.4 mm / 3.09"`) → Ruined Attic (`93`, deck at `150.4 mm / 5.92"`) cleanly together (`4` magnets between Ground & 2nd, `5` magnets between 2nd & Attic) and lift off one-handed mid-game.
-- **Built-in vertical traversal:** Solid stepped interior wooden staircase climbing from the Ground Floor directly into Floor 2's framed stairwell cutout, plus a flush wall-mounted timber trench ladder climbing from Floor 2 straight up into the Attic's hatch cutout.
-- **Support-free FDM:** Print each story upright flat on `Z = 0` with **supports OFF**, `0.16–0.20 mm` layers, `2` walls, `10%` lightning/gyroid infill (`~313 g` PLA for all 3 stories combined; fits compact `180 mm` beds). Run `python3 townhouse.py` to regenerate just these 3 STLs and update all ZIP bundles.
+Four **3-story detached, lift-off ruined street buildings** engineered on matching floor elevations (`78.4 mm / 3.09"` 2nd-floor decks and `150.4 mm / 5.92"` attic/belfry decks) for low-filament FDM printing and full interior skirmish play:
+- **Fortified Townhouse Strongpoint (`91–93`):** Corner strongpoint (`148 × 124 mm`, `264 mm` tall) with reliquary niche, sandbagged embrasures, interior stairs + ladder, slate roof & Patriarchal Cross (`18` magnets: `4 + 5` pairs).
+- **Ruined Apothecary & Field Dressing Station (`112–114`):** Tall narrow street-gable townhouse (`116 × 148 mm`, `248 mm` tall) with crow-stepped Flemish Gothic front gable, storefront archway & cross plaque, corbeled 2nd-floor street sill, blown-out left firing balcony, interior stairs + ladder (`16` magnets: `4 + 4` pairs).
+- **"The Black Chalice" Fortified Tavern (`115–117`):** Wide street-frontage inn (`172 × 116 mm`, `250 mm` tall) with `42 mm` arched taproom entry, Black Chalice signboard, solid stone hearth & tall chimney stack, taproom bar & hooped ale barrels, shelled front-right MG corner, projecting street-facing gabled sniper dormer, interior stairs + ladder (`22` magnets: `6 + 5` pairs).
+- **Frontline Bell-Tower Gatehouse (`118–120`):** Square fortified civic watchtower (`116 × 116 mm`, `295 mm / 11.6"` tall) with `42 mm` pass-through Gothic street archway front-to-back, 45° corbeled stone watch-gallery ledges, breached rear guardroom, open Gothic belfry with cracked war bell in an oak cradle, shell-breached 52° 4-sided hipped slate spire & Patriarchal Cross finial (`16` magnets: `4 + 4` pairs).
+- **Thin `2.4 mm` dead-flat floors & recessed `6 × 2 mm` magnets:** Every single tier prints flat on `Z = 0` with **zero protruding lugs** and **supports OFF** (`6.3 × 2.3 mm` pockets with 45°-tapered self-supporting underside ceilings). Slice at `0.16–0.20 mm` layers, `2` walls, `10%` lightning/gyroid infill (`~300–350 g` PLA per 3-story building). Run `python3 townhouse.py` and `python3 frontline_street.py` to regenerate.
 
 ## The Deep Cut (`94–111`)
 
@@ -333,6 +343,7 @@ python3 iron_knell.py
 python3 iron_knell_warband.py
 python3 townhouse.py
 python3 deep_cut.py
+python3 frontline_street.py
 python3 audit_and_render.py
 python3 audit_and_render.py --floorless
 ```

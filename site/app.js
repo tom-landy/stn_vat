@@ -1401,6 +1401,123 @@ const PIECES = [
     bed: '17.0 cm²',
     desc: "The half-length parapet, with a rifle left leaning on the bags.",
   },
+  {
+    id: '112',
+    file: '112_apothecary_ground_floor.stl',
+    preview: 'previews/112_apothecary_ground_floor.png',
+    title: 'Ruined Apothecary — Ground Floor',
+    styleLabel: 'Frontline Street · Lift-Off Tier 1',
+    category: 'townhouse',
+    aliases: 'apothecary dressing station hospital ground stairs magnets 6x2 thin floor ashlar storefront',
+    dims: '132 × 159 × 76 mm',
+    overhang: '1.67%',
+    bed: '177.9 cm²',
+    desc: 'Thin 2.4 mm flat flagstone floor with 4.8 mm chipped ashlar walls, Gothic storefront archway, apothecary guild cross plaque, sandbagged street window, breached alley entry, triage counter, solid interior staircase, and 4 corner 6×2 mm magnet pockets.',
+  },
+  {
+    id: '113',
+    file: '113_apothecary_second_floor.stl',
+    preview: 'previews/113_apothecary_second_floor.png',
+    title: 'Ruined Apothecary — Second Floor (3.1" Deck)',
+    styleLabel: 'Frontline Street · Lift-Off Tier 2',
+    category: 'townhouse',
+    aliases: 'apothecary upper half timber corbel jetty balcony stairwell ladder magnets 6x2',
+    dims: '123 × 156 × 72 mm',
+    overhang: '1.51%',
+    bed: '159.7 cm²',
+    desc: 'Thin 2.4 mm plank deck (sits at 78.4 mm / 3.09") with framed stairwell opening & guard rail, 45° corbeled stone street sill, blown-out left sandbag firing balcony, flush rear timber attic ladder, and 4 underside + 4 top 6×2 mm magnet pockets.',
+  },
+  {
+    id: '114',
+    file: '114_apothecary_attic_roof.stl',
+    preview: 'previews/114_apothecary_attic_roof.png',
+    title: 'Ruined Apothecary — Stepped-Gable Attic (6" Deck)',
+    styleLabel: 'Frontline Street · Lift-Off Tier 3',
+    category: 'townhouse',
+    aliases: 'apothecary crow step dutch flemish gable slate roof chimney cross sniper hatch magnets 6x2',
+    dims: '121 × 156 × 100 mm',
+    overhang: '1.56%',
+    bed: '136.2 cm²',
+    desc: 'Thin 2.4 mm plank attic deck (sits at 150.4 mm / 5.92") with ladder hatch & blast crater, street-facing crow-stepped Flemish Gothic gable crowned by a Patriarchal Cross, steep 52° overlapping slate roof, stone chimney, exposed rafters, sandbags, and 4 underside magnet pockets.',
+  },
+  {
+    id: '115',
+    file: '115_tavern_ground_floor.stl',
+    preview: 'previews/115_tavern_ground_floor.png',
+    title: 'The Black Chalice Tavern — Ground Floor',
+    styleLabel: 'Frontline Street · Lift-Off Tier 1',
+    category: 'townhouse',
+    aliases: 'tavern inn pub black chalice taproom barrels bar hearth fireplace stairs magnets 6x2',
+    dims: '182 × 127 × 76 mm',
+    overhang: '1.92%',
+    bed: '208.3 cm²',
+    desc: 'Wide street-frontage fortified inn with thin 2.4 mm flagstone floor, broad 42 mm arched taproom entry, Black Chalice relief signboard, solid stone fireplace hearth breast, bar counter, hooped ale barrels, rear courtyard door, interior stairs, and 6 top 6×2 mm magnet pockets.',
+  },
+  {
+    id: '116',
+    file: '116_tavern_second_floor.stl',
+    preview: 'previews/116_tavern_second_floor.png',
+    title: 'The Black Chalice Tavern — Billeting Hall (3.1" Deck)',
+    styleLabel: 'Frontline Street · Lift-Off Tier 2',
+    category: 'townhouse',
+    aliases: 'tavern inn billeting hall second floor half timber mg nest sandbags ladder magnets 6x2',
+    dims: '179 × 123 × 72 mm',
+    overhang: '1.76%',
+    bed: '188.8 cm²',
+    desc: 'Thin 2.4 mm plank billeting hall (78.4 mm / 3.09" deck) with stairwell railing, X-braced half-timber walls, shelled front-right sandbagged heavy-weapon corner, stone chimney breast, flush wall ladder, supply crates, and 6 underside + 5 top 6×2 mm magnet pockets.',
+  },
+  {
+    id: '117',
+    file: '117_tavern_attic_roof.stl',
+    preview: 'previews/117_tavern_attic_roof.png',
+    title: 'The Black Chalice Tavern — Dormer Roof Loft (6" Deck)',
+    styleLabel: 'Frontline Street · Lift-Off Tier 3',
+    category: 'townhouse',
+    aliases: 'tavern dormer window slate roof chimney sniper loft crater hatch magnets 6x2',
+    dims: '180 × 122 × 102 mm',
+    overhang: '1.73%',
+    bed: '158.1 cm²',
+    desc: 'Thin 2.4 mm loft deck (150.4 mm / 5.92") with ladder hatch & blast cutout, steep 52° staggered slate roof featuring a projecting street-facing gabled sniper dormer, massive right-gable stone chimney stack, broken rafters, sandbags, and 5 underside 6×2 mm magnet pockets.',
+  },
+  {
+    id: '118',
+    file: '118_belltower_ground_arch.stl',
+    preview: 'previews/118_belltower_ground_arch.png',
+    title: 'Bell-Tower Gatehouse — Ground Archway',
+    styleLabel: 'Frontline Street · Lift-Off Tier 1',
+    category: 'townhouse',
+    aliases: 'bell tower gatehouse archway pass through street gate buttress stairs magnets 6x2',
+    dims: '126 × 127 × 76 mm',
+    overhang: '1.56%',
+    bed: '139.8 cm²',
+    desc: 'Fortified civic gatehouse base with thin 2.4 mm cobble floor, 42 mm pass-through Gothic street archway front-to-back, sloped buttresses, sandbagged checkpoint slit, side sally port, tucked right-wall staircase clear of the gate lane, and 4 heavy corner 6×2 mm magnet pockets.',
+  },
+  {
+    id: '119',
+    file: '119_belltower_second_guardroom.stl',
+    preview: 'previews/119_belltower_second_guardroom.png',
+    title: 'Bell-Tower Gatehouse — Watch Guardroom (3.1" Deck)',
+    styleLabel: 'Frontline Street · Lift-Off Tier 2',
+    category: 'townhouse',
+    aliases: 'bell tower guardroom watch gallery corbel ledge half timber breached rear ladder magnets 6x2',
+    dims: '125 × 125 × 72 mm',
+    overhang: '1.62%',
+    bed: '125.4 cm²',
+    desc: 'Thin 2.4 mm guardroom deck (78.4 mm / 3.09") with stairwell rail, 45° corbeled stone watch-gallery ledges on front & left walls, half-timber watch embrasures, breached rear parapet for hand access, flush belfry wall ladder, and 4 underside + 4 top 6×2 mm magnet pockets.',
+  },
+  {
+    id: '120',
+    file: '120_belltower_belfry_spire.stl',
+    preview: 'previews/120_belltower_belfry_spire.png',
+    title: 'Bell-Tower Gatehouse — Belfry & Slate Spire (6" Deck)',
+    styleLabel: 'Frontline Street · Lift-Off Tier 3',
+    category: 'townhouse',
+    aliases: 'bell tower belfry spire hipped slate roof cracked war bell patriarchal cross sniper magnets 6x2',
+    dims: '125 × 125 × 147 mm',
+    overhang: '1.86%',
+    bed: '131.7 cm²',
+    desc: 'Towering belfry & 52° 4-sided hipped slate spire (295 mm / 11.6" assembled!) with thin 2.4 mm deck at 150.4 mm, wide Gothic bell arches & twin lancets, cracked war bell resting in an oak cradle, jagged spire shell breach, Patriarchal Cross finial, and 4 underside magnet pockets.',
+  },
 ];
 
 const FILAMENTS = {
@@ -1442,14 +1559,14 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=93';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=120';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
     const attr = el.tagName === 'IMG' ? 'src' : 'href';
     const original = el.getAttribute(attr).split('?')[0].replace('_floorless.', '.');
     const path = withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1');
-    el.setAttribute(attr, path + '?v=93');
+    el.setAttribute(attr, path + '?v=120');
   });
   document.querySelectorAll('.piece-list-btn').forEach((btn, i) => {
     if (!PIECES[i].floorless) return;
@@ -1784,12 +1901,12 @@ function terrainTypes(p) {
   const types = [];
   if ((id >= 75 && id <= 78) || (id >= 81 && id <= 90)) types.push('warband');
   if (['trench', 'foam', 'crooked', 'deep'].includes(p.category) || [26, 29, 39, 80].includes(id)) types.push('trench');
-  if (hasThinWalls(p) || [20, 21, 22, 39, 58, 59, 79, 91, 92, 93].includes(id)) types.push('buildings');
+  if (hasThinWalls(p) || p.category === 'townhouse' || [20, 21, 22, 39, 58, 59, 79].includes(id)) types.push('buildings');
   if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33, 64, 72, 74].includes(id)) types.push('scatter');
   if ([8, 9, 10, 23, 30, 34, 35, 38, 41, 42, 43, 106, 108].includes(id)) types.push('obstacles');
   if ([13, 24, 25, 78, 105].includes(id)) types.push('artillery');
   if ([12, 14, 27, 28, 31, 32, 33, 36, 37, 40, 79].includes(id)) types.push('objectives');
-  if (p.category === 'centerpiece' || [73, 79, 91, 92, 93].includes(id)) types.push('centerpiece');
+  if (p.category === 'centerpiece' || p.category === 'townhouse' || [73, 79].includes(id)) types.push('centerpiece');
   return types;
 }
 
@@ -1805,7 +1922,7 @@ const catalog = PIECES.map(piece => {
     ? 'railway railroad rail yard train station depot goods yard'
     : (piece.category === 'knell'
       ? 'order of the iron knell faction warband models miniatures'
-      : (piece.category === 'townhouse' ? 'fortified townhouse strongpoint magnetized 6x2 lift off multi story ruin'
+      : (piece.category === 'townhouse' ? 'frontline street fortified townhouse apothecary tavern black chalice bell tower gatehouse strongpoint magnetized 6x2 lift off multi story ruin'
         : (piece.category === 'deep' ? 'deep cut foam sunken trench trenches xps drop in' : '')));
   const walls = hasThinWalls(piece) ? 'thin walls thinner' : '';
   const text = normalize([piece.title, piece.styleLabel, piece.desc, piece.aliases, aliases, walls, ...labels].join(' '));

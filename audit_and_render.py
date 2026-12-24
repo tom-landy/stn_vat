@@ -313,7 +313,7 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
             lbl_l = "Trench Interior View"
             lbl_r = "Rear 50mm Foam-Mating Face (Glue Keys)"
         else:
-            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "_rail_", "_knell_", "townhouse", "_deep_", "floor", "bridge", "parapet_cap"))
+            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "_rail_", "_knell_", "townhouse", "apothecary", "tavern", "belltower", "_deep_", "floor", "bridge", "parapet_cap"))
             lbl_l = "Front 3/4 View" if use_front_rear_labels else "Trench Interior View"
             lbl_r = "Rear 3/4 View" if use_front_rear_labels else "No-Man's-Land Exterior View"
         draw.text((x_l + 8, y_top + label_h + 8), lbl_l, fill=(210, 214, 220), font=font_sub)
@@ -541,6 +541,72 @@ def render_townhouse_showcase(stl_dir, out_path):
     print(f"Saved fortified townhouse showcase: {out_path}")
 
 
+def render_frontline_street_showcase(stl_dir, out_path):
+    """Multi-panel studio showcase for the 3 new Frontline Street buildings (112-120) + full 4-building street block."""
+    def load(name):
+        return trimesh.load(os.path.join(stl_dir, name), force="mesh")
+
+    def stack(f1, f2, f3, gap=0.0):
+        m1, m2, m3 = load(f1), load(f2), load(f3)
+        m2.apply_translation([0.0, 0.0, 76.0 + gap])
+        m3.apply_translation([0.0, 0.0, 148.0 + gap * 2.0])
+        return trimesh.util.concatenate([m1, m2, m3])
+
+    b_ap = stack("112_apothecary_ground_floor.stl", "113_apothecary_second_floor.stl", "114_apothecary_attic_roof.stl")
+    b_tv = stack("115_tavern_ground_floor.stl", "116_tavern_second_floor.stl", "117_tavern_attic_roof.stl")
+    b_bt = stack("118_belltower_ground_arch.stl", "119_belltower_second_guardroom.stl", "120_belltower_belfry_spire.stl")
+    b_th = stack("91_townhouse_ground_floor.stl", "92_townhouse_second_floor.stl", "93_townhouse_attic_roof.stl")
+
+    # Full 4-building frontline street diorama lineup (slight alleys between buildings)
+    b_ap_s = b_ap.copy(); b_ap_s.apply_translation([-260.0, 12.0, 0.0])
+    b_tv_s = b_tv.copy(); b_tv_s.apply_translation([-88.0, 0.0, 0.0])
+    b_th_s = b_th.copy(); b_th_s.apply_translation([104.0, 4.0, 0.0])
+    b_bt_s = b_bt.copy(); b_bt_s.apply_translation([268.0, 0.0, 0.0])
+    street_mesh = trimesh.util.concatenate([b_ap_s, b_tv_s, b_th_s, b_bt_s])
+
+    top_img = render_mesh_view(street_mesh, azim_deg=-116.0, elev_deg=20.0, img_w=1320, img_h=520,
+                               base_rgb=(178, 170, 158), bg_rgb=(20, 22, 26))
+
+    # Bottom row: 3 exploded individual studio shots of the 3 new buildings
+    e_ap = stack("112_apothecary_ground_floor.stl", "113_apothecary_second_floor.stl", "114_apothecary_attic_roof.stl", gap=30.0)
+    e_tv = stack("115_tavern_ground_floor.stl", "116_tavern_second_floor.stl", "117_tavern_attic_roof.stl", gap=30.0)
+    e_bt = stack("118_belltower_ground_arch.stl", "119_belltower_second_guardroom.stl", "120_belltower_belfry_spire.stl", gap=30.0)
+
+    pw, ph = 430, 460
+    img_ap = render_mesh_view(e_ap, azim_deg=-124.0, elev_deg=20.0, img_w=pw, img_h=ph, base_rgb=(180, 172, 160), bg_rgb=(22, 23, 27))
+    img_tv = render_mesh_view(e_tv, azim_deg=-124.0, elev_deg=20.0, img_w=pw, img_h=ph, base_rgb=(182, 171, 156), bg_rgb=(22, 23, 27))
+    img_bt = render_mesh_view(e_bt, azim_deg=-124.0, elev_deg=20.0, img_w=pw, img_h=ph, base_rgb=(174, 172, 164), bg_rgb=(22, 23, 27))
+
+    pad = 15
+    hdr = 64
+    canvas_w = 1320 + pad * 2
+    canvas_h = hdr + 520 + pad * 2 + ph + pad
+    canvas = Image.new("RGB", (canvas_w, canvas_h), (16, 17, 20))
+    canvas.paste(top_img, (pad, hdr + pad))
+    y_bot = hdr + pad * 2 + 520
+    canvas.paste(img_ap, (pad, y_bot))
+    canvas.paste(img_tv, (pad + pw + 15, y_bot))
+    canvas.paste(img_bt, (pad + (pw + 15) * 2, y_bot))
+
+    draw = ImageDraw.Draw(canvas)
+    try:
+        font_t = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+        font_s = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
+    except Exception:
+        font_t = font_s = ImageFont.load_default()
+    draw.text((pad, 13), "Frontline Town Street — 4 Magnetized Lift-Off Buildings (STLs 91–93 & 112–120)", fill=(242, 224, 184), font=font_t)
+    draw.text((pad, 42), "All 12 modules: Thin 2.4 mm flat floors · 4.8 mm ashlar / 3.6 mm half-timber · Recessed 6×2 mm magnets · Interior stairs & ladders · Support-free FDM",
+              fill=(192, 198, 206), font=font_s)
+    draw.text((pad + 12, hdr + pad + 10), "Assembled Street Block: Ruined Apothecary (112–114)  ·  Black Chalice Tavern (115–117)  ·  Townhouse Strongpoint (91–93)  ·  Bell-Tower Gatehouse (118–120)",
+              fill=(228, 232, 238), font=font_s)
+    draw.text((pad + 10, y_bot + 10), "112–114: Ruined Apothecary (Stepped Gable · 16 Magnets)", fill=(228, 232, 238), font=font_s)
+    draw.text((pad + pw + 25, y_bot + 10), "115–117: Black Chalice Tavern (Street Dormer · 22 Magnets)", fill=(228, 232, 238), font=font_s)
+    draw.text((pad + (pw + 15) * 2 + 10, y_bot + 10), "118–120: Bell-Tower Gatehouse (295 mm Spire · 16 Magnets)", fill=(228, 232, 238), font=font_s)
+
+    canvas.save(out_path)
+    print(f"Saved frontline street showcase: {out_path}")
+
+
 def main():
     import sys
     from concurrent.futures import ProcessPoolExecutor
@@ -549,6 +615,7 @@ def main():
     only_foam = "--foam" in sys.argv
     only_knell = "--knell" in sys.argv
     only_townhouse = "--townhouse" in sys.argv
+    only_street = "--street" in sys.argv
     only_deep = "--deep" in sys.argv
     floorless = "--floorless" in sys.argv
     pattern = "floorless/*.stl" if floorless else "*.stl"
@@ -557,6 +624,8 @@ def main():
         raise SystemExit(f"Generate the STLs first ({pattern})")
     if only_deep:
         paths = [p for p in paths if "_deep_" in p]
+    elif only_street:
+        paths = [p for p in paths if 112 <= piece_number(p) <= 120]
     elif only_townhouse:
         paths = [p for p in paths if 91 <= piece_number(p) <= 93]
     elif only_knell:
@@ -612,6 +681,9 @@ def main():
         (range(98, 102), "sheet_24_deep_turns.png",           "The Deep Cut (Part 24: Turns, Junction and Steps)"),
         (range(102, 107), "sheet_25_deep_positions.png",      "The Deep Cut (Part 25: Fire Bay, Dugout, Gun Pit and Cave-in)"),
         (range(107, 112), "sheet_26_deep_parapets.png",       "The Deep Cut (Part 26: Parapets)"),
+        (range(112, 115), "sheet_27_ruined_apothecary.png",   "Frontline Street (Part 27: Ruined Apothecary & Field Dressing Station)"),
+        (range(115, 118), "sheet_28_black_chalice_tavern.png","Frontline Street (Part 28: The Black Chalice Fortified Tavern)"),
+        (range(118, 121), "sheet_29_belltower_gatehouse.png", "Frontline Street (Part 29: Frontline Bell-Tower Gatehouse)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
@@ -629,13 +701,16 @@ def main():
                 title += " · Floorless hall" if rng_nums.start == 72 else " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
 
-    if only_townhouse or (not only_expansion and not only_foam and not only_knell and not only_deep and not floorless and any(f"{n:02d}" in by_prefix for n in range(91, 94))):
+    if only_street or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not floorless and any(f"{n:02d}" in by_prefix for n in range(112, 121))):
+        render_frontline_street_showcase(STL_DIR, os.path.join(PREVIEW_DIR, "frontline_street.png"))
+
+    if only_townhouse or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_street and not floorless and any(f"{n:02d}" in by_prefix for n in range(91, 94))):
         render_townhouse_showcase(STL_DIR, os.path.join(PREVIEW_DIR, "fortified_townhouse.png"))
 
-    if only_foam or (not only_expansion and not only_knell and not only_deep and not only_townhouse and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
+    if only_foam or (not only_expansion and not only_knell and not only_deep and not only_townhouse and not only_street and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
         render_foam_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "foam_trench_diorama.png"))
 
-    if not only_expansion and not floorless and not only_foam and not only_knell and not only_deep and not only_townhouse:
+    if not only_expansion and not floorless and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street:
         render_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "diorama_assembly.png"))
 
 
