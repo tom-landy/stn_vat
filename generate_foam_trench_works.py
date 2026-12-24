@@ -1380,7 +1380,7 @@ def main():
 
     # Rebuild full original master ZIP (all 65 STLs)
     master_zip = os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip")
-    all_stls = sorted(f for f in os.listdir(OUT_DIR) if f.endswith(".stl"))
+    all_stls = sorted(f for f in os.listdir(OUT_DIR) if f.endswith(".stl") and "_deep_" not in f)
     with zipfile.ZipFile(master_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for f in all_stls:
             zf.write(os.path.join(OUT_DIR, f), arcname=f)

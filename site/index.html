@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trench Crusade — Complete 93-Piece Modular FDM, Foam-Core &amp; Faction Kit</title>
+  <title>Trench Crusade — 111-Piece Modular FDM, Foam-Core &amp; Faction Kit</title>
   <meta
     name="description"
-    content="Interactive 3D STL viewer and download catalog for a 93-piece 32mm Trench Crusade FDM terrain &amp; original faction kit: 3-story magnetized lift-off Fortified Townhouse, The Order of the Iron Knell warband, 50 mm XPS Foam-Core trench works, Blackbell Junction, Cinderbrook Farm, Last Vigil Abbey, Blasted Forest, and all faction shrines."
+    content="Interactive 3D STL viewer and download catalog for a 111-piece 32mm Trench Crusade FDM terrain &amp; original faction kit: The Deep Cut drop-in foam trenches, 3-story magnetized lift-off Fortified Townhouse, The Order of the Iron Knell warband, 50 mm XPS Foam-Core trench works, Blackbell Junction, Cinderbrook Farm, Last Vigil Abbey, Blasted Forest, and all faction shrines."
   />
   <link
     rel="icon"
@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=93" />
+  <link rel="stylesheet" href="styles.css?v=111" />
 
   <script type="importmap">
     {
@@ -46,7 +46,7 @@
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#workbench">3D Inspector</a>
-        <a data-browse href="?category=all#catalog">All 93 STLs</a>
+        <a data-browse href="?category=all#catalog">All 111 STLs</a>
         <a href="#slicer-guide">FDM &amp; 50mm Foam Guide</a>
       </nav>
 
@@ -89,12 +89,12 @@
           <h1>Terrain Foundry</h1>
           <form id="terrain-search" role="search" action="#catalog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="home-search" name="q" type="search" placeholder="Search 93 pieces" aria-label="Search all terrain and faction models by name, number or keyword" enterkeyhint="search" />
+            <input id="home-search" name="q" type="search" placeholder="Search 111 pieces" aria-label="Search all terrain and faction models by name, number or keyword" enterkeyhint="search" />
             <button type="submit" class="btn btn-primary">Search</button>
           </form>
           <div class="browse-head">
             <h2>Browse by type</h2>
-            <a href="?category=all#catalog" data-browse>View all 93 →</a>
+            <a href="?category=all#catalog" data-browse>View all 111 →</a>
           </div>
           <nav class="type-links" aria-label="Terrain types">
             <a data-browse href="?category=trench#catalog">
@@ -124,6 +124,7 @@
           </nav>
           <div class="set-links" role="navigation" aria-label="Terrain and faction sets">
             <span>Sets</span>
+            <a data-browse href="?category=deep#catalog">The Deep Cut</a>
             <a data-browse href="?category=townhouse#catalog">Fortified Townhouse</a>
             <a data-browse href="?category=knell#catalog">Order of the Iron Knell</a>
             <a data-browse href="?category=rail#catalog">Blackbell Junction</a>
@@ -134,10 +135,10 @@
             <a data-browse href="?category=forest#catalog">Blasted Forest</a>
           </div>
         </div>
-        <a class="hero-plate" data-browse href="?category=townhouse#catalog">
-          <img src="previews/fortified_townhouse.png" alt="3-Story Fortified Frontline Townhouse Strongpoint shown assembled and exploded into 3 lift-off magnetized floor modules with stairs, attic ladder and slate roof" width="1288" height="736" />
+        <a class="hero-plate" data-browse href="?category=deep#catalog">
+          <img src="previews/deep_cut.jpg" alt="A finished board of The Deep Cut: 50 mm deep trenches set between foam blocks, with a fire bay, roofed dugout, gun pit, dog-leg, junction and sandbag parapets, manned by Iron Knell models" width="1800" height="1125" />
           <div class="feature-caption">
-            <div><span>3-Story Lift-Off Strongpoint · 3 STLs · 6×2 mm Magnets</span><strong>Fortified Frontline Townhouse</strong></div>
+            <div><span>Any faction · 18 STLs</span><strong>The Deep Cut</strong></div>
             <span>Explore →</span>
           </div>
         </a>
@@ -270,7 +271,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Terrain &amp; Faction catalog</h2>
-          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 93 STLs · ZIP</a>
+          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>Pieces 01–93 · ZIP</a>
         </div>
         <div class="catalog-tools">
           <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain and faction models" autocomplete="off" />
@@ -287,6 +288,7 @@
           </select>
           <select id="collection-select" aria-label="Collection">
             <option value="all">All collections</option>
+            <option value="deep">The Deep Cut</option>
             <option value="townhouse">Fortified Townhouse</option>
             <option value="knell">Order of the Iron Knell</option>
             <option value="rail">Blackbell Junction</option>
@@ -319,6 +321,9 @@
           <button type="button" id="reset-filters" hidden>Clear filters</button>
           <a data-collection="townhouse" href="previews/fortified_townhouse.png" target="_blank" rel="noopener" hidden>View assembled &amp; exploded layout</a>
           <a id="townhouse-download" data-collection="townhouse" href="stl/fortified_townhouse.zip" download hidden>Download all 3 magnetized floors (.zip)</a>
+          <a data-collection="deep" href="previews/deep_cut_inside.jpg" target="_blank" rel="noopener" hidden>View from inside</a>
+          <a data-collection="deep" href="previews/deep_cut_foam.jpg" target="_blank" rel="noopener" hidden>View foam layout</a>
+          <a id="deep-download" data-collection="deep" href="stl/deep_cut.zip" download hidden>Download all 18 Deep Cut STLs (.zip)</a>
           <a data-collection="knell" href="previews/iron_knell_faction.jpg" target="_blank" rel="noopener" hidden>View faction showcase</a>
           <a id="knell-download" data-collection="knell" href="stl/iron_knell.zip" download hidden>Download all 16 Iron Knell STLs (.zip)</a>
           <a data-collection="crooked" href="previews/crooked_line.jpg" target="_blank" rel="noopener" hidden>View layout</a>
@@ -382,6 +387,10 @@
                 <td><strong>Cut standard 50 mm (2&quot;) XPS foam</strong> in any <strong>60 mm multiple</strong> (120, 180, 240, 300, 360 mm…). Four Outer 90° Corners (56) wrap a 120 × 120 × 50 mm foam cube with zero gaps; glue directly to the rear keying flutes (also compatible with Iron Knell Belfry Wall 80).</td>
               </tr>
               <tr>
+                <th>The Deep Cut (94–111)</th>
+                <td><strong>Cut the lane out of 50 mm foam, 60 mm wide</strong>, and drop the one-piece sections in. Floor and both walls print together and the rim finishes level with the foam. Loose parapets (107–111) cover the seam. Lanes take 32 mm bases throughout, apart from the cave-in (106). Print at 0.16–0.20 mm with supports off.</td>
+              </tr>
+              <tr>
                 <th>Trench Crusade Rules</th>
                 <td><strong>50 mm sunken trenches</strong> (16 mm firestep → 34 mm firing parapet; floor = full LoS cover) plus <strong>3&quot;+ (77–79 mm) &amp; 6&quot; (150 mm) elevated decks</strong> for Elevation &amp; Diving Charge bonuses.</td>
               </tr>
@@ -430,6 +439,11 @@
             </div>
 
             <div class="sheet-links">
+              <a class="btn btn-secondary btn-sm" href="previews/deep_cut_foam.jpg" target="_blank" rel="noopener">Deep Cut foam plan</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_23_deep_straights.png" target="_blank" rel="noopener">Sheet 23</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_24_deep_turns.png" target="_blank" rel="noopener">Sheet 24</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_25_deep_positions.png" target="_blank" rel="noopener">Sheet 25</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_26_deep_parapets.png" target="_blank" rel="noopener">Sheet 26</a>
               <a class="btn btn-secondary btn-sm" href="previews/fortified_townhouse.png" target="_blank" rel="noopener">Townhouse layout</a>
               <a class="btn btn-secondary btn-sm" href="previews/sheet_22_fortified_townhouse.png" target="_blank" rel="noopener">Sheet 22</a>
               <a class="btn btn-secondary btn-sm" href="previews/iron_knell_faction.jpg" target="_blank" rel="noopener">Iron Knell faction</a>
@@ -473,6 +487,6 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=93"></script>
+  <script type="module" src="app.js?v=111"></script>
 </body>
 </html>

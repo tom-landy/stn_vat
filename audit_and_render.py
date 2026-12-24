@@ -221,6 +221,10 @@ _TINTS = [
 ]
 
 
+def piece_number(path):
+    return int(os.path.basename(path).split("_")[0])
+
+
 def _audit_and_render_one(args):
     idx, path = args
     w_view, h_view, pad = 500, 360, 16
@@ -228,7 +232,13 @@ def _audit_and_render_one(args):
     mesh = a.pop("mesh")
     tint = _TINTS[idx % len(_TINTS)]
     name = a["name"]
-    if "abbey" in name or "farm" in name or "_rail_" in name:
+    if "_deep_" in name:
+        # Look down past the near wall into the trench.
+        view = (-82.0, 34.0) if "parapet" in name else (-62.0, 40.0) if "roof" in name else (-122.0, 50.0) if "gun_pit" in name else (-66.0, 47.0)
+        if "corner" in name or "dogleg" in name:
+            view = (-135.0, 36.0 if "parapet" in name else 50.0)
+        az_front, el_front, az_rear, el_rear = *view, view[0]+180.0, view[1]
+    elif "abbey" in name or "farm" in name or "_rail_" in name:
         az_front, el_front, az_rear, el_rear = -63.0, 21.0, 115.0, 38.0
     elif "forest" in name:
         elevation = 42.0 if "clearing" in name else 21.0
@@ -303,7 +313,7 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
             lbl_l = "Trench Interior View"
             lbl_r = "Rear 50mm Foam-Mating Face (Glue Keys)"
         else:
-            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "_rail_", "_knell_", "townhouse", "floor", "bridge", "parapet_cap"))
+            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "_rail_", "_knell_", "townhouse", "_deep_", "floor", "bridge", "parapet_cap"))
             lbl_l = "Front 3/4 View" if use_front_rear_labels else "Trench Interior View"
             lbl_r = "Rear 3/4 View" if use_front_rear_labels else "No-Man's-Land Exterior View"
         draw.text((x_l + 8, y_top + label_h + 8), lbl_l, fill=(210, 214, 220), font=font_sub)
@@ -539,25 +549,26 @@ def main():
     only_foam = "--foam" in sys.argv
     only_knell = "--knell" in sys.argv
     only_townhouse = "--townhouse" in sys.argv
+    only_deep = "--deep" in sys.argv
     floorless = "--floorless" in sys.argv
     pattern = "floorless/*.stl" if floorless else "*.stl"
     paths = sorted(glob.glob(os.path.join(STL_DIR, pattern)))
     if not paths:
         raise SystemExit(f"Generate the STLs first ({pattern})")
-    if only_townhouse:
-        paths = [p for p in paths if "91" <= os.path.basename(p)[:2] <= "93"]
+    if only_deep:
+        paths = [p for p in paths if "_deep_" in p]
+    elif only_townhouse:
+        paths = [p for p in paths if 91 <= piece_number(p) <= 93]
     elif only_knell:
-        paths = [p for p in paths if "75" <= os.path.basename(p)[:2] <= "90"]
+        paths = [p for p in paths if 75 <= piece_number(p) <= 90]
     elif only_foam:
-        paths = [p for p in paths if "50" <= os.path.basename(p)[:2] <= "65"]
+        paths = [p for p in paths if 50 <= piece_number(p) <= 65]
     elif only_expansion:
-        paths = [p for p in paths if os.path.basename(p)[:2] >= "15" and not (
-            "50" <= os.path.basename(p)[:2] <= "65" or "75" <= os.path.basename(p)[:2] <= "93"
-        )]
+        paths = [p for p in paths if 15 <= piece_number(p) <= 74 and not 50 <= piece_number(p) <= 65]
 
     workers = min(len(paths), os.cpu_count() or 4)
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        jobs = ((int(os.path.basename(p)[:2])-1, p) for p in paths)
+        jobs = ((piece_number(p)-1, p) for p in paths)
         audits = list(ex.map(_audit_and_render_one, jobs))
 
     print(f"{'FILE':44s} | {'TRIS':8s} | {'WT':3s} | {'COMP':4s} | {'BED cm2':7s} | {'OV>52%':6s} | {'SEV>65 mm2':10s}")
@@ -569,7 +580,7 @@ def main():
             f"{a['overhang_52_pct']:5.2f}% | {a['severe_65_mm2']:10.1f}"
         )
 
-    by_prefix = {a["name"][:2]: a for a in audits}
+    by_prefix = {a["name"].split("_")[0]: a for a in audits}
 
     def pick(nums):
         return [by_prefix[f"{n:02d}"] for n in nums if f"{n:02d}" in by_prefix]
@@ -597,6 +608,10 @@ def main():
         (range(84, 89), "sheet_20_iron_knell_penitents.png",  "The Order of the Iron Knell (Part 20: Clapper-Penitents)"),
         (range(89, 91), "sheet_21_iron_knell_support.png",    "The Order of the Iron Knell (Part 21: Anointer and Furnace-Penitent)"),
         (range(91, 94), "sheet_22_fortified_townhouse.png",   "Fortified Frontline Townhouse (Part 22: 3-Story Magnetized Lift-Off Strongpoint)"),
+        (range(94, 98), "sheet_23_deep_straights.png",        "The Deep Cut (Part 23: Straights and Ladder)"),
+        (range(98, 102), "sheet_24_deep_turns.png",           "The Deep Cut (Part 24: Turns, Junction and Steps)"),
+        (range(102, 107), "sheet_25_deep_positions.png",      "The Deep Cut (Part 25: Fire Bay, Dugout, Gun Pit and Cave-in)"),
+        (range(107, 112), "sheet_26_deep_parapets.png",       "The Deep Cut (Part 26: Parapets)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
@@ -614,13 +629,13 @@ def main():
                 title += " · Floorless hall" if rng_nums.start == 72 else " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
 
-    if only_townhouse or (not only_expansion and not only_foam and not only_knell and not floorless and any(f"{n:02d}" in by_prefix for n in range(91, 94))):
+    if only_townhouse or (not only_expansion and not only_foam and not only_knell and not only_deep and not floorless and any(f"{n:02d}" in by_prefix for n in range(91, 94))):
         render_townhouse_showcase(STL_DIR, os.path.join(PREVIEW_DIR, "fortified_townhouse.png"))
 
-    if only_foam or (not only_expansion and not only_knell and not only_townhouse and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
+    if only_foam or (not only_expansion and not only_knell and not only_deep and not only_townhouse and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
         render_foam_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "foam_trench_diorama.png"))
 
-    if not only_expansion and not floorless and not only_foam and not only_knell and not only_townhouse:
+    if not only_expansion and not floorless and not only_foam and not only_knell and not only_deep and not only_townhouse:
         render_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "diorama_assembly.png"))
 
 

@@ -68,7 +68,7 @@ def main():
     archive("blackbell_junction.zip", [name for name, _ in YARD + PLATFORM])
     archive("blackbell_platform.zip", [name for name, _ in PLATFORM])
     archive("buildings.zip", variants)
-    archive("terrain_kit.zip", sorted(p.name for p in root.glob("*.stl")))
+    archive("terrain_kit.zip", sorted(p.name for p in root.glob("*.stl") if "_deep_" not in p.name))
 
 
 if __name__ == "__main__":

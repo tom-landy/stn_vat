@@ -1145,6 +1145,9 @@ def pack():
         print(f"Packed {len(files)} STLs into {path} ({os.path.getsize(path)/1e6:.2f} MB)")
 
     every = sorted(os.path.join(OUT_DIR, f) for f in os.listdir(OUT_DIR) if f.endswith(".stl"))
+    deep = [f for f in every if "_deep_" in f]
+    write(os.path.join(OUT_DIR, "deep_cut.zip"), sorted(deep, key=lambda f: int(os.path.basename(f).split("_")[0])))
+    every = [f for f in every if f not in deep]  # one ZIP of everything would pass GitHub's 100 MB limit
     write(os.path.join(OUT_DIR, "iron_knell.zip"), [f for f in every if "_knell_" in f])
     write(os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip"), every)
     bare = os.path.join(OUT_DIR, "floorless")
@@ -1157,7 +1160,7 @@ def run(models):
     """Build everything, or only the piece numbers given; --pack just refreshes the ZIPs."""
     wanted = [a for a in sys.argv[1:] if a.isdigit()]
     for fname, build in models:
-        if (wanted and fname[:2] not in wanted) or (not wanted and "--pack" in sys.argv):
+        if (wanted and fname.split("_")[0] not in wanted) or (not wanted and "--pack" in sys.argv):
             continue
         start = time.time()
         clay, triangles, *fit = build()
@@ -1166,7 +1169,7 @@ def run(models):
             print(f"[!!] {fname}: starts in mid-air at {clay.islands()}")
         info = export_stl(fit[0](solid) if fit else solid, fname)
         x, y, z = info["dims_mm"]
-        print(f"[OK] {fname:40s} {info['triangles']:7,d} tris | WT={info['watertight']} | {x} x {y} x {z} mm | {time.time()-start:.0f}s", flush=True)
+        print(f"[OK] {fname:40s} {info['triangles']:7,d} tris | WT={info['watertight']} | {x} x {y} x {z} mm | within {clay.tolerance:.3f} mm | {time.time()-start:.0f}s", flush=True)
     if not wanted:
         pack()
 

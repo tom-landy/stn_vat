@@ -1,4 +1,4 @@
-# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (93 STLs)
+# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (111 STLs)
 
 A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, **3-story magnetized lift-off Fortified Townhouse (`91–93`)**, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
@@ -8,14 +8,14 @@ Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **93 STLs** and the master ZIP bundles.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **111 STLs** and the ZIP bundles.
 
 ## Building floors
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
 
 - [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and the four buildings from [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71 and 73).
-- [Complete 93-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`77.37 MB`) includes the other 82 models unchanged.
+- [Pieces 01–93 with floorless buildings](stl/floorless/terrain_kit.zip) (`77.37 MB`) includes the other 82 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
@@ -25,8 +25,9 @@ The Abbey, Farm, Blackbell and Fortified Townhouse buildings use 4.8 mm stone co
 
 ## Master Bundle with Floors & Contact Sheets
 
-- **Download all 93 High-Poly STLs (78.42 MB · 3,693,554 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download pieces `01–93` (78.42 MB · 3,693,554 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 - **Download 3-Story Magnetized Fortified Townhouse (`91–93`, 1.35 MB · 96,240 triangles):** [`stl/fortified_townhouse.zip`](stl/fortified_townhouse.zip)
+- **Download The Deep Cut (`94–111`, 87.86 MB · 3,794,230 triangles):** [`stl/deep_cut.zip`](stl/deep_cut.zip). It has its own ZIP because one file holding everything would pass GitHub's 100 MB limit.
 - **Download Original Faction: The Order of the Iron Knell (`75–90`, 45.64 MB · 1,952,144 triangles):** [`stl/iron_knell.zip`](stl/iron_knell.zip)
 - **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
@@ -39,9 +40,9 @@ The Abbey, Farm, Blackbell and Fortified Townhouse buildings use 4.8 mm stone co
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 93-STL High-Polygon Audit Manifest
+## Complete 111-STL High-Polygon Audit Manifest
 
-All **93 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **111 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -138,6 +139,24 @@ All **93 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 91 | [`91_townhouse_ground_floor.stl`](stl/91_townhouse_ground_floor.stl) | Fortified Townhouse (Ground · 6×2 Magnets) | `38,406` | `162 × 133 × 76` | `191.0` | `1.65%` |
 | 92 | [`92_townhouse_second_floor.stl`](stl/92_townhouse_second_floor.stl) | Fortified Townhouse (2nd Floor · 3.1" Deck) | `27,514` | `155 × 131 × 72` | `172.2` | `1.45%` |
 | 93 | [`93_townhouse_attic_roof.stl`](stl/93_townhouse_attic_roof.stl) | Fortified Townhouse (Ruined Attic · 6" Deck) | `30,320` | `156 × 129 × 116` | `141.8` | `1.58%` |
+| 94 | [`94_deep_straight_wattle.stl`](stl/94_deep_straight_wattle.stl) | The Deep Cut (Wattle Straight) | `210,768` | `120 × 60 × 50` | `71.3` | `1.37%` |
+| 95 | [`95_deep_straight_iron.stl`](stl/95_deep_straight_iron.stl) | The Deep Cut (Corrugated Iron Straight) | `243,788` | `120 × 60 × 50` | `71.3` | `0.99%` |
+| 96 | [`96_deep_straight_flooded.stl`](stl/96_deep_straight_flooded.stl) | The Deep Cut (Flooded Sandbag Straight) | `244,310` | `120 × 60 × 50` | `71.3` | `0.85%` |
+| 97 | [`97_deep_ladder_60mm.stl`](stl/97_deep_ladder_60mm.stl) | The Deep Cut (Ladder Section (60 mm)) | `140,666` | `60 × 60 × 56` | `35.6` | `1.23%` |
+| 98 | [`98_deep_corner.stl`](stl/98_deep_corner.stl) | The Deep Cut (Corner) | `289,546` | `120 × 120 × 50` | `106.9` | `0.94%` |
+| 99 | [`99_deep_dogleg.stl`](stl/99_deep_dogleg.stl) | The Deep Cut (Dog-Leg) | `262,472` | `120 × 120 × 50` | `106.9` | `0.92%` |
+| 100 | [`100_deep_t_junction.stl`](stl/100_deep_t_junction.stl) | The Deep Cut (T-Junction) | `293,196` | `120 × 120 × 50` | `107.1` | `0.74%` |
+| 101 | [`101_deep_steps.stl`](stl/101_deep_steps.stl) | The Deep Cut (Steps to Open Ground) | `246,444` | `120 × 60 × 50` | `71.1` | `0.83%` |
+| 102 | [`102_deep_fire_bay.stl`](stl/102_deep_fire_bay.stl) | The Deep Cut (Fire Bay) | `342,354` | `120 × 120 × 65` | `142.9` | `0.84%` |
+| 103 | [`103_deep_dugout.stl`](stl/103_deep_dugout.stl) | The Deep Cut (Dugout) | `341,484` | `120 × 120 × 50` | `142.9` | `1.23%` |
+| 104 | [`104_deep_log_roof.stl`](stl/104_deep_log_roof.stl) | The Deep Cut (Log and Sandbag Roof) | `176,170` | `120 × 73 × 24` | `83.6` | `1.86%` |
+| 105 | [`105_deep_gun_pit.stl`](stl/105_deep_gun_pit.stl) | The Deep Cut (Gun Pit) | `319,118` | `120 × 120 × 50` | `142.8` | `0.96%` |
+| 106 | [`106_deep_cave_in.stl`](stl/106_deep_cave_in.stl) | The Deep Cut (Cave-In) | `247,312` | `120 × 60 × 50` | `71.3` | `0.93%` |
+| 107 | [`107_deep_parapet_bags.stl`](stl/107_deep_parapet_bags.stl) | The Deep Cut (Sandbag Parapet (120 mm)) | `107,484` | `120 × 30 × 17` | `34.0` | `0.55%` |
+| 108 | [`108_deep_parapet_wire.stl`](stl/108_deep_parapet_wire.stl) | The Deep Cut (Wired Parapet (120 mm)) | `121,982` | `120 × 32 × 26` | `34.6` | `0.83%` |
+| 109 | [`109_deep_parapet_outer_corner.stl`](stl/109_deep_parapet_outer_corner.stl) | The Deep Cut (Outside Corner Parapet) | `61,042` | `33 × 33 × 19` | `10.7` | `0.73%` |
+| 110 | [`110_deep_parapet_inner_corner.stl`](stl/110_deep_parapet_inner_corner.stl) | The Deep Cut (Inside Corner Parapet) | `80,938` | `56 × 56 × 16` | `23.4` | `1.23%` |
+| 111 | [`111_deep_parapet_half.stl`](stl/111_deep_parapet_half.stl) | The Deep Cut (Sandbag Parapet (60 mm)) | `65,156` | `60 × 30 × 21` | `17.0` | `0.82%` |
 
 ## Fortified Frontline Townhouse Strongpoint (`91–93`)
 
@@ -150,6 +169,49 @@ A **3-story detached, lift-off ruined townhouse strongpoint** engineered for low
 - **Recessed `6 × 2 mm` magnet pockets** (`6.3 mm` dia × `2.3 mm` deep; 45°-tapered self-supporting ceilings on underside pockets) snap Ground (`91`) → Second Floor (`92`, deck at `78.4 mm / 3.09"`) → Ruined Attic (`93`, deck at `150.4 mm / 5.92"`) cleanly together (`4` magnets between Ground & 2nd, `5` magnets between 2nd & Attic) and lift off one-handed mid-game.
 - **Built-in vertical traversal:** Solid stepped interior wooden staircase climbing from the Ground Floor directly into Floor 2's framed stairwell cutout, plus a flush wall-mounted timber trench ladder climbing from Floor 2 straight up into the Attic's hatch cutout.
 - **Support-free FDM:** Print each story upright flat on `Z = 0` with **supports OFF**, `0.16–0.20 mm` layers, `2` walls, `10%` lightning/gyroid infill (`~313 g` PLA for all 3 stories combined; fits compact `180 mm` beds). Run `python3 townhouse.py` to regenerate just these 3 STLs and update all ZIP bundles.
+
+## The Deep Cut (`94–111`)
+
+[Download all 18 STLs (`87.86 MB`)](stl/deep_cut.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=deep#catalog) · Contact sheets [23](previews/sheet_23_deep_straights.png), [24](previews/sheet_24_deep_turns.png), [25](previews/sheet_25_deep_positions.png), [26](previews/sheet_26_deep_parapets.png)
+
+![A finished board of The Deep Cut](previews/deep_cut.jpg)
+
+A trench for any faction, sunk into 50 mm foam so models stand below ground with walls over their heads. Each section is one print: floor and both walls together. You cut a lane out of the foam, drop the sections in, and the rim finishes level with the ground.
+
+![Looking along the trench from a model's height](previews/deep_cut_inside.jpg)
+
+### Cutting the foam
+
+![Foam blocks, trench sections and parapets lifted apart](previews/deep_cut_foam.jpg)
+
+1. Use 50 mm XPS sheet. Mark it out in 60 mm squares.
+2. Cut away every square a section covers. Lanes are one square (60 mm) wide. The sections are 0.2 mm under size on the sides that touch foam.
+3. Glue the foam to a baseboard and drop the sections in. The grooves in their outer faces take PVA or foam-safe adhesive. Solvent glue and most spray paint melt XPS.
+4. Fill and texture the top of the foam, then set the loose parapets along the edge. They overhang the rim by 3 mm and cover the join.
+
+| Squares | Pieces |
+| --- | --- |
+| 1 | Ladder `97` |
+| 2 in a row | Straights `94–96`, steps `101`, cave-in `106` |
+| 3 in an L | Corner `98`, dog-leg `99`, T-junction `100` |
+| 2 × 2 | Fire bay `102`, dugout `103`, gun pit `105` |
+| On top | Roof `104`, parapets `107–111` |
+
+The board above is 840 × 540 mm. It uses one of each section and the roof, plus seven `107`, seven `108` and six each of `109`, `110` and `111`. Run `python3 deep_cut_layout.py --plan` to print its cutting plan, or without `--plan` to check that nothing on it collides.
+
+### Playing on it
+
+- The lanes take 32 mm bases throughout. A 40 mm base is a tight squeeze and will rub against props in places. A 60 mm base fits only in the gun pit.
+- The cave-in (`106`) blocks its lane. Models climb over, or squeeze past on a 25 mm base.
+- The fire step is 26 mm up and takes a 32 mm base behind each of the three loopholes.
+- The roof (`104`) lifts off. It lids the dugout or covers any straight.
+- `FC-50` (`50–65`) uses the same foam and the same 60 mm grid, but its trench is 154 mm wide and its walls have a different profile. The two sets can share a board. They do not join end to end.
+
+### Printing
+
+Print upright as supplied with supports off, 0.16–0.20 mm layers and a 0.4 mm nozzle. Two or three walls and 10% infill are plenty, because the foam carries the walls. Nothing is larger than 120 × 120 mm. For `108`, thread thin craft wire through the holes in the stakes after painting.
+
+Run `python3 deep_cut.py` to rebuild the set and its ZIP, or add a number to rebuild one piece. `python3 render_deep_cut.py` redraws the three pictures and needs `pip install bpy`.
 
 ## Original Faction: The Order of the Iron Knell (`75–90`)
 
@@ -182,7 +244,7 @@ An 8-model start: `75`, `81`, `82`, `83`, `76`, `84`, `85`, `86`. Check each uni
 - **Specialists (`89–90`):** the `89` **Anointer** is a medic with a stretcher and chrism syringe. The `90` **Furnace-Penitent** carries a flamethrower.
 - **Terrain (`79–80`):** the `79` **Fallen Great Belfry** has two vaulted bays that take 32 mm bases, a gallery at 78 mm for 32 mm bases, a ladder, Saint Barbara in her niche and the cracked great bell where it fell. The `80` **Belfry Trench Wall** keeps the `FC-50` cross-section and joins `50–61` flush at both ends.
 - Print upright as supplied with supports off. Use 0.12 mm layers for `75–78` and `81–90` (a 0.2 mm nozzle brings out the finest detail) and 0.16–0.20 mm for `79–80`. Small rams and webs under elbows and pipes are part of the sculpt, and they hold up parts that would otherwise start in mid-air.
-- Run `python3 iron_knell.py` for `75–80` and `python3 iron_knell_warband.py` for `81–90`. Each also refreshes all three ZIPs. Add a number, such as `python3 iron_knell.py 77`, to rebuild one piece. The sculpting kit is in `sculpt.py`. `python3 render_iron_knell.py` redraws the picture above and needs `pip install bpy`.
+- Run `python3 iron_knell.py` for `75–80` and `python3 iron_knell_warband.py` for `81–90`. Each also refreshes the set and kit ZIPs. Add a number, such as `python3 iron_knell.py 77`, to rebuild one piece. The sculpting kit is in `sculpt.py`. `python3 render_iron_knell.py` redraws the picture above and needs `pip install bpy`.
 
 ## Blackbell Junction
 
@@ -270,6 +332,7 @@ python3 generate_foam_trench_works.py
 python3 iron_knell.py
 python3 iron_knell_warband.py
 python3 townhouse.py
+python3 deep_cut.py
 python3 audit_and_render.py
 python3 audit_and_render.py --floorless
 ```

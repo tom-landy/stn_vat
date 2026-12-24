@@ -339,7 +339,7 @@ class Clay:
         self.lo, self.step = np.array(lo, float), float(step)
         self.lo[2] -= 4.5*step
         self.late = []
-        self.prop_size = .5
+        self.prop_size, self.brisk = .5, False
         self.n = np.ceil((np.array(hi, float)-self.lo)/step).astype(int)+1
         self.f = np.full(self.n, 4, F)
 
@@ -478,10 +478,11 @@ class Clay:
         body = body.trim_by_plane([0, 0, 1], floor)
         body = max(body.decompose(), key=lambda c: c.volume())
         tol = .008
-        out = body.simplify(tol)
+        out = first = body.simplify(tol)
         while out.num_tri() > triangles:
-            tol *= 1.12
-            out = body.simplify(tol)
+            # Big pieces start from the first pass and take larger steps, which is far quicker.
+            tol *= 1.15 if self.brisk else 1.12
+            out = (first if self.brisk else body).simplify(tol)
         out = _separate(out)
         self.tolerance = tol
         return out

@@ -1625,7 +1625,7 @@ def main():
                 zf.write(os.path.join(OUT_DIR, name), arcname=name)
 
     # Rebuild master ZIP bundle with ALL STLs in stl/ (01 through 74!)
-    all_stls = sorted(glob.glob(os.path.join(OUT_DIR, "*.stl")))
+    all_stls = sorted(p for p in glob.glob(os.path.join(OUT_DIR, "*.stl")) if "_deep_" not in p)
     zip_path = os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip")
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for p in all_stls:
