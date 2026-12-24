@@ -65,7 +65,7 @@ def main():
 
     archive("last_vigil_abbey.zip", [name for name, _ in ABBEY])
     archive("cinderbrook_farm.zip", [name for name, _ in FARM])
-    archive("blackbell_junction.zip", [name for name, _ in YARD])
+    archive("blackbell_junction.zip", [name for name, _ in YARD + PLATFORM])
     archive("blackbell_platform.zip", [name for name, _ in PLATFORM])
     archive("buildings.zip", variants)
     archive("terrain_kit.zip", sorted(p.name for p in root.glob("*.stl")))

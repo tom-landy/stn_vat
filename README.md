@@ -14,7 +14,7 @@ Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
 
-- [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49), [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71) and the [Grand Concourse](stl/floorless/73_rail_grand_concourse_floorless.stl) (73).
+- [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and the four buildings from [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71 and 73).
 - [Complete 74-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`30.38 MB`) includes the other 63 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
@@ -114,15 +114,19 @@ All **74 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 69 | [`69_rail_station.stl`](stl/69_rail_station.stl) | Blackbell Junction | `16,164` | `168 × 104 × 132` | `174.7` | `0.00%` |
 | 70 | [`70_rail_freight_shed.stl`](stl/70_rail_freight_shed.stl) | Blackbell Junction | `27,298` | `148 × 160 × 105` | `236.8` | `0.00%` |
 | 71 | [`71_rail_water_tower.stl`](stl/71_rail_water_tower.stl) | Blackbell Junction | `13,290` | `110 × 110 × 113` | `121.0` | `0.00%` |
-| 72 | [`72_rail_bombed_carriage.stl`](stl/72_rail_bombed_carriage.stl) | The Last Train | `21,690` | `230 × 58.8 × 81` | `102.4` | `0.00%` |
-| 73 | [`73_rail_grand_concourse.stl`](stl/73_rail_grand_concourse.stl) | The Last Train | `43,048` | `240 × 180 × 164` | `432.0` | `0.00%` |
-| 74 | [`74_rail_steam_shunter.stl`](stl/74_rail_steam_shunter.stl) | The Last Train | `16,216` | `166 × 58.8 × 112` | `69.9` | `0.00%` |
+| 72 | [`72_rail_bombed_carriage.stl`](stl/72_rail_bombed_carriage.stl) | Blackbell Junction | `21,690` | `230 × 58.8 × 81` | `102.4` | `0.00%` |
+| 73 | [`73_rail_grand_concourse.stl`](stl/73_rail_grand_concourse.stl) | Blackbell Junction | `43,048` | `240 × 180 × 164` | `432.0` | `0.00%` |
+| 74 | [`74_rail_steam_shunter.stl`](stl/74_rail_steam_shunter.stl) | Blackbell Junction | `16,216` | `166 × 58.8 × 112` | `69.9` | `0.00%` |
 
-## Blackbell Junction · The Last Train
+## Blackbell Junction
 
-[Set with floorless hall](stl/floorless/blackbell_platform.zip) · [Set with tiled floor](stl/blackbell_platform.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=platform#catalog) · [Front and rear views](previews/sheet_17_blackbell_platform_floorless.png)
+[All six with floorless buildings](stl/floorless/blackbell_junction.zip) · [All six with floors](stl/blackbell_junction.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=rail#catalog) · [Views of 69–71](previews/sheet_16_blackbell_junction_floorless.png) · [Views of 72–74](previews/sheet_17_blackbell_platform_floorless.png)
 
-![The bombed-out carriage and steam shunter outside the Grand Concourse](previews/blackbell_platform_floorless.jpg)
+![Station clock hall, freight shed, water tower, wrecked carriage, Grand Concourse and steam shunter](previews/blackbell_junction_floorless.jpg)
+
+Both ZIPs contain the same carriage and engine. The floor choice applies to the clock hall, freight shed, water tower and Grand Concourse.
+
+Face the station clock toward the main approach. Leave a lane to the open freight shed for a 40 mm base. The station entrance and both passages under the water tower clear 32 mm bases. A 40 mm base fits on the tank lid.
 
 Set the wrecked carriage beside one of the side exits. A 40 mm base fits on its open deck, on the signal gallery and through both routes across the ticket hall. The steam shunter makes a shorter block of cover at the other end of the platform.
 
@@ -130,15 +134,7 @@ Print each piece separately, upright as supplied with supports off. The train de
 
 The [Trench Crusade rulebook, p. 30](https://www.trenchcrusade.com/app/uploads/2026/12/Trench-Crusade-Digital-Rulebook.pdf#page=30) allows ruins of any size or height and recommends a maximum span of 12″. Even the tiled hall measures just 300 mm (11.81″) corner to corner. Both versions exceed 8″ in length, so either counts as two buildings towards the minimum of six in [Decimated Ruins, p. 32](https://www.trenchcrusade.com/app/uploads/2026/12/Trench-Crusade-Digital-Rulebook.pdf#page=32).
 
-## Blackbell Junction
-
-[Floorless set](stl/floorless/blackbell_junction.zip) · [With floors](stl/blackbell_junction.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=rail#catalog) · [Front and rear views](previews/sheet_16_blackbell_junction_floorless.png)
-
-![Clock station, freight shed and water tower around a railway yard](previews/blackbell_junction_floorless.jpg)
-
-Face the station clock toward the main approach. Leave a lane to the open freight shed for a 40 mm base. The station entrance and both passages under the water tower clear 32 mm bases. A 40 mm base fits on the tank lid.
-
-Print each piece upright, with supports off. Suggested settings are a 0.4 mm nozzle, 0.16–0.20 mm layers, three walls and 10% gyroid infill. Run `python3 verify_buildings.py` to check both editions for steep faces, disconnected layers and miniature clearance.
+Suggested settings are a 0.4 mm nozzle, 0.16–0.20 mm layers, three walls and 10% gyroid infill. Run `python3 verify_buildings.py` to check both editions for steep faces, disconnected layers and miniature clearance.
 
 ## The Crooked Line
 

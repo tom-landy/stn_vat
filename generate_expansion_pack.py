@@ -1618,7 +1618,7 @@ def main():
 
     for archive, collection in [("blasted_forest.zip", FOREST), ("last_vigil_abbey.zip", ABBEY),
                                 ("cinderbrook_farm.zip", FARM), ("crooked_line.zip", CROOKED_LINE),
-                                ("blackbell_junction.zip", YARD),
+                                ("blackbell_junction.zip", YARD + PLATFORM),
                                 ("blackbell_platform.zip", PLATFORM)]:
         with zipfile.ZipFile(os.path.join(OUT_DIR, archive), "w", compression=zipfile.ZIP_DEFLATED) as zf:
             for name, _ in collection:

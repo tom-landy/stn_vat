@@ -837,7 +837,7 @@ const PIECES = [
     bed: '93.6 cm²',
     desc: 'Turns the line 45° with the firestep on the outside. Alternate it with the inner bend for a zigzag trench, or use it to return to a straight line.',
   },
-  // Blackbell Junction (69–71)
+  // Blackbell Junction (69–74)
   {
     id: '69',
     floorless: { dims: '148 × 84.4 × 128.8 mm', bed: '32.0 cm²' },
@@ -877,14 +877,14 @@ const PIECES = [
     bed: '121.0 cm²',
     desc: 'Two vaulted routes for 32 mm bases cross beneath a riveted tank. A service ladder leads to a lookout with room for a 40 mm base.',
   },
-  // Blackbell Junction · The Last Train (72–74)
   {
     id: '72',
     file: '72_rail_bombed_carriage.stl',
     preview: 'previews/72_rail_bombed_carriage.png',
     title: 'Bombed-Out Passenger Carriage',
-    styleLabel: 'Blackbell Junction · The Last Train',
-    category: 'platform',
+    styleLabel: 'Blackbell Junction',
+    category: 'rail',
+    aliases: 'The Last Train',
     dims: '230 × 58.8 × 81 mm',
     overhang: '0.00%',
     bed: '102.4 cm²',
@@ -896,8 +896,9 @@ const PIECES = [
     file: '73_rail_grand_concourse.stl',
     preview: 'previews/73_rail_grand_concourse.png',
     title: 'Grand Concourse',
-    styleLabel: 'Blackbell Junction · The Last Train',
-    category: 'platform',
+    styleLabel: 'Blackbell Junction',
+    category: 'rail',
+    aliases: 'The Last Train',
     dims: '240 × 180 × 164 mm',
     overhang: '0.00%',
     bed: '432.0 cm²',
@@ -908,8 +909,9 @@ const PIECES = [
     file: '74_rail_steam_shunter.stl',
     preview: 'previews/74_rail_steam_shunter.png',
     title: 'Steam Shunter',
-    styleLabel: 'Blackbell Junction · The Last Train',
-    category: 'platform',
+    styleLabel: 'Blackbell Junction',
+    category: 'rail',
+    aliases: 'The Last Train',
     dims: '166 × 58.8 × 112 mm',
     overhang: '0.00%',
     bed: '69.9 cm²',
@@ -956,14 +958,14 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=74';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=74b';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
     const attr = el.tagName === 'IMG' ? 'src' : 'href';
     const original = el.getAttribute(attr).split('?')[0].replace('_floorless.', '.');
     const path = withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1');
-    el.setAttribute(attr, path + '?v=74');
+    el.setAttribute(attr, path + '?v=74b');
   });
   document.querySelectorAll('.piece-list-btn').forEach((btn, i) => {
     if (!PIECES[i].floorless) return;
@@ -1289,7 +1291,7 @@ let results = PIECES;
 
 
 function hasThinWalls(piece) {
-  return ['abbey', 'farm', 'rail'].includes(piece.category) || piece.id === '73';
+  return !!piece.floorless && ['abbey', 'farm', 'rail'].includes(piece.category);
 }
 
 // Terrain types overlap. A faction wall is also trenchwork, for example.
@@ -1314,9 +1316,9 @@ const catalog = PIECES.map(piece => {
   const types = terrainTypes(piece);
   const labels = [...categorySelect.options].filter(o => types.includes(o.value)).map(o => o.text);
 
-  const aliases = ['rail', 'platform'].includes(piece.category) ? 'railway railroad rail yard train depot goods yard' : '';
+  const aliases = piece.category === 'rail' ? 'railway railroad rail yard train station depot goods yard' : '';
   const walls = hasThinWalls(piece) ? 'thin walls thinner' : '';
-  const text = normalize([piece.title, piece.styleLabel, piece.desc, aliases, walls, ...labels].join(' '));
+  const text = normalize([piece.title, piece.styleLabel, piece.desc, piece.aliases, aliases, walls, ...labels].join(' '));
   return { piece, types, text: text + (piece.floorless ? ' floorless no floor' : '') };
 });
 
@@ -1343,7 +1345,9 @@ function readFilters() {
   const params = new URLSearchParams(location.search);
   const category = params.get('category');
   setOption(categorySelect, category);
-  setOption(collectionSelect, params.get('set') || category);
+  // The Last Train used to have its own collection and shared links.
+  const collection = params.get('set') || category;
+  setOption(collectionSelect, collection === 'platform' ? 'rail' : collection);
   setOption(sortSelect, params.get('sort'));
   search.value = params.get('q') || '';
   homeSearch.value = search.value;
