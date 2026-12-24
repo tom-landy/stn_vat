@@ -303,7 +303,7 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
             lbl_l = "Trench Interior View"
             lbl_r = "Rear 50mm Foam-Mating Face (Glue Keys)"
         else:
-            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "_rail_", "_knell_", "floor", "bridge", "parapet_cap"))
+            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "_rail_", "_knell_", "townhouse", "floor", "bridge", "parapet_cap"))
             lbl_l = "Front 3/4 View" if use_front_rear_labels else "Trench Interior View"
             lbl_r = "Rear 3/4 View" if use_front_rear_labels else "No-Man's-Land Exterior View"
         draw.text((x_l + 8, y_top + label_h + 8), lbl_l, fill=(210, 214, 220), font=font_sub)
@@ -489,6 +489,48 @@ def render_foam_diorama_assembly(stl_dir, out_path):
     print(f"Saved foam-core diorama render: {out_path}")
 
 
+def render_townhouse_showcase(stl_dir, out_path):
+    """Side-by-side Assembled & Exploded studio showcase for the 3-Story Fortified Townhouse (91-93)."""
+    def load(name):
+        return trimesh.load(os.path.join(stl_dir, name), force="mesh")
+
+    m1 = load("91_townhouse_ground_floor.stl")
+    m2 = load("92_townhouse_second_floor.stl")
+    m3 = load("93_townhouse_attic_roof.stl")
+
+    m2_asm = m2.copy(); m2_asm.apply_translation([0.0, 0.0, 76.0])
+    m3_asm = m3.copy(); m3_asm.apply_translation([0.0, 0.0, 148.0])
+    assembled = trimesh.util.concatenate([m1, m2_asm, m3_asm])
+
+    m2_exp = m2.copy(); m2_exp.apply_translation([0.0, 0.0, 110.0])
+    m3_exp = m3.copy(); m3_exp.apply_translation([0.0, 0.0, 218.0])
+    exploded = trimesh.util.concatenate([m1, m2_exp, m3_exp])
+
+    img_l = render_mesh_view(assembled, azim_deg=-126.0, elev_deg=22.0, img_w=620, img_h=640,
+                             base_rgb=(176, 169, 158), bg_rgb=(22, 23, 27))
+    img_r = render_mesh_view(exploded, azim_deg=-126.0, elev_deg=20.0, img_w=620, img_h=640,
+                             base_rgb=(176, 169, 158), bg_rgb=(22, 23, 27))
+
+    pad = 16
+    hdr = 64
+    canvas = Image.new("RGB", (620 * 2 + pad * 3, hdr + 640 + pad * 2), (18, 19, 22))
+    canvas.paste(img_l, (pad, hdr + pad))
+    canvas.paste(img_r, (pad * 2 + 620, hdr + pad))
+    draw = ImageDraw.Draw(canvas)
+    try:
+        font_t = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 21)
+        font_s = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
+    except Exception:
+        font_t = font_s = ImageFont.load_default()
+    draw.text((pad, 14), "3-Story Fortified Frontline Townhouse Strongpoint (91–93) — Lift-Off Magnetized Floors", fill=(242, 224, 184), font=font_t)
+    draw.text((pad, 42), "Thin 2.4 mm floors · 4.8 mm stone / 3.6 mm half-timber · Recessed 6×2 mm magnet pockets · Interior stairs & attic ladder · Support-free FDM",
+              fill=(192, 198, 206), font=font_s)
+    draw.text((pad + 12, hdr + pad + 10), "Assembled Strongpoint (263.5 mm tall · 3\" & 6\" Decks)", fill=(224, 228, 234), font=font_s)
+    draw.text((pad * 2 + 632, hdr + pad + 10), "Exploded Lift-Off Stack (Dead-Flat Z=0 · 6×2 mm Magnets)", fill=(224, 228, 234), font=font_s)
+    canvas.save(out_path)
+    print(f"Saved fortified townhouse showcase: {out_path}")
+
+
 def main():
     import sys
     from concurrent.futures import ProcessPoolExecutor
@@ -496,17 +538,22 @@ def main():
     only_expansion = "--expansion" in sys.argv
     only_foam = "--foam" in sys.argv
     only_knell = "--knell" in sys.argv
+    only_townhouse = "--townhouse" in sys.argv
     floorless = "--floorless" in sys.argv
     pattern = "floorless/*.stl" if floorless else "*.stl"
     paths = sorted(glob.glob(os.path.join(STL_DIR, pattern)))
     if not paths:
         raise SystemExit(f"Generate the STLs first ({pattern})")
-    if only_knell:
+    if only_townhouse:
+        paths = [p for p in paths if "91" <= os.path.basename(p)[:2] <= "93"]
+    elif only_knell:
         paths = [p for p in paths if "75" <= os.path.basename(p)[:2] <= "90"]
     elif only_foam:
         paths = [p for p in paths if "50" <= os.path.basename(p)[:2] <= "65"]
     elif only_expansion:
-        paths = [p for p in paths if os.path.basename(p)[:2] >= "15" and not ("50" <= os.path.basename(p)[:2] <= "65" or "75" <= os.path.basename(p)[:2] <= "90")]
+        paths = [p for p in paths if os.path.basename(p)[:2] >= "15" and not (
+            "50" <= os.path.basename(p)[:2] <= "65" or "75" <= os.path.basename(p)[:2] <= "93"
+        )]
 
     workers = min(len(paths), os.cpu_count() or 4)
     with ProcessPoolExecutor(max_workers=workers) as ex:
@@ -549,6 +596,7 @@ def main():
         (range(81, 84), "sheet_19_iron_knell_elites.png",     "The Order of the Iron Knell (Part 19: Elites)"),
         (range(84, 89), "sheet_20_iron_knell_penitents.png",  "The Order of the Iron Knell (Part 20: Clapper-Penitents)"),
         (range(89, 91), "sheet_21_iron_knell_support.png",    "The Order of the Iron Knell (Part 21: Anointer and Furnace-Penitent)"),
+        (range(91, 94), "sheet_22_fortified_townhouse.png",   "Fortified Frontline Townhouse (Part 22: 3-Story Magnetized Lift-Off Strongpoint)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
@@ -566,10 +614,13 @@ def main():
                 title += " · Floorless hall" if rng_nums.start == 72 else " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
 
-    if only_foam or (not only_expansion and not only_knell and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
+    if only_townhouse or (not only_expansion and not only_foam and not only_knell and not floorless and any(f"{n:02d}" in by_prefix for n in range(91, 94))):
+        render_townhouse_showcase(STL_DIR, os.path.join(PREVIEW_DIR, "fortified_townhouse.png"))
+
+    if only_foam or (not only_expansion and not only_knell and not only_townhouse and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
         render_foam_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "foam_trench_diorama.png"))
 
-    if not only_expansion and not floorless and not only_foam and not only_knell:
+    if not only_expansion and not floorless and not only_foam and not only_knell and not only_townhouse:
         render_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "diorama_assembly.png"))
 
 

@@ -1126,6 +1126,46 @@ const PIECES = [
     bed: '8.0 cm²',
     desc: "A flamethrower engineer in diving helm and leather apron. The lance ends in a bell nozzle, fed by a ribbed hose from twin tanks and a small furnace. On a 32 mm base.",
   },
+  // Fortified Frontline Townhouse Strongpoint (91–93 · 3 Magnetized Lift-Off Floors)
+  {
+    id: '91',
+    file: '91_townhouse_ground_floor.stl',
+    preview: 'previews/91_townhouse_ground_floor.png',
+    title: 'Fortified Townhouse — Ground Floor (Magnetized)',
+    styleLabel: 'Fortified Townhouse',
+    category: 'townhouse',
+    aliases: 'building ruin townhouse strongpoint modular stackable lift off magnet 6x2 stairs shrine ground floor decimated ruins',
+    dims: '162 × 133 × 76 mm',
+    overhang: '1.65%',
+    bed: '191.0 cm²',
+    desc: 'Ground story of the 3-level lift-off townhouse strongpoint: thin 2.4 mm weathered flagstone floor, 4.8 mm coursed ashlar stone walls, 42 mm-clear arched front doorway, rear breach, shuttered sandbagged windows, Gothic saint shrine niche, built-in interior wooden staircase, and 4 recessed 6×2 mm top magnet pockets.',
+  },
+  {
+    id: '92',
+    file: '92_townhouse_second_floor.stl',
+    preview: 'previews/92_townhouse_second_floor.png',
+    title: 'Fortified Townhouse — Second Floor (3.1" Deck)',
+    styleLabel: 'Fortified Townhouse',
+    category: 'townhouse',
+    aliases: 'building ruin townhouse strongpoint modular stackable lift off magnet 6x2 half timber ladder stairwell crates upper floor',
+    dims: '155 × 131 × 72 mm',
+    overhang: '1.45%',
+    bed: '172.2 cm²',
+    desc: 'Lift-off second story (deck sits at 78.4 mm / 3.09" for Trench Crusade Elevation & Diving Charge): thin 2.4 mm scored plank floor, stairwell cutout with safety rail, 3.6 mm half-timber walls, sandbagged MG firing window, blown-out corner parapet, interior crates, flush attic ladder, and 6×2 mm top & bottom magnet pockets.',
+  },
+  {
+    id: '93',
+    file: '93_townhouse_attic_roof.stl',
+    preview: 'previews/93_townhouse_attic_roof.png',
+    title: 'Fortified Townhouse — Ruined Attic & Slate Roof (6" Deck)',
+    styleLabel: 'Fortified Townhouse',
+    category: 'townhouse',
+    aliases: 'building ruin townhouse strongpoint modular stackable lift off magnet 6x2 slate roof shingles chimney cross sniper nest attic',
+    dims: '156 × 129 × 116 mm',
+    overhang: '1.58%',
+    bed: '141.8 cm²',
+    desc: 'Lift-off ruined attic & sniper roof (deck sits at 150.4 mm / 5.92"): thin 2.4 mm plank floor with attic hatch cutout over the 2nd-floor ladder, steep 52° overlapping slate-shingled gables, broken roof joists, sandbagged sniper parapets, coursed stone chimney, Patriarchal Cross finial, and 5 recessed 6×2 mm underside magnet pockets.',
+  },
 ];
 
 const FILAMENTS = {
@@ -1167,14 +1207,14 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=90';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=93';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
     const attr = el.tagName === 'IMG' ? 'src' : 'href';
     const original = el.getAttribute(attr).split('?')[0].replace('_floorless.', '.');
     const path = withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1');
-    el.setAttribute(attr, path + '?v=90');
+    el.setAttribute(attr, path + '?v=93');
   });
   document.querySelectorAll('.piece-list-btn').forEach((btn, i) => {
     if (!PIECES[i].floorless) return;
@@ -1509,12 +1549,12 @@ function terrainTypes(p) {
   const types = [];
   if ((id >= 75 && id <= 78) || (id >= 81 && id <= 90)) types.push('warband');
   if (['trench', 'foam', 'crooked'].includes(p.category) || [26, 29, 39, 80].includes(id)) types.push('trench');
-  if (hasThinWalls(p) || [20, 21, 22, 39, 58, 59, 79].includes(id)) types.push('buildings');
+  if (hasThinWalls(p) || [20, 21, 22, 39, 58, 59, 79, 91, 92, 93].includes(id)) types.push('buildings');
   if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33, 64, 72, 74].includes(id)) types.push('scatter');
   if ([8, 9, 10, 23, 30, 34, 35, 38, 41, 42, 43].includes(id)) types.push('obstacles');
   if ([13, 24, 25, 78].includes(id)) types.push('artillery');
   if ([12, 14, 27, 28, 31, 32, 33, 36, 37, 40, 79].includes(id)) types.push('objectives');
-  if (p.category === 'centerpiece' || [73, 79].includes(id)) types.push('centerpiece');
+  if (p.category === 'centerpiece' || [73, 79, 91, 92, 93].includes(id)) types.push('centerpiece');
   return types;
 }
 
@@ -1528,7 +1568,9 @@ const catalog = PIECES.map(piece => {
 
   const aliases = piece.category === 'rail'
     ? 'railway railroad rail yard train station depot goods yard'
-    : (piece.category === 'knell' ? 'order of the iron knell faction warband models miniatures' : '');
+    : (piece.category === 'knell'
+      ? 'order of the iron knell faction warband models miniatures'
+      : (piece.category === 'townhouse' ? 'fortified townhouse strongpoint magnetized 6x2 lift off multi story ruin' : ''));
   const walls = hasThinWalls(piece) ? 'thin walls thinner' : '';
   const text = normalize([piece.title, piece.styleLabel, piece.desc, piece.aliases, aliases, walls, ...labels].join(' '));
   return { piece, types, text: text + (piece.floorless ? ' floorless no floor' : '') };

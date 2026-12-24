@@ -1,6 +1,6 @@
-# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (90 STLs)
+# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (93 STLs)
 
-A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
+A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, **3-story magnetized lift-off Fortified Townhouse (`91–93`)**, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
 Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–68`) shares an identical cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm), while the **`FC-50` 50 mm Foam-Core Sunken Trench Works (`50–65`, plus Iron Knell Belfry Wall `80`)** wrap standard **50 mm (2") XPS foam blocks** on an exact `60 mm` cutting grid.
 
@@ -8,24 +8,25 @@ Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **90 STLs** and the master ZIP bundles.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **93 STLs** and the master ZIP bundles.
 
 ## Building floors
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
 
 - [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and the four buildings from [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71 and 73).
-- [Complete 90-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`76.02 MB`) includes the other 79 models unchanged.
+- [Complete 93-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`77.37 MB`) includes the other 82 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
 ### Thinner exterior walls
 
-The Abbey, Farm and Blackbell buildings use 4.8 mm stone cores and 3.6 mm timber cores, plus raised detail. The tank, buttresses and corner posts have their own dimensions. The changes leave the modular trench joints and firesteps untouched. For matching older prints, [download the earlier Abbey and Farm buildings](stl/original_farm_abbey.zip) with 8 mm stone and 6 mm timber cores, both with and without floors.
+The Abbey, Farm, Blackbell and Fortified Townhouse buildings use 4.8 mm stone cores and 3.6 mm timber cores, plus raised detail. The tank, buttresses and corner posts have their own dimensions. The changes leave the modular trench joints and firesteps untouched. For matching older prints, [download the earlier Abbey and Farm buildings](stl/original_farm_abbey.zip) with 8 mm stone and 6 mm timber cores, both with and without floors.
 
 ## Master Bundle with Floors & Contact Sheets
 
-- **Download all 90 High-Poly STLs (77.07 MB · 3,597,314 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download all 93 High-Poly STLs (78.42 MB · 3,693,554 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download 3-Story Magnetized Fortified Townhouse (`91–93`, 1.35 MB · 96,240 triangles):** [`stl/fortified_townhouse.zip`](stl/fortified_townhouse.zip)
 - **Download Original Faction: The Order of the Iron Knell (`75–90`, 45.64 MB · 1,952,144 triangles):** [`stl/iron_knell.zip`](stl/iron_knell.zip)
 - **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
@@ -38,9 +39,9 @@ The Abbey, Farm and Blackbell buildings use 4.8 mm stone cores and 3.6 mm timber
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 90-STL High-Polygon Audit Manifest
+## Complete 93-STL High-Polygon Audit Manifest
 
-All **90 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **93 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -134,6 +135,21 @@ All **90 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 88 | [`88_knell_penitent_toller.stl`](stl/88_knell_penitent_toller.stl) | Order of the Iron Knell (25 mm Core) | `75,802` | `27 × 25 × 62` | `4.9` | `2.74%` |
 | 89 | [`89_knell_anointer.stl`](stl/89_knell_anointer.stl) | Order of the Iron Knell (25 mm Medic) | `77,018` | `25 × 25 × 38` | `4.9` | `2.37%` |
 | 90 | [`90_knell_furnace_penitent.stl`](stl/90_knell_furnace_penitent.stl) | Order of the Iron Knell (32 mm Specialist) | `87,630` | `32 × 32 × 42` | `8.0` | `3.25%` |
+| 91 | [`91_townhouse_ground_floor.stl`](stl/91_townhouse_ground_floor.stl) | Fortified Townhouse (Ground · 6×2 Magnets) | `38,406` | `162 × 133 × 76` | `191.0` | `1.65%` |
+| 92 | [`92_townhouse_second_floor.stl`](stl/92_townhouse_second_floor.stl) | Fortified Townhouse (2nd Floor · 3.1" Deck) | `27,514` | `155 × 131 × 72` | `172.2` | `1.45%` |
+| 93 | [`93_townhouse_attic_roof.stl`](stl/93_townhouse_attic_roof.stl) | Fortified Townhouse (Ruined Attic · 6" Deck) | `30,320` | `156 × 129 × 116` | `141.8` | `1.58%` |
+
+## Fortified Frontline Townhouse Strongpoint (`91–93`)
+
+[Download all 3 magnetized floors (`1.35 MB`)](stl/fortified_townhouse.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=townhouse#catalog) · [Contact Sheet 22](previews/sheet_22_fortified_townhouse.png)
+
+![3-Story Fortified Frontline Townhouse Strongpoint — Assembled and Exploded Lift-Off Stack](previews/fortified_townhouse.png)
+
+A **3-story detached, lift-off ruined townhouse strongpoint** engineered for low-filament FDM printing and full interior skirmish play:
+- **Thin `2.4 mm` floors on all 3 stories** (dead-flat `Z = 0` on every module, zero protruding alignment lugs) paired with `4.8 mm` coursed chipped ashlar ground walls and `3.6 mm` half-timber upper walls.
+- **Recessed `6 × 2 mm` magnet pockets** (`6.3 mm` dia × `2.3 mm` deep; 45°-tapered self-supporting ceilings on underside pockets) snap Ground (`91`) → Second Floor (`92`, deck at `78.4 mm / 3.09"`) → Ruined Attic (`93`, deck at `150.4 mm / 5.92"`) cleanly together (`4` magnets between Ground & 2nd, `5` magnets between 2nd & Attic) and lift off one-handed mid-game.
+- **Built-in vertical traversal:** Solid stepped interior wooden staircase climbing from the Ground Floor directly into Floor 2's framed stairwell cutout, plus a flush wall-mounted timber trench ladder climbing from Floor 2 straight up into the Attic's hatch cutout.
+- **Support-free FDM:** Print each story upright flat on `Z = 0` with **supports OFF**, `0.16–0.20 mm` layers, `2` walls, `10%` lightning/gyroid infill (`~313 g` PLA for all 3 stories combined; fits compact `180 mm` beds). Run `python3 townhouse.py` to regenerate just these 3 STLs and update all ZIP bundles.
 
 ## Original Faction: The Order of the Iron Knell (`75–90`)
 
@@ -253,6 +269,7 @@ python3 generate_expansion_pack.py
 python3 generate_foam_trench_works.py
 python3 iron_knell.py
 python3 iron_knell_warband.py
+python3 townhouse.py
 python3 audit_and_render.py
 python3 audit_and_render.py --floorless
 ```

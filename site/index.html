@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trench Crusade — Complete 90-Piece Modular FDM, Foam-Core &amp; Faction Kit</title>
+  <title>Trench Crusade — Complete 93-Piece Modular FDM, Foam-Core &amp; Faction Kit</title>
   <meta
     name="description"
-    content="Interactive 3D STL viewer and download catalog for a 90-piece 32mm Trench Crusade FDM terrain &amp; original faction kit: The Order of the Iron Knell warband &amp; belfry terrain, 50 mm XPS Foam-Core trench works, Blackbell Junction, Cinderbrook Farm, Last Vigil Abbey, Blasted Forest, and all faction shrines."
+    content="Interactive 3D STL viewer and download catalog for a 93-piece 32mm Trench Crusade FDM terrain &amp; original faction kit: 3-story magnetized lift-off Fortified Townhouse, The Order of the Iron Knell warband, 50 mm XPS Foam-Core trench works, Blackbell Junction, Cinderbrook Farm, Last Vigil Abbey, Blasted Forest, and all faction shrines."
   />
   <link
     rel="icon"
@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=90" />
+  <link rel="stylesheet" href="styles.css?v=93" />
 
   <script type="importmap">
     {
@@ -46,7 +46,7 @@
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#workbench">3D Inspector</a>
-        <a data-browse href="?category=all#catalog">All 90 STLs</a>
+        <a data-browse href="?category=all#catalog">All 93 STLs</a>
         <a href="#slicer-guide">FDM &amp; 50mm Foam Guide</a>
       </nav>
 
@@ -89,12 +89,12 @@
           <h1>Terrain Foundry</h1>
           <form id="terrain-search" role="search" action="#catalog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="home-search" name="q" type="search" placeholder="Search 90 pieces" aria-label="Search all terrain and faction models by name, number or keyword" enterkeyhint="search" />
+            <input id="home-search" name="q" type="search" placeholder="Search 93 pieces" aria-label="Search all terrain and faction models by name, number or keyword" enterkeyhint="search" />
             <button type="submit" class="btn btn-primary">Search</button>
           </form>
           <div class="browse-head">
             <h2>Browse by type</h2>
-            <a href="?category=all#catalog" data-browse>View all 90 →</a>
+            <a href="?category=all#catalog" data-browse>View all 93 →</a>
           </div>
           <nav class="type-links" aria-label="Terrain types">
             <a data-browse href="?category=trench#catalog">
@@ -124,6 +124,7 @@
           </nav>
           <div class="set-links" role="navigation" aria-label="Terrain and faction sets">
             <span>Sets</span>
+            <a data-browse href="?category=townhouse#catalog">Fortified Townhouse</a>
             <a data-browse href="?category=knell#catalog">Order of the Iron Knell</a>
             <a data-browse href="?category=rail#catalog">Blackbell Junction</a>
             <a data-browse href="?category=crooked#catalog">The Crooked Line</a>
@@ -133,10 +134,10 @@
             <a data-browse href="?category=forest#catalog">Blasted Forest</a>
           </div>
         </div>
-        <a class="hero-plate" data-browse href="?category=knell#catalog">
-          <img src="previews/iron_knell_faction.jpg" alt="The Order of the Iron Knell original Trench Crusade faction: Bell-Master Warden, Cantor, Marksman, Shield-Bearer, six Clapper-Penitents, Anointer, Furnace-Penitent, Belfry Anchorite, Resonance Bell-Mortar, Fallen Belfry Shrine and FC-50 Wall" width="1620" height="1050" />
+        <a class="hero-plate" data-browse href="?category=townhouse#catalog">
+          <img src="previews/fortified_townhouse.png" alt="3-Story Fortified Frontline Townhouse Strongpoint shown assembled and exploded into 3 lift-off magnetized floor modules with stairs, attic ladder and slate roof" width="1288" height="736" />
           <div class="feature-caption">
-            <div><span>Original Faction · 16 STLs</span><strong>The Order of the Iron Knell</strong></div>
+            <div><span>3-Story Lift-Off Strongpoint · 3 STLs · 6×2 mm Magnets</span><strong>Fortified Frontline Townhouse</strong></div>
             <span>Explore →</span>
           </div>
         </a>
@@ -269,7 +270,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Terrain &amp; Faction catalog</h2>
-          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 90 STLs · ZIP</a>
+          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>All 93 STLs · ZIP</a>
         </div>
         <div class="catalog-tools">
           <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain and faction models" autocomplete="off" />
@@ -286,6 +287,7 @@
           </select>
           <select id="collection-select" aria-label="Collection">
             <option value="all">All collections</option>
+            <option value="townhouse">Fortified Townhouse</option>
             <option value="knell">Order of the Iron Knell</option>
             <option value="rail">Blackbell Junction</option>
             <option value="crooked">The Crooked Line</option>
@@ -315,6 +317,8 @@
         <div class="catalog-summary">
           <p id="result-count" role="status"></p>
           <button type="button" id="reset-filters" hidden>Clear filters</button>
+          <a data-collection="townhouse" href="previews/fortified_townhouse.png" target="_blank" rel="noopener" hidden>View assembled &amp; exploded layout</a>
+          <a id="townhouse-download" data-collection="townhouse" href="stl/fortified_townhouse.zip" download hidden>Download all 3 magnetized floors (.zip)</a>
           <a data-collection="knell" href="previews/iron_knell_faction.jpg" target="_blank" rel="noopener" hidden>View faction showcase</a>
           <a id="knell-download" data-collection="knell" href="stl/iron_knell.zip" download hidden>Download all 16 Iron Knell STLs (.zip)</a>
           <a data-collection="crooked" href="previews/crooked_line.jpg" target="_blank" rel="noopener" hidden>View layout</a>
@@ -351,11 +355,15 @@
             <tbody>
               <tr>
                 <th>Supports</th>
-                <td><strong>None required (OFF)</strong> — gravity-settled sandbags, 37° underside corbels, 62° Gothic &amp; Saracenic arches, 39° peaked bunker slits, grounded warband weapons, and drafted bell silhouettes.</td>
+                <td><strong>None required (OFF)</strong> — gravity-settled sandbags, 37° underside corbels, 62° Gothic &amp; Saracenic arches, 39° peaked bunker slits, grounded warband weapons, and 45°-peaked magnet pockets.</td>
               </tr>
               <tr>
                 <th>Orientation</th>
-                <td><strong>Flat on Z = 0</strong> as exported. Allow a larger bed for the 230 mm carriage and the Grand Concourse (up to 240 × 180 × 164 mm). Both fit the Centauri Carbon in one piece each.</td>
+                <td><strong>Flat on Z = 0</strong> as exported. Allow a larger bed for the 230 mm carriage and the Grand Concourse (up to 240 × 180 × 164 mm). All 3 Fortified Townhouse floors fit compact 180 mm beds.</td>
+              </tr>
+              <tr>
+                <th>Lift-Off Magnets</th>
+                <td><strong>Fortified Townhouse (91–93)</strong> uses <strong>6 × 2 mm neodymium disc magnets</strong> (recessed 6.3 × 2.3 mm pockets: 4 between Ground &amp; 2nd Floor, 5 between 2nd Floor &amp; Attic) with zero protruding lugs.</td>
               </tr>
               <tr>
                 <th>Ruined buildings</th>
@@ -367,7 +375,7 @@
               </tr>
               <tr>
                 <th>Perimeters &amp; Infill</th>
-                <td><strong>2–3 walls</strong> · <strong>8–12% Lightning</strong> (fast, low filament on large bunkers/walls) or <strong>10–15% Gyroid</strong> (warband miniatures &amp; extra tabletop weight).</td>
+                <td><strong>2–3 walls</strong> · <strong>8–12% Lightning</strong> (fast, low filament on large bunkers/walls &amp; thin-floor townhouse) or <strong>10–15% Gyroid</strong> (warband miniatures &amp; extra tabletop weight).</td>
               </tr>
               <tr>
                 <th>50 mm Foam-Core Grid</th>
@@ -375,7 +383,7 @@
               </tr>
               <tr>
                 <th>Trench Crusade Rules</th>
-                <td><strong>50 mm sunken trenches</strong> (16 mm firestep → 34 mm firing parapet; floor = full LoS cover) plus <strong>3&quot;+ (77–79 mm) elevated decks</strong> for Elevation &amp; Diving Charge bonuses.</td>
+                <td><strong>50 mm sunken trenches</strong> (16 mm firestep → 34 mm firing parapet; floor = full LoS cover) plus <strong>3&quot;+ (77–79 mm) &amp; 6&quot; (150 mm) elevated decks</strong> for Elevation &amp; Diving Charge bonuses.</td>
               </tr>
             </tbody>
           </table>
@@ -422,6 +430,8 @@
             </div>
 
             <div class="sheet-links">
+              <a class="btn btn-secondary btn-sm" href="previews/fortified_townhouse.png" target="_blank" rel="noopener">Townhouse layout</a>
+              <a class="btn btn-secondary btn-sm" href="previews/sheet_22_fortified_townhouse.png" target="_blank" rel="noopener">Sheet 22</a>
               <a class="btn btn-secondary btn-sm" href="previews/iron_knell_faction.jpg" target="_blank" rel="noopener">Iron Knell faction</a>
               <a class="btn btn-secondary btn-sm" href="previews/foam_trench_diorama.png" target="_blank" rel="noopener">Foam layout</a>
               <a class="btn btn-secondary btn-sm" href="previews/diorama_assembly.png" target="_blank" rel="noopener">Trench layout</a>
@@ -463,6 +473,6 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=90"></script>
+  <script type="module" src="app.js?v=93"></script>
 </body>
 </html>
