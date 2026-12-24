@@ -228,7 +228,7 @@ def _audit_and_render_one(args):
     mesh = a.pop("mesh")
     tint = _TINTS[idx % len(_TINTS)]
     name = a["name"]
-    if "abbey" in name or "farm" in name:
+    if "abbey" in name or "farm" in name or "_rail_" in name:
         az_front, el_front, az_rear, el_rear = -63.0, 21.0, 115.0, 38.0
     elif "forest" in name:
         elevation = 42.0 if "clearing" in name else 21.0
@@ -299,7 +299,7 @@ def make_contact_sheet(audits, out_path, title="Trench Crusade — Modular FDM T
             lbl_l = "Trench Interior View"
             lbl_r = "Rear 50mm Foam-Mating Face (Glue Keys)"
         else:
-            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "floor", "bridge", "parapet_cap"))
+            use_front_rear_labels = any(tag in a["name"] for tag in ("scatter", "objective", "forest", "abbey", "farm", "_rail_", "floor", "bridge", "parapet_cap"))
             lbl_l = "Front 3/4 View" if use_front_rear_labels else "Trench Interior View"
             lbl_r = "Rear 3/4 View" if use_front_rear_labels else "No-Man's-Land Exterior View"
         draw.text((x_l + 8, y_top + label_h + 8), lbl_l, fill=(210, 214, 220), font=font_sub)
@@ -536,6 +536,7 @@ def main():
         (range(58, 62), "sheet_13_fc_bunkers_breach.png",     "FC-50 Foam-Core Trench Works (Part 13: Dugout, MG Bay, Stairs & Breach)"),
         (range(62, 66), "sheet_14_fc_floors_caps_bridge.png", "FC-50 Foam-Core Trench Works (Part 14: Floors, Parapet Cap & Bridge)"),
         (range(66, 69), "sheet_15_crooked_line.png",          "Trench Crusade (Part 15: The Crooked Line)"),
+        (range(69, 72), "sheet_16_blackbell_junction.png",    "Trench Crusade (Part 16: Blackbell Junction)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)

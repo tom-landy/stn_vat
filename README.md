@@ -1,4 +1,4 @@
-# Trench Crusade — Complete Modular FDM & 50 mm Foam-Core Terrain Kit (68 STLs)
+# Trench Crusade — Complete Modular FDM & 50 mm Foam-Core Terrain Kit (71 STLs)
 
 A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, centerpiece, faction shrine, and No-Man's-Land scatter collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
@@ -8,20 +8,24 @@ Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **68 STLs** and the master ZIP bundles.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **71 STLs** and the master ZIP bundles.
 
 ## Building floors
 
-The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, both sets and the full kit. Your browser remembers it.
+The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, all three building sets and the full kit. Your browser remembers it.
 
-- [All seven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46) and [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49).
-- [Complete 68-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`28.97 MB`) includes the other 61 models unchanged.
+- [All ten floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71).
+- [Complete 71-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`29.55 MB`) includes the other 61 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
-## Original Master Bundle & Contact Sheets
+### Thinner exterior walls
 
-- **Download all 68 High-Poly STLs (29.92 MB · 1,504,030 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+The Abbey, Farm and Blackbell buildings use 4.8 mm stone cores and 3.6 mm timber cores, plus raised detail. The tank, buttresses and corner posts have their own dimensions. The changes leave the modular trench joints and firesteps untouched. For matching older prints, [download the earlier Abbey and Farm buildings](stl/original_farm_abbey.zip) with 8 mm stone and 6 mm timber cores, both with and without floors.
+
+## Master Bundle with Floors & Contact Sheets
+
+- **Download all 71 High-Poly STLs (30.55 MB · 1,564,216 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 - **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
@@ -33,9 +37,9 @@ Print upright as supplied. The walls sit directly on the mat. Fittings attach to
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 68-STL High-Polygon Audit Manifest
+## Complete 71-STL High-Polygon Audit Manifest
 
-All **68 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **71 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -82,12 +86,12 @@ All **68 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 41 | [`41_forest_shattered_copse.stl`](stl/41_forest_shattered_copse.stl) | Blasted Forest | `18,840` | `121 × 70 × 93` | `65.0` | `0.00%` |
 | 42 | [`42_forest_shell_torn_clearing.stl`](stl/42_forest_shell_torn_clearing.stl) | Blasted Forest | `9,292` | `123 × 105 × 49` | `98.2` | `0.00%` |
 | 43 | [`43_forest_deadfall_barricade.stl`](stl/43_forest_deadfall_barricade.stl) | Blasted Forest | `15,034` | `136 × 66 × 58` | `68.5` | `0.00%` |
-| 44 | [`44_abbey_gatehouse.stl`](stl/44_abbey_gatehouse.stl) | Last Vigil Abbey | `23,128` | `158 × 96 × 118` | `151.7` | `0.00%` |
-| 45 | [`45_abbey_chapel.stl`](stl/45_abbey_chapel.stl) | Last Vigil Abbey | `16,708` | `124 × 146 × 122` | `181.0` | `0.00%` |
-| 46 | [`46_abbey_infirmary.stl`](stl/46_abbey_infirmary.stl) | Last Vigil Abbey | `15,468` | `166 × 104 × 106` | `172.6` | `0.00%` |
-| 47 | [`47_farm_farmhouse.stl`](stl/47_farm_farmhouse.stl) | Cinderbrook Farm | `15,092` | `148 × 112 × 110` | `165.8` | `0.00%` |
-| 48 | [`48_farm_threshing_barn.stl`](stl/48_farm_threshing_barn.stl) | Cinderbrook Farm | `25,270` | `144 × 148 × 107` | `213.1` | `0.00%` |
-| 49 | [`49_farm_silo_feed_store.stl`](stl/49_farm_silo_feed_store.stl) | Cinderbrook Farm | `26,348` | `164 × 104 × 116` | `170.6` | `0.00%` |
+| 44 | [`44_abbey_gatehouse.stl`](stl/44_abbey_gatehouse.stl) | Last Vigil Abbey | `23,972` | `158 × 96 × 118` | `151.7` | `0.00%` |
+| 45 | [`45_abbey_chapel.stl`](stl/45_abbey_chapel.stl) | Last Vigil Abbey | `17,542` | `124 × 146 × 122` | `181.0` | `0.00%` |
+| 46 | [`46_abbey_infirmary.stl`](stl/46_abbey_infirmary.stl) | Last Vigil Abbey | `15,824` | `166 × 104 × 106` | `172.6` | `0.00%` |
+| 47 | [`47_farm_farmhouse.stl`](stl/47_farm_farmhouse.stl) | Cinderbrook Farm | `15,680` | `148 × 112 × 110` | `165.8` | `0.00%` |
+| 48 | [`48_farm_threshing_barn.stl`](stl/48_farm_threshing_barn.stl) | Cinderbrook Farm | `25,966` | `144 × 148 × 107` | `213.1` | `0.00%` |
+| 49 | [`49_farm_silo_feed_store.stl`](stl/49_farm_silo_feed_store.stl) | Cinderbrook Farm | `26,464` | `164 × 104 × 116` | `170.6` | `0.00%` |
 | 50 | [`50_fc_wall_corrugated_revetment.stl`](stl/50_fc_wall_corrugated_revetment.stl) | 50mm Foam-Core (Wall) | `35,746` | `120 × 47 × 61` | `55.1` | `1.35%` |
 | 51 | [`51_fc_wall_timber_cribbing.stl`](stl/51_fc_wall_timber_cribbing.stl) | 50mm Foam-Core (Wall) | `21,552` | `120 × 48 × 68` | `55.1` | `1.66%` |
 | 52 | [`52_fc_wall_riveted_steel_bulkhead.stl`](stl/52_fc_wall_riveted_steel_bulkhead.stl) | 50mm Foam-Core (Wall) | `14,256` | `120 × 46 × 62` | `55.3` | `0.64%` |
@@ -107,6 +111,19 @@ All **68 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 66 | [`66_trench_sally_port.stl`](stl/66_trench_sally_port.stl) | The Crooked Line | `35,052` | `120 × 82 × 100` | `98.4` | `0.00%` |
 | 67 | [`67_trench_bend_inner_45deg.stl`](stl/67_trench_bend_inner_45deg.stl) | The Crooked Line | `44,416` | `136 × 114 × 57` | `103.2` | `0.12%` |
 | 68 | [`68_trench_bend_outer_45deg.stl`](stl/68_trench_bend_outer_45deg.stl) | The Crooked Line | `42,206` | `126 × 110 × 57` | `93.6` | `0.08%` |
+| 69 | [`69_rail_station.stl`](stl/69_rail_station.stl) | Blackbell Junction | `16,164` | `168 × 104 × 132` | `174.7` | `0.00%` |
+| 70 | [`70_rail_freight_shed.stl`](stl/70_rail_freight_shed.stl) | Blackbell Junction | `27,298` | `148 × 160 × 105` | `236.8` | `0.00%` |
+| 71 | [`71_rail_water_tower.stl`](stl/71_rail_water_tower.stl) | Blackbell Junction | `13,290` | `110 × 110 × 113` | `121.0` | `0.00%` |
+
+## Blackbell Junction
+
+[Floorless set](stl/floorless/blackbell_junction.zip) · [With floors](stl/blackbell_junction.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=rail#catalog) · [Front and rear views](previews/sheet_16_blackbell_junction_floorless.png)
+
+![Clock station, freight shed and water tower around a railway yard](previews/blackbell_junction_floorless.jpg)
+
+Face the station clock toward the main approach. Leave a lane to the open freight shed for a 40 mm base. The station entrance and both passages under the water tower clear 32 mm bases. A 40 mm base fits on the tank lid.
+
+Print each piece upright, with supports off. Suggested settings are a 0.4 mm nozzle, 0.16–0.20 mm layers, three walls and 10% gyroid infill. Run `python3 verify_buildings.py` to check both editions for steep faces, disconnected layers and miniature clearance.
 
 ## The Crooked Line
 
@@ -169,7 +186,7 @@ Use the organ as a field chapel objective or cover. Print it upright as supplied
 ## Regenerating Locally
 
 ```bash
-pip install numpy trimesh manifold3d scipy pillow
+pip install numpy trimesh manifold3d scipy pillow networkx shapely
 python3 generate_trench_kit.py
 python3 generate_expansion_pack.py
 python3 generate_foam_trench_works.py

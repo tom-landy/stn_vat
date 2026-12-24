@@ -530,7 +530,7 @@ const PIECES = [
   // Last Vigil Abbey (44–46)
   {
     id: '44',
-    floorless: { dims: '151.6 × 83.7 × 114.8 mm', bed: '39.9 cm²' },
+    floorless: { dims: '151.6 × 83.7 × 114.8 mm', bed: '32.7 cm²' },
     file: '44_abbey_gatehouse.stl',
     preview: 'previews/44_abbey_gatehouse.png',
     title: 'West Gatehouse',
@@ -543,7 +543,7 @@ const PIECES = [
   },
   {
     id: '45',
-    floorless: { dims: '112.8 × 125.5 × 118.8 mm', bed: '60.5 cm²' },
+    floorless: { dims: '112.8 × 125.5 × 118.8 mm', bed: '54.4 cm²' },
     file: '45_abbey_chapel.stl',
     preview: 'previews/45_abbey_chapel.png',
     title: 'Chapel of the Vigil',
@@ -556,7 +556,7 @@ const PIECES = [
   },
   {
     id: '46',
-    floorless: { dims: '152.4 × 85.4 × 102.8 mm', bed: '44.6 cm²' },
+    floorless: { dims: '151.5 × 85.4 × 102.8 mm', bed: '37.6 cm²' },
     file: '46_abbey_infirmary.stl',
     preview: 'previews/46_abbey_infirmary.png',
     title: 'Cloister Infirmary',
@@ -570,7 +570,7 @@ const PIECES = [
   // Cinderbrook Farm (47–49)
   {
     id: '47',
-    floorless: { dims: '130 × 87.9 × 106.8 mm', bed: '35.9 cm²' },
+    floorless: { dims: '130 × 85.3 × 106.8 mm', bed: '29.9 cm²' },
     file: '47_farm_farmhouse.stl',
     preview: 'previews/47_farm_farmhouse.png',
     title: 'The Old Farmhouse',
@@ -583,7 +583,7 @@ const PIECES = [
   },
   {
     id: '48',
-    floorless: { dims: '133.8 × 124 × 103.8 mm', bed: '54.1 cm²' },
+    floorless: { dims: '133.8 × 124 × 103.8 mm', bed: '43.6 cm²' },
     file: '48_farm_threshing_barn.stl',
     preview: 'previews/48_farm_threshing_barn.png',
     title: 'Threshing Barn',
@@ -596,7 +596,7 @@ const PIECES = [
   },
   {
     id: '49',
-    floorless: { dims: '146.6 × 79.5 × 112.8 mm', bed: '60.8 cm²' },
+    floorless: { dims: '146.6 × 77.3 × 112.8 mm', bed: '54.9 cm²' },
     file: '49_farm_silo_feed_store.stl',
     preview: 'previews/49_farm_silo_feed_store.png',
     title: 'Grain Silo & Feed Store',
@@ -837,6 +837,46 @@ const PIECES = [
     bed: '93.6 cm²',
     desc: 'Turns the line 45° with the firestep on the outside. Alternate it with the inner bend for a zigzag trench, or use it to return to a straight line.',
   },
+  // Blackbell Junction (69–71)
+  {
+    id: '69',
+    floorless: { dims: '148 × 84.4 × 128.8 mm', bed: '32.0 cm²' },
+    file: '69_rail_station.stl',
+    preview: 'previews/69_rail_station.png',
+    title: 'Station Clock Hall',
+    styleLabel: 'Blackbell Junction',
+    category: 'rail',
+    dims: '168 × 104 × 132 mm',
+    overhang: '0.00%',
+    bed: '174.7 cm²',
+    desc: 'The station clock stopped at ten past ten. A 32 mm base can pass beneath it, between the waiting benches and out through the shattered rear wall.',
+  },
+  {
+    id: '70',
+    floorless: { dims: '124 × 138.3 × 101.8 mm', bed: '47.9 cm²' },
+    file: '70_rail_freight_shed.stl',
+    preview: 'previews/70_rail_freight_shed.png',
+    title: 'Freight Shed',
+    styleLabel: 'Blackbell Junction',
+    category: 'rail',
+    dims: '148 × 160 × 105 mm',
+    overhang: '0.00%',
+    bed: '236.8 cm²',
+    desc: 'The sliding doors stand open on a lane wide enough for a 40 mm base. Stacked crates and casks shelter the flanks beneath a broken sawtooth roofline.',
+  },
+  {
+    id: '71',
+    floorless: { dims: '88.9 × 92.2 × 109.8 mm', bed: '16.4 cm²' },
+    file: '71_rail_water_tower.stl',
+    preview: 'previews/71_rail_water_tower.png',
+    title: 'Railway Water Tower',
+    styleLabel: 'Blackbell Junction',
+    category: 'rail',
+    dims: '110 × 110 × 113 mm',
+    overhang: '0.00%',
+    bed: '121.0 cm²',
+    desc: 'Two vaulted routes for 32 mm bases cross beneath a riveted tank. A service ladder leads to a lookout with room for a 40 mm base.',
+  },
 ];
 
 const FILAMENTS = {
@@ -850,12 +890,18 @@ const FILAMENTS = {
 let withFloor = false;
 try { withFloor = localStorage.getItem('buildingFloors') === 'on'; } catch { /* private browsing */ }
 
+function stlPath(piece) {
+  return 'stl/' + piece.file + (hasThinWalls(piece) ? '?v=71' : '');
+}
+
 function edition(piece) {
-  if (withFloor || !piece.floorless) return piece;
+  if (!piece.floorless) return piece;
+  const version = hasThinWalls(piece) ? '?v=71' : '';
+  if (withFloor) return { ...piece, preview: piece.preview + version };
   return {
     ...piece, ...piece.floorless,
     file: 'floorless/' + piece.file.replace('.stl', '_floorless.stl'),
-    preview: piece.preview.replace('.png', '_floorless.png'),
+    preview: piece.preview.replace('.png', '_floorless.png') + version,
     overhang: '0.00%',
   };
 }
@@ -872,13 +918,14 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=71';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
     const attr = el.tagName === 'IMG' ? 'src' : 'href';
-    const original = el.getAttribute(attr).replace('_floorless.', '.');
-    el.setAttribute(attr, withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1'));
+    const original = el.getAttribute(attr).split('?')[0].replace('_floorless.', '.');
+    const path = withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1');
+    el.setAttribute(attr, path + '?v=71');
   });
   document.querySelectorAll('.piece-list-btn').forEach((btn, i) => {
     if (!PIECES[i].floorless) return;
@@ -1158,7 +1205,7 @@ function loadPieceSTL(base) {
     return;
   }
 
-  const url = `stl/${piece.file}`;
+  const url = stlPath(piece);
   if (geoCache.has(url)) {
     displayGeometry(geoCache.get(url));
     return;
@@ -1202,12 +1249,17 @@ const homeSearch = document.getElementById('home-search');
 const resetFilters = document.getElementById('reset-filters');
 let results = PIECES;
 
+
+function hasThinWalls(piece) {
+  return ['abbey', 'farm', 'rail'].includes(piece.category);
+}
+
 // Terrain types overlap. A faction wall is also trenchwork, for example.
 function terrainTypes(p) {
   const id = Number(p.id);
   const types = [];
   if (['trench', 'foam', 'crooked'].includes(p.category) || [26, 29, 39].includes(id)) types.push('trench');
-  if (['abbey', 'farm'].includes(p.category) || [20, 21, 22, 39, 58, 59].includes(id)) types.push('buildings');
+  if (hasThinWalls(p) || [20, 21, 22, 39, 58, 59].includes(id)) types.push('buildings');
   if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33, 64].includes(id)) types.push('scatter');
   if ([8, 9, 10, 23, 30, 34, 35, 38, 41, 42, 43].includes(id)) types.push('obstacles');
   if ([13, 24, 25].includes(id)) types.push('artillery');
@@ -1224,7 +1276,9 @@ const catalog = PIECES.map(piece => {
   const types = terrainTypes(piece);
   const labels = [...categorySelect.options].filter(o => types.includes(o.value)).map(o => o.text);
 
-  const text = normalize([piece.title, piece.styleLabel, piece.desc, ...labels].join(' '));
+  const aliases = piece.category === 'rail' ? 'railway railroad rail yard train depot goods yard' : '';
+  const walls = hasThinWalls(piece) ? 'thin walls thinner' : '';
+  const text = normalize([piece.title, piece.styleLabel, piece.desc, aliases, walls, ...labels].join(' '));
   return { piece, types, text: text + (piece.floorless ? ' floorless no floor' : '') };
 });
 
@@ -1275,13 +1329,13 @@ function updateInspectorUI(base) {
   const piece = edition(base);
   document.getElementById('inspector-floors').hidden = !base.floorless;
   pieceSelect.value = piece.id;
-  inspCode.textContent = `${piece.id} · ${piece.styleLabel.toUpperCase()}`;
+  inspCode.textContent = `${piece.id} · ${piece.styleLabel.toUpperCase()}${hasThinWalls(piece) ? ' · THIN WALLS' : ''}`;
   inspTitle.textContent = piece.title;
   inspDesc.textContent = piece.desc;
   inspDims.textContent = piece.dims;
   inspOv.textContent = piece.overhang;
   inspBed.textContent = piece.bed;
-  inspDownload.href = `stl/${piece.file}`;
+  inspDownload.href = stlPath(piece);
   inspDownload.download = piece.file.split('/').pop();
   inspOpenRender.href = piece.preview;
 
@@ -1366,6 +1420,7 @@ function renderGallery() {
     ? `${results.length} ${results.length === 1 ? 'piece' : 'pieces'}`
     : 'No matching pieces';
   document.getElementById('catalog-floors').hidden = !results.some(p => p.floorless);
+  document.getElementById('wall-note').hidden = !results.some(hasThinWalls);
   results.forEach(base => {
     const p = edition(base);
     const card = document.createElement('article');
@@ -1396,7 +1451,7 @@ function renderGallery() {
         </div>
         <div class="plate-actions">
           <button type="button" class="btn btn-secondary btn-sm btn-inspect-3d">Inspect in 3D</button>
-          <a class="btn btn-primary btn-sm" href="stl/${p.file}" download="${p.file.split('/').pop()}">Download .STL</a>
+          <a class="btn btn-primary btn-sm" href="${stlPath(p)}" download="${p.file.split('/').pop()}">Download .STL</a>
         </div>
       </div>
     `;

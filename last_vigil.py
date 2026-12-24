@@ -45,7 +45,11 @@ def emblem(x, y, z):
             for w, offset, h in [(3.8, 0, 23), (16, 5, 8), (11, 12.5, 7.5)]]
 
 
-def facade(seed, outline, openings=(), thickness=8):
+# The bearing wall is independent of the projecting ashlar and window reveals.
+MASONRY = 4.8
+
+
+def facade(seed, outline, openings=(), thickness=MASONRY):
     """Draw in local X/Z with the front at -Y. Clip the courses to the fracture."""
     rng = np.random.default_rng(seed)
     lo, hi = outline[0][0], outline[-1][0]
@@ -137,9 +141,9 @@ def gatehouse(*, floorless=False):
         for x in (29, 63):
             parts.append(pier(side*x,-27,102 if x==63 else 93, True))
         for x in (36, 46, 56):
-            parts.append(stone(side*x,-27,94,7,8,13))
+            parts.append(stone(side*x,-27,94,7,MASONRY,13))
         # A cross above the arrow loop on each guard room.
-        parts.extend(emblem(side*46,-31,73))
+        parts.extend(emblem(side*46,-27-MASONRY/2,73))
         outer = [(0,102),(15,102),(21,91),(26,93),(32,77),(36,81),
                  (41,67),(47,66),(51,48),(56,39),(61,40),(65,27)]
         if side==-1:
@@ -164,7 +168,7 @@ def chapel(*, floorless=False):
                  .translate([0,-52,0]))
     for x in (-42,-12,12,42):
         parts.append(pier(x,-52,83 if abs(x)>15 else 69,abs(x)>15))
-    parts.extend(emblem(0,-56,96))
+    parts.extend(emblem(0,-52-MASONRY/2,96))
     for side in (-1,1):
         profile = [(0,76),(14,77),(21,72),(31,75),(38,60),(43,61),(49,38),
                    (56,40),(60,27),(65,30),(69,15),(81,9),(92,12),(96,21),(101,23),(111,42)]
@@ -180,12 +184,12 @@ def chapel(*, floorless=False):
     # Two rows of surviving choir stalls flank a 38 mm central aisle.
     for side in (-1, 1):
         for y in [-7, 15]:
-            x = side*(32.5 if floorless else 28)
+            x = side*(34 if floorless else 28)
             parts.extend([stone(x,y,2,17,9,9),stone(x,y+3,9,17,2.6,11),
                           stone(x+side*7,y,9,2.6,7,6)])
         parts.extend(debris(540+side,side*39,41,12,29))
     # The altar and short votive lights face the surviving nave.
-    parts.extend([stone(0,-37.5 if floorless else -35,2,54,24,4),stone(0,-35,5,43,14,13,1),
+    parts.extend([stone(0,-39 if floorless else -35,2,54,24,4),stone(0,-35,5,43,14,13,1),
                   stone(0,-35,17,40,12,3)])
     for x,h in [(-17,7),(-12,4),(12,6),(17,9)]:
         parts.append(md.Manifold.cylinder(h,1.65,1.45,16).translate([x,-35,19]))
@@ -214,10 +218,10 @@ def infirmary(*, floorless=False):
                   stone(-64,16,74,15,15,27,1),stone(-64,16,100,13,13,6)])
     parts.extend(emblem(-64,4,24))
     for x in [-23,23]:
-        parts.extend(emblem(x,-36,57))
+        parts.extend(emblem(x,-32-MASONRY/2,57))
     # Two empty recovery cots along the back wall. Solid plinths support
     # the rolled blankets, headboards and pillows all the way to the floor.
-    y = 24 if floorless else 17
+    y = 25.5 if floorless else 17
     for x in (-35, 29):
         parts.extend([stone(x,y,2,31,15,8),stone(x,y,9,28,14,4),
                       stone(x-10,y,12,6,11,3),stone(x-14,y,9,2.5,15,9),

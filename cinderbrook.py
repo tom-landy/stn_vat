@@ -8,6 +8,15 @@ from generate_trench_kit import box, export_stl, extrude_y, union_all, make_sand
 from last_vigil import debris, facade, floor, lancet, relief, stone
 
 
+def thin_panel(panel):
+    """Reduce a local 6 mm timber core to 3.6 mm before placing the wall.
+
+    Transform only the depth of the finished panel, including its battens,
+    so the boards still meet the frame and the door and window sizes stay put.
+    """
+    return panel.scale([1, .6, 1])
+
+
 def batten(x1, x2, z1, z2, width=6, projection=2.2, y=-3):
     """Shear a bevel-backed strip along a timber wall, including diagonal braces."""
     slope = (z2-z1)/(x2-x1)
@@ -73,7 +82,7 @@ def farmhouse(*, floorless=False):
             for z in [16,33]:
                 parts_front.append(relief(cx+dx,6.3,-3,z,7.4,3))
         holes.append(lancet(side*10,6,81,74,-10,10))
-    parts.append((union_all(parts_front)-union_all(holes)).translate([0,-38,0]))
+    parts.append(thin_panel(union_all(parts_front)-union_all(holes)).translate([0,-38,0]))
     for side in [-1,1]:
         profile = [(0,56),(15,54),(25,48),(34,51),(39,36),(46,39),(48,22),
                    (57,18),(63,20),(72,11),(81,15)]
@@ -95,12 +104,12 @@ def farmhouse(*, floorless=False):
                 brick = relief(dx,5.6,edge,z,5,.82)
                 parts.append(brick.rotate([0,0,angle]).translate([-54,4,0]))
     # Bench, plank table and two casks beside the breached return.
-    table = 44 if floorless else 35
+    table = 45.5 if floorless else 35
     parts.append(stone(table,4,2,18,32,13))
     for x in (table-6,table,table+6):
         parts.append(stone(x,4,14,5.5,31,2.5,.4))
-    parts.append(stone(34 if floorless else 21,4,2,6,29,8))
-    casks = [(-32,-29),(-32,-16)] if floorless else [(-32,-21),(-34,-4)]
+    parts.append(stone(35.5 if floorless else 21,4,2,6,29,8))
+    casks = [(-32,-30.5),(-32,-17.5)] if floorless else [(-32,-21),(-34,-4)]
     parts.extend(barrel(x,y) for x,y in casks)
     return union_all(parts)
 
@@ -126,28 +135,28 @@ def barn(*, floorless=False):
                     (-55,-27,48,9),(27,55,9,48)], [5,49,61])
     gable += stone(0,0,2,18,9.1,94)
     gable -= lancet(0,14,77,60,-8,8)
-    parts.append(gable.rotate([0,0,180]).translate([0,56,0]))
+    parts.append(thin_panel(gable).rotate([0,0,180]).translate([0,56,0]))
     for side in [-1,1]:
         door = timber(482+side,[(24,64),(27,70),(31,61),(36,72),(41,66),(45,72),(59,59)],
                       [27,56],[(27,56,10,43)],[6,46,56])
         if side < 0:
             door = door.mirror([1,0,0])
-        parts.append(door.translate([0,-56,0]))
+        parts.append(thin_panel(door).translate([0,-56,0]))
         wall = timber(484+side,[(-59,59),(-35,59),(-29,47),(-23,54),(-19,24),
                                 (-14,30),(-9,15),(4,12),(8,28),(11,21),(18,44),
                                 (22,33),(26,54),(31,49),(36,59),(59,59)],
                       [-56,-30,-8,19,35,56],[(-54,-30,9,45),(34,56,44,10)],[6,44])
-        parts.append(wall.rotate([0,0,90*side]).translate([56*side,0,0]))
+        parts.append(thin_panel(wall).rotate([0,0,90*side]).translate([56*side,0,0]))
         parts.extend(debris(486+side,side*55,0,10,24))
         for y in [-56,56]:
             parts.append(stone(56*side,y,2,12,12,14))
-    stack = 40 if floorless else 35
+    stack = 41.5 if floorless else 35
     for y in (18,38):
         parts.append(bale(-stack,y,2))
     parts.append(bale(-stack,28,2))
     parts.append(bale(-stack,28,14))
     parts.append(bale(stack,-35,2))
-    casks = [(46,47),(32,47)] if floorless else [(40,39),(27,27)]
+    casks = [(46,48.5),(32,48.5)] if floorless else [(40,39),(27,27)]
     parts.extend(barrel(x,y) for x,y in casks)
     return union_all(parts)
 
@@ -186,18 +195,18 @@ def feed_store(*, floorless=False):
     back = timber(491,[(-14,57),(21,57),(24,47),(29,52),(38,38),(44,42),
                        (53,36),(61,51),(69,47)],[-11,16,43,65],
                   [(-10,16,9,45),(16,43,45,11),(44,65,10,36)], [5,42])
-    parts.append(back.translate([0,35,0]))
+    parts.append(thin_panel(back).translate([0,35,0]))
     for side,x in [(-1,-11),(1,66)]:
         end = timber(492+side,[(-36,35),(-21,38),(-14,29),(-8,39),(-4,32),(5,47),(36,55)],
                      [-33,1,33],[(-33,1,7,30),(1,34,29,7)], [6,28])
-        parts.append(end.rotate([0,0,90]).translate([x,0,0]))
+        parts.append(thin_panel(end).rotate([0,0,90]).translate([x,0,0]))
         parts.append(stone(x,-33,2,12,12,12))
-    parts.append(timber(495,[(43,24),(47,29),(52,25),(59,31),(68,31)],
-                        [46,65],[(46,65,5,20)],[5,20]).translate([0,-33,0]))
-    x = 56 if floorless else 48
+    parts.append(thin_panel(timber(495,[(43,24),(47,29),(52,25),(59,31),(68,31)],
+                        [46,65],[(46,65,5,20)],[5,20])).translate([0,-33,0]))
+    x = 57 if floorless else 48
     for i,y in enumerate([19,5,-9,-22]):
         parts.append(make_sandbag(24,13,10,496+i).translate([x,y,2]))
-    y = 26 if floorless else 18
+    y = 27.5 if floorless else 18
     parts.extend([barrel(4,y),barrel(25,y)])
     parts.extend(debris(499,65,20,8,18))
     return union_all(parts)
