@@ -1,914 +1,1170 @@
 #!/usr/bin/env python3
+"""The Order of the Iron Knell: four warband models and two pieces of terrain (75-80).
+
+Every piece is sculpted as voxel clay (see sculpt.py), then corbelled at 45 degrees
+so it prints upright without supports. Front is -y and all dimensions are millimetres.
 """
-Trench Crusade - Original Faction: THE ORDER OF THE IRON KNELL (Pieces 75-80)
-=============================================================================
-"The Bell-Founders of Saint Barbara · The Brass Choir of the Flooded Front"
-
-Generates 6 high-polygon, single-shell watertight, zero-support 32mm-scale
-FDM STL models (3 playable warband miniatures on official 25/32/50 mm bases,
-1 heavy 60 mm acoustic bell-mortar emplacement, 1 3"+ ruined belfry shrine
-centerpiece, and 1 FC-50 50 mm XPS foam-core faction trench wall).
-
-All models are engineered for standard 0.4 mm FDM nozzles (0.12-0.16 mm layer
-height for minis, 0.16-0.20 mm for terrain), flat Z=0 bases, and ZERO supports:
-  - Authentic flared cathedral war-bell profiles taper monotonically upward
-    (<= 34 deg from vertical -> 0% overhang!).
-  - Sculpted pleated armored greatcoats, conical diving-bell pauldrons,
-    grounded weapon poles/clapper-mauls, and 37-deg corbelled brackets ensure
-    every detail prints crisp and intact straight off the build plate.
-"""
-
-import math
 import os
+import sys
 import time
 import zipfile
+
 import numpy as np
-import manifold3d as m3d
+from scipy.interpolate import PchipInterpolator
 
-from generate_trench_kit import (
-    OUT_DIR,
-    BASE_DIR,
-    fbm3,
-    smoothstep,
-    union_all,
-    diff_all,
-    ensure_ccw,
-    box,
-    chamfered_box,
-    corbel_plate_y,
-    extrude_x,
-    extrude_y,
-    make_rivet,
-    weather_stone,
-    weather_wood,
-    make_candle,
-    make_sandbag,
-    make_sandbag_parapet,
-    make_rubble_stones,
-    make_firestep,
-    make_gothic_arch_prism,
-    make_iron_cross,
-    make_standing_shell,
-    export_stl,
-)
-from generate_foam_trench_works import (
-    FC_LEN,
-    FC_Y_STEP,
-    FC_Y_FOAM,
-    FC_H_STEP,
-    FC_H_FOAM,
-    make_fc_wall_core,
-    finalize_fc_straight,
-    make_bevel_rung_ladder,
+from generate_foam_trench_works import FC_LEN, finalize_fc_straight
+from generate_trench_kit import BASE_DIR, OUT_DIR, export_stl
+from sculpt import (
+    Clay, Shape, ball, blend, block, chain, curve, lancet, lathe, lettering, noise,
+    outline, ring, rod, slab, smoothstep, wire,
 )
 
-
-# ---------------------------------------------------------------------------
-# Iron Knell Signature Sculpting Primitives (Zero-Overhang High-Poly)
-# ---------------------------------------------------------------------------
-
-def loft_radial_profile(z_r_pairs, segs=44, rx_scale=1.0, ry_scale=1.0,
-                        pleat_n=0, pleat_amp=0.0, noise_amp=0.0, noise_freq=0.22,
-                        seed=0, flat_bottom=True):
-    """
-    Build a smooth, watertight, high-polygon lofted solid from a list of
-    (z, radius) profile rings. Optional vertical drapery pleats & hammer-beaten
-    bronze/stone micro-texture while keeping Z=0 dead flat.
-    """
-    thetas = np.linspace(0.0, 2.0 * math.pi, segs, endpoint=False)
-    cos_t = np.cos(thetas)
-    sin_t = np.sin(thetas)
-
-    z_min = float(z_r_pairs[0][0])
-    z_max = float(z_r_pairs[-1][0])
-    h_tot = max(z_max - z_min, 1e-6)
-
-    verts = [[0.0, 0.0, z_min]]
-    for li, (zv, rv) in enumerate(z_r_pairs):
-        zf = (zv - z_min) / h_tot
-        # Pleats strongest on lower/mid skirt, fading cleanly toward top shoulder
-        pm = smoothstep(0.02, 0.14, zf) * smoothstep(1.0, 0.72, zf) if pleat_n > 0 else 0.0
-        for ri in range(segs):
-            r_loc = rv
-            if pleat_n > 0:
-                p_wave = (
-                    math.sin(pleat_n * thetas[ri] + seed * 0.7) * 0.72
-                    + math.cos(pleat_n * 2 * thetas[ri] - seed * 0.4) * 0.28
-                )
-                r_loc = rv * (1.0 + pleat_amp * p_wave * pm)
-            verts.append([cos_t[ri] * r_loc * rx_scale, sin_t[ri] * r_loc * ry_scale, float(zv)])
-
-    top_idx = len(verts)
-    verts.append([0.0, 0.0, z_max])
-
-    faces = []
-    # Bottom cap
-    for ri in range(segs):
-        rn = (ri + 1) % segs
-        faces.append([0, 1 + rn, 1 + ri])
-
-    # Side rings
-    n_layers = len(z_r_pairs)
-    for li in range(n_layers - 1):
-        b0 = 1 + li * segs
-        b1 = 1 + (li + 1) * segs
-        for ri in range(segs):
-            rn = (ri + 1) % segs
-            faces.append([b0 + ri, b0 + rn, b1 + rn])
-            faces.append([b0 + ri, b1 + rn, b1 + ri])
-
-    # Top cap
-    tb = 1 + (n_layers - 1) * segs
-    for ri in range(segs):
-        rn = (ri + 1) % segs
-        faces.append([tb + ri, tb + rn, top_idx])
-
-    v_arr = np.array(verts, dtype=np.float64)
-    if noise_amp > 0.0:
-        zf_v = (v_arr[:, 2] - z_min) / h_tot
-        nm = smoothstep(0.06, 0.20, zf_v) * smoothstep(1.0, 0.90, zf_v)
-        n = fbm3(v_arr[:, 0] * noise_freq, v_arr[:, 1] * noise_freq, v_arr[:, 2] * noise_freq, octaves=3, seed=seed)
-        r_xy = np.sqrt(v_arr[:, 0] ** 2 + v_arr[:, 1] ** 2) + 1e-9
-        v_arr[:, 0] += (v_arr[:, 0] / r_xy) * n * noise_amp * nm
-        v_arr[:, 1] += (v_arr[:, 1] / r_xy) * n * noise_amp * nm
-        if flat_bottom:
-            v_arr[:, 2] = np.maximum(z_min, v_arr[:, 2])
-
-    mesh = m3d.Mesh(
-        vert_properties=v_arr.astype(np.float32),
-        tri_verts=np.array(faces, dtype=np.uint32),
-    )
-    return m3d.Manifold(mesh)
+V = np.array
+F = np.float32
 
 
-def make_cathedral_bell(r_lip=12.0, height=22.0, segs=44, with_bands=True,
-                        with_canon=True, noise_amp=0.14, seed=660):
-    """
-    Authentic high-poly cast-bronze cathedral war-bell profile!
-    Flared sound-bow at the base, concave waist tapering monotonically upward
-    to a domed shoulder & decorative foundry molding rings (<= 34 deg slope ->
-    ZERO overhangs!).
-    """
-    # Strictly non-increasing radii from bottom lip to crown -> 0% overhang!
-    norm_prof = [
-        (0.00, 1.000),  # Wide sound-bow lip
-        (0.06, 0.985),  # Sound-bow rim bead
-        (0.13, 0.905),  # Lower flare inflection
-        (0.22, 0.815),
-        (0.34, 0.735),  # Concave waist
-        (0.48, 0.680),
-        (0.62, 0.640),
-        (0.75, 0.595),  # Upper shoulder
-        (0.84, 0.525),
-        (0.91, 0.415),  # Domed crown
-        (0.96, 0.270),
-        (1.00, 0.140),
-    ]
-    z_r = [(zf * height, rf * r_lip) for zf, rf in norm_prof]
-    parts = [loft_radial_profile(z_r, segs=segs, noise_amp=noise_amp, noise_freq=0.28, seed=seed)]
+# --- shared vocabulary -----------------------------------------------------
 
-    if with_bands:
-        # Raised cast-bronze foundry inscription bands (conical 35-deg bottom bevels -> 0% overhang!)
-        for zf, rf, bw in [(0.14, 0.89, 0.065), (0.72, 0.605, 0.060)]:
-            bh = height * bw
-            r_in = rf * r_lip
-            r_out = r_in + max(0.55, r_lip * 0.065)
-            # Lower 36-deg flare cone + upper cap
-            band_zr = [
-                (zf * height - bh * 0.9, r_in * 0.96),
-                (zf * height, r_out),
-                (zf * height + bh * 0.75, r_out * 0.99),
-                (zf * height + bh * 1.15, r_in * 0.94),
-            ]
-            parts.append(loft_radial_profile(band_zr, segs=segs, noise_amp=0.04, seed=seed + int(zf * 100)))
-
-    if with_canon:
-        # Cast-bronze hanging canon / argent crown loops on top of bell
-        h_c = height * 0.16
-        r_c = r_lip * 0.24
-        parts.append(m3d.Manifold.cylinder(h_c, r_c, r_c * 0.72, 20).translate([0.0, 0.0, height - 0.6]))
-        for ang in [0.0, 90.0]:
-            arch = chamfered_box(r_c * 2.5, r_c * 0.72, h_c * 0.92, ch=r_c * 0.22)
-            parts.append(arch.rotate([0.0, 0.0, ang]).translate([0.0, 0.0, height - 0.8]))
-
-    return union_all(parts)
+BELL = V([(1, 0), (1, .035), (.95, .07), (.9, .1), (.8, .19), (.71, .3), (.645, .42), (.6, .56),
+          (.575, .7), (.555, .8), (.51, .87), (.42, .93), (.28, .97), (0, .985)])
 
 
-def make_tuning_fork_cross(height=13.0, width=6.8, thick=2.0):
-    """
-    Signature Order of the Iron Knell emblem: Saint Barbara's consecrated
-    Tuning-Fork Cross (a flanged shaft splitting into twin upward resonant tines
-    with <= 36-deg upward gussets -> 0% overhang!).
-    """
+def bell_radius(t):
+    return np.interp(t, BELL[:, 1], BELL[:, 0])
+
+
+def bell(r, h, bands=True, crown=True, relief=.3):
+    """Cast bell, mouth down on z = 0."""
+    parts = [lathe(BELL*[r, h], soft=2)]
+    if bands:
+        for t in (.13, .165, .60, .75, .79):
+            parts.append(ring(r*bell_radius(t), relief, 1.1).at(z=h*t))
+    if crown:
+        c = r*.2
+        parts.append(rod((0, 0, h*.95), (0, 0, h*.95+c*1.7), c*.55, c*.45))
+        for a in range(3):
+            loop = wire(curve([(-c*1.5, 0, h*.93), (-c*1.3, 0, h*.95+c*1.1), (0, 0, h*.95+c*1.8),
+                               (c*1.3, 0, h*.95+c*1.1), (c*1.5, 0, h*.93)], 12), max(.32, c*.33))
+            parts.append(loop.rot(z=60*a))
+    return blend(.15, *parts)
+
+
+def fork(h, w=None, bar=True):
+    """The Order's sign: a tuning fork over a cross bar."""
+    w = w or h*.46
+    s = w*.27
+    t = np.linspace(np.pi, 2*np.pi, 14)
+    y0 = h*.52
+    arms = np.vstack([[(-w/2, h), (-w/2+s*.35, h+s*.8), (-w/2+s, h)], [(-w/2+s, y0)],
+                      np.column_stack([(w/2-s)*np.cos(t), y0+(w/2-s)*np.sin(t)]), [(w/2-s, y0)],
+                      [(w/2-s, h), (w/2-s*.35, h+s*.8), (w/2, h)], [(w/2, y0)],
+                      np.column_stack([w/2*np.cos(t), y0+w/2*np.sin(t)])[::-1]])
+    loops = [arms, [(-s*.75, 0), (s*.75, 0), (s*.6, y0-w*.3), (-s*.6, y0-w*.3)]]
+    if bar:
+        z = h*.17
+        loops.append([(-w*.36, z), (w*.36, z), (w*.42, z+s*.9), (-w*.42, z+s*.9)])
+    return outline(*loops)
+
+
+def cloth_wave(a, seed):
+    """Folds round an angle: broad rounded ridges between tight valleys."""
+    rng = np.random.default_rng(seed)
+    out = 0
+    for n, w in ((5, .5), (8, .34), (13, .16)):
+        out = out + F(w)*(1.7*np.abs(np.cos(F(n/2)*a+F(rng.uniform(0, 6)))) - F(1.1))
+    return out
+
+
+def skirt(levels, seed, fold=1.0, split=0.0, tatter=.8, fold_top=.12):
+    """Coat tails. Levels are (z, cx, cy, rx, ry) from hem to waist; split opens the front."""
+    lv = V(sorted(levels), dtype=float)
+    z0, z1 = lv[0, 0], lv[-1, 0]
+    zz = np.linspace(z0, z1, 60)
+    smooth = PchipInterpolator(lv[:, 0], lv[:, 1:])(zz)
+
+    def fn(x, y, z):
+        cx, cy, rx, ry = [np.interp(z, zz, smooth[:, i]).astype(F) for i in range(4)]
+        t = np.clip((z1-z)/F(z1-z0), 0, 1)
+        X, Y = x-cx, (y-cy)*(rx/ry)
+        a = np.arctan2(Y, X)
+        r = np.sqrt(X*X+Y*Y)
+        R = rx + F(fold)*(F(fold_top)+t**1.3)*cloth_wave(a+F(.25)*t, seed)
+        d = (r-R)*F(.72)
+        if split:
+            gap = np.abs(np.arctan2(np.sin(a+np.pi/2), np.cos(a+np.pi/2)))
+            d = np.maximum(d, (F(split)*t**.8-gap)*np.maximum(r, 1)*F(.8))
+        hem = z0 + F(tatter)*noise(a*3, 0*a, 0*a, .5, 2, seed)*F(1)
+        return np.maximum(np.maximum(d, hem-z), z-F(z1))
+    r = max(lv[:, 3].max(), lv[:, 4].max())+fold*1.2
+    return Shape(fn, [lv[:, 1].min()-r, lv[:, 2].min()-r, z0-tatter], [lv[:, 1].max()+r, lv[:, 2].max()+r, z1])
+
+
+def sleeve(a, b, ra, rb, seed, depth=.22):
+    """Arm or leg in heavy cloth, creased across the bend."""
+    a, b = V(a, dtype=float), V(b, dtype=float)
+    w = (b-a)/np.linalg.norm(b-a)
+
+    def crease(x, y, z):
+        t = x*F(w[0])+y*F(w[1])+z*F(w[2])
+        n = noise(x, y, z, 2.2, 1, seed)
+        return F(depth)*(np.abs(np.sin(t*F(1.75)+n*F(2.4)))-F(.55))
+    return rod(a, b, ra, rb).carve(crease)
+
+
+def fist(p, haft, toward, size=1.0):
+    """Gauntlet closed round a haft at p. Toward points from the knuckles back to the wrist."""
+    p, w = V(p, dtype=float), V(haft, dtype=float)
+    w /= np.linalg.norm(w)
+    u = V(toward, dtype=float)
+    u -= w*(u @ w)
+    u /= np.linalg.norm(u)
+    v = np.cross(w, u)
+    parts = [rod(p+u*.75*size-w*.75*size, p+u*.75*size+w*.75*size, .95*size)]
+    for i in range(4):
+        c = p + w*(i-1.5)*.78*size
+        parts.append(wire([c+u*.9*size+v*1.15*size, c-u*.55*size+v*1.2*size, c-u*1.3*size+v*.1,
+                           c-u*.8*size-v*1.1*size], .44*size, .1))
+    parts.append(wire([p+u*1.0*size-v*.8*size+w*.9*size, p-v*1.35*size+w*.9*size, p-u*.7*size-v*1.2*size+w*.5*size],
+                      .47*size, .1))
+    parts.append(rod(p+u*.9*size, p+u*2.7*size, 1.1*size, 1.0*size))
+    return blend(.16, *parts)
+
+
+def drape(line, feet, seed, r=1.0):
+    """Hanging sleeve: a creased curtain from a line on the arm down to the coat."""
+    line, feet = V(line, dtype=float), V(feet, dtype=float)
+    lift = r*.35*np.cross(np.gradient(line, axis=0), [0, 0, 1])
+    folds = []
+    for i, (p, q) in enumerate(zip(line, feet)):
+        out = -lift[i] if lift[i][1] > 0 else lift[i]
+        folds.append(rod(p+out*(i % 2), q+out*(i % 2), r*(.85 if i % 2 else .7), r*(.75 if i % 2 else .5)))
+    return blend(.35, *folds, wire(feet+[0, 0, .3], r*.62)).rough(.06, 1.4, seed)
+
+
+def rivets(centre, radius, z, count, r=.33, squash=1.0, start=0.0, stop=360.0):
+    for a in np.radians(np.linspace(start, stop, count, endpoint=(stop-start) < 360)):
+        yield ball(r).at(centre[0]+radius*np.cos(a), centre[1]+radius*squash*np.sin(a), z)
+
+
+def pauldron(r, h):
+    """Bell-shaped shoulder guard with a rolled lip and rivets, mouth down."""
+    dome = lathe([(r, 0), (r*.97, h*.1), (r*.86, h*.28), (r*.8, h*.5), (r*.68, h*.75), (r*.42, h*.95), (0, h)], soft=2)
+    return blend(.12, dome, ring(r*.98, .42).at(z=.25), ring(r*.83, .22).at(z=h*.42),
+                 *rivets((0, 0), r*.9, h*.22, 10, .3))
+
+
+def boot(ankle, toe_dir, size=1.0, plated=False):
+    """Hobnailed boot standing on z = 0 below the ankle."""
+    x, y, z = ankle
+    d = V(toe_dir, dtype=float)
+    d = d/np.linalg.norm(d)
+    heel, toe = V([x, y])-d*1.0*size, V([x, y])+d*3.1*size
+    sole = blend(.5, rod((*heel, .55), (*toe, .55), 1.35*size, 1.5*size))
+    sole = sole & Shape(lambda a, b, c: -c, [-99, -99, 0], [99, 99, 99])
+    upper = blend(.7, rod((*heel, 1.2), (x, y, z), 1.35*size, 1.45*size),
+                  rod((x, y, 2.0*size), (*(toe-d*.4), 1.25), 1.35*size, 1.2*size))
+    out = [sole, upper]
+    if plated:
+        for t in (.25, .5, .75):
+            c = V([x, y])*(1-t)+toe*t
+            out.append(ring(1.3*size, .24).along((*d, -.55)).at(*c, 1.35))
+    return blend(.12, *out)
+
+
+def puttee(a, b, ra, rb):
+    a, b = V(a, dtype=float), V(b, dtype=float)
+    w = (b-a)/np.linalg.norm(b-a)
+    return rod(a, b, ra, rb).carve(lambda x, y, z: F(.2)*(
+        np.mod(x*F(w[0])+y*F(w[1])+z*F(w[2])+F(.16)*np.arctan2(y-F(a[1]), x-F(a[0])), 1)-F(.5)))
+
+
+def candle(h, r=.75, seed=0):
+    drip = Shape(lambda x, y, z: np.sqrt(x*x+y*y)-F(r)-F(.16)*np.cos(5*np.arctan2(y, x)+F(seed))
+                 * smoothstep(h*.2, h, z), [-r-.3, -r-.3, 0], [r+.3, r+.3, h])
+    drip = drip & Shape(lambda x, y, z: np.maximum(z-F(h), -z), [-9, -9, 0], [9, 9, h])
+    return blend(.12, drip, rod((0, 0, h-.2), (0, 0, h+.45), .3, .24))
+
+
+def skull(r=1.5):
+    """Facing -y, resting on z = 0."""
+    head = blend(.35, ball(r, r*1.15, r*.98).at(z=r*1.35), block(r*1.15, r*1.1, r*.9, .3).at(0, -r*.45, .05))
+    for s in (-1, 1):
+        head = head - ball(r*.34).at(s*r*.42, -r*1.05, r*1.2)
+    head = head - rod((0, -r*1.3, r*.72), (0, -r*.9, r*.95), r*.13)
+    for i in range(-2, 3):
+        head = head - block(.12, 1, r*.36, .02).at(i*r*.21, -r*1.02, r*.1)
+    return head
+
+
+def scroll(w, h, seed=0):
+    """Wax seal with a strip of parchment, hung on a surface facing -y, top at z = 0."""
+    strip = Shape(lambda x, y, z: np.maximum(np.maximum(
+        np.abs(x-F(.22)*np.sin(z*F(1.3)+F(seed)))-F(w/2), np.abs(y-F(.2)*np.sin(z*F(1.7)+F(seed)))-F(.3)),
+        np.abs(z+F(h/2))-F(h/2)), [-w, -.8, -h], [w, .8, 0])
+    lines = strip.carve(lambda x, y, z: F(-.14)*(np.sin(z*F(6.2)) > .35)*(np.abs(x) < w*.34))
+    seal = lathe([(.95, 0), (.95, .3), (.6, .5), (0, .45)]).rot(x=90).at(0, -.1, -.25)
+    return blend(.08, lines, seal)
+
+
+def stone(sx, sy, sz, seed=0):
+    return block(sx, sy, sz, .25).rough(min(sx, sy)*.13, min(sx, sy)*.7, seed)
+
+
+def mud_base(clay, radius, top, seed, rubble=16, clear=()):
+    """Round tabletop base with churned mud and broken masonry."""
+    rng = np.random.default_rng(seed)
+    body = lathe([(radius, -2), (radius, .9), (radius-.75, top-.5), (radius-1.1, top-.2)])
+    clay.add(body)
+    clay.add(lathe([(radius-1.0, -2), (radius-1.0, top-.35), (radius-1.7, top)]).carve(
+        lambda x, y, z: F(.42)*noise(x, y, 0*z, 3.2, 3, seed)*smoothstep(top-1.2, top-.4, z)))
+    for i in range(rubble):
+        a, r = rng.uniform(0, 2*np.pi), (radius-2.4)*np.sqrt(rng.uniform(.18, 1))
+        x, y = r*np.cos(a), r*np.sin(a)
+        if any(np.hypot(x-p, y-q) < s for p, q, s in clear):
+            continue
+        s = rng.uniform(.9, 2.3)
+        clay.add(stone(s*1.3, s, s*1.1, seed+i).rot(rng.uniform(-22, 22), rng.uniform(-22, 22), rng.uniform(0, 180))
+                 .at(x, y, top-s*.45))
+
+
+def on_base(radius, *shapes):
+    """Trim scatter to the rim of a round base."""
+    disc = lathe([(radius, 0), (radius, 30)])
+    return [s & disc for s in shapes]
+
+
+def plank(length, width, thick, seed):
+    """Weathered board lying along x."""
+    def grain(x, y, z):
+        return F(.13)*noise(x*F(.12), y, z, .55, 2, seed) - F(.3)*(noise(x*F(.05), y*F(1.3), 0*z, .8, 1, seed+3) > .62)
+    b = block(length, width, thick, .15).carve(grain, .3)
+    for s in (-1, 1):
+        b = b | ball(.34).at(s*(length/2-.8), 0, thick)
+    return b
+
+
+class Stage:
+    """Adds shapes to clay through a turn and a shift, so a figure can stand anywhere."""
+    def __init__(self, clay, x=0.0, y=0.0, z=0.0, turn=0.0):
+        self.clay, self.spot, self.turn = clay, (x, y, z), turn
+
+    def _put(self, shapes):
+        for s in shapes:
+            if isinstance(s, Shape):
+                yield s.rot(z=self.turn).at(*self.spot)
+            else:
+                yield from self._put(s)
+
+    def add(self, *shapes, k=0.0):
+        self.clay.add(self._put(shapes), k=k)
+        return self
+
+    def cut(self, *shapes, k=0.0):
+        self.clay.cut(self._put(shapes), k=k)
+        return self
+
+    def recess(self, *shapes):
+        self.clay.recess(self._put(shapes))
+        return self
+
+
+def round_text(text, height, radius, relief, spacing=.12, r_in=None):
+    """Lettering wrapped round a vertical drum, reading from outside and centred on -y."""
+    flat = lettering(text, height, spacing=spacing)
+    w = min(np.pi*radius*.98, -flat.lo[0])
+
+    def fn(x, y, z):
+        u = np.arctan2(x, -y)*F(radius)
+        r = np.sqrt(x*x+y*y)
+        return np.maximum(flat(u, z), np.maximum(np.abs(u)-F(w), r-F(radius+relief)))
+    r = radius+relief
+    return Shape(fn, [-r, -r, -height*.3], [r, r, height*1.2])
+
+
+def sandbag(l, w, h, seed):
+    """Full burlap bag along x with a weave, a seam and tied ears."""
+    def skin(x, y, z):
+        weave = F(.1)*np.sin(x*F(5.2))*np.sin((y+z)*F(5.2))
+        seam = F(.22)*(np.abs(z-F(h*.52)) < .28)
+        return weave + seam + F(.45)*noise(x, y, z, 3.4, 2, seed)
+    bag = block(l, w, h, min(w, h)*.46).carve(skin, .9)
+    ears = [ball(.9, .7, .6).at(s*l*.5, q*w*.22, h*.52) for s in (-1, 1) for q in (-1, 1)]
+    return blend(.5, bag, *ears)
+
+
+def shell(r, h):
+    """Bell-nosed mortar bomb standing on its fins."""
+    body = lathe([(r*.5, 0), (r*.5, h*.16), (r*.92, h*.34), (r, h*.5), (r, h*.62), (r*.8, h*.78), (r*.42, h*.93), (r*.3, h), (0, h)])
+    fins = [block(r*1.95, .75, h*.27, .1).rot(z=45*i) for i in range(4)]
+    return blend(.12, body, *fins, ring(r, .3).at(z=h*.42), ring(r, .3).at(z=h*.64), ring(r*.45, .28).at(z=h*.92))
+
+
+def spoked_wheel(r, spokes=8):
+    """Hand wheel in the x-y plane."""
+    parts = [ring(r, .62), lathe([(1.35, -.9), (1.35, .9), (.7, 1.3), (0, 1.3)])]
+    parts += [rod((0, 0, 0), (r*np.cos(a), r*np.sin(a), 0), .5) for a in np.arange(spokes)*2*np.pi/spokes]
+    return blend(.25, *parts)
+
+
+# --- 75 Bell-Master Warden -------------------------------------------------
+
+def great_helm():
+    """Bell-shaped helm: rolled lip, cruciform brow, lancet eye slits and breaths. Neck at z = 0."""
+    prof = V([(4.7, 0), (4.72, .45), (4.3, .95), (3.85, 1.9), (3.62, 3.4), (3.52, 5.0), (3.35, 6.2), (2.85, 7.3),
+              (1.9, 8.1), (.8, 8.45), (0, 8.5)])
+    helm = blend(.12, lathe(prof, 1.06, 2), ring(4.66, .4).at(z=.35), ring(3.72, .24).at(z=2.35), ring(3.42, .28).at(z=6.0))
+    face = lambda s: s.at(0, -3.55, 0)
+    brow = outline([(-.5, 1.6), (.5, 1.6), (.42, 7.4), (-.42, 7.4)],
+                   [(-3.3, 4.15), (3.3, 4.15), (3.3, 5.0), (-3.3, 5.0)])
+    helm = blend(.1, helm, slab(brow, 1.1).at(0, -3.62, 0))
+    holes = []
+    for s in (-1, 1):
+        eye = outline([(s*.62, 3.05), (s*2.3, 3.3), (s*2.75, 3.95), (s*.62, 3.85)])
+        holes.append(face(slab(eye, 3.0, .03)))
+        for i in range(3):
+            for j in range(2):
+                holes.append(rod((s*(1.05+.74*i), -6, 1.25+.78*j), (s*(1.0+.7*i), -3.1, 1.25+.78*j), .24))
+    return helm | bell(1.25, 2.2, False).at(z=8.0), holes
+
+
+def build_75():
+    c = Clay((-17.2, -17.2, 0), (17.2, 17.2, 60), .135)
+    top = 3.2
+    mud_base(c, 16, top, 751, 26, [(0, -10.5, 4.6), (-4, -5, 3), (4, -5, 3)])
+    for i, (y, l) in enumerate([(5.6, 23), (9.2, 19)]):
+        c.add(on_base(15, plank(l, 3.1, 1.1, 760+i).rot(z=-9+4*i).at(0, y, top-.35)))
+    c.add(skull(1.45).rot(z=25).at(9.4, -8.3, top-.2))
+
+    # Greaves and sabatons show through the open coat.
+    for s in (-1, 1):
+        c.add(boot((s*3.7, -3.6, 5.2), (s*.28, -1), 1.12, True).at(z=top-.25))
+        c.add(rod((s*3.7, -3.3, top+4), (s*3.0, -1.6, 13.4), 1.85, 2.25))
+        c.add(ball(2.15, 1.9, 2.0).at(s*3.3, -3.55, 11.6), k=.3)
+        c.add(ring(1.95, .3).at(s*3.68, -3.35, top+5.4), slab(outline([(-.35, 0), (.35, 0), (.25, 4.6), (-.25, 4.6)]), 1)
+              .at(s*3.6, -5.1, top+2.6))
+    c.add(skirt([(4.0, 0, 1.4, 10.9, 9.6), (9, 0, 1.0, 9.0, 7.9), (15, 0, .4, 6.9, 5.9), (21, 0, 0, 5.4, 4.7)],
+                752, 1.75, .78))
+    # Tabard between the coat tails.
+    tab = Shape(lambda x, y, z: np.maximum(np.maximum(
+        np.abs(x)-F(2.35)-F(.05)*(20-z), np.abs(y+F(5.2)+(20-z)*F(.13)-F(.28)*np.cos(x*F(2.1)+z*F(.12)))-F(.42)),
+        np.maximum(z-F(20.5), F(5.6)+F(1.1)*noise(x, 0*x, 0*x, .8, 2, 5)-z)), [-3.6, -8.2, 4], [3.6, -4, 20.5])
+    c.add(tab)
+    c.add(slab(fork(8.2, 3.7), 1.3).rot(x=-7.4).at(0, -6.75, 9.3))
+
+    # Fauld, breastplate and gorget.
+    for i in range(3):
+        z = 17.4+i*1.55
+        c.add(lathe([(6.55-.36*i, 0), (6.6-.36*i, .35), (5.9-.36*i, 1.9), (5.2-.3*i, 2.2)], .84).at(z=z))
+        c.add(rivets((0, 0), 6.35-.36*i, z+.85, 16, .27, .84))
+    chest = blend(.8, ball(5.85, 4.75, 6.2).at(0, -.35, 26.2), ball(4.9, 4.2, 4.2).at(0, 0, 22.2))
+    ridge = Shape(lambda x, y, z: np.maximum(np.abs(x)+F(1.4)*(y+F(5.75)), np.abs(z-F(25.6))-F(4.4)),
+                  [-2.6, -5.8, 21], [2.6, -3, 30.2])
+    c.add(blend(.5, chest, ridge & ball(6.4, 5.6, 6.4).at(0, -.35, 26)))
+    c.add(ring(5.5, .36).rot(x=0).at(0, 0, 21.9))
+    for s in (-1, 1):
+        c.add(slab(fork(3.1, 1.5), 1.2).rot(z=s*24).at(s*2.75, -4.45, 25.0))
+        c.add(wire(curve([(s*5.0, -3.0, 29.3), (s*3.4, -5.0, 27.6), (s*1.6, -5.65, 24.5)], 14), .3))
+    c.add(chain(curve([(-4.9, -3.6, 28.4), (-2.6, -5.6, 24.6), (0, -6.1, 23.5), (2.6, -5.6, 24.6), (4.9, -3.6, 28.4)], 30), 1.15, .27))
+    c.add(bell(1.25, 2.3, False).at(0, -6.35, 21.0))
+    c.add(lathe([(4.3, 0), (4.55, 1.0), (5.0, 2.2), (4.6, 2.5), (3.4, 2.6)], .95).at(0, -.2, 29.4))
+    c.add(rivets((0, -.2), 4.72, 30.9, 14, .25, .95))
+    helm, holes = great_helm()
+    c.add(helm.at(0, -.6, 31.2)).recess([h.at(0, -.6, 31.2) for h in holes])
+
+    # Belt with keys, a chained book and a hand bell.
+    c.add(lathe([(5.95, 0), (6.05, .2), (6.05, 1.2), (5.95, 1.4)], .87).at(z=20.4))
+    c.add(block(2.3, 1.0, 1.9, .2).at(0, -5.5, 20.2))
+    c.cut(block(1.2, 1.2, .8, .1).at(0, -6.3, 20.75))
+    c.add(scroll(1.5, 5, 1).rot(z=150).at(-3.6, 6.2, 16.4))
+    c.add(bell(1.7, 3.2, True, True, .16).at(7.2, 2.6, 13.6), chain([(5.6, 2.2, 20.4), (7.2, 2.6, 17.2)], 1, .25))
+    c.add(block(2.6, 3.0, 3.1, .3).at(-7.0, 1.0, 15.8), block(2.9, 3.3, 1.2, .3).at(-7.0, 1.0, 18.0))
+
+    # Arms fold down to the maul planted before him.
+    haft = V([0, -10.7, 0])
+    for s, hz in ((-1, 24.2), (1, 21.2)):
+        sh, el, hand = V([s*7.0, -.2, 28.0]), V([s*8.3, -3.0, 21.9]), V([s*1.4, -9.9, hz])
+        c.add(sleeve(sh, el, 2.25, 1.95, 755+s))
+        cuff = hand-(hand-el)/np.linalg.norm(hand-el)*1.3
+        c.add(sleeve(el, cuff, 1.9, 1.35, 757+s, .12))
+        c.add(ball(1.9, 1.75, 1.75).at(*(el+V([s*.45, .5, -.1]))), k=.25)
+        c.add(drape([el+(hand-el)*t+[0, 0, -.6] for t in np.linspace(-.06, .6, 9)],
+                    curve([(s*7.7, -2.2, 9.6), (s*7.1, -3.6, 10.2), (s*6.2, -4.9, 11.4), (s*5.0, -5.9, 13.0), (s*4.0, -6.0, 15.2)], 8), 740+s), k=.2)
+        c.add(blend(.1, lathe([(1.25, 0), (1.55, 1.2), (2.2, 3.4), (2.05, 3.7), (1.2, 3.8)]), ring(2.15, .26).at(z=3.4),
+                    ring(1.45, .22).at(z=.8)).along(el-hand).at(*cuff))
+        c.add(fist(haft+[0, 0, hz], (0, 0, 1), el-hand, 1.15))
+        for i in range(2):
+            c.add(pauldron(3.7-.25*i, 2.9).rot(y=s*(32-8*i)).at(s*(8.7-.5*i), -.35, 23.6+1.35*i))
+        c.add(pauldron(4.45, 5.0).rot(y=s*17).at(s*7.9, -.2, 27.1))
+    c.add(skull(1.4).rot(z=14).at(8.7, -.6, 31.4))
+    for x, h, s in [(-8.6, 2.6, 1), (-7.1, 1.7, 3), (-9.7, 1.5, 2)]:
+        c.add(candle(h, .68, s).at(x, .4+.8*(s-2), 31.0+(.5 if s == 3 else 0)))
+    c.add(rod(haft+[0, 0, 9], haft+[0, 0, 28.2], .92))
+    c.add(ring(1.0, .3).at(*haft[:2], 18.3), ring(1.0, .3).at(*haft[:2], 27.2), ball(1.35).at(*haft[:2], 28.6))
+    c.add(Shape(lambda x, y, z: np.sqrt(x*x+(y+F(10.7))**2)-F(1.12)-F(.14)*np.sin(z*F(5)+np.arctan2(y+F(10.7), x)),
+                [-1.4, -12.1, 12.8], [1.4, -9.3, 17.8]) & block(9, 40, 5, .1).at(0, -10, 12.8))
+    clapper = lathe([(2.6, 0), (3.5, 1.1), (3.85, 2.5), (3.6, 4.0), (2.8, 5.4), (1.9, 6.8), (1.45, 8.6), (1.3, 9.6)])
+    c.add(clapper.at(*haft[:2], top-.3), k=.1)
+    for z, r in ((1.4, 3.75), (3.9, 3.62), (7.6, 1.75)):
+        c.add(ring(r, .34).at(*haft[:2], top-.3+z))
+    for i in range(6):
+        a = np.pi*i/3+.52
+        c.add(rod(haft+[3.7*np.cos(a), 3.7*np.sin(a), top+1.4], haft+[3.55*np.cos(a), 3.55*np.sin(a), top+3.3], .42))
+
+    # Reliquary pack: boiler tanks, bellows and a bell hung in its own lancet frame.
+    c.add(block(9.6, 5.6, 12.5, .5).at(0, 6.6, 18.5), block(10.6, 6.3, 1.2, .3).at(0, 6.7, 30.2))
+    c.cut([block(8.6, .5, .32, .05).at(0, 9.5, z) for z in np.arange(20, 24.2, .95)])
+    c.add(slab(fork(5.4, 2.8), .9).at(0, 9.45, 24.6))
+    for s in (-1, 1):
+        c.add(rod((s*4.6, 8.6, 20.0), (s*4.6, 8.6, 28.6), 2.1))
+        for z in (20.6, 24.2, 27.8):
+            c.add(ring(2.1, .3).at(s*4.6, 8.6, z))
+        c.add(wire(curve([(s*4.6, 8.6, 30), (s*5.6, 7.4, 32.4), (s*4.4, 3.4, 32.2)], 16), .62))
+        c.add(scroll(1.5, 5.2, 2+s).rot(z=180).at(s*2.9, 9.7, 24.0))
+    frame = slab(outline(lancet(9.6, 7.6), holes=[lancet(6.7, 7.5, 1.2)]), 2.5, .2)
+    c.add(frame.at(0, 7.0, 31.2))
+    for s in (-1, 1):
+        c.add(block(1.7, 3.2, 9.2, .2).at(s*4.75, 7.0, 31.2), lathe([(1.15, 0), (.8, .8), (.35, 2.6), (0, 3)]).at(s*4.75, 7.0, 40.2))
+        for t in (.25, .52, .78):
+            p = V([s*(4.6*(1-t)+.2), 7.0, 39.6+7.6*t])
+            c.add(ball(.62).at(*(p+[s*.45, 0, .5])))
+    c.add(block(4.8, 2.6, 1.6, .2).at(0, 7.0, 31.2), bell(2.85, 6.3, True, True, .2).at(0, 7.0, 32.6))
+    c.add(slab(fork(7.4, 3.5), 1.5, .2).at(0, 7.0, 47.0))
+    return c, 130_000
+
+
+# --- the Order's sappers ---------------------------------------------------
+
+def mask_head(hose_to=None):
+    """Gas mask under a flared bell helmet. Chin at z = 0, looking along -y."""
+    parts = [blend(.5, ball(2.75, 3.0, 3.1).at(z=3.0), ball(2.1, 2.0, 1.9).at(0, -1.3, 1.5))]
+    for s in (-1, 1):
+        lens = lathe([(1.2, 0), (1.2, 1.1), (1.0, 1.35), (.78, 1.0), (0, .95)])
+        parts.append(lens.rot(x=90).rot(z=s*20).at(s*1.25, -2.4, 3.0))
+        parts.append(rod((s*2.0, -1.8, 2.6), (s*2.6, 1.0, 3.0), .28))
+    parts.append(lathe([(1.15, 0), (1.15, 1.5), (.95, 1.8), (0, 1.8)]).rot(x=122).at(0, -2.4, 1.5))
+    parts.append(ring(1.15, .22).rot(x=122).at(0, -3.2, 1.0))
+    brim = lathe([(4.15, 0), (4.1, .3), (3.5, .95), (3.1, 1.9), (2.95, 3.0), (2.55, 3.9), (1.5, 4.7), (0, 4.95)], 1.05, 2)
+    parts.append(blend(.1, brim, ring(4.05, .28).at(z=.15), ring(3.16, .22).at(z=1.75), *rivets((0, 0), 3.42, 1.2, 12, .24, 1.05))
+                 .rot(x=-9).at(0, .75, 4.35))
+    parts.append(bell(.85, 1.4, False).at(0, 1.6, 8.8))
+    return blend(.1, *parts)
+
+
+def bell_gun(muzzle_r=3.5, length=19.0):
+    """Blunderbuss along +z: butt at 0, bell mouth at the top."""
+    stock = Shape(lambda x, y, z: np.maximum(np.sqrt((x/F(.75))**2+(y-F(.9)*smoothstep(5, 0, z))**2)
+                                             - F(.95)-F(.85)*smoothstep(5, .3, z), np.maximum(-z, z-F(9))),
+                  [-1.6, -2.2, 0], [1.6, 3, 9])
+    m = muzzle_r
+    barrel = lathe([(1.0, 7), (1.0, length-7.5), (1.25, length-6), (m*.5, length-4), (m*.7, length-2),
+                    (m, length-.1), (m*.96, length+.3), (m*.72, length+.05), (m*.42, length-1.8), (0, length-3)])
+    parts = [stock, barrel, ring(1.05, .3).at(z=8), ring(1.05, .28).at(z=11.5), ring(1.35, .28).at(z=length-3.4),
+             ring(m*.97, .3).at(z=length), block(1.2, 1.5, 3.2, .25).at(0, -1.0, 6.0),
+             wire([(0, 1, 5.2), (0, 2.1, 5.6), (0, 2.1, 7), (0, .9, 7.4)], .28), rod((.9, -.4, 7.2), (1.6, -1.2, 8.3), .42)]
+    return blend(.12, *parts)
+
+
+def trooper(c, pose, seed):
+    """Dress a sapper on a set of joints given in base coordinates."""
+    P = {k: V(v, dtype=float) for k, v in pose.items()}
+    hip, neck = P["hip"], P["neck"]
+    for s, side in ((-1, "r"), (1, "l")):
+        ankle, knee = P[side+"ankle"], P[side+"knee"]
+        ground = pose.get("ground", 3.0)
+        c.add(boot((*ankle[:2], ankle[2]-ground), P[side+"toe"], 1.0).at(z=ground-.25))
+        c.add(puttee(ankle, knee, 1.35, 1.75), sleeve(knee, hip+[s*2.0, 0, -.6], 2.0, 2.6, seed+s))
+        c.add(block(2.3, 1.1, 2.6, .4).along(knee-ankle).at(*(knee+V([0, -1.5, -1.4]))), k=.2)
+    chest = hip*.35+neck*.65
+    c.add(blend(1.2, ball(4.3, 3.4, 3.6).at(*(hip+[0, 0, .8])), ball(5.0, 3.7, 4.9).at(*chest),
+                ball(4.4, 3.0, 2.2).at(*(neck-[0, 0, 1.8]))).carve(
+        lambda x, y, z: F(.16)*noise(x, y, z*F(.5), 1.6, 2, seed)))
+    for s, side in ((-1, "r"), (1, "l")):
+        sh, el, ha = P[side+"shoulder"], P[side+"elbow"], P[side+"hand"]
+        d = (ha-el)/np.linalg.norm(ha-el)
+        c.add(sleeve(sh, el, 2.05, 1.7, seed+5+s), sleeve(el, ha-d*1.6, 1.7, 1.25, seed+8+s))
+        c.add(ball(1.75).at(*el), k=.3)
+        c.add(lathe([(1.1, 0), (1.3, .8), (1.9, 2.4), (1.75, 2.7), (1, 2.8)]).along(-d).at(*(ha-d*1.1)))
+        for i in range(3):
+            c.add(blend(.08, lathe([(2.75-.12*i, 0), (2.72-.12*i, .3), (2.3-.1*i, 1.5), (1.2, 2.3)]),
+                        ring(2.7-.12*i, .22).at(z=.15)).rot(y=s*(34-9*i)).at(*(sh+[s*(1.25-.45*i), 0, -1.7+1.25*i])))
+        c.add(rivets(sh[:2]+[s*.35, 0], 2.55, sh[2]+1.0, 7, .22))
+    # Webbing, pouches and a shell bandolier.
+    c.add(lathe([(4.75, 0), (4.85, .2), (4.85, 1.0), (4.75, 1.2)], .82).at(*(hip+[0, 0, 1.4])))
+    c.add(block(1.7, .9, 1.5, .2).at(*(hip+[0, -4.0, 1.25])))
+    return P
+
+
+def sapper(c, P, coat, seed, face=0.0):
+    """Coat, collar, mask, webbing and chime tank shared by every Clapper-Penitent."""
+    hip, neck = V(P["hip"]), V(P["neck"])
+    c.add(skirt([(z, hip[0]+x, hip[1]+y, rx, ry) for z, x, y, rx, ry in coat], seed+3, 1.5, .85, 1.0))
+    c.add(Shape(lambda x, y, z: np.maximum(np.maximum(np.abs(x-F(hip[0]))-F(2.6), np.abs(y-F(hip[1]-.4))-F(.6)),
+                                           np.maximum(z-F(hip[2]), F(coat[0][0]-1.5)-z)),
+                [hip[0]-2.6, hip[1]-1.2, coat[0][0]-1.5], [hip[0]+2.6, hip[1]+.4, hip[2]]))
+    c.add(lathe([(3.1, 0), (3.6, 1.2), (3.9, 2.3), (3.3, 2.5), (2, 2.4)], .95).carve(
+        lambda x, y, z: F(.15)*np.cos(5*np.arctan2(y, x))).at(*(neck+[0, .2, -1.4])))
+    head = neck+[0, -.9, .6]
+    c.add(mask_head().rot(z=face).at(*head))
+    chest = neck+[0, -3.3, -6.0]
+    c.add(block(3.6, 2.0, 3.4, .35).at(*chest), block(3.9, 2.2, .8, .2).at(*(chest+[0, 0, 2.2])))
+    hose = curve([head+[-.5, -3.4, .8], chest+[-1.5, -2.0, 5.4], chest+[-1.3, -1.6, 3.8], chest+[-.4, -.4, 2.8]], 22)
+    c.add(wire(hose, .72).carve(lambda x, y, z: F(.16)*np.sin(z*F(7.5))))
+    for t in (0, .14, .28, .74, .87, 1):
+        p = neck+V([-4.6, -1.5, -2.2])*(1-t)+V([3.4, -2.8, -9.0])*t+[0, -1.5*np.sin(np.pi*t)-.3, 0]
+        c.add(rod(p-[0, 0, .75], p+[0, 0, .6], .5, .45))
+    for x, y, a in [(-3.4, -3.3, -35), (3.5, -3.2, 40)]:
+        c.add(block(2.1, 1.4, 2.3, .25).rot(z=a).at(*(hip+[x, y, .4])), block(2.3, 1.7, .9, .2).rot(z=a).at(*(hip+[x, y, 1.9])))
+    for i in range(4):
+        c.add(ball(.36).at(*(hip+[1.5+.12*i, -3.55-.12*i, 3.2+1.7*i])))
+    # Canvas satchels sit under the elbows and carry their weight to the coat.
+    for s in (-1, 1):
+        c.add(block(2.7, 4.3, 4.8, .5).rough(.12, 1.5, seed+s).at(*(hip+[s*5.5, -.7, -3.3])),
+              block(3.0, 4.6, 1.8, .4).at(*(hip+[s*5.5, -.7, .1])), ball(.42).at(*(hip+[s*7.0, -.7, .3])),
+              rod(hip+[s*5.4, -.7, 1.2], V(P["rshoulder" if s > 0 else "lshoulder"])*[1, 1, 1]+[0, -2.2, 0], .4))
+    back = neck+[0, 5.6, -8.4]
+    c.add(rod(back, back+[0, 0, 7.0], 2.5), block(6.4, 2.2, 1.0, .2).at(*(back-[0, .7, 1.2])))
+    for z in (.2, 3.4, 6.6):
+        c.add(ring(2.5, .28).at(*(back+[0, 0, z])))
+    for i, x in enumerate((-3.0, 0, 3.0)):
+        z = 10.0+(2.2 if i == 1 else 0)
+        p = back+[x, 1.1, 0]
+        c.add(rod(p-[0, 0, 1], p+[0, 0, z], .95), ring(.95, .27).at(*(p+[0, 0, z-.8])),
+              lathe([(.95, 0), (1.35, 1), (1.3, 1.2), (.8, 1.1), (0, .3)]).at(*(p+[0, 0, z])))
+        c.cut(block(.7, 1, 1.3, .1).at(*(p+[0, 1.1, 1.4+i % 2])))
+
+
+def build_76():
+    c = Clay((-14.2, -14.2, 0), (14.2, 14.2, 47), .125)
+    top = 2.9
+    mud_base(c, 12.5, top, 761, 20, [(4, -5, 3.4), (-4, 3.2, 3.2)])
+    c.add(on_base(11.6, plank(15, 2.6, 1.0, 763).rot(z=28).at(-3.5, -6.3, top-.4), plank(12, 2.6, 1.0, 764).rot(z=35).at(4.2, 6.2, top-.4)))
+    pose = dict(hip=(0, .3, 17.0), neck=(0, -.7, 28.6), lankle=(3.7, -4.0, 6.0), lknee=(3.2, -4.0, 11.6), ltoe=(.3, -1),
+                rankle=(-3.8, 3.9, 6.0), rknee=(-3.2, 1.2, 11.6), rtoe=(-.45, -1), rshoulder=(-5.5, -.1, 26.6),
+                lshoulder=(5.5, -.9, 26.6), relbow=(-6.9, -1.0, 20.2), lelbow=(7.4, -3.2, 20.9), ground=top)
+    butt, mouth = V([-5.9, -5.0, 11.6]), V([5.4, -8.2, 29.8])
+    axis = (mouth-butt)/np.linalg.norm(mouth-butt)
+    for side, t in (("rhand", 7.6), ("lhand", 13.8)):
+        pose[side] = tuple(butt+axis*t)
+    P = trooper(c, pose, 762)
+    sapper(c, pose, [(6.0, 0, 1.4, 8.3, 7.6), (11, 0, .6, 6.7, 6.1), (18.6, 0, 0, 4.7, 3.9)], 762, 9)
+    c.add(bell_gun(3.5, 23).along(axis).at(*butt))
+    for side, el in (("rhand", "relbow"), ("lhand", "lelbow")):
+        c.add(fist(P[side], axis, P[el]-P[side], .95))
+    blade = outline([(-1.6, 3.6), (-1.75, 1.2), (0, -.7), (1.75, 1.2), (1.6, 3.6)])
+    c.add(slab(blade, .9).rot(z=125).at(-5.3, 5.2, 12.0), rod((-5.2, 5.1, 15.3), (-4.3, 4.6, 24), .55),
+          rod((-5.2, 5.6, 24.2), (-3.4, 3.8, 24.2), .5))
+    c.add(bell(1.3, 2.5, False).at(4.6, 5.0, 13.2), scroll(1.3, 4.2, 3).rot(z=150).at(2.4, 6.0, 17.6))
+    return c, 120_000
+
+
+# --- 77 Belfry Anchorite ---------------------------------------------------
+
+def pinnacle(w, h):
+    """Square shaft with a crocketed spirelet, standing on z = 0."""
+    s = h*.5
+    spire = Shape(lambda x, y, z: (np.maximum(np.abs(x), np.abs(y))-F(w*.52)*(h-z)/F(h-s))*F(.93),
+                  [-w, -w, s], [w, w, h]) & block(4*w, 4*w, h-s, .1).at(z=s)
+    parts = [block(w, w, s+.1, .15), block(w*1.35, w*1.35, w*.35, .1).at(z=s-w*.3), spire, ball(w*.24).at(z=h)]
+    for t in (.3, .62):
+        for a in (0, 90, 180, 270):
+            parts.append(ball(w*.17).at(w*.52*(1-t)+.05, 0, s+(h-s)*t).rot(z=a+45))
+    return blend(.08, *parts)
+
+
+def build_77():
+    c = Clay((-26, -26, 0), (26, 26, 92), .19)
+    c.prop_size = .9
+    top = 4.0
+    mud_base(c, 25, top, 771, 44, [(-8, -4, 7), (8, 1, 7), (17, -10, 7.5)])
+    c.add(skull(1.7).rot(z=-30).at(-2.5, -17.5, top-.2), skull(1.5).rot(z=35, y=14).at(1.2, -19, top-.4),
+          on_base(23.8, plank(19, 3.6, 1.4, 772).rot(z=-20).at(-8, 17, top-.5), plank(15, 3.6, 1.4, 773).rot(z=-28).at(3, 19.5, top-.5)))
+
+    # Legs: clawed feet, banded greaves, bell knees and exposed rams.
+    for s, fy in ((-1, -5.5), (1, 1.0)):
+        x = s*8.3
+        foot = blend(.6, block(8.6, 10.5, 3.4, 1.0).at(x, fy+.5, top-.4), block(6.6, 7, 3.2, 1.0).at(x, fy+1, top+2))
+        c.add(foot)
+        for i in (-1, 0, 1):
+            c.add(blend(.3, rod((x+i*2.8, fy-4.0, top+1.3), (x+i*3.3, fy-7.3, top+.6), 1.5, .9)))
+            c.add(ball(.5).at(x+i*2.6, fy-3.4, top+2.8))
+        c.add(rod((x, fy+3.5, top+1.2), (x, fy+6.6, top+.6), 1.7, 1.1))
+        ankle, knee, hip = V([x, fy+.6, top+4]), V([s*8.7, fy-.8, 17.0]), V([s*6.6, 0, 26])
+        c.add(rod(ankle, knee, 2.4, 2.8), rod(knee, hip, 3.0, 4.4))
+        shin = lathe([(4.1, 0), (4.3, .6), (3.6, 2.0), (3.35, 5), (3.7, 8), (3.4, 8.6), (0, 8.6)], 1, 1).rot(x=6)
+        c.add(shin.at(x, fy+.4, top+3.4), ring(4.15, .4).at(x, fy+.4, top+3.8))
+        c.add(slab(fork(6.2, 3.0), 1.3).rot(x=4).at(x, fy-3.4, top+5.4))
+        c.add(pauldron(4.1, 4.4).rot(x=22).at(s*8.7, fy-1.6, 15.2))
+        for q in (-1, 1):
+            a, b = V([x+q*3.5, fy+4.0, top+3.0]), V([s*7.5+q*2.4, 3.4, 23.5])
+            c.add(rod(a, a*.45+b*.55, 1.15), rod(a, b, .68), ring(1.15, .28).along(b-a).at(*(a*.5+b*.5)))
+    # Hips, with lancet tassets and a chained reliquary between them.
+    c.add(lathe([(4.8, 18.6), (6.4, 20), (8.6, 22.4), (11.4, 26.2), (12.4, 28.4), (0, 28.4)], .93))
+    for a in np.arange(0, 360, 30):
+        c.add(rod((0, -5.4, 19.4), (0, -11.6, 27.2), .5).rot(z=a))
+    tasset = lambda w, h: blend(.1, slab(outline(lancet(w, h*.5)), 1.4, .3), slab(outline(lancet(w, h*.5), holes=[lancet(w-1.7, h*.5, .85)]), 2.2, .2))
+    for a, w in ((-62, 6.6), (62, 6.6), (118, 6.6), (-118, 6.6), (180, 7.6)):
+        c.add(tasset(w, 9).rot(y=180).rot(x=36).at(0, -11.0, 28.2).rot(z=a))
+    c.add(tasset(7.4, 10.5).rot(y=180).rot(x=30).at(0, -11.8, 28.4), slab(fork(6.2, 3.2), 1.2).rot(x=30).at(0, -7.5, 19.6))
+    # The bell's own clapper hangs between the legs and rests on the ground.
+    c.add(lathe([(2.2, 0), (3.1, 1.2), (3.5, 2.8), (3.1, 4.6), (2.0, 6.8), (1.4, 10), (1.5, 15), (3, 17)], 1, 1).at(0, 0, top-.4),
+          ring(3.4, .4).at(z=top+2.4), ring(1.6, .4).at(z=top+8))
+
+    # The great bell that serves as a body.
+    base, R, H = 28.0, 13.6, 29.5
+    c.add(bell(R, H, True, False, .42).at(z=base))
+    c.add(rivets((0, 0), R*.93, base+2.5, 28, .42))
+    c.add(round_text("VIVOS · VOCO · MORTVOS · PLANGO · FVLGVRA · FRANGO · ", 2.35, 10.5, .55, .05).at(z=base+5.2))
+    for a in np.arange(0, 360, 30):
+        if a not in (0, 30, 330):
+            c.add(wire([V([0, -R*bell_radius(t)-.05, base+H*t]) for t in (.40, .5, .59)], .36).rot(z=a+15))
+    # Niche: a walled-in anchorite prays behind a broken grille.
+    door = lancet(9.4, 8.6)
+    c.cut(slab(outline(door), 9, .1).at(0, -8.6, base+6.0))
+    frame = slab(outline(lancet(13.0, 8.9, -1.0), holes=[door]), 5.2, .25)
+    c.add(frame.at(0, -9.0, base+6.0), slab(outline(lancet(11.3, 8.8, -.2), holes=[lancet(10.4, 8.7, -.2)]), 6.0, .15).at(0, -9.0, base+6.0))
+    c.add(block(13.6, 5.6, 1.4, .3).at(0, -9.4, base+4.4))
+    for s in (-1, 1):
+        c.add(pinnacle(2.0, 17).at(s*7.1, -9.6, base+5.6))
+    c.add(slab(fork(5.6, 2.9), 1.2).at(0, -9.6, base+24.6))
+    monk = blend(.5, lathe([(3.9, 0), (3.4, 2.4), (3.0, 5.0), (2.1, 7.4), (0, 8)]).carve(
+        lambda x, y, z: F(.3)*np.cos(9*np.arctan2(y, x))*smoothstep(8, 2, z)),
+        blend(.4, ball(2.2, 2.3, 2.5).at(0, 0, 9.2), ball(1.0, 1.2, 1.4).at(0, .5, 11.2)))
+    monk = monk - ball(1.55, 1.6, 1.8).at(0, -1.7, 9.0)
+    c.add(monk.at(0, -6.7, base+5.8), skull(1.2).at(0, -7.6, base+13.6))
+    for s in (-1, 1):
+        c.add(sleeve((s*2.4, -7.2, base+12.0), (s*2.3, -9.2, base+9.2), 1.2, 1.1, 780+s), sleeve((s*2.3, -9.2, base+9.2), (s*.5, -10.3, base+11.0), 1.1, .8, 782+s),
+              wire([(s*.42, -10.4, base+11), (s*.3, -10.5, base+12.9)], [.6, .35]))
+        c.add(candle(2.6 if s < 0 else 1.7, .72, s).at(s*3.6, -10.8, base+5.6), rod((s*3.2, -11.0, base+6), (s*3.2, -11.0, base+(17 if s < 0 else 9.4)), .42))
+
+    # Belfry: open lantern, hanging bell, crocketed spire.
+    z = base+H*.93
+    c.add(lathe([(8.0, 0), (8.3, .5), (8.3, 1.5), (7.0, 2.4), (6.6, 3.2), (0, 3.2)], 1, 0).at(z=z), rivets((0, 0), 8.1, z+1, 20, .34))
+    z += 3.0
+    c.add(bell(2.7, 5.6, True, True, .22).at(z=z+.4), block(4.2, 4.2, .9, .2).at(z=z-.2))
+    arch = outline([(-4.9, 0), (4.9, 0), (4.9, 9.8), (-4.9, 9.8)], holes=[lancet(6.0, 3.9, -.5)])
+    for a in (0, 90):
+        for s in (-1, 1):
+            c.add(slab(arch, 1.5, .15).at(0, s*4.2, z).rot(z=a), slab(outline([(-3.6, 9.2), (3.6, 9.2), (0, 14.4)]), 1.7, .2).at(0, s*4.3, z).rot(z=a))
+    for x in (-1, 1):
+        for y in (-1, 1):
+            c.add(pinnacle(1.9, 15.5).at(x*4.6, y*4.6, z-.3))
+    spire = Shape(lambda x, y, q: (np.maximum(np.maximum(np.abs(x), np.abs(y)), (np.abs(x)+np.abs(y))*F(.7071))
+                                   - F(4.7)*(17.5-q)/F(17.5))*F(.96) - F(.1)*(np.mod(q, 1.5) < .85), [-5, -5, 0], [5, 5, 15.8])
+    c.add((spire & block(12, 12, 15.8, .1)).at(z=z+9.2))
+    for t in (.24, .46, .68):
+        for a in range(4):
+            c.add(ball(.62).at(4.5*(1-t)*1.0, 0, z+9.2+17.5*t).rot(z=90*a))
+    c.add(slab(fork(6.0, 3.2), 1.7, .25).at(0, 0, z+23.0))
+
+    # Shoulders.
+    for s in (-1, 1):
+        c.add(rod((s*7, 0, 47), (s*13.4, 0, 45.5), 4.2, 4.6))
+        for i in range(2):
+            c.add(pauldron(6.0-.4*i, 4.2).rot(y=s*(24-6*i)).at(s*(16.2-.7*i), 0, 39.6+2.3*i))
+        c.add(pauldron(7.2, 8.4).rot(y=s*13).at(s*14.9, 0, 45.0), rivets((s*14.9, 0), 6.6, 46.8, 14, .42))
+        c.add(slab(fork(5.4, 2.9), 1.4).rot(x=-14).rot(z=s*26).at(s*17.4, -5.6, 46.4))
+        for i, (x, y, h) in enumerate([(14, -1.6, 3.8), (15.8, .6, 2.4), (13.1, 1.4, 2.8), (15.9, -2.4, 1.7)]):
+            c.add(candle(h, .82, i).at(s*x, y, 52.4 if i else 52.8))
+        c.add(chain(curve([(s*9.0, -8.6, 45), (s*11.6, -9.0, 41), (s*14.6, -7.0, 44.6)], 20), 1.7, .4))
+
+    # Left arm: a bell cast as a hammer, planted at rest.
+    h = V([17.2, -10.2, 0])
+    c.add(sleeve((15.6, 0, 43), (18.2, -1.4, 33.5), 3.3, 2.8, 790), ball(3.1).at(18.2, -1.4, 33.6))
+    d = h+[0, 0, 28]-V([18.2, -1.4, 33.6])
+    d /= np.linalg.norm(d)
+    c.add(lathe([(2.4, 0), (2.7, 1.4), (3.5, 4.6), (3.3, 5.2), (0, 5.2)]).along(-d).at(*(h+[0, 0, 28]-d*2.0)))
+    c.add(fist(h+[0, 0, 28], (0, 0, 1), -d, 1.75))
+    c.add(rod(h+[0, 0, 12], h+[0, 0, 36], 1.35), ball(2.0).at(*h[:2], 37), ring(1.5, .45).at(*h[:2], 33.8), ring(1.5, .45).at(*h[:2], 22.6))
+    c.add(bell(6.6, 12.8, True, False, .36).at(*h[:2], top-.4), block(4.6, 4.6, 2.6, .4).at(*h[:2], 15.0), rivets(h[:2], 5.9, top+.8, 14, .36))
+    c.add(scroll(2.2, 7.5, 4).scale(1.0).rot(z=20).at(18.4, -11.9, 24.0))
+
+    # Right arm: three-rank organ gun.
+    g, ax = V([-16.4, 1.6, 26.5]), V([.05, -.64, .77])
+    ax /= np.linalg.norm(ax)
+    c.add(sleeve((-15.6, 0, 43), (-17.6, 1.6, 34.0), 3.3, 3.0, 791), ball(3.2).at(-17.6, 1.6, 34))
+    chest = block(8.8, 5.6, 9.5, .6) | block(9.6, 6.4, 1.2, .3).at(z=1.0) | block(9.6, 6.4, 1.2, .3).at(z=7.4)
+    c.add(chest.along(ax).at(*g))
+    side = np.cross(ax, [1, 0, 0])
+    for i, x in enumerate((-2.9, 0, 2.9)):
+        l = (22.5, 25.5, 22.5)[i]
+        pipe = blend(.15, lathe([(1.25, 6), (1.25, l-4), (1.6, l-1.8), (2.55, l), (2.35, l+.25), (1.5, l-.9), (.8, l-3), (0, l-3.2)]),
+                     ring(1.3, .34).at(z=11.5), ring(1.3, .34).at(z=l-4.2), ring(2.4, .3).at(z=l))
+        c.add(pipe.along(ax).at(*(g+[x, 0, 0])))
+        c.recess(rod((0, -1.6, 13.2), (0, -1.6, 14.6), .55).along(ax).at(*(g+[x, 0, 0])))
+        c.add(rod(g+[x*.8, 0, 0]+side*3.0+ax*2, g+[x*.8, 0, 0]+side*3.0+ax*11, .62))
+    c.add((block(9.2, 1.4, 1.6, .3)).along(ax).at(*(g+ax*16)))
+    c.add(chain(curve([g+[-3.6, -1, 1], (-20.4, -4.5, 21.5), (-17.4, -7.0, 24.0), g+ax*11+[-2, 1, -1]], 24), 1.7, .4))
+    c.add(rod((-14.2, 1.2, 20.5), (-16.2, 1.8, 28), 3.0, 3.8))
+
+    # Furnace and organ stacks on the back.
+    c.add(rod((-4.8, 11.6, 34), (-4.8, 11.6, 46), 3.7), rod((4.8, 11.6, 34), (4.8, 11.6, 46), 3.7))
+    for s in (-1, 1):
+        for q in (34.5, 40, 45.5):
+            c.add(ring(3.7, .46).at(s*4.8, 11.6, q))
+        c.add(rivets((s*4.8, 11.6), 3.75, 37.2, 12, .36), rivets((s*4.8, 11.6), 3.75, 42.8, 12, .36))
+        for i, (dx, l) in enumerate(((6.4, 62), (3.2, 66.5))):
+            x = s*dx
+            c.add(rod((x, 12.8, 45), (x, 12.8, l-2), 1.5), lathe([(1.5, 0), (1.7, 1), (2.6, 2.6), (2.4, 2.9), (1.5, 2.0), (0, 1.5)]).at(x, 12.8, l-2.6),
+                  ring(1.55, .36).at(x, 12.8, 52), ring(1.55, .36).at(x, 12.8, l-3.4))
+            c.recess(block(1.5, 1.4, 1.5, .1).at(x, 14.4, 54.5))
+        c.add(wire(curve([(s*8.2, 12, 37), (s*11.6, 10, 40), (s*11.4, 6, 45)], 18), .95).carve(
+            lambda x, y, z: F(.2)*np.sin((x*x+z*z)*F(.09)*4)))
+    c.add(block(5.6, 5, 10.5, .4).at(0, 12.6, 34), slab(outline(lancet(4.4, 4.6)), 1.4, .2).at(0, 15.2, 35.4))
+    c.recess([block(3.0, 1.2, .6, .05).at(0, 16.0, 36.6+1.3*i) for i in range(4)])
+    return c, 190_000
+
+
+# --- 78 Resonance Bell-Mortar ----------------------------------------------
+
+def build_78():
+    c = Clay((-31, -31, 0), (31, 31, 56), .21)
+    top = 4.0
+    c.add(lathe([(30, -2), (30, 1.0), (29.1, top-.6), (28.6, top-.2)]), lathe([(28.8, -2), (28.8, top-.5), (28, top-.1)]).carve(
+        lambda x, y, z: F(.4)*noise(x, y, 0*z, 4, 3, 780)*smoothstep(top-1.4, top-.5, z)))
+    rng = np.random.default_rng(781)
+    disc = lathe([(27.6, 0), (27.6, 8)])
+    for i, y in enumerate(np.arange(-7.6, 26, 4.75)):
+        c.add(plank(55+rng.uniform(-4, 0), 4.35, 1.7, 782+i).rot(z=rng.uniform(-1.2, 1.2)).at(rng.uniform(-1, 1), y, top-.6+rng.uniform(-.12, .15)) & disc)
+    deck = top+1.0
+
+    # Sandbag breastwork across the front.
+    for row, (rad, n, a0) in enumerate(((23.6, 8, 63), (23.2, 7, 55), (22.9, 4, 27))):
+        for i, a in enumerate(np.linspace(-a0, a0, n)):
+            if row == 2 and i in (1, 2):
+                continue
+            q = np.radians(a)
+            c.add(sandbag(8.6, 5.6, 4.1, 800+10*row+i).rot(x=rng.uniform(-4, 4), z=a+rng.uniform(-6, 6)).at(
+                rad*np.sin(q), -rad*np.cos(q), top-.7+3.35*row), k=.15)
+    for i in range(18):
+        a, r = np.radians(rng.uniform(-150, -30)), rng.uniform(24.5, 27.5)
+        s = rng.uniform(1.2, 2.6)
+        c.add(stone(s*1.3, s, s, 840+i).rot(rng.uniform(-20, 20), 0, rng.uniform(0, 180)).at(r*np.cos(a), r*np.sin(a), top-.7))
+
+    # Carriage: iron bed, pierced lancet cheeks, trunnion caps and hand wheels.
+    pivot = V([0, 1.5, 21.0])
+    c.add(block(25, 25, 2.4, .5).at(0, 1.5, deck-.5), block(21.5, 21, 2.0, .4).at(0, 1.5, deck+1.6))
+    c.add([ball(.62).at(x, y, deck+1.9) for x in (-11.6, 11.6) for y in np.linspace(-9.5, 12.5, 8)])
+    cheek = outline([(-10.5, 0), (10.5, 0), (8.7, 5), (5.4, 14.2), (3.8, 16.6), (-3.8, 16.6), (-5.4, 14.2), (-8.7, 5)],
+                    holes=[lancet(3.8, 4.4, 2.0)+[-4.0, 0], lancet(3.8, 4.4, 2.0)+[4.0, 0]])
+    rim = outline([(-10.5, 0), (10.5, 0), (8.7, 5), (5.4, 14.2), (3.8, 16.6), (-3.8, 16.6), (-5.4, 14.2), (-8.7, 5)],
+                  holes=[[(-8.8, 1.2), (8.8, 1.2), (7.3, 4.8), (4.2, 13.6), (3, 15.4), (-3, 15.4), (-4.2, 13.6), (-7.3, 4.8)]])
+    for s in (-1, 1):
+        c.add(slab(cheek, 2.6, .3).rot(z=90).at(s*11.0, 1.5, deck+1.8), slab(rim, 3.8, .3).rot(z=90).at(s*11.0, 1.5, deck+1.8))
+        c.add(rod((0, *pivot[1:]), (s*13.4, *pivot[1:]), 2.6), lathe([(3.6, 0), (3.6, 1.4), (2.8, 2.2), (0, 2.6)]).rot(y=s*90).at(s*12.2, *pivot[1:]))
+        c.add([ball(.45).at(s*13.7, pivot[1]+2.8*np.cos(a), pivot[2]+2.8*np.sin(a)) for a in np.arange(0, 6.2, np.pi/3)])
+        c.add(slab(fork(5.8, 3.0), 1.2).rot(z=90).at(s*12.6, 1.5, deck+9.5))
+        c.add(spoked_wheel(4.3).rot(y=s*78).at(s*14.6, 9.5, deck+7.6), rod((s*9.8, 9.5, deck+7.2), (s*14.6, 9.5, deck+7.6), 1.1),
+              rod((s*16.0, 9.5, deck+3.8), (s*17.6, 9.5, deck+3.6), .7))
+        for y in (-6.4, 9.4):
+            c.add(rod((s*11, y, deck+2), (s*11, y, deck+5.4), 1.7, 1.2))
+
+    # Inverted cathedral bell, muzzle up and forward.
+    ax = V([0, -.6, .8])
+    L, R = 33.0, 15.2
+    outer = blend(.15, lathe((BELL*[R, L])[::-1]*[1, -1]+[0, L], soft=2),
+                  *[ring(R*bell_radius(t), .48, 1.1).at(z=L*(1-t)) for t in (.0, .12, .17, .43, .47, .78, .84)])
+    outer = blend(.1, outer, *[wire([V([R*bell_radius(t)+.05, 0, L*(1-t)]) for t in (.5, .6, .7, .76)], .42).rot(z=a) for a in range(0, 360, 30)])
+    # Lettering reads from below the muzzle, so it is turned over with the bell.
+    words = round_text("SANCTA · BARBARA · ORA · PRO · NOBIS · ", 3.0, R*.70, .62, .06)
+    axis_at = pivot-ax*13.5
+    tilt = lambda s: s.along(ax).at(*axis_at)
+    c.add(tilt(outer), tilt(words.at(z=L*.62)))
+    c.add(tilt(lathe([(0, -3.4), (2.2, -3.2), (3.2, -1.6), (4.2, .6), (4.2, 1.4)])))
+    c.add(slab(outline([(-8.5, 0), (8.5, 0), (10.5, 11), (-10.5, 11)]), 3.4, .4).at(0, -8.7, deck+1))
+    bore = lathe((BELL*[R-1.9, L-4.5])[::-1]*[1, -1]+[0, L+.6], soft=2)
+    c.cut(tilt(bore))
+    c.add(tilt(rod((0, 0, 4), (0, 0, 19), 1.2)), tilt(lathe([(1.2, 0), (3.0, 2.2), (3.4, 4), (2.7, 6), (0, 7)]).at(z=17.5)))
+    # Toothed elevating arc and a breech cradle.
+    arc = Shape(lambda x, y, z: np.maximum(np.maximum(np.abs(x)-F(1.3), np.abs(np.sqrt(y*y+z*z)-F(12.2)
+                - F(.55)*np.sign(np.sin(np.arctan2(z, y)*F(44))))-F(1.3)), np.maximum(z-F(-4), y-F(11.6))), [-1.3, -4, -14.6], [1.3, 13, -4])
+    c.add(arc.at(*pivot), block(9, 12, 6.5, .6).at(0, 7.4, deck+2.4))
+    # Riveted gun shield with a fork-shaped sight slot.
+    plate = outline([(-15.5, 0), (15.5, 0), (15.5, 9), (12.6, 12.8), (8, 13.4), (6.4, 8.4), (-6.4, 8.4), (-8, 13.4), (-12.6, 12.8), (-15.5, 9)])
+    c.add(slab(plate, 1.7, .25).rot(x=6).at(0, -11.6, deck))
+    c.add([ball(.52).at(x, -12.5-(.1 if z < 5 else -.5), deck+z) for x in (-14.2, -10.6, 10.6, 14.2) for z in (1.6, 5, 8.4)])
+    for s in (-1, 1):
+        c.add(slab(fork(6.4, 3.3), 1.2).rot(x=6).at(s*12.3, -12.0, deck+3.0), rod((s*13, -10.8, deck+8), (s*11.4, -4, deck+2.4), .9))
+
+    # Crew: a loader hugging the next round and a gunner on the lanyard.
+    crew = [(19.4, 12.8, -58, 7801), (-19.4, 12.8, 52, 7802)]
+    for n, (x, y, turn, seed) in enumerate(crew):
+        st = Stage(c, x, y, deck-3.0, turn)
+        pose = dict(hip=(0, .3, 16.6), neck=(0, -.9, 28.0), lankle=(3.5, -2.2, 6.0), lknee=(3.3, -3.4, 11.4), ltoe=(.3, -1),
+                    rankle=(-3.5, 2.4, 6.0), rknee=(-3.2, .6, 11.4), rtoe=(-.4, -1), rshoulder=(-5.4, -.3, 26.0),
+                    lshoulder=(5.4, -.3, 26.0), relbow=(-7.0, -2.4, 19.9), lelbow=(7.0, -2.4, 19.9), ground=3.0)
+        if n == 0:
+            pose.update(rhand=(-2.4, -7.5, 20.2), lhand=(2.4, -7.6, 22.0))
+        else:
+            pose.update(rhand=(-3.6, -6.6, 22.4), lhand=(1.6, -7.2, 20.4))
+        P = trooper(st, pose, seed)
+        sapper(st, pose, [(5.6, 0, 1.1, 7.4, 6.9), (11, 0, .5, 6.2, 5.8), (18.2, 0, 0, 4.7, 3.9)], seed, 0)
+        if n == 0:
+            st.add(shell(3.1, 15).at(0, -8.3, 13.6), rod((0, -5.6, 10), (0, -7.6, 14.4), 1.6))
+            st.add(fist(P["rhand"]+[-.5, -.8, 0], (0, 0, 1), P["relbow"]-P["rhand"], .95), fist(P["lhand"]+[.5, -.8, 0], (0, 0, 1), P["lelbow"]-P["lhand"], .95))
+        else:
+            # A clapper maul for sounding the bell between shots.
+            haft = (V([-3.0, -7.6, 26]), V([1.4, -9.4, 8]))
+            w = haft[0]-haft[1]
+            st.add(rod(*haft, .72), ball(1.0).at(*haft[0]), bell(3.0, 5.6, True, False, .22).at(1.6, -9.5, 2.8))
+            for side in ("rhand", "lhand"):
+                t = (P[side][2]-8)/18
+                st.add(fist(haft[1]+w*t, w, P[side[0]+"elbow"]-P[side], .95))
+    # Ready rounds, a crate and the battery's standard.
+    for x, y, h in [(-4.6, 22.2, 12.6), (1.2, 24.2, 12.6), (6.6, 21.8, 12.6)]:
+        c.add(shell(2.5, h).at(x, y, deck-.2))
+    pole = V([-25.2, -.6, deck-1])
+    c.add(rod(pole, pole+[0, 0, 31], 1.15, .95), slab(fork(13, 6.4), 1.8, .3).rot(z=90).at(*(pole+[0, 0, 29.6])), lathe([(2.6, 0), (2.4, 1.2), (1.2, 2.6), (0, 2.6)]).at(*pole))
+    for q in (10, 28):
+        c.add(ring(1.15, .4).at(*(pole+[0, 0, q])))
+    cloth = Shape(lambda x, y, z: np.maximum(np.maximum(np.abs(x-F(.5)*np.sin(y*F(1.2)+z*F(.15)))-F(.55), np.maximum(y-F(8.6), -y)),
+                                             np.maximum(z, F(-13)+np.abs(y-F(4.3))*F(.9)-z)), [-1.2, 0, -13], [1.2, 8.6, 0])
+    c.add(cloth.at(*(pole+[0, .3, 27])), rod(pole+[0, 0, 27], pole+[0, 9, 27], .7), slab(fork(7.6, 3.9), 2.7).rot(z=90).at(*(pole+[0, 4.6, 16.6])))
+    c.add(scroll(2, 7, 5).rot(z=-90).at(*(pole+[-1.0, 0, 21])))
+    return c, 230_000
+
+
+# --- masonry ---------------------------------------------------------------
+
+def ashlar(u, z, course, length, seed, joint=.62, depth=.75):
+    """Displacement for coursed stone: sunk joints, uneven faces, tooling and chips."""
+    row = np.floor(z/F(course))
+    shift = np.mod(row*F(.5)+np.sin(row*F(7.3)+F(seed))*F(.16), 1)
+    c = u/F(length)+shift
+    col = np.floor(c)
+    pick = np.sin(row*F(12.99)+col*F(78.23)+F(seed)*F(3.7))*F(43.758)
+    pick = pick-np.floor(pick)
+    edge = np.minimum(np.minimum(c-col, 1-(c-col))*F(length), np.minimum(z-row*F(course), (row+1)*F(course)-z))
+    groove = -F(depth)*(1-smoothstep(joint*.35, joint*1.15, edge))
+    return groove + (pick-F(.5))*F(.5) + F(.16)*noise(u, z, pick*9, 1.1, 2, seed) - F(.7)*smoothstep(.45, .75, noise(u, z, 0*z, 5.5, 2, seed+4))
+
+
+def wall(length, thick, top, seed, course=7.0, block_len=13.0):
+    """Ruined wall along x centred on y = 0. Top(u) gives a height, snapped to whole stones."""
+    half = length/2
+    samples = np.arange(-half, half+.01, block_len/2)
+    hs = V([np.round(top(u+block_len/4)/course)*course for u in samples])
+
+    def fn(x, y, z):
+        end = np.abs(x) > half-1.4
+        face = np.abs(y) > thick/2-1.6
+        u = np.where(end & ~face, y+F(half), x)
+        d = np.maximum(np.abs(x)-F(half-.5), np.abs(y)-F(thick/2-.5))
+        i = np.clip(((x+F(half))/F(block_len/2)).astype(int), 0, len(hs)-1)
+        h = hs[i].astype(F)
+        lid = z-h+F(.5)+F(.5)*np.abs(noise(x, y, 0*z, 3.0, 2, seed+9))
+        return np.maximum(d-ashlar(u, z, course, block_len, seed), lid)
+    return Shape(fn, [-half-.7, -thick/2-.7, 0], [half+.7, thick/2+.7, hs.max()])
+
+
+def buttress(w, d, h, seed):
+    """Stepped buttress projecting along -y, with weathered set-offs."""
     parts = []
-    # Lower stem
-    stem_h = height * 0.44
-    parts.append(chamfered_box(thick * 1.15, thick * 0.95, stem_h, ch=thick * 0.22))
-    # Crossbar / resonator yoke with 35-deg upward underside flare
-    yoke_z = stem_h - 0.4
-    hw = width * 0.5
-    hs = thick * 0.55
-    drop = max(hw - hs, 0.8) * 1.40
-    yoke_prof = [
-        [-hs, yoke_z - drop],
-        [hs, yoke_z - drop],
-        [hw, yoke_z],
-        [hw, yoke_z + thick * 0.95],
-        [-hw, yoke_z + thick * 0.95],
-        [-hw, yoke_z],
-    ]
-    parts.append(extrude_y(yoke_prof, thick * 0.90, y0=-thick * 0.45))
-    # Twin resonant vertical tines rising from outer ends of yoke + central spire spike
-    tine_h = height * 0.56
-    for sx in [-hw + thick * 0.42, hw - thick * 0.42]:
-        tine = chamfered_box(thick * 0.82, thick * 0.82, tine_h, ch=thick * 0.2)
-        parts.append(tine.translate([sx, 0.0, yoke_z + thick * 0.4]))
-    # Short central sacred clapper spike
-    parts.append(m3d.Manifold.cylinder(tine_h * 0.52, thick * 0.48, 0.35, 12).translate([0.0, 0.0, yoke_z + thick * 0.5]))
-    return union_all(parts)
-
-
-def make_tactical_base(diameter=32.0, height=3.6, style="cobble", seed=6600):
-    """
-    Official wargaming beveled-rim miniature base (25/32/50/60 mm) resting dead
-    flat on Z=0 with high-poly sculpted flooded-trench cobbles, duckboards, or mud!
-    """
-    r_bot = diameter * 0.5
-    r_top = r_bot - 1.15
-    rim = m3d.Manifold.cylinder(height, r_bot, r_top, 48)
-    parts = [rim]
-
-    # Sculpted mud/earth top surface (strictly inside r_top - 0.4)
-    mud = m3d.Manifold.cylinder(height + 0.7, r_top - 0.3, r_top - 0.6, 48).refine_to_length(2.2)
-
-    def _mud_warp(pts):
-        p = np.asarray(pts, dtype=np.float64).copy()
-        m = smoothstep(height * 0.55, height + 0.2, p[:, 2])
-        n = fbm3(p[:, 0] * 0.16, p[:, 1] * 0.16, p[:, 2] * 0.2, octaves=3, seed=seed)
-        p[:, 2] += n * 0.65 * m
-        p[:, 2] = np.maximum(0.0, p[:, 2])
-        return p
-
-    parts.append(mud.warp_batch(_mud_warp))
-
-    if style == "cobble":
-        # Cracked Flemish trench cobblestones / flagstone pavers
-        rng = np.random.default_rng(seed + 7)
-        step = 6.2 if diameter >= 45.0 else 5.0
-        for gx in np.arange(-r_top + 4.0, r_top - 3.5, step):
-            for gy in np.arange(-r_top + 4.0, r_top - 3.5, step):
-                px = gx + rng.uniform(-0.8, 0.8)
-                py = gy + rng.uniform(-0.8, 0.8)
-                if px * px + py * py < (r_top - 3.4) ** 2:
-                    st = chamfered_box(step * rng.uniform(0.72, 0.88), step * rng.uniform(0.68, 0.86),
-                                       rng.uniform(1.4, 2.2), ch=0.4)
-                    st = st.rotate([0.0, 0.0, rng.uniform(-18.0, 18.0)]).translate([px, py, height - 0.6])
-                    parts.append(st)
-    elif style == "duckboard":
-        # Sunken trench duckboard planks across the mud base
-        n_pl = 4 if diameter <= 28.0 else 6
-        for i in range(n_pl):
-            py = -r_top * 0.55 + i * (r_top * 1.1 / max(n_pl - 1, 1))
-            pl_len = max(8.0, 2.0 * math.sqrt(max(0.0, (r_top - 2.6) ** 2 - py * py)))
-            pl = weather_wood(chamfered_box(pl_len, 3.2, 2.0, ch=0.35), amp=0.18, axis="x", seed=seed + 20 + i, max_edge=2.0)
-            parts.append(pl.translate([0.0, py, height - 0.5]))
-
-    solid = union_all(parts)
-    # Guarantee crisp circular bevel rim clip & flat Z=0
-    clip = m3d.Manifold.cylinder(height + 8.0, r_bot + 0.1, r_bot + 0.1, 48)
-    return m3d.Manifold.batch_boolean([solid, clip], m3d.OpType.Intersect)
-
-
-def make_bevel_pauldron(rx=5.5, ry=4.8, h=7.0, segs=24):
-    """Conical armored diving-bell shoulder pauldron (widest at base -> 0% overhang!)."""
-    zr = [
-        (0.0, 1.00),
-        (0.28, 0.94),
-        (0.58, 0.78),
-        (0.84, 0.50),
-        (1.00, 0.18),
-    ]
-    return loft_radial_profile([(z * h, r) for z, r in zr], segs=segs, rx_scale=rx, ry_scale=ry, noise_amp=0.10, seed=661)
-
-
-# ===========================================================================
-# PIECE 66: Bell-Master Warden (Warband Leader · 32 mm Base · ~46 mm Tall)
-# ===========================================================================
-def build_66_knell_bell_master_warden():
-    """
-    Warband Leader of the Order of the Iron Knell on a sculpted 32 mm base!
-    Features a flared pleated heavy coat skirt, riveted brass boiler-plate
-    cuirass, iconic flared cast-bronze cathedral bell-helmet with acoustic
-    slotted visor & tuning-fork crown, grounded Clapper-Maul crozier on the
-    right, and a cast-bronze Bell-Shield planted cleanly on the left.
-    """
-    parts = [make_tactical_base(diameter=32.0, height=3.6, style="cobble", seed=6601)]
-
-    # 1) Flared pleated monastic armored robe / heavy trench greatcoat (Z = 3.2..24.5)
-    cloak_prof = [
-        (3.2, 9.8),
-        (6.5, 9.1),
-        (11.0, 8.1),
-        (16.0, 7.2),
-        (20.5, 6.4),
-        (24.0, 6.0),
-    ]
-    cloak = loft_radial_profile(cloak_prof, segs=48, rx_scale=1.06, ry_scale=0.92,
-                                pleat_n=12, pleat_amp=0.075, noise_amp=0.14, seed=6602)
-    parts.append(cloak)
-
-    # Heavy leather waist belt + riveted brass waist buckle & hanging sanctuary chime fobs
-    belt = loft_radial_profile([(20.8, 6.8), (22.6, 6.9), (24.0, 6.5)], segs=36, rx_scale=1.08, ry_scale=0.95)
-    parts.append(belt)
-    parts.append(chamfered_box(3.8, 2.4, 3.6, ch=0.5).translate([0.0, -6.2, 20.8]))
-    # Twin small conical hip censers / mini-bells tucked flush against skirt (0% overhang!)
-    for sx in [-5.8, 5.8]:
-        parts.append(make_cathedral_bell(r_lip=2.4, height=4.4, segs=24, with_bands=False, with_canon=False, seed=6605).translate([sx, -3.5, 17.0]))
-
-    # 2) Armored riveted boiler-plate torso & gorget collar (Z = 23.0..34.0)
-    torso_prof = [
-        (23.0, 6.6),
-        (26.5, 7.3),
-        (30.5, 7.2),
-        (32.8, 6.4),
-        (34.2, 5.4),
-    ]
-    torso = loft_radial_profile(torso_prof, segs=36, rx_scale=1.18, ry_scale=0.88, noise_amp=0.10, seed=6610)
-    parts.append(torso)
-    # Chest armored plastron plate + rivets + raised Saint Barbara cross
-    parts.append(corbel_plate_y(8.5, 2.0, 8.2, 0.0, -5.4, 24.4, face_neg_y=True, top_bevel=0.6))
-    parts.append(make_iron_cross(0.0, -7.2, 25.0, height=7.2, width=4.8, thick=1.6, double_bar=True, root_ext=1.2))
-    # Rear brass resonance boiler backpack with 35-deg bottom draft cone (0% overhang!)
-    pack = loft_radial_profile([(12.5, 1.8), (18.0, 4.9), (22.0, 5.2), (31.5, 5.1), (34.8, 4.2), (36.5, 2.2)],
-                               segs=32, rx_scale=1.15, ry_scale=0.78, noise_amp=0.08, seed=6612)
-    parts.append(pack.translate([0.0, 5.4, 0.0]))
-    # Twin brass acoustic vent chimneys rising cleanly behind shoulders
-    for sx in [-3.4, 3.4]:
-        parts.append(m3d.Manifold.cylinder(11.5, 1.5, 1.85, 20).translate([sx, 6.5, 29.0]))
-        parts.append(m3d.Manifold.cylinder(1.5, 1.85, 1.0, 20).translate([sx, 6.5, 40.3]))
-
-    # 3) Broad armored pauldrons with 35-deg lower sleeve cones (0% overhang!)
-    for sx in [-8.2, 8.2]:
-        pauld = loft_radial_profile([(0.0, 0.45), (3.5, 1.00), (6.0, 0.90), (8.6, 0.65), (10.5, 0.20)],
-                                    segs=28, rx_scale=4.4, ry_scale=4.5, noise_amp=0.09, seed=6615)
-        parts.append(pauld.translate([sx, -0.4, 23.8]))
-        # Armored sleeve tapering downward cleanly into robe flank
-        arm = m3d.Manifold.cylinder(13.0, 2.0, 3.4, 20).rotate([0.0, -sx * 1.4, 0.0]).translate([sx * 0.92, -1.0, 14.5])
-        parts.append(arm)
-
-    # 4) Iconic Flared Cast-Bronze Cathedral War-Bell Helmet (Z = 32.5..44.2)!
-    helm = make_cathedral_bell(r_lip=5.6, height=11.6, segs=40, with_bands=True, with_canon=False, noise_amp=0.09, seed=6620)
-    # Carve 3 crisp vertical acoustic visor slits into front (-Y) of bell helmet!
-    slits = []
-    for vx in [-2.1, 0.0, 2.1]:
-        slits.append(chamfered_box(0.85, 3.5, 4.6, ch=0.25).translate([vx, -4.4, 3.2]))
-    helm = diff_all(helm, slits).translate([0.0, -0.4, 32.2])
-    parts.append(helm)
-    # Sacred Tuning-Fork Cross finial crowning the bell helmet!
-    parts.append(make_tuning_fork_cross(height=7.5, width=4.4, thick=1.35).translate([0.0, -0.4, 43.2]))
-
-    # 5) RIGHT SIDE: Grounded Heavy Clapper-Maul / Belfry Crozier (Z = 3.2..47.0 -> 100% grounded!)
-    mx, my = 10.2, -3.8
-    parts.append(m3d.Manifold.cylinder(3.5, 2.6, 1.5, 16).translate([mx, my, 3.0]))
-    parts.append(m3d.Manifold.cylinder(33.5, 1.45, 1.35, 16).translate([mx, my, 5.5]))
-    # Armored right gauntlet with 36-deg underside cone gripping shaft
-    gaunt = loft_radial_profile([(0.0, 1.4), (3.4, 3.0), (6.5, 2.8), (7.6, 2.0)], segs=16, rx_scale=1.1, ry_scale=0.9)
-    parts.append(gaunt.translate([mx - 1.4, my + 1.1, 17.5]))
-    # Massive Cast-Bronze Clapper-Maul Head (flared bell-mace crown at Z=35..46.5!)
-    maul_head = make_cathedral_bell(r_lip=4.2, height=9.2, segs=32, with_bands=True, with_canon=True, noise_amp=0.08, seed=6630)
-    maul_collar = m3d.Manifold.cylinder(4.8, 1.35, 4.2, 32).translate([mx, my, 30.6])
-    parts.extend([maul_collar, maul_head.translate([mx, my, 35.2])])
-
-    # 6) LEFT SIDE: Heavy Grounded Bronze Tower Bell-Shield (Z = 3.2..28.5 -> 0% overhang!)
-    sh_prof = [
-        [-4.2, 3.2],
-        [4.2, 3.2],
-        [5.4, 15.0],
-        [4.8, 25.5],
-        [0.0, 29.2],
-        [-4.8, 25.5],
-        [-5.4, 15.0],
-    ]
-    shield = extrude_y(sh_prof, 3.0, y0=-1.5)
-    boss = m3d.Manifold.cylinder(1.6, 2.8, 1.2, 20).rotate([90.0, 0.0, 0.0]).translate([0.0, -1.2, 17.0])
-    sh_full = union_all([shield, boss, make_iron_cross(0.0, -1.8, 8.5, height=16.0, width=7.2, thick=1.6, double_bar=True)])
-    sh_full = sh_full.rotate([0.0, 0.0, 28.0]).translate([-9.2, -4.6, 0.0])
-    parts.append(sh_full)
-
-    return union_all(parts)
-
-
-# ===========================================================================
-# PIECE 67: Clapper-Penitent Sapper (Core Trooper · 25 mm Base · ~40 mm Tall)
-# ===========================================================================
-def build_67_knell_clapper_penitent():
-    """
-    Rank-and-file Trooper of the Order of the Iron Knell on a 25 mm duckboard
-    trench base! Heavy flared greatcoat, diving-bell gas-mask helm with round
-    viewport lenses, twin acoustic chime backpack tanks, grounded tuning-fork
-    trench war-pick, and angled bell-mouth trench blunderbuss held high!
-    """
-    parts = [make_tactical_base(diameter=25.0, height=3.4, style="duckboard", seed=6701)]
-
-    # 1) Grounded trench boots + flared waterproof greatcoat skirt (Z = 3.0..21.5)
-    for sx, sy in [(-3.0, -1.2), (3.0, 0.6)]:
-        parts.append(chamfered_box(3.8, 6.2, 4.2, ch=0.8).translate([sx, sy, 2.8]))
-    coat_prof = [
-        (3.2, 8.0),
-        (7.5, 7.2),
-        (13.0, 6.2),
-        (18.5, 5.4),
-        (21.5, 5.2),
-    ]
-    coat = loft_radial_profile(coat_prof, segs=40, rx_scale=1.05, ry_scale=0.90,
-                               pleat_n=10, pleat_amp=0.07, noise_amp=0.12, seed=6702)
-    parts.append(coat)
-    # Waist belt & 37-deg corbelled ammunition pouches
-    parts.append(loft_radial_profile([(18.8, 5.8), (20.4, 5.9), (21.6, 5.6)], segs=32, rx_scale=1.06, ry_scale=0.92))
-    for sx in [-3.8, 3.8]:
-        parts.append(corbel_plate_y(2.8, 2.0, 3.6, sx, -4.2, 17.8, face_neg_y=True))
-
-    # 2) Armored hunched boiler-cuirass torso (Z = 20.8..30.0)
-    torso = loft_radial_profile([(20.8, 5.6), (24.5, 6.2), (28.2, 5.9), (30.2, 4.8)],
-                                segs=32, rx_scale=1.14, ry_scale=0.88, noise_amp=0.08, seed=6705)
-    parts.append(torso)
-    parts.append(corbel_plate_y(6.8, 1.8, 6.5, 0.0, -4.5, 22.0, face_neg_y=True, top_bevel=0.5))
-
-    # 3) Back-mounted Twin Chime-Tank Resonance Backpack with 35-deg conical underside!
-    pack_frame = corbel_plate_y(8.6, 4.6, 11.2, 0.0, 3.2, 19.0, face_neg_y=False, top_bevel=0.7)
-    parts.append(pack_frame)
-    for sx in [-2.6, 2.6]:
-        # Conical 35-deg bottom funnel merging tank cleanly into rear cloak -> 0% overhang!
-        parts.append(m3d.Manifold.cylinder(3.6, 0.5, 2.15, 22).translate([sx, 6.2, 15.2]))
-        parts.append(m3d.Manifold.cylinder(11.6, 2.15, 2.05, 22).translate([sx, 6.2, 18.6]))
-        parts.append(m3d.Manifold.cylinder(2.2, 2.05, 1.0, 22).translate([sx, 6.2, 30.0]))
-    parts.append(make_cathedral_bell(r_lip=3.2, height=5.0, segs=28, with_bands=False, with_canon=False, seed=6710).translate([0.0, 5.4, 29.5]))
-
-    # 4) Shoulders & tapered armored sleeves (0% overhang!)
-    for sx in [-6.5, 6.5]:
-        pauld = loft_radial_profile([(0.0, 0.45), (3.0, 1.00), (5.2, 0.88), (7.6, 0.56), (8.8, 0.18)],
-                                    segs=24, rx_scale=3.5, ry_scale=3.6, noise_amp=0.08, seed=6715)
-        parts.append(pauld.translate([sx, -0.4, 21.8]))
-        parts.append(m3d.Manifold.cylinder(10.8, 1.6, 2.8, 18).rotate([0.0, -sx * 1.5, 0.0]).translate([sx * 0.90, -1.2, 13.8]))
-
-    # 5) Diving-Bell Gas-Mask Helmet (Z = 29.0..38.8)
-    helm = make_cathedral_bell(r_lip=4.6, height=9.2, segs=36, with_bands=True, with_canon=True, noise_amp=0.07, seed=6720)
-    parts.append(helm.translate([0.0, -0.6, 29.0]))
-    # Twin beveled viewport eyes + downward-corbelled respirator snout
-    for ex in [-1.8, 1.8]:
-        eye = m3d.Manifold.cylinder(1.4, 1.55, 1.0, 18).rotate([90.0, 0.0, 0.0]).translate([ex, -3.9, 33.4])
-        parts.append(eye)
-    snout = m3d.Manifold.cylinder(2.4, 2.1, 1.1, 18).rotate([115.0, 0.0, 0.0]).translate([0.0, -3.8, 30.8])
-    parts.append(snout)
-
-    # 6) RIGHT SIDE: Grounded Tuning-Fork Trench Halberd / War-Pick (Z = 3.0..43.0 -> 100% grounded!)
-    px, py = 7.8, -3.2
-    parts.append(m3d.Manifold.cylinder(2.8, 2.1, 1.25, 14).translate([px, py, 2.8]))
-    parts.append(m3d.Manifold.cylinder(30.0, 1.25, 1.18, 14).translate([px, py, 5.2]))
-    gaunt = loft_radial_profile([(0.0, 1.2), (2.8, 2.5), (5.2, 2.3), (6.0, 1.6)], segs=16)
-    parts.append(gaunt.translate([px - 1.3, py + 1.0, 16.5]))
-    parts.append(make_tuning_fork_cross(height=9.2, width=5.6, thick=1.65).translate([px, py, 33.8]))
-
-    # 7) LEFT CHEST: Bell-Mouth Trench Blunderbuss held steeply upward at 28 deg from vertical (0% overhang!)
-    gun_stock = m3d.Manifold.cylinder(16.5, 1.35, 2.45, 24)
-    gun_flare = m3d.Manifold.cylinder(3.2, 2.45, 3.25, 24).translate([0.0, 0.0, 15.8])
-    gun = union_all([gun_stock, gun_flare]).rotate([16.0, -28.0, 0.0]).translate([-2.5, -5.2, 18.8])
-    gun_brace = corbel_plate_y(7.2, 3.0, 4.4, -3.5, -4.4, 18.4, face_neg_y=True)
-    parts.extend([gun, gun_brace])
-
-    return union_all(parts)
-
-
-# ===========================================================================
-# PIECE 68: Belfry Anchorite Mech-Reliquary (Heavy Elite · 50 mm Base · ~74 mm)
-# ===========================================================================
-def build_68_knell_belfry_anchorite():
-    """
-    Centerpiece Heavy Mech-Walker of the Order of the Iron Knell on a 50 mm
-    cracked trench-stone base! A monumental cast-bronze cathedral war-bell
-    encases the armored reliquary cockpit, striding on braced hydraulic steel
-    legs, crowned by a 4-pillar iron belfry spire, wielding a grounded
-    Battering-Clapper Pile-Driver and a Triple-Barrel Resonance Organ-Cannon!
-    """
-    parts = [make_tactical_base(diameter=50.0, height=4.4, style="cobble", seed=6801)]
-
-    # 1) Massive armored stilt/hydraulic walker legs planted firmly on 50 mm base (Z = 4.0..30.0)
-    for sx, sy in [(-10.5, -1.5), (10.5, 1.5)]:
-        # Flared armored foot-pad & bolted toe claws
-        foot = loft_radial_profile([(4.0, 7.6), (7.5, 6.8), (11.0, 5.6)], segs=24, rx_scale=0.95, ry_scale=1.25, noise_amp=0.12, seed=6805 + int(sx))
-        parts.append(foot.translate([sx, sy, 0.0]))
-        # Heavy flared armored greave shin (tapers smoothly upward -> 0% overhang!)
-        shin = loft_radial_profile([(9.5, 6.2), (16.0, 5.5), (22.5, 4.9), (28.0, 4.5)], segs=24, rx_scale=0.98, ry_scale=1.10, noise_amp=0.10, seed=6810 + int(sx))
-        parts.append(shin.translate([sx, sy, 0.0]))
-        # Riveted knee armor boss
-        parts.append(corbel_plate_y(7.2, 2.8, 6.4, sx, sy - 4.4, 16.5, face_neg_y=True))
-        # Rear hydraulic piston tube
-        parts.append(m3d.Manifold.cylinder(18.0, 1.9, 1.6, 16).translate([sx, sy + 5.2, 7.5]))
-
-    # Reinforced central pelvic boiler keel with 35-deg vaulted groin drop (0% flat bottom overhang!)
-    pelvis = loft_radial_profile([(4.0, 2.5), (9.5, 5.8), (15.0, 8.6), (20.5, 11.4), (26.0, 14.4), (29.0, 15.8)],
-                                 segs=36, rx_scale=1.08, ry_scale=0.88, noise_amp=0.14, seed=6815)
-    # Carve a peaked 36-deg Gothic leg-arch gap underneath the pelvic keel (Y-through arch between left & right legs!)
-    crotch_arch = make_gothic_arch_prism(width=11.0, total_h=14.0, spring_h=4.0, depth=30.0).translate([0.0, -15.0, 3.8])
-    pelvis = diff_all(pelvis, [crotch_arch])
-    parts.append(pelvis)
-    # Front armored heraldic groin tabard dropping smoothly over arch
-    tab_prof = [[-5.0, 14.5], [0.0, 9.2], [5.0, 14.5], [5.8, 25.0], [-5.8, 25.0]]
-    parts.append(extrude_y(tab_prof, 4.5, y0=-10.2))
-
-    # 2) MONUMENTAL CAST-BRONZE CATHEDRAL WAR-BELL CARAPACE (Z = 25.0..59.0)!
-    # Widest at Z=25 (r=17.0), smoothly supported by the flared lower pelvic collar!
-    bell_skirt_collar = loft_radial_profile([(18.5, 11.0), (22.5, 14.6), (26.0, 17.0)], segs=44, noise_amp=0.12, seed=6818)
-    parts.append(bell_skirt_collar)
-
-    carapace = make_cathedral_bell(r_lip=17.0, height=33.5, segs=48, with_bands=True, with_canon=False, noise_amp=0.18, seed=6820)
-    # Carve recessed arched Gothic acoustic cockpit visor grille into front (-Y) of bell carapace!
-    visor_cut = make_gothic_arch_prism(width=11.0, total_h=17.5, spring_h=9.5, depth=8.0).translate([0.0, -18.5, 7.5])
-    carapace = diff_all(carapace, [visor_cut])
-    parts.append(carapace.translate([0.0, 0.0, 25.0]))
-
-    # Vertical armored acoustic grille bars inside the recessed Gothic cockpit visor
-    for gx in [-3.4, -1.7, 0.0, 1.7, 3.4]:
-        parts.append(box(0.85, 2.2, 15.5, x=gx - 0.425, y=-13.8, z=33.0))
-    # Rear twin bronze foundry furnace stacks with 36-deg bottom draft funnels (0% overhang!)
-    for sx in [-6.5, 6.5]:
-        funnel = m3d.Manifold.cylinder(6.0, 0.6, 3.2, 24).translate([sx, 11.4, 30.2])
-        stack = m3d.Manifold.cylinder(26.0, 3.2, 2.6, 24).translate([sx, 11.4, 36.0])
-        cap = m3d.Manifold.cylinder(2.4, 3.4, 2.2, 24).translate([sx, 11.4, 61.5])
-        brace = extrude_x([[6.0, 29.0], [13.5, 38.0], [13.5, 44.0], [6.0, 44.0]], 5.0, x0=sx - 2.5)
-        parts.extend([funnel, stack, cap, brace])
-
-    # 3) Towering 4-Pillar Iron Belfry Spire & Saint Barbara Cross Crown (Z = 57.5..78.5)!
-    parts.append(m3d.Manifold.cylinder(3.2, 7.2, 6.2, 32).translate([0.0, 0.0, 56.8]))
-    for px in [-3.6, 3.6]:
-        for py in [-3.6, 3.6]:
-            parts.append(chamfered_box(2.0, 2.0, 9.5, ch=0.35).translate([px, py, 59.5]))
-    # Miniature consecrated bell suspended inside the top belfry cage (grounded to cage base -> 0% overhang!)
-    parts.append(make_cathedral_bell(r_lip=3.0, height=5.8, segs=24, with_bands=False, with_canon=False, seed=6825).translate([0.0, 0.0, 59.8]))
-    # 37-deg internal corbel collar + peaked belfry spire roof (ZERO flat underside ceiling!)
-    spire_corbel = m3d.Manifold.cylinder(3.2, 4.2, 6.4, 4).rotate([0.0, 0.0, 45.0]).translate([0.0, 0.0, 64.5])
-    spire_roof = m3d.Manifold.cylinder(6.2, 6.4, 1.2, 4).rotate([0.0, 0.0, 45.0]).translate([0.0, 0.0, 67.5])
-    parts.extend([spire_corbel, spire_roof, make_tuning_fork_cross(height=7.2, width=4.6, thick=1.4).translate([0.0, 0.0, 72.5])])
-
-    # 4) RIGHT ARM: Grounded Heavy Bronze Battering-Clapper Pile-Driver (Z = 4.0..50.0 -> 100% grounded!)
-    rx, ry = 17.8, -5.2
-    parts.append(make_rubble_stones(rx - 3.0, rx + 3.0, ry - 3.0, ry + 3.0, lambda x, y: 6.5, count=3, seed=6830, scale_range=(2.8, 4.2), root_depth=3.0)[0])
-    clapper_tip = m3d.Manifold.cylinder(7.5, 5.2, 6.6, 28).translate([rx, ry, 4.5])
-    clapper_bell = make_cathedral_bell(r_lip=6.6, height=13.5, segs=32, with_bands=True, with_canon=False, seed=6831).translate([rx, ry, 11.8])
-    arm_shaft = m3d.Manifold.cylinder(22.0, 3.8, 4.4, 24).translate([rx, ry, 23.0])
-    # Steep 34-deg upward armored shoulder bridge into right carapace flank (0% overhang!)
-    sh_bridge = extrude_y([[10.5, 29.0], [rx + 4.4, 42.5], [rx + 4.0, 50.5], [9.5, 52.0]], 11.2, y0=ry - 5.4)
-    r_pauld = loft_radial_profile([(0.0, 0.50), (4.0, 1.00), (7.5, 0.85), (10.5, 0.45), (12.0, 0.18)],
-                                  segs=28, rx_scale=6.4, ry_scale=6.6, noise_amp=0.10, seed=6835)
-    parts.extend([clapper_tip, clapper_bell, arm_shaft, sh_bridge, r_pauld.translate([rx - 1.0, ry + 0.4, 42.0])])
-
-    # 5) LEFT ARM: Triple-Barrel Resonance Organ-Cannon (sloped steeply upward at 35 deg -> 0% overhang!)
-    lx, ly = -16.8, -3.5
-    # Steep 34-deg upward armored shoulder mount corbelled smoothly out of left carapace flank!
-    l_mount = extrude_y([[-9.5, 27.5], [lx - 4.4, 41.5], [lx - 4.2, 50.5], [-9.5, 52.0]], 11.6, y0=ly - 5.8)
-    l_pauld = loft_radial_profile([(0.0, 0.50), (4.0, 1.00), (7.5, 0.85), (10.5, 0.45), (12.0, 0.18)],
-                                  segs=28, rx_scale=6.2, ry_scale=6.6, noise_amp=0.10, seed=6836)
-    parts.extend([l_mount, l_pauld.translate([lx + 0.8, ly + 0.4, 42.0])])
-    # Triple flared bronze organ-cannon barrels angled steeply upward/forward at 34 deg from vertical!
-    for bx, bz in [(-2.6, -1.6), (0.0, 1.6), (2.6, -1.6)]:
-        b_base = m3d.Manifold.cylinder(4.2, 0.8, 1.9, 24).translate([0.0, 0.0, -3.6])
-        barrel = m3d.Manifold.cylinder(17.5, 1.9, 2.75, 24)
-        muzzle = m3d.Manifold.cylinder(3.2, 2.75, 3.55, 24).translate([0.0, 0.0, 16.5])
-        b_all = union_all([b_base, barrel, muzzle]).rotate([34.0, 0.0, 0.0]).translate([lx + bx, ly - 2.6, 41.0 + bz])
-        parts.append(b_all)
-
-    # Extra rubble & spent brass shell casings around feet on 50 mm base
-    parts.extend(make_rubble_stones(-18.0, 18.0, -18.0, 16.0, lambda x, y: 5.2, count=8, seed=6850, scale_range=(1.8, 3.2), root_depth=3.0))
-    parts.append(make_standing_shell(radius=1.8, height=7.5).translate([-2.0, -16.5, 3.8]))
-    parts.append(make_standing_shell(radius=1.8, height=7.5).translate([3.2, -17.2, 3.8]))
-
-    return union_all(parts)
-
-
-# ===========================================================================
-# PIECE 69: Resonance Bell-Mortar Emplacement (60 mm Base · Heavy Artillery)
-# ===========================================================================
-def build_69_knell_resonance_mortar_team():
-    """
-    60 mm circular heavy weapon emplacement featuring an inverted cast-bronze
-    cathedral war-bell forged into a massive WWI acoustic trench mortar,
-    mounted on a riveted steel A-frame trunnion carriage behind a curved
-    sandbag & armored gunshield parapet, staged with consecrated chime-shells!
-    """
-    parts = [make_tactical_base(diameter=60.0, height=4.2, style="duckboard", seed=6901)]
-
-    # 1) Curved front burlap sandbag & rubble parapet shielding the front arc (Y < -10)
-    for i, ang_deg in enumerate([-48.0, -24.0, 0.0, 24.0, 48.0]):
-        a = math.radians(ang_deg)
-        sx, sy = 21.5 * math.sin(a), -21.5 * math.cos(a)
-        sb = make_sandbag(14.0, 8.2, 6.4, seed=6910 + i).rotate([0.0, 0.0, ang_deg]).translate([sx, sy, 3.6])
-        parts.append(sb)
-    for i, ang_deg in enumerate([-34.0, 0.0, 34.0]):
-        a = math.radians(ang_deg)
-        sx, sy = 21.2 * math.sin(a), -21.2 * math.cos(a)
-        sb = make_sandbag(13.0, 7.2, 5.8, seed=6920 + i).rotate([0.0, 0.0, ang_deg]).translate([sx, sy, 8.2])
-        parts.append(sb)
-
-    # 2) Heavy riveted steel baseplate & twin A-frame trunnion cheeks (Z = 3.8..24.5)
-    parts.append(chamfered_box(30.0, 30.0, 3.2, ch=0.8).translate([0.0, 3.0, 3.6]))
-    for sx in [-10.5, 10.5]:
-        cheek_prof = [
-            [-11.0, 5.0],
-            [14.0, 5.0],
-            [8.0, 24.5],
-            [-4.0, 24.5],
-        ]
-        cheek = extrude_x(cheek_prof, 3.6, x0=sx - 1.8)
-        parts.append(cheek)
-        # Beveled bronze trunnion hub & elevation handwheel (36-deg conical dish -> minimal overhang!)
-        wheel = m3d.Manifold.cylinder(1.8, 5.6, 3.2, 28).rotate([0.0, 90.0 if sx > 0 else -90.0, 0.0])
-        parts.append(wheel.translate([sx + (1.5 if sx > 0 else -1.5), 2.5, 18.5]))
-
-    # 3) MONSTROUS INVERTED CATHEDRAL BELL-MORTAR BARREL (elevated at 58 deg!)
-    breech_zr = [
-        (0.0, 7.8),
-        (5.0, 8.2),
-        (12.0, 7.8),
-        (20.0, 8.4),
-        (26.5, 9.4),
-        (31.5, 11.0),
-        (36.0, 12.6),  # Wide flared cathedral bell-mouth muzzle!
-    ]
-    barrel_outer = loft_radial_profile(breech_zr, segs=44, noise_amp=0.14, seed=6930)
-    for bz, br in [(14.0, 8.5), (28.5, 10.6), (34.0, 13.0)]:
-        ring = loft_radial_profile([(bz - 1.4, br * 0.90), (bz, br), (bz + 1.4, br * 0.98), (bz + 2.2, br * 0.90)], segs=44)
-        barrel_outer = union_all([barrel_outer, ring])
-    bore = m3d.Manifold.cylinder(18.0, 5.6, 9.8, 40).translate([0.0, 0.0, 20.0])
-    barrel = diff_all(barrel_outer, [bore])
-    # Tilt forward (-Y) at 32 deg from vertical (58 deg mortar elevation -> <45 deg outer lip -> 0% overhang!)
-    barrel = barrel.rotate([32.0, 0.0, 0.0]).translate([0.0, 9.0, 11.5])
-    cradle = extrude_x([[-4.0, 5.0], [16.5, 5.0], [14.5, 17.0], [-2.0, 17.0]], 19.0, x0=-9.5)
-    parts.extend([barrel, cradle])
-
-    # 4) Sloped riveted steel gunner shield mounted on left flank + consecrated bronze chime-shells on right!
-    gsh_prof = [[-1.8, 5.0], [2.4, 5.0], [1.4, 24.0], [-1.2, 24.0]]
-    gsh = extrude_x(gsh_prof, 14.0, x0=-23.0).rotate([0.0, 0.0, 22.0]).translate([4.0, -4.0, 0.0])
-    parts.append(gsh)
-
-    # 3 consecrated brass resonance shells (chunky bell-nosed mortar bombs!) staged on right flank
-    for i, (cx, cy) in enumerate([(17.5, 2.0), (21.0, 8.5), (15.5, 11.5)]):
-        parts.append(make_standing_shell(radius=2.8, height=13.0).translate([cx, cy, 4.0]))
-
-    # Rear sacred tuning-fork artillery standard planted behind the mortar carriage
-    parts.append(m3d.Manifold.cylinder(24.0, 1.4, 1.1, 14).translate([-15.5, 14.0, 3.8]))
-    parts.append(make_tuning_fork_cross(height=9.5, width=6.0, thick=1.7).translate([-15.5, 14.0, 27.0]))
-
-    return union_all(parts)
-
-
-# ===========================================================================
-# PIECE 70: Fallen Belfry & Great War-Bell Shrine (3"+ Centerpiece Terrain)
-# ===========================================================================
-def build_70_knell_great_belfry_shrine():
-    """
-    112 x 108 x 106 mm ruined Gothic Foundry Bell-Tower centerpiece!
-    Provides a playable 77 mm (>3") upper stone gallery deck for Trench Crusade
-    Elevation & Diving Charge rules, heavy LoS blocking walls, iron climbing
-    ladder, and a MONUMENTAL cracked bronze Great War-Bell resting inside the
-    shattered belfry arch surrounded by melted-wax votive candles and rubble!
-    """
-    parts = []
-    # 1) Stepped stone foundry plinth base (dead flat Z=0, 112 x 108 mm)
-    plinth = weather_stone(chamfered_box(112.0, 108.0, 6.0, ch=2.0), amp=0.35, freq=0.11, seed=7001, max_edge=2.8)
-    parts.append(plinth)
-
-    # 2) Two thick L-shaped ruined Gothic bell-tower masonry walls rising to Z=106 mm!
-    # Rear wall (+Y = 26..44, X = -48..48) and Left wing (-X = -48..-30, Y = -42..44)
-    # Plus stubby Right buttress pier (X = 30..48, Y = 4..44) framing the open belfry sanctuary!
-    back_prof = [
-        [-48.0, 4.0], [48.0, 4.0],
-        [48.0, 86.0], [36.0, 94.0], [22.0, 89.0], [8.0, 104.0],
-        [-10.0, 106.0], [-26.0, 96.0], [-48.0, 98.0],
-    ]
-    back_wall = weather_stone(extrude_y(back_prof, 18.0, y0=26.0), amp=0.45, freq=0.11, seed=7002, max_edge=2.8)
-
-    left_prof = [
-        [-42.0, 4.0], [44.0, 4.0],
-        [44.0, 98.0], [18.0, 94.0], [-4.0, 86.0], [-24.0, 74.0], [-42.0, 56.0],
-    ]
-    left_wall = weather_stone(extrude_x(left_prof, 18.0, x0=-48.0), amp=0.45, freq=0.11, seed=7003, max_edge=2.8)
-
-    right_prof = [
-        [2.0, 4.0], [44.0, 4.0],
-        [44.0, 86.0], [26.0, 78.0], [12.0, 64.0], [2.0, 48.0],
-    ]
-    right_wall = weather_stone(extrude_x(right_prof, 18.0, x0=30.0), amp=0.45, freq=0.11, seed=7004, max_edge=2.8)
-
-    # 3"+ Elevated Playable Stone Belfry Gallery Deck (Z = 77.5 mm! >3 inches!)
-    # Supported by a massive 38-deg upward corbelled Gothic stone vault (ZERO floating bridge overhang!)
-    deck_prof = [
-        [-14.0, 77.5],
-        [28.0, 77.5],
-        [28.0, 40.0],   # Steep 38-deg upward corbel return back to rear wall!
-        [16.0, 54.0],
-        [-14.0, 73.5],
-    ]
-    # Check angle: dy = 42 mm from Y=28 to Y=-14, dz = 73.5 - 40.0 = 33.5 -> make dz = 54 mm (Z=20..74) so angle = 37.8 deg!
-    deck_prof = [
-        [-12.0, 77.5],
-        [28.0, 77.5],
-        [28.0, 20.0],
-        [-12.0, 72.5],
-    ]
-    deck = weather_stone(extrude_x(deck_prof, 62.0, x0=-32.0), amp=0.30, freq=0.14, seed=7005, max_edge=2.8)
-    # Protective low crenellated stone parapet along front edge of 3"+ gallery deck (Z=77.5..85.5)
-    parapet = weather_stone(chamfered_box(58.0, 6.0, 8.5, ch=0.9), amp=0.28, freq=0.15, seed=7006, max_edge=2.6).translate([-1.0, -9.0, 77.0])
-
-    # Carve dramatic tall pointed Gothic lancet windows through back & left walls (62-deg arches -> 0% overhang!)
-    cutters = [
-        make_gothic_arch_prism(width=18.0, total_h=46.0, spring_h=24.0, depth=26.0).translate([0.0, 22.0, 14.0]),
-        make_gothic_arch_prism(width=14.0, total_h=34.0, spring_h=18.0, depth=26.0).rotate([0.0, 0.0, 90.0]).translate([-26.0, 0.0, 16.0]),
-        # Gallery deck crenellation notches
-        box(12.0, 10.0, 6.0, x=-20.0, y=-14.0, z=81.0),
-        box(12.0, 10.0, 6.0, x=8.0, y=-14.0, z=81.0),
-    ]
-    tower_carved = diff_all(union_all([plinth, back_wall, left_wall, right_wall, deck, parapet]), cutters)
-    parts = [tower_carved]
-
-    # Heavy outer stone buttresses along corners & rear wall
-    for i, (bx, by, bh) in enumerate([(-46.0, 44.0, 92.0), (46.0, 44.0, 82.0), (-46.0, -34.0, 52.0), (46.0, 10.0, 46.0)]):
-        butt = weather_stone(chamfered_box(10.5, 10.5, bh, ch=1.5), amp=0.35, freq=0.13, seed=7020 + i, max_edge=2.8)
-        parts.append(butt.translate([bx, by, 3.0]))
-
-    # 3) MONUMENTAL CRACKED BRONZE GREAT WAR-BELL resting inside the ruined sanctuary!
-    # Seated on a heavy timber/stone foundry cradle (Z=5..46) with massive flared rim, bands & tuning-fork crest!
-    cradle = weather_stone(chamfered_box(42.0, 38.0, 7.5, ch=1.6), amp=0.32, freq=0.15, seed=7030, max_edge=2.6).translate([2.0, -14.0, 4.5])
-    great_bell = make_cathedral_bell(r_lip=19.5, height=34.0, segs=48, with_bands=True, with_canon=True, noise_amp=0.22, seed=7035)
-    # Carve a dramatic jagged lightning-crack notch into the lower lip of the fallen war-bell!
-    crack_prof = [[-4.0, -1.0], [4.0, -1.0], [1.2, 12.0], [0.0, 16.5], [-1.5, 11.0]]
-    crack_cut = extrude_y(crack_prof, 14.0, y0=-24.0)
-    great_bell = diff_all(great_bell, [crack_cut])
-    # Slight battle-tilted list (8 deg) embedded cleanly into the stone cradle
-    great_bell = great_bell.rotate([6.0, -7.0, 15.0]).translate([2.0, -14.0, 9.5])
-    parts.extend([cradle, great_bell])
-
-    # Melted-wax sanctuary pillar candles clustered around the Great War-Bell plinth
-    for i, (cx, cy, ch) in enumerate([(-20.0, -28.0, 9.5), (-15.5, -31.0, 6.8), (22.0, -26.0, 8.8), (26.5, -22.0, 6.2)]):
-        parts.append(make_candle(height=ch, radius=2.1, segs=24, seed=7040 + i).translate([cx, cy, 5.2]))
-
-    # Support-free iron climbing ladder on the interior left wall climbing cleanly up to the 3"+ deck!
-    lad = union_all(make_bevel_rung_ladder(0.0, 0.0, 5.0, 77.0, width=15.0, rung_step=6.8))
-    parts.append(lad.rotate([0.0, 0.0, -90.0]).translate([-29.8, -18.0, 0.0]))
-
-    # Giant consecrated Tuning-Fork Cross crowning the highest ruined belfry gable!
-    parts.append(make_tuning_fork_cross(height=16.5, width=10.0, thick=2.8).translate([-10.0, 35.0, 102.0]))
-
-    # Scattered fallen masonry rubble around the open sanctuary
-    parts.extend(make_rubble_stones(-38.0, 38.0, -44.0, 18.0, lambda x, y: 6.5, count=14, seed=7060, scale_range=(2.4, 4.8), root_depth=3.5))
-
-    solid = union_all(parts)
-    clip = box(124.0, 124.0, 130.0, x=-62.0, y=-62.0, z=0.0)
-    return m3d.Manifold.batch_boolean([solid, clip], m3d.OpType.Intersect)
-
-
-# ===========================================================================
-# PIECE 71: Order of the Iron Knell 50 mm Foam-Core Belfry Trench Wall (FC-50)
-# ===========================================================================
-def build_71_knell_modular_belfry_wall():
-    """
-    120 x 46 x 66 mm faction trench wall 100% compatible with the FC-50 50 mm
-    XPS Foam-Core Sunken Trench Works (pieces 50-65)!
-    Features a 32 mm iron tread-plate firestep (Z=16), dead-flat 50 mm rear
-    foam-mating face with PVA glue keying grooves, twin riveted bronze acoustic
-    gong-shields, a central vaulted Belfry Alcove housing a consecrated alarm
-    war-bell, melted-wax candles, and a crenellated bronze-crested parapet with
-    twin Tuning-Fork Cross finials!
-    """
-    core = weather_stone(make_fc_wall_core(FC_LEN), amp=0.30, freq=0.14, seed=7101, max_edge=2.5, keep_x_ends=(0.0, FC_LEN))
-    parts = [
-        core,
-        make_firestep(FC_LEN, FC_Y_STEP, FC_H_STEP, seed=7102, style="iron_concrete"),
-    ]
-
-    # Central protruding Gothic concrete belfry shrine hood (X=38..82, Z=15..64, tapering flush to Z=50 at Y=46!)
-    hood_prof = [
-        [FC_Y_STEP - 3.5, FC_H_STEP - 1.0],
-        [FC_Y_FOAM, FC_H_STEP - 1.0],
-        [FC_Y_FOAM, FC_H_FOAM],
-        [FC_Y_STEP + 5.0, 62.5],
-        [FC_Y_STEP - 2.0, 62.5],
-        [FC_Y_STEP - 3.5, 48.0],
-    ]
-    hood = weather_stone(extrude_x(hood_prof, 44.0, x0=38.0), amp=0.28, freq=0.15, seed=7105, max_edge=2.4)
-    parts.append(hood)
-
-    # Sloped flank bronze-and-concrete parapet coping (Z=50..60, flush to Z=50 at Y=46!)
-    coping_prof = [
-        [FC_Y_STEP - 1.5, FC_H_FOAM - 2.5],
-        [FC_Y_FOAM, FC_H_FOAM - 2.5],
-        [FC_Y_FOAM, FC_H_FOAM],
-        [FC_Y_STEP + 4.5, FC_H_FOAM + 9.5],
-        [FC_Y_STEP - 0.5, FC_H_FOAM + 9.5],
-        [FC_Y_STEP - 2.0, FC_H_FOAM + 1.0],
-    ]
-    coping = weather_stone(extrude_x(coping_prof, FC_LEN, x0=0.0), amp=0.26, freq=0.15, seed=7106,
-                           max_edge=2.5, keep_x_ends=(0.0, FC_LEN))
-    parts.append(coping)
-
-    # Carve central pointed Gothic belfry alcove (62-deg arch -> 0% overhang!)
-    alcove_cut = make_gothic_arch_prism(width=22.0, total_h=33.0, spring_h=17.5, depth=12.0).translate([60.0, FC_Y_STEP - 6.0, FC_H_STEP + 3.0])
-    # Carve flanking firing notches in coping
-    notches = [
-        alcove_cut,
-        box(16.0, 22.0, 7.0, x=11.0, y=FC_Y_STEP - 4.0, z=FC_H_FOAM + 4.0),
-        box(16.0, 22.0, 7.0, x=93.0, y=FC_Y_STEP - 4.0, z=FC_H_FOAM + 4.0),
-    ]
-    carved = diff_all(union_all(parts), notches)
-
-    details = [carved]
-    # Consecrated Bronze Alarm War-Bell nested on a corbelled stone plinth inside the central belfry alcove!
-    details.append(corbel_plate_y(24.0, 5.2, 2.8, 60.0, FC_Y_STEP - 1.5, FC_H_STEP + 1.5, face_neg_y=True))
-    alcove_bell = make_cathedral_bell(r_lip=7.2, height=14.8, segs=36, with_bands=True, with_canon=True, noise_amp=0.10, seed=7110)
-    details.append(alcove_bell.translate([60.0, FC_Y_STEP + 1.2, FC_H_STEP + 3.8]))
-    # Twin melted-wax candles flanking the alarm bell on the stone sill
-    details.append(make_candle(height=5.8, radius=1.5, segs=20, seed=7111).translate([51.2, FC_Y_STEP - 2.6, FC_H_STEP + 4.0]))
-    details.append(make_candle(height=4.6, radius=1.4, segs=20, seed=7112).translate([68.8, FC_Y_STEP - 2.6, FC_H_STEP + 4.0]))
-
-    # Twin riveted circular bronze Acoustic Gong-Shields mounted on left & right bays (conical 37-deg dish -> 0% overhang!)
-    for gx in [19.0, 101.0]:
-        gong = m3d.Manifold.cylinder(3.2, 11.2, 7.5, 36).rotate([90.0, 0.0, 0.0]).translate([gx, FC_Y_STEP + 0.6, 33.5])
-        boss = m3d.Manifold.cylinder(4.2, 3.6, 1.8, 24).rotate([90.0, 0.0, 0.0]).translate([gx, FC_Y_STEP + 0.6, 33.5])
-        details.extend([gong, boss])
-        # Riveted mounting border frame around gong
-        details.append(corbel_plate_y(26.0, 1.8, 2.4, gx, FC_Y_STEP, 18.0, face_neg_y=True))
-        details.append(corbel_plate_y(26.0, 1.8, 2.4, gx, FC_Y_STEP, 46.0, face_neg_y=True))
-
-    # Twin Saint Barbara Tuning-Fork Finials crowning the belfry hood pillars (X=43, 77)
-    for fx in [43.0, 77.0]:
-        details.append(make_tuning_fork_cross(height=10.5, width=6.2, thick=1.85).translate([fx, FC_Y_STEP + 1.5, 61.5]))
-
-    # Heavy corner iron-strapped concrete pilasters
-    for px in [3.2, 37.5, 82.5, 116.8]:
-        pil = weather_stone(chamfered_box(5.6, 6.2, FC_H_FOAM - FC_H_STEP + 4.0, ch=0.7), amp=0.22, freq=0.18, seed=7130 + int(px), max_edge=2.5)
-        details.append(pil.translate([px, FC_Y_STEP - 1.2, FC_H_STEP - 1.0]))
-
-    return finalize_fc_straight(details)
-
-
-# ===========================================================================
-# Runner & ZIP Packagers
-# ===========================================================================
-IRON_KNELL_BUILDERS = [
-    ("75_knell_bell_master_warden.stl", build_66_knell_bell_master_warden),
-    ("76_knell_clapper_penitent.stl", build_67_knell_clapper_penitent),
-    ("77_knell_belfry_anchorite.stl", build_68_knell_belfry_anchorite),
-    ("78_knell_resonance_mortar_team.stl", build_69_knell_resonance_mortar_team),
-    ("79_knell_great_belfry_shrine.stl", build_70_knell_great_belfry_shrine),
-    ("80_knell_modular_belfry_wall.stl", build_71_knell_modular_belfry_wall),
+    for i, (t, q) in enumerate(((.42, 1.0), (.72, .72), (1.0, .46))):
+        H, D = h*t, d*q
+        body = Shape(lambda x, y, z, H=H, D=D: np.maximum(np.maximum(np.abs(x)-F(w/2-.4), np.maximum(-y-F(D-.4), y-F(2))), (z-F(H)-(y+F(D))*F(1.2))*F(.64))
+                     - ashlar(np.where(np.abs(x) > w/2-1.2, y, x+F(w/2)), z, 7.0, w*1.01, seed+i)*F(.8), [-w/2-.5, -D-.5, 0], [w/2+.5, 2, H+D*1.2+2.4])
+        parts.append(body)
+        parts.append(Shape(lambda x, y, z, H=H, D=D: np.maximum(np.maximum(np.abs(x)-F(w/2+.5), np.abs(z-F(H)-(y+F(D))*F(1.2))*F(.64)-F(.7)), np.maximum(-y-F(D+.8), y-F(1))),
+                           [-w/2-.5, -D-.8, H-2.2], [w/2+.5, 1, H+D*1.2+3]))
+    return blend(0, *parts)
+
+
+def saint():
+    """Saint Barbara with her tower and palm, about 21 mm tall."""
+    gown = lathe([(3.3, 0), (2.9, 3), (2.45, 7.5), (1.9, 11.5), (2.3, 13.4), (2.45, 15), (1.3, 16.6), (0, 16.9)], .82, 1).carve(
+        lambda x, y, z: F(.34)*np.cos(8*np.arctan2(y, x)+z*F(.12))*smoothstep(13, 5, z))
+    veil = blend(.3, ball(1.5, 1.65, 1.8).at(0, .1, 18.3), ball(2.2, 1.5, 2.4).at(0, .8, 15.6)) - ball(.95, 1, 1.25).at(0, -1.35, 18.1)
+    crown = ring(1.35, .28).at(0, .1, 19.6) | blend(0, *[rod((1.3*np.cos(a), .1+1.3*np.sin(a), 19.5), (1.45*np.cos(a), .1+1.45*np.sin(a), 20.8), .3, .2) for a in np.arange(0, 6.2, np.pi/3)])
+    tower = blend(.05, lathe([(1.05, 0), (1.05, 4), (1.3, 4.3), (1.3, 5.2), (0, 5.2)]), lathe([(1.2, 5.1), (0, 7.4)])).at(1.7, -2.0, 11.2)
+    arms = blend(.3, sleeve((-2.1, -.4, 14.6), (-2.3, -1.9, 11.6), .85, .75, 1), sleeve((-2.3, -1.9, 11.6), (-1.0, -2.6, 13.2), .7, .5, 2),
+                 sleeve((2.1, -.4, 14.6), (2.9, -1.4, 11.6), .85, .75, 3), sleeve((2.9, -1.4, 11.6), (1.3, -2.6, 11.0), .7, .5, 4))
+    palm = wire(curve([(-1.0, -2.7, 11.6), (-1.3, -2.8, 15), (-1.9, -2.5, 18)], 10), .4)
+    return blend(.1, gown, veil, crown, tower, arms, palm, ball(1.0, 1.0, 1.25).at(0, -.5, 18.1))
+
+
+# --- 79 Fallen Great Belfry ------------------------------------------------
+
+def build_79():
+    c = Clay((-58, -56, 0), (58, 56, 130), .3)
+    ground, deck = 5.0, 78.0
+    rng = np.random.default_rng(790)
+
+    # Broken paved floor.
+    def paving(x, y, z):
+        r = np.floor(y/F(13))
+        q = x/F(15)+np.mod(r*F(.5), 1)
+        k = np.floor(q)
+        e = np.minimum(np.minimum(q-k, 1-(q-k))*F(15), np.minimum(y-r*F(13), (r+1)*F(13)-y))
+        h = np.sin(r*F(17.1)+k*F(41.3))*F(.35)
+        return smoothstep(2.5, 4, z)*(-F(.8)*(1-smoothstep(.25, .8, e))+h+F(.14)*noise(x, y, 0*z, 1.3, 2, 3))
+    edge = Shape(lambda x, y, z: np.maximum(np.maximum(np.abs(x)-F(56)+F(.35)*z, np.abs(y)-F(54)+F(.35)*z)
+                 + F(1.1)*np.maximum(0, noise(x, y, z, 7, 2, 4))*(z > .8), z-F(ground)), [-56, -54, -3], [56, 54, ground])
+    c.add(edge.carve(paving, .6))
+
+    # Walls. Back runs along x, the wing along y, with a stub on the right.
+    back = lambda u: 112 if u < -37 else (105 if u < -13 else (98 if u < -6 else (91 if u < 33 else 98)))
+    c.add(wall(100, 12, back, 791).at(0, 38, 0))
+    wing = lambda u: 112 if u > 28 else (105 if u > 2 else (98 if u > -8 else (91 if u > -21 else (70 if u > -27 else (49 if u > -34 else 28)))))
+    c.add(wall(84, 12, wing, 792).rot(z=90).at(-44, 2, 0))
+    stub = lambda u: 98 if u > 8 else (91 if u > -6 else 84)
+    c.add(wall(50, 12, stub, 793).rot(z=90).at(44, 19, 0))
+
+    # Two vaulted bays carry the gallery.
+    front, rear = -7.0, 33.0
+    def vault(x, y, z):
+        d = np.maximum(np.maximum(np.abs(x)-F(39), np.maximum(F(front)-y, y-F(rear))), z-F(deck))
+        face = y < front+2
+        return d-np.where(face, ashlar(x, z, 6.5, 12, 7), F(.25)*noise(x, y, z, 4, 2, 6))
+    c.add(Shape(vault, [-39, front-.6, 2], [39, rear, deck]))
+    bay = lancet(35.4, 25, 0)
+    for s in (-1, 1):
+        x = s*20.7
+        c.cut(slab(outline(bay), rear-front+4, .05).at(x, (rear+front)/2-.2, ground))
+        for grow, y, t in ((3.0, front-.9, 3.0), (1.5, front-1.7, 3.0)):
+            ribs = outline(lancet(35.4+2*grow, 25, 0), holes=[bay])
+            c.add(slab(ribs, t, .4).at(x, y+.6, ground))
+        for y in (8.5, 24.5):
+            rib = outline(lancet(36.6, 25, 0), holes=[lancet(34, 25.3, -4)])
+            c.add(slab(rib, 3.2, .7).at(x, y, ground))
+        for q in (-1, 1):
+            c.add(lathe([(2.7, 0), (2.7, 1.2), (1.9, 2.4), (1.6, 3.2), (1.6, 21.6), (2.0, 22.4), (2.9, 25), (2.9, 26.2), (0, 26.2)]).at(x+q*19.4, front-1.4, ground-.4))
+    c.cut(slab(outline(lancet(28, 20, 0)), 10, .05).rot(z=90).at(0, 15, ground))
+    # Doors out of each bay.
+    door = lancet(26, 24, 0)
+    c.cut(slab(outline(door), 20, .05).at(20.7, 38, ground), slab(outline(lancet(27, 24, 0)), 20, .05).rot(z=90).at(-44, 12, ground))
+    for sh in (slab(outline(lancet(30, 24, 0), holes=[door]), 3, .4).at(20.7, 44.4, ground), slab(outline(lancet(33, 24, 0), holes=[lancet(30.8, 24, 0)]), 4.4, .4).at(20.7, 44.4, ground),
+               slab(outline(lancet(31, 24, 0), holes=[lancet(27, 24, -4)]), 3, .4).rot(z=90).at(-50.4, 12, ground), slab(outline(lancet(34, 24, 0), holes=[lancet(31.8, 24, 0)]), 4.4, .4).rot(z=90).at(-50.4, 12, ground)):
+        c.add(sh)
+    # Blind tracery on the outside of the left bay.
+    tall = lancet(15, 27, 0)
+    c.cut(slab(outline(tall), 4, .1).at(-20.7, 44.4, 16))
+    c.add(slab(outline(lancet(19, 27, -2), holes=[tall]), 3.4, .4).at(-20.7, 44.4, 16),
+          slab(outline(lancet(7.9, 21, 0)+[-3.6, 0], lancet(7.9, 21, 0)+[3.6, 0], holes=[lancet(5.6, 21, 1)+[-3.75, 0], lancet(5.6, 21, 1)+[3.75, 0]]), 2.4, .3).at(-20.7, 43.6, 16))
+    c.add(slab(fork(9.5, 5), 3, .3).at(-20.7, 43.6, 49.5))
+
+    # Belfry openings above the deck, their tracery half shot away.
+    lights = lancet(14.5, 5, 0)
+    for x, broken in ((-25, False), (3, True)):
+        c.cut(slab(outline(lights), 20, .05).at(x, 38, deck+3))
+        c.add(slab(outline(lancet(18, 5, -1.5), holes=[lights]), 13.6, .5).at(x, 38, deck+3) & wall(100, 16, back, 791).at(0, 38, 0))
+        c.add(rod((x, 38, deck+4), (x, 38, deck+(12 if not broken else 8)), 1.3, 1.1))
+        if not broken:
+            pair = outline(lancet(8.4, 5, 0)+[-3.7, 0], lancet(8.4, 5, 0)+[3.7, 0], holes=[lancet(5.6, 5, -1)+[-3.8, 0], lancet(5.6, 5, -1)+[3.8, 0]])
+            c.add(slab(pair, 2.6, .5).at(x, 38, deck+3))
+    c.cut(slab(outline(lancet(12.5, 5, 0)), 20, .05).rot(z=90).at(-44, 14, deck+3))
+    c.add(slab(outline(lancet(16, 5, -1.5), holes=[lancet(12.5, 5, 0)]), 13.6, .5).rot(z=90).at(-44, 14, deck+3) & wall(84, 16, wing, 792).rot(z=90).at(-44, 2, 0))
+
+    # String courses, buttresses and gargoyle spouts.
+    strip = outline([(-1.0, 0), (1.6, 2.6), (1.6, 3.8), (-1, 5)])
+    for x, y, l, a in ((0, 44, 100, 180), (-50, 14, 59, 90), (50, 19, 50, -90)):
+        run = Shape(lambda p, q, r, l=l: np.maximum(strip(q, r), np.abs(p)-F(l/2+.8)), [-l/2-.8, -1, 0], [l/2+.8, 1.7, 5]).rough(.15, 3, 5)
+        c.add(run.rot(z=180 if a == 180 else a).rot(z=180).at(x, y, deck-3.5))
+    for x, y, a, h in ((-44, 43, 180, 96), (44, 43, 180, 78), (-1.5, 43, 180, 70), (-49, 36, -90, 92), (-49, -30, -90, 40), (49, 36, 90, 78), (49, 0, 90, 60)):
+        c.add(buttress(9.5, 7.5, h, int(abs(x*3+y))).rot(z=a).at(x, y, 1))
+
+    # Gallery front: cornice, pierced balustrade with a breach for the ladder side.
+    c.add(Shape(lambda x, y, z: np.maximum(np.maximum(np.abs(x)-F(39.4), z-F(deck)), np.maximum(F(front-3)-y-np.minimum(0, z-F(deck-3.2))*F(1.0), y-F(front+4)))
+                - F(.12)*noise(x, y, z, 1.6, 2, 9), [-39.4, front-3.2, deck-8], [39.4, front+4, deck+.2]))
+    c.cut(Shape(lambda x, y, z: np.maximum(np.minimum(np.abs(np.mod(x+F(6)*np.mod(np.floor(y/F(10)), 2), 12)-6)-F(0), 9)*0+np.minimum(
+        np.abs(np.mod(x+F(6)*np.mod(np.floor(y/F(10)), 2)+6, 12)-6), np.abs(np.mod(y+5, 10)-5))-F(.35), F(deck-.55)-z), [-37.5, front-1, deck-1], [37.5, 31.8, deck+1]))
+    rail = outline([(-26, 0), (38, 0), (38, 9), (29, 9), (29, 6.5), (24, 6.5), (24, 9), (-14, 9), (-16.5, 7), (-19, 7.2), (-21, 4), (-24, 3.4)],
+                   holes=[lancet(4.4, 2.4, 1.6)*[1, .84]+[x, 0] for x in np.arange(-11, 37, 6.4)])
+    c.add(slab(rail, 3.0, .35).at(0, front-1.0, deck-.2))
+    for x in (-13.9, 5.3, 24.5):
+        c.add(block(3.6, 4.2, 10.4, .4).at(x-.1, front-1.0, deck-.2), lathe([(2.2, 0), (2.4, .7), (1, 1.7), (1.5, 3.0), (0, 4.4)]).at(x-.1, front-1, deck+10))
+
+    # Saint Barbara under a canopy on the middle pier.
+    c.add(lathe([(.8, 0), (2.0, 3), (3.0, 5), (4.6, 7.4), (4.6, 8.8), (0, 8.8)]).at(0, front-2.2, 27), saint().scale(1.08).at(0, front-3.2, 35.6))
+    canopy = blend(.1, *[slab(outline([(-3.9, 0), (3.9, 0), (3.9, 2), (0, 9), (-3.9, 2)], holes=[lancet(5.2, 0, -2)*[1, .8]]), 1.6, .2).at(0, -3.4, 0).rot(z=a) for a in (-60, 0, 60)],
+                   lathe([(4.2, 2), (3.4, 5), (1.2, 11), (0, 14)]))
+    c.add(canopy.at(0, front-2.4, 59.5))
+    for s in (-1, 1):
+        c.add(rod((s*4.4, front-2, 30), (s*4.4, front-2, 62), .95))
+
+    # Ladder up the inside of the wing.
+    lx, ly = -38.0, -17.0
+    for s in (-1, 1):
+        c.add(block(2.3, 2.3, deck+5-ground, .35).at(lx+3.4, ly+s*6.2, ground-.3))
+        for z in np.arange(ground+8, deck, 17):
+            c.add(rod((lx-.5, ly+s*6.2, z-1.5), (lx+3.4, ly+s*6.2, z+1.8), 1.0))
+    for z in np.arange(ground+5, deck+3, 6.6):
+        c.add(rod((lx+3.4, ly-6.2, z), (lx+3.4, ly+6.2, z), 1.0))
+
+    # The great bell where it fell, cracked and half buried.
+    bx, by = 17.5, -31.0
+    R, H = 18.5, 33.0
+    great = blend(.2, bell(R, H, True, True, .55), round_text("+ BARBARA · VOCOR · VIVOS · VOCO · MORTVOS · PLANGO ", 4.0, R*.765, .9, .02).at(z=H*.235),
+                  round_text("ANNO · DOMINI · MCCCXCVI · IN · FLANDRIA · ", 2.7, R*.565, .6, .06).at(z=H*.64))
+    crest = slab(fork(8.6, 4.6), 3.0, .3).at(0, -R*.60, H*.385)
+    crack = wire(curve([(-9.5, -17, -1), (-7.6, -15, 5), (-9.0, -12, 9.5), (-6.8, -12, 14), (-7.9, -11, 19)], 24), [1.7-.055*i for i in range(25)][:len(curve([(0, 0, 0)]*5, 24))])
+    great = (blend(.1, great, crest) - crack)
+    pose = lambda s: s.rot(x=9, y=-13, z=14).at(bx, by, ground-1.0)
+    mound = Shape(lambda x, y, z: (z-F(ground)-F(6.5)*np.exp(-(((x-F(bx-9))/F(15))**2+((y-F(by+2))/F(15))**2))-F(.9)*noise(x, y, 0*z, 5, 3, 12))*F(.75),
+                  [-10, -52, 0], [44, -9, 17]) & Shape(lambda x, y, z: np.sqrt(((x-F(bx))/F(24))**2+((y-F(by))/F(21))**2)*F(20)-F(20), [-10, -52, 0], [44, -9, 17])
+    c.add(mound, pose(great))
+    # Oak headstock still bolted to its crown.
+    stock = plank(27, 7.5, 7.0, 17).at(0, 0, H+1.6)
+    c.add(pose(stock), *[pose(block(2.4, 8.6, 8.0, .3).at(x, 0, H+1.1)) for x in (-6.5, 6.5)])
+    c.add(*[pose(ball(.8).at(x, -4.4, H+3+3*i)) for x in (-6.5, 6.5) for i in range(2)])
+    c.add(pose(slab(outline([(4.6*np.cos(a), 4.6*np.sin(a)) for a in np.linspace(0, 6.2, 30)]), 2.2, .3).rot(z=90).at(14.5, 0, H+5.0)))
+    # Fallen beams lean from the floor to the arcade.
+    c.add(plank(55, 5.5, 5.0, 18).rot(y=-50).rot(z=108).at(41, -25, 19), plank(30, 5, 4.6, 19).rot(z=-28).at(-22, -45, ground-.8))
+    for s in range(34):
+        x, y = rng.uniform(-50, 50), rng.uniform(-50, -12)
+        near_bell = np.hypot((x-bx)/1.25, y-by) < 23
+        if not near_bell and rng.uniform() < .55 and abs(y) < 47:
+            continue
+        a = rng.uniform(2.4, 6.2)
+        z = ground-.9+(max(0, 3.5-abs(np.hypot(x-bx+8, y-by)-14)*.3) if near_bell else 0)
+        if np.hypot(x+31, y+17) > 9:
+            c.add(stone(a*1.5, a, a*.95, 900+s).rot(rng.uniform(-16, 16), rng.uniform(-16, 16), rng.uniform(0, 180)).at(x, y, z))
+    for i in range(16):
+        x, y = rng.uniform(-34, 34), rng.uniform(28, 31)
+        c.add(stone(rng.uniform(2, 4.4), rng.uniform(2, 3.2), rng.uniform(1.6, 3), 950+i).rot(0, rng.uniform(-14, 14), rng.uniform(0, 90)).at(x, y, deck-.7))
+    # Offerings.
+    for i, (x, y, h, r) in enumerate([(-6, -47.5, 9, 1.7), (-2.6, -49, 6, 1.6), (-9.2, -49.4, 5, 1.5), (-5.8, -50.6, 3.6, 1.5), (37, -48, 8, 1.7), (40.4, -46.2, 5, 1.6), (35.2, -50.6, 4, 1.5)]):
+        c.add(candle(h, r, i).at(x, y, ground-.4))
+    c.add(skull(2.3).rot(z=-24).at(-12.6, -46.2, ground-.2), skull(2.2).rot(z=20).at(44, -49, ground-.2), skull(2.2).rot(z=35, x=12).at(40.8, -51, ground-.3))
+    c.add(slab(fork(16, 7.8), 2.8, .4).at(-43.5, 38, 112.5), block(7, 7, 3.5, .5).rough(.3, 3, 2).at(-43.5, 38, 110.5))
+    return c, 330_000
+
+
+# --- 80 Belfry trench wall -------------------------------------------------
+
+def build_80():
+    c = Clay((-1.5, -1.8, 0), (121.5, 48, 84), .24)
+    step, foam, h_step, h_foam = 32.0, 46.0, 16.0, 50.0
+    # Stone core with the same sloping lip as the other foam-core walls at both ends.
+    def core(x, y, z):
+        lip = np.minimum(F(h_foam+5.2)-np.maximum(0, y-F(step+4.5))*F(.6), F(h_foam)+(F(foam)-y)*F(1.0))
+        d = np.maximum(np.maximum(F(step)-y, y-F(foam+1)), z-np.maximum(lip, F(h_foam)))
+        away = smoothstep(0, 1.2, np.minimum(x, 120-x))
+        return d-ashlar(x, z-F(h_step), 6.8, 13.0, 31)*away*(y < foam-3)
+    c.add(Shape(core, [-1.5, step-.7, -1], [121.5, foam+1, 56]))
+    # Firestep: joist front, plank deck, iron straps.
+    c.add(block(124, step+1.9, h_step-.9+3, .05).at(60, (step+1.9)/2+1.1, -3))
+    rng = np.random.default_rng(801)
+    ends = Shape(lambda x, y, z: np.abs(x-60)-F(63), [-3, -5, 0], [123, 60, 80])
+    x = -5.0
+    i = 0
+    while x < 125:
+        w = rng.uniform(7.2, 9.4)
+        c.add(plank(step-.6, w-.5, 1.5, 810+i).rot(z=90).at(x+w/2, (step-.6)/2+.3, h_step-1.5) & ends)
+        x += w
+        i += 1
+    c.cut(block(3, 60, 1.2, .1).at(-1.45, 20, h_step), block(3, 60, 1.2, .1).at(121.45, 20, h_step))
+    for z in (1.0, 6.0, 11.0):
+        for j, (a, b) in enumerate(((-2, 40), (40, 82), (82, 122))):
+            c.add(plank(b-a-.6, 4.5, 1.6, 830+int(z)+j).rot(x=90).at((a+b)/2, 1.7, z+2.25))
+    for px in (12, 38, 60, 82, 108):
+        c.add(block(4.2, 3, h_step-1.2, .5).rough(.18, 1.4, px).at(px, .85, 0))
+        c.add([ball(.62).at(px, -.7, z) for z in (3.2, 8.2, 12.4)])
+
+    # Pilasters: clustered shafts with capitals and pinnacles.
+    for px in (6.5, 36.0, 84.0, 113.5):
+        c.add(block(7.4, 5, 6.5, .5).at(px, step+.2, h_step-.5), block(6.2, 4.4, 34, .3).at(px, step+.7, h_step))
+        for q in (-1.9, 0, 1.9):
+            c.add(rod((px+q, step-1.3, h_step+5.6), (px+q, step-1.3, 47.6), 1.05))
+        c.add(ring(3.1, .6).at(px, step+.9, 34), Shape(lambda x, y, z, px=px: np.maximum(np.maximum(np.abs(x-F(px)), np.abs(y-F(step+1)))-F(2.7)-np.clip((z-F(47))*F(.72), 0, 1.9), np.abs(z-F(49.6))-F(2.6)), [px-5, step-4, 47], [px+5, step+6, 52.2]))
+        c.add(pinnacle(4.0, 15 if px in (36.0, 84.0) else 12).at(px, step+2.6, 52))
+
+    # Middle shrine: deep niche, bell, gable, tracery and glory of forks.
+    cx = 60.0
+    niche = lancet(25, 15.5, -1)
+    gable = outline([(-19.6, 0), (19.6, 0), (19.6, 33), (0, 54), (-19.6, 33)], holes=[niche+[0, 4.5]])
+    c.add(slab(gable, 9, .4).carve(lambda x, y, z: ashlar(x, z, 6.8, 13, 33)*F(.55)*(np.abs(x) > 14.4)).at(cx, step+3.0, h_step-1))
+    c.cut(slab(outline(niche), 15, .1).at(cx, step+1.4, h_step+3.5))
+    for grow, t in ((1.9, 11.6), (.95, 12.8)):
+        c.add(slab(outline(lancet(25+2*grow, 15.5, -1), holes=[niche]), t, .4).at(cx, step+3.0, h_step+3.5))
+    for s in (-1, 1):
+        coping = outline([(-s*.6, 53.4), (s*20.8, 30.6), (s*20.8, 35.6), (0, 57.6), (-s*.6, 57)])
+        c.add(slab(coping, 11.4, .4).at(cx, step+3.4, h_step-1))
+        for t in (.14, .34, .54, .74):
+            p = V([cx+s*20*t, step+.4, h_step+56.2-21.6*t])
+            c.add(blend(.3, rod(p, p+[s*.9, 0, 1.6], 1.0, .8), ball(1.05).at(*(p+[s*1.9, 0, 1.7])), ball(.8).at(*(p+[s*1.2, -1.3, .9])), ball(.8).at(*(p+[s*1.2, 1.3, .9]))))
+    c.add(slab(fork(9.4, 4.8), 3.2, .3).at(cx, step-1.2, h_step+37.6), slab(fork(9.5, 5.0), 2.6, .3).at(cx, step+3.4, h_step+55.5))
+    c.add(block(31, 9, 3.0, .5).at(cx, step+.8, h_step-.2), block(28, 9.6, 1.4, .4).at(cx, step+.8, h_step+2.6))
+    c.add([ball(.7).at(cx+q, step-3.6, h_step+1.4) for q in np.arange(-13.5, 14, 3)])
+    sill = h_step+3.8
+    c.add(bell(8.6, 18.5, True, True, .42).at(cx, step+2.4, sill), round_text("VOCO · VIVOS · VOCO · VIVOS · ", 2.9, 6.6, .6, .05).at(cx, step+2.4, sill+4.0))
+    c.add(slab(fork(5.6, 3.0), 2.2, .2).at(cx, step-2.6, sill+7.6))
+    c.add(rod((cx-11, step+4.6, sill+22), (cx, step+4.6, sill+21.4), 1.5), rod((cx, step+4.6, sill+21.4), (cx+11, step+4.6, sill+22), 1.5))
+    for i, (x, y, h, r) in enumerate([(-10.4, 1.0, 6.5, 1.3), (-11, -2, 3.6, 1.2), (-8.4, -2.2, 2.2, 1.15), (10.6, .8, 5, 1.3), (10, -2.4, 3.0, 1.2)]):
+        c.add(candle(h, r, i).at(cx+x, step+y, sill-.1))
+    c.add(skull(1.75).rot(z=-14).at(cx+7.2, step-2.0, sill-.1))
+
+    # Bronze gongs in the side bays.
+    for s, gx in ((1, 21.2), (-1, 98.8)):
+        gz = 34.0
+        n = 24
+        sun = outline([((8.9 if j % 2 else 6.1)*np.cos(a), (8.9 if j % 2 else 6.1)*np.sin(a)) for j, a in enumerate(np.arange(2*n)*np.pi/n)])
+        disc = lathe([(10.9, -2), (10.9, 1.4), (10.2, 2.4), (9.4, 2.3), (9.1, 1.6), (4.2, 1.9), (3.9, 3.2), (2.6, 4.3), (0, 4.7)], 1, 1).rot(x=90)
+        c.add(disc.at(gx, step, gz), slab(sun, 4.6, .3).at(gx, step, gz), ring(4.3, .5).rot(x=90).at(gx, step-2.3, gz))
+        c.add([ball(.62).at(gx+10.2*np.cos(a), step-2.2, gz+10.2*np.sin(a)) for a in np.arange(16)*np.pi/8+.2])
+        c.add(slab(fork(4.6, 2.5), 2.0, .2).at(gx, step-4.4, gz-2.4))
+        # Brackets and a slung striker.
+        for q in (-1, 1):
+            c.add(rod((gx+q*8.6, step, gz+9.6), (gx+q*10.6, step-1.2, gz+12.8), 1.1), ring(1.3, .55).rot(x=90).at(gx+q*8, step-1.5, gz+8.2))
+        p = V([gx+s*11.6, step-1.4, h_step])
+        c.add(rod(p+[0, 0, .4], p+[0, 0, 13.5], .8), lathe([(1.6, 0), (2.3, 1.2), (2.3, 3), (1.1, 5.4), (0, 5.4)]).at(*p))
+        c.add(scroll(3.4, 9.0, 3).scale(1.15).at(gx-s*8.8, step-.45, 29))
+
+    # Parapet: sandbags bedded behind the lip.
+    for lo, hi in ((8, 38), (82, 112)):
+        for row, (y, z, off) in enumerate(((step+4.4, h_foam+2.6, 0), (step+5.6, h_foam+6.3, 4.4))):
+            xs = np.arange(lo+4.6+off, hi-3.5+(off > 0)*-3.5, 9.0)
+            for j, x in enumerate(xs):
+                c.add(sandbag(9.4, 6.0, 4.4, 850+row*20+j+int(lo)).rot(z=rng.uniform(-5, 5), x=rng.uniform(-4, 4)).at(x, y, z), k=.15)
+
+    def fit(body):
+        body = finalize_fc_straight([body], FC_LEN, 0.0, y_min=-1.25, z_max=90.0)
+        return max(body.decompose(), key=lambda m: m.volume())
+    return c, 230_000, fit
+
+
+KNELL = [
+    ("75_knell_bell_master_warden.stl", build_75),
+    ("76_knell_clapper_penitent.stl", build_76),
+    ("77_knell_belfry_anchorite.stl", build_77),
+    ("78_knell_resonance_mortar_team.stl", build_78),
+    ("79_knell_great_belfry_shrine.stl", build_79),
+    ("80_knell_modular_belfry_wall.stl", build_80),
 ]
 
 
+def pack():
+    """Write the set's own ZIP and refresh both full-kit ZIPs."""
+    def write(path, files):
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+            for f in files:
+                zf.write(f, arcname=os.path.basename(f))
+        print(f"Packed {len(files)} STLs into {path} ({os.path.getsize(path)/1e6:.2f} MB)")
+
+    write(os.path.join(OUT_DIR, "iron_knell.zip"), [os.path.join(OUT_DIR, f) for f, _ in KNELL])
+    every = sorted(os.path.join(OUT_DIR, f) for f in os.listdir(OUT_DIR) if f.endswith(".stl"))
+    write(os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip"), every)
+    bare = os.path.join(OUT_DIR, "floorless")
+    if os.path.isdir(bare):
+        swap = {f.replace("_floorless.stl", ".stl"): os.path.join(bare, f) for f in os.listdir(bare) if f.endswith("_floorless.stl")}
+        write(os.path.join(bare, "terrain_kit.zip"), [swap.get(os.path.basename(f), f) for f in every])
+
+
 def main():
-    t0 = time.time()
-    print("=" * 78)
-    print("Trench Crusade Original Faction: THE ORDER OF THE IRON KNELL (6 STLs: 75-80)")
-    print("=" * 78)
-    for fname, fn in IRON_KNELL_BUILDERS:
-        ts = time.time()
-        solid = fn()
-        info = export_stl(solid, fname)
-        dt = time.time() - ts
-        print(
-            f"[OK] {fname:42s} | {info['triangles']:7,d} tris | "
-            f"WT={info['watertight']} | {info['dims_mm'][0]:5.1f}x{info['dims_mm'][1]:5.1f}x{info['dims_mm'][2]:5.1f} mm | "
-            f"{info['volume_cm3']:6.1f} cm3 | {dt:4.1f}s"
-        )
-
-    # Package dedicated Order of the Iron Knell ZIP
-    knell_zip = os.path.join(OUT_DIR, "iron_knell.zip")
-    with zipfile.ZipFile(knell_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-        for fname, _ in IRON_KNELL_BUILDERS:
-            zf.write(os.path.join(OUT_DIR, fname), arcname=fname)
-    print("-" * 78)
-    print(f"Packaged 6 Iron Knell STLs -> {knell_zip} ({os.path.getsize(knell_zip) / 1e6:.2f} MB)")
-
-    # Rebuild full original master ZIP (all 71 STLs)
-    master_zip = os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip")
-    all_stls = sorted(f for f in os.listdir(OUT_DIR) if f.endswith(".stl"))
-    with zipfile.ZipFile(master_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-        for f in all_stls:
-            zf.write(os.path.join(OUT_DIR, f), arcname=f)
-    print(f"Repackaged {len(all_stls)} total STLs -> {master_zip} ({os.path.getsize(master_zip) / 1e6:.2f} MB)")
-
-    # Rebuild default floorless master ZIP (all 71 STLs with the 7 floorless buildings substituted)
-    fl_dir = os.path.join(OUT_DIR, "floorless")
-    if os.path.isdir(fl_dir):
-        fl_map = {
-            f.replace("_floorless.stl", ".stl"): os.path.join(fl_dir, f)
-            for f in os.listdir(fl_dir) if f.endswith("_floorless.stl")
-        }
-        fl_zip = os.path.join(fl_dir, "terrain_kit.zip")
-        with zipfile.ZipFile(fl_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-            for f in all_stls:
-                src = fl_map.get(f, os.path.join(OUT_DIR, f))
-                zf.write(src, arcname=os.path.basename(src))
-        print(f"Repackaged {len(all_stls)} total STLs (floorless default) -> {fl_zip} ({os.path.getsize(fl_zip) / 1e6:.2f} MB)")
-    print(f"Done in {time.time() - t0:.1f}s.")
+    """Build everything, or only the piece numbers given; --pack just refreshes the ZIPs."""
+    wanted = [a for a in sys.argv[1:] if a.isdigit()]
+    for fname, build in KNELL:
+        if (wanted and fname[:2] not in wanted) or (not wanted and "--pack" in sys.argv):
+            continue
+        start = time.time()
+        clay, triangles, *fit = build()
+        solid = clay.finish().solid(triangles)
+        if clay.islands():
+            print(f"[!!] {fname}: starts in mid-air at {clay.islands()}")
+        info = export_stl(fit[0](solid) if fit else solid, fname)
+        x, y, z = info["dims_mm"]
+        print(f"[OK] {fname:40s} {info['triangles']:7,d} tris | WT={info['watertight']} | {x} x {y} x {z} mm | {time.time()-start:.0f}s", flush=True)
+    if not wanted:
+        pack()
 
 
 if __name__ == "__main__":

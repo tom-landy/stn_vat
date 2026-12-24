@@ -242,8 +242,12 @@ def _audit_and_render_one(args):
     else:
         az_front, el_front, az_rear, el_rear = -122.0, 26.0, 52.0, 26.0
 
-    img_front = render_mesh_view(mesh, az_front, el_front, w_view, h_view, base_rgb=tint)
-    img_rear = render_mesh_view(mesh, az_rear, el_rear, w_view, h_view, base_rgb=tint)
+    # Very dense meshes have triangles smaller than a pixel, so draw them large and scale down.
+    over = 3 if len(mesh.faces) > 100_000 else 1
+    img_front = render_mesh_view(mesh, az_front, el_front, w_view*over, h_view*over, base_rgb=tint)
+    img_rear = render_mesh_view(mesh, az_rear, el_rear, w_view*over, h_view*over, base_rgb=tint)
+    if over > 1:
+        img_front, img_rear = (im.resize((w_view, h_view), Image.LANCZOS) for im in (img_front, img_rear))
 
     pair = Image.new("RGB", (w_view * 2 + pad, h_view), (20, 22, 26))
     pair.paste(img_front, (0, 0))
@@ -485,84 +489,6 @@ def render_foam_diorama_assembly(stl_dir, out_path):
     print(f"Saved foam-core diorama render: {out_path}")
 
 
-def render_iron_knell_diorama(stl_dir, out_path):
-    """
-    Studio faction showcase diorama for THE ORDER OF THE IRON KNELL!
-    Stages the Bell-Master Warden (75), 2x Clapper-Penitent Sappers (76),
-    Belfry Anchorite Mech-Reliquary (77), and Resonance Bell-Mortar (78) in
-    battle formation before the Fallen Belfry Shrine (79) & Belfry Wall (80).
-    """
-    def load(name):
-        return trimesh.load(os.path.join(stl_dir, name), force="mesh")
-
-    def rot_z(deg):
-        return trimesh.transformations.rotation_matrix(math.radians(deg), [0, 0, 1])
-
-    terrain = []
-    warband = []
-
-    # Background: Fallen Belfry Shrine (79) on left + Belfry Trench Wall (80) on right
-    shrine = load("79_knell_great_belfry_shrine.stl")
-    shrine.apply_translation([-58.0, 52.0, 0.0])
-    terrain.append(shrine)
-
-    wall = load("80_knell_modular_belfry_wall.stl")
-    wall.apply_translation([8.0, 36.0, 0.0])
-    terrain.append(wall)
-
-    # Foreground warband parade / battle line!
-    anchorite = load("77_knell_belfry_anchorite.stl")
-    anchorite.apply_transform(rot_z(12.0))
-    anchorite.apply_translation([-26.0, -34.0, 0.0])
-    warband.append(anchorite)
-
-    warden = load("75_knell_bell_master_warden.stl")
-    warden.apply_transform(rot_z(-8.0))
-    warden.apply_translation([18.0, -48.0, 0.0])
-    warband.append(warden)
-
-    sap1 = load("76_knell_clapper_penitent.stl")
-    sap1.apply_transform(rot_z(18.0))
-    sap1.apply_translation([-76.0, -48.0, 0.0])
-    warband.append(sap1)
-
-    sap2 = load("76_knell_clapper_penitent.stl")
-    sap2.apply_transform(rot_z(-15.0))
-    sap2.apply_translation([58.0, -46.0, 0.0])
-    warband.append(sap2)
-
-    mortar = load("78_knell_resonance_mortar_team.stl")
-    mortar.apply_transform(rot_z(-18.0))
-    mortar.apply_translation([98.0, -10.0, 0.0])
-    warband.append(mortar)
-
-    t_mesh = trimesh.util.concatenate(terrain)
-    w_mesh = trimesh.util.concatenate(warband)
-    scene_mesh = trimesh.util.concatenate([t_mesh, w_mesh])
-
-    n_t = len(t_mesh.faces)
-    n_w = len(w_mesh.faces)
-    face_rgbs = np.empty((n_t + n_w, 3), dtype=np.float64)
-    face_rgbs[:n_t] = (168.0, 166.0, 162.0)   # Weathered foundry stone & concrete
-    face_rgbs[n_t:] = (206.0, 174.0, 128.0)   # Burnished cast-bronze warband resin/PLA
-
-    img = render_mesh_view(scene_mesh, azim_deg=-112.0, elev_deg=25.0, img_w=1080, img_h=680,
-                           base_rgb=face_rgbs, bg_rgb=(20, 21, 25))
-    poster = Image.new("RGB", (1080, 700), (20, 21, 25))
-    poster.paste(img, (0, 34))
-    draw = ImageDraw.Draw(poster)
-    try:
-        font_t = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 21)
-        font_s = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
-    except Exception:
-        font_t = font_s = ImageFont.load_default()
-    draw.text((22, 14), "Original Faction: THE ORDER OF THE IRON KNELL — Bell-Founders of Saint Barbara", fill=(242, 224, 184), font=font_t)
-    draw.text((22, 42), "Bell-Master Warden (32mm) · Clapper-Penitent Sappers (25mm) · Belfry Anchorite (50mm) · Resonance Bell-Mortar (60mm) · 3\"+ Belfry Shrine & FC-50 Wall",
-              fill=(198, 202, 210), font=font_s)
-    poster.save(out_path)
-    print(f"Saved Iron Knell faction diorama render: {out_path}")
-
-
 def main():
     import sys
     from concurrent.futures import ProcessPoolExecutor
@@ -619,7 +545,7 @@ def main():
         (range(66, 69), "sheet_15_crooked_line.png",          "Trench Crusade (Part 15: The Crooked Line)"),
         (range(69, 72), "sheet_16_blackbell_junction.png",    "Trench Crusade (Part 16: Blackbell Junction)"),
         (range(72, 75), "sheet_17_blackbell_platform.png",    "Blackbell Junction · The Last Train"),
-        (range(75, 81), "sheet_18_iron_knell.png",            "Original Faction: The Order of the Iron Knell (Part 18: Warband Models & Belfry Terrain)"),
+        (range(75, 81), "sheet_18_iron_knell.png",            "The Order of the Iron Knell (Part 18: Warband and Belfry Terrain)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
@@ -636,9 +562,6 @@ def main():
                 fname = fname.replace(".png", "_floorless.png")
                 title += " · Floorless hall" if rng_nums.start == 72 else " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
-
-    if only_knell or (not only_expansion and not only_foam and not floorless and any(f"{n:02d}" in by_prefix for n in range(75, 81))):
-        render_iron_knell_diorama(STL_DIR, os.path.join(PREVIEW_DIR, "iron_knell_faction.png"))
 
     if only_foam or (not only_expansion and not only_knell and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
         render_foam_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "foam_trench_diorama.png"))
