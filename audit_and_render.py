@@ -243,7 +243,7 @@ def _audit_and_render_one(args):
         az_front, el_front, az_rear, el_rear = -122.0, 26.0, 52.0, 26.0
 
     # Very dense meshes have triangles smaller than a pixel, so draw them large and scale down.
-    over = 3 if len(mesh.faces) > 100_000 else 1
+    over = 3 if len(mesh.faces) > 60_000 else 1
     img_front = render_mesh_view(mesh, az_front, el_front, w_view*over, h_view*over, base_rgb=tint)
     img_rear = render_mesh_view(mesh, az_rear, el_rear, w_view*over, h_view*over, base_rgb=tint)
     if over > 1:
@@ -502,11 +502,11 @@ def main():
     if not paths:
         raise SystemExit(f"Generate the STLs first ({pattern})")
     if only_knell:
-        paths = [p for p in paths if "75" <= os.path.basename(p)[:2] <= "80"]
+        paths = [p for p in paths if "75" <= os.path.basename(p)[:2] <= "90"]
     elif only_foam:
         paths = [p for p in paths if "50" <= os.path.basename(p)[:2] <= "65"]
     elif only_expansion:
-        paths = [p for p in paths if os.path.basename(p)[:2] >= "15" and not ("50" <= os.path.basename(p)[:2] <= "65" or "75" <= os.path.basename(p)[:2] <= "80")]
+        paths = [p for p in paths if os.path.basename(p)[:2] >= "15" and not ("50" <= os.path.basename(p)[:2] <= "65" or "75" <= os.path.basename(p)[:2] <= "90")]
 
     workers = min(len(paths), os.cpu_count() or 4)
     with ProcessPoolExecutor(max_workers=workers) as ex:
@@ -546,6 +546,9 @@ def main():
         (range(69, 72), "sheet_16_blackbell_junction.png",    "Trench Crusade (Part 16: Blackbell Junction)"),
         (range(72, 75), "sheet_17_blackbell_platform.png",    "Blackbell Junction · The Last Train"),
         (range(75, 81), "sheet_18_iron_knell.png",            "The Order of the Iron Knell (Part 18: Warband and Belfry Terrain)"),
+        (range(81, 84), "sheet_19_iron_knell_elites.png",     "The Order of the Iron Knell (Part 19: Elites)"),
+        (range(84, 89), "sheet_20_iron_knell_penitents.png",  "The Order of the Iron Knell (Part 20: Clapper-Penitents)"),
+        (range(89, 91), "sheet_21_iron_knell_support.png",    "The Order of the Iron Knell (Part 21: Anointer and Furnace-Penitent)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)

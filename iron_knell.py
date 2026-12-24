@@ -245,13 +245,13 @@ def plank(length, width, thick, seed):
 
 class Stage:
     """Adds shapes to clay through a turn and a shift, so a figure can stand anywhere."""
-    def __init__(self, clay, x=0.0, y=0.0, z=0.0, turn=0.0):
-        self.clay, self.spot, self.turn = clay, (x, y, z), turn
+    def __init__(self, clay, x=0.0, y=0.0, z=0.0, turn=0.0, size=1.0):
+        self.clay, self.spot, self.turn, self.size = clay, (x, y, z), turn, size
 
     def _put(self, shapes):
         for s in shapes:
             if isinstance(s, Shape):
-                yield s.rot(z=self.turn).at(*self.spot)
+                yield (s if self.size == 1 else s.scale(self.size)).rot(z=self.turn).at(*self.spot)
             else:
                 yield from self._put(s)
 
@@ -494,22 +494,24 @@ def trooper(c, pose, seed):
     return P
 
 
-def sapper(c, P, coat, seed, face=0.0):
+def sapper(c, P, coat, seed, face=0.0, head=None, hose=True, bandolier=True, satchels=(-1, 1), chimes=True, split=.85):
     """Coat, collar, mask, webbing and chime tank shared by every Clapper-Penitent."""
+    worn = head or mask_head()
     hip, neck = V(P["hip"]), V(P["neck"])
-    c.add(skirt([(z, hip[0]+x, hip[1]+y, rx, ry) for z, x, y, rx, ry in coat], seed+3, 1.5, .85, 1.0))
+    c.add(skirt([(z, hip[0]+x, hip[1]+y, rx, ry) for z, x, y, rx, ry in coat], seed+3, 1.5, split, 1.0))
     c.add(Shape(lambda x, y, z: np.maximum(np.maximum(np.abs(x-F(hip[0]))-F(2.6), np.abs(y-F(hip[1]-.4))-F(.6)),
                                            np.maximum(z-F(hip[2]), F(coat[0][0]-1.5)-z)),
                 [hip[0]-2.6, hip[1]-1.2, coat[0][0]-1.5], [hip[0]+2.6, hip[1]+.4, hip[2]]))
     c.add(lathe([(3.1, 0), (3.6, 1.2), (3.9, 2.3), (3.3, 2.5), (2, 2.4)], .95).carve(
         lambda x, y, z: F(.15)*np.cos(5*np.arctan2(y, x))).at(*(neck+[0, .2, -1.4])))
     head = neck+[0, -.9, .6]
-    c.add(mask_head().rot(z=face).at(*head))
+    c.add(worn.rot(z=face).at(*head))
     chest = neck+[0, -3.3, -6.0]
-    c.add(block(3.6, 2.0, 3.4, .35).at(*chest), block(3.9, 2.2, .8, .2).at(*(chest+[0, 0, 2.2])))
-    hose = curve([head+[-.5, -3.4, .8], chest+[-1.5, -2.0, 5.4], chest+[-1.3, -1.6, 3.8], chest+[-.4, -.4, 2.8]], 22)
-    c.add(wire(hose, .72).carve(lambda x, y, z: F(.16)*np.sin(z*F(7.5))))
-    for t in (0, .14, .28, .74, .87, 1):
+    if hose:
+        c.add(block(3.6, 2.0, 3.4, .35).at(*chest), block(3.9, 2.2, .8, .2).at(*(chest+[0, 0, 2.2])))
+        tube = curve([head+[-.5, -3.4, .8], chest+[-1.5, -2.0, 5.4], chest+[-1.3, -1.6, 3.8], chest+[-.4, -.4, 2.8]], 22)
+        c.add(wire(tube, .72).carve(lambda x, y, z: F(.16)*np.sin(z*F(7.5))))
+    for t in (0, .14, .28, .74, .87, 1) if bandolier else ():
         p = neck+V([-4.6, -1.5, -2.2])*(1-t)+V([3.4, -2.8, -9.0])*t+[0, -1.5*np.sin(np.pi*t)-.3, 0]
         c.add(rod(p-[0, 0, .75], p+[0, 0, .6], .5, .45))
     for x, y, a in [(-3.4, -3.3, -35), (3.5, -3.2, 40)]:
@@ -517,10 +519,12 @@ def sapper(c, P, coat, seed, face=0.0):
     for i in range(4):
         c.add(ball(.36).at(*(hip+[1.5+.12*i, -3.55-.12*i, 3.2+1.7*i])))
     # Canvas satchels sit under the elbows and carry their weight to the coat.
-    for s in (-1, 1):
+    for s in satchels:
         c.add(block(2.7, 4.3, 4.8, .5).rough(.12, 1.5, seed+s).at(*(hip+[s*5.5, -.7, -3.3])),
               block(3.0, 4.6, 1.8, .4).at(*(hip+[s*5.5, -.7, .1])), ball(.42).at(*(hip+[s*7.0, -.7, .3])),
               rod(hip+[s*5.4, -.7, 1.2], V(P["rshoulder" if s > 0 else "lshoulder"])*[1, 1, 1]+[0, -2.2, 0], .4))
+    if not chimes:
+        return
     back = neck+[0, 5.6, -8.4]
     c.add(rod(back, back+[0, 0, 7.0], 2.5), block(6.4, 2.2, 1.0, .2).at(*(back-[0, .7, 1.2])))
     for z in (.2, 3.4, 6.6):
@@ -1133,15 +1137,15 @@ KNELL = [
 
 
 def pack():
-    """Write the set's own ZIP and refresh both full-kit ZIPs."""
+    """Write the faction's own ZIP and refresh both full-kit ZIPs."""
     def write(path, files):
         with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
             for f in files:
                 zf.write(f, arcname=os.path.basename(f))
         print(f"Packed {len(files)} STLs into {path} ({os.path.getsize(path)/1e6:.2f} MB)")
 
-    write(os.path.join(OUT_DIR, "iron_knell.zip"), [os.path.join(OUT_DIR, f) for f, _ in KNELL])
     every = sorted(os.path.join(OUT_DIR, f) for f in os.listdir(OUT_DIR) if f.endswith(".stl"))
+    write(os.path.join(OUT_DIR, "iron_knell.zip"), [f for f in every if "_knell_" in f])
     write(os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip"), every)
     bare = os.path.join(OUT_DIR, "floorless")
     if os.path.isdir(bare):
@@ -1149,10 +1153,10 @@ def pack():
         write(os.path.join(bare, "terrain_kit.zip"), [swap.get(os.path.basename(f), f) for f in every])
 
 
-def main():
+def run(models):
     """Build everything, or only the piece numbers given; --pack just refreshes the ZIPs."""
     wanted = [a for a in sys.argv[1:] if a.isdigit()]
-    for fname, build in KNELL:
+    for fname, build in models:
         if (wanted and fname[:2] not in wanted) or (not wanted and "--pack" in sys.argv):
             continue
         start = time.time()
@@ -1168,4 +1172,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run(KNELL)

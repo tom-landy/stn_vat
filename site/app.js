@@ -917,7 +917,7 @@ const PIECES = [
     bed: '69.9 cm²',
     desc: 'A short yard locomotive with a banded boiler, spoked wheels and a shattered cab. Park the engine across a siding for cover or line it up with the wrecked coach.',
   },
-  // Original Faction: The Order of the Iron Knell (75–80)
+  // Original Faction: The Order of the Iron Knell (75–90)
   {
     id: '75',
     file: '75_knell_bell_master_warden.stl',
@@ -996,6 +996,136 @@ const PIECES = [
     bed: '54.0 cm²',
     desc: "A 50 mm foam-core trench wall with an alarm bell in a gabled shrine, bronze gongs, clustered shafts and a sandbagged parapet. Joins FC-50 pieces 50–61 flush at both ends, with a flat glue-keyed back.",
   },
+  {
+    id: '81',
+    file: '81_knell_cantor.stl',
+    preview: 'previews/81_knell_cantor.png',
+    title: 'Cantor of the Knell (32 mm Elite)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature elite cleric priest bishop chaplain crozier bell book mitre 32mm',
+    dims: '32 × 32 × 54 mm',
+    overhang: '1.86%',
+    bed: '8.0 cm²',
+    desc: "The Order's battle priest, in mitre and cope with candles on the shoulders. Holds a crozier with a bell hung in its crook, and reads from a chained book. On a 32 mm base.",
+  },
+  {
+    id: '82',
+    file: '82_knell_long_toll_marksman.stl',
+    preview: 'previews/82_knell_long_toll_marksman.png',
+    title: 'Long-Toll Marksman (25 mm Elite)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature elite sniper marksman scoped rifle hood cape scrim 25mm',
+    dims: '25 × 25 × 38 mm',
+    overhang: '2.15%',
+    bed: '4.9 cm²',
+    desc: "A hooded sniper in a scrim-netted cape, both hands on a long scoped rifle grounded beside them. On a 25 mm base.",
+  },
+  {
+    id: '83',
+    file: '83_knell_sexton_shield_bearer.stl',
+    preview: 'previews/83_knell_sexton_shield_bearer.png',
+    title: 'Sexton Shield-Bearer (32 mm Heavy)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature elite heavy infantry mechanised armour tower shield pavise mace 32mm',
+    dims: '32 × 32 × 45 mm',
+    overhang: '3.38%',
+    bed: '8.0 cm²',
+    desc: "Gravedigger turned heavy infantry. Full plate over the coat, a crested great helm, a lancet tower shield and a bell-headed mace, with a grave shovel across the back. On a 32 mm base.",
+  },
+  {
+    id: '84',
+    file: '84_knell_penitent_signaller.stl',
+    preview: 'previews/84_knell_penitent_signaller.png',
+    title: 'Clapper-Penitent Signaller (25 mm)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature core trooper rifle bayonet pointing sergeant kettle hat candle 25mm',
+    dims: '25 × 25 × 40 mm',
+    overhang: '2.61%',
+    bed: '4.9 cm²',
+    desc: "Grounds a bayoneted rifle and points the line forward, a candle burning on their kettle hat. On a 25 mm base.",
+  },
+  {
+    id: '85',
+    file: '85_knell_penitent_bayonet.stl',
+    preview: 'previews/85_knell_penitent_bayonet.png',
+    title: 'Clapper-Penitent with Bayonet (25 mm)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature core trooper rifle bayonet charge melee sallet 25mm',
+    dims: '25 × 25 × 38 mm',
+    overhang: '2.91%',
+    bed: '4.9 cm²',
+    desc: "Lunges over the front foot and drives a bayonet down into the mud. Closed bell sallet and gas mask. On a 25 mm base.",
+  },
+  {
+    id: '86',
+    file: '86_knell_penitent_raider.stl',
+    preview: 'previews/86_knell_penitent_raider.png',
+    title: 'Clapper-Penitent Raider (25 mm)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature core trooper trench raider shield pavise club mace melee 25mm',
+    dims: '25 × 25 × 39 mm',
+    overhang: '2.37%',
+    bed: '4.9 cm²',
+    desc: "A trench raider behind a planted lancet shield, with a bell-headed club ready to swing. On a 25 mm base.",
+  },
+  {
+    id: '87',
+    file: '87_knell_penitent_bomber.stl',
+    preview: 'previews/87_knell_penitent_bomber.png',
+    title: 'Clapper-Penitent Bomber (25 mm)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature core trooper grenadier grenade bomb thrower basket 25mm',
+    dims: '25 × 25 × 42 mm',
+    overhang: '3.38%',
+    bed: '4.9 cm²',
+    desc: "Arm back to throw a bell-headed stick bomb, with a second in hand, three on the belt and a wicker pannier of spares. On a 25 mm base.",
+  },
+  {
+    id: '88',
+    file: '88_knell_penitent_toller.stl',
+    preview: 'previews/88_knell_penitent_toller.png',
+    title: 'Clapper-Penitent Toller (25 mm)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature core trooper standard bearer banner flag musician bell 25mm',
+    dims: '27 × 25 × 62 mm',
+    overhang: '2.74%',
+    bed: '4.9 cm²',
+    desc: "Carries the Order's colours on a fork-topped pole and rings a hand bell. The banner overhangs the 25 mm base by about 2 mm.",
+  },
+  {
+    id: '89',
+    file: '89_knell_anointer.stl',
+    preview: 'previews/89_knell_anointer.png',
+    title: 'Anointer (25 mm Medic)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature specialist combat medic surgeon syringe stretcher apron 25mm',
+    dims: '25 × 25 × 38 mm',
+    overhang: '2.37%',
+    bed: '4.9 cm²',
+    desc: "Field medic in hood, mask and apron. Raises a syringe of chrism, sets down a medical case and carries a rolled stretcher on the back. On a 25 mm base.",
+  },
+  {
+    id: '90',
+    file: '90_knell_furnace_penitent.stl',
+    preview: 'previews/90_knell_furnace_penitent.png',
+    title: 'Furnace-Penitent (32 mm Specialist)',
+    styleLabel: 'Order of the Iron Knell',
+    category: 'knell',
+    aliases: 'faction warband miniature specialist combat engineer flamethrower fire tanks diving helmet 32mm',
+    dims: '32 × 32 × 42 mm',
+    overhang: '3.25%',
+    bed: '8.0 cm²',
+    desc: "A flamethrower engineer in diving helm and leather apron. The lance ends in a bell nozzle, fed by a ribbed hose from twin tanks and a small furnace. On a 32 mm base.",
+  },
 ];
 
 const FILAMENTS = {
@@ -1037,14 +1167,14 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=80';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=90';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
     const attr = el.tagName === 'IMG' ? 'src' : 'href';
     const original = el.getAttribute(attr).split('?')[0].replace('_floorless.', '.');
     const path = withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1');
-    el.setAttribute(attr, path + '?v=80');
+    el.setAttribute(attr, path + '?v=90');
   });
   document.querySelectorAll('.piece-list-btn').forEach((btn, i) => {
     if (!PIECES[i].floorless) return;
@@ -1377,7 +1507,7 @@ function hasThinWalls(piece) {
 function terrainTypes(p) {
   const id = Number(p.id);
   const types = [];
-  if ([75, 76, 77, 78].includes(id)) types.push('warband');
+  if ((id >= 75 && id <= 78) || (id >= 81 && id <= 90)) types.push('warband');
   if (['trench', 'foam', 'crooked'].includes(p.category) || [26, 29, 39, 80].includes(id)) types.push('trench');
   if (hasThinWalls(p) || [20, 21, 22, 39, 58, 59, 79].includes(id)) types.push('buildings');
   if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33, 64, 72, 74].includes(id)) types.push('scatter');

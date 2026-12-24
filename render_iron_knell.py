@@ -10,8 +10,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1620, 1050
 STONE, BRONZE = ((.24, .225, .2), .85, 0), ((.34, .2, .075), .5, .45)
 # file prefix, x, y, turn in degrees, finish
-SCENE = [("79", -66, 60, 14, STONE), ("80", 14, 36, -10, STONE), ("77", -14, -28, 6, BRONZE), ("75", 28, -44, -4, BRONZE),
-         ("76", -56, -42, 14, BRONZE), ("76", 58, -58, -24, BRONZE), ("78", 92, -24, -16, BRONZE)]
+SCENE = [("79", -72, 66, 12, STONE), ("80", 48, 54, -6, STONE), ("77", -14, 0, 4, BRONZE), ("78", 84, 4, -14, BRONZE),
+         ("75", 24, -24, -2, BRONZE), ("81", -58, -10, 12, BRONZE), ("83", -96, -30, 16, BRONZE), ("90", 122, -30, -24, BRONZE),
+         ("88", 52, -46, -8, BRONZE), ("85", -62, -62, 14, BRONZE), ("86", -30, -54, 8, BRONZE), ("76", -2, -68, 4, BRONZE),
+         ("84", 26, -74, -4, BRONZE), ("87", 84, -62, -14, BRONZE), ("89", 112, -74, -18, BRONZE), ("82", -100, -72, 24, BRONZE)]
 
 
 def material(name, colour, rough, metal):
@@ -48,7 +50,7 @@ def main():
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs[0].default_value = (.42, .5, .62, 1)
     world.node_tree.nodes["Background"].inputs[1].default_value = .2
-    for spot, power, size, tint in [((-260, -300, 330), 2.6e6, 150, (1, .9, .76)), ((330, -120, 170), 6e5, 220, (.68, .8, 1)),
+    for spot, power, size, tint in [((-260, -300, 330), 3.6e6, 150, (1, .9, .76)), ((330, -120, 170), 1.1e6, 220, (.68, .8, 1)),
                                     ((60, 330, 260), 2.2e6, 120, (1, .82, .6))]:
         lamp = bpy.data.objects.new("lamp", bpy.data.lights.new("lamp", "AREA"))
         lamp.data.energy, lamp.data.size, lamp.data.color = power, size, tint
@@ -57,10 +59,10 @@ def main():
     cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     scene.collection.objects.link(cam)
     scene.camera = cam
-    cam.data.lens, cam.data.clip_end = 70, 9999
-    aim(cam, (-10, -560, 190), (12, 0, 46))
+    cam.data.lens, cam.data.clip_end = 83, 9999
+    aim(cam, (0, -640, 235), (8, 0, 54))
     scene.render.engine = "CYCLES"
-    scene.cycles.samples, scene.cycles.use_denoising = 48, True
+    scene.cycles.samples, scene.cycles.use_denoising = 40, True
     scene.render.resolution_x, scene.render.resolution_y = W, H
     scale = float(os.environ.get("PREVIEW", 1))
     scene.render.resolution_percentage = int(100*scale)

@@ -1,6 +1,6 @@
-# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (80 STLs)
+# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (90 STLs)
 
-A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–80`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
+A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
 Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–68`) shares an identical cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm), while the **`FC-50` 50 mm Foam-Core Sunken Trench Works (`50–65`, plus Iron Knell Belfry Wall `80`)** wrap standard **50 mm (2") XPS foam blocks** on an exact `60 mm` cutting grid.
 
@@ -8,14 +8,14 @@ Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **80 STLs** and the master ZIP bundles.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **90 STLs** and the master ZIP bundles.
 
 ## Building floors
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
 
 - [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and the four buildings from [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71 and 73).
-- [Complete 80-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`57.40 MB`) includes the other 69 models unchanged.
+- [Complete 90-piece kit with floorless buildings](stl/floorless/terrain_kit.zip) (`76.02 MB`) includes the other 79 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
@@ -25,8 +25,8 @@ The Abbey, Farm and Blackbell buildings use 4.8 mm stone cores and 3.6 mm timber
 
 ## Master Bundle with Floors & Contact Sheets
 
-- **Download all 80 High-Poly STLs (58.46 MB · 2,807,738 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
-- **Download Original Faction: The Order of the Iron Knell (`75–80`, 27.02 MB · 1,162,568 triangles):** [`stl/iron_knell.zip`](stl/iron_knell.zip)
+- **Download all 90 High-Poly STLs (77.07 MB · 3,597,314 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download Original Faction: The Order of the Iron Knell (`75–90`, 45.64 MB · 1,952,144 triangles):** [`stl/iron_knell.zip`](stl/iron_knell.zip)
 - **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
@@ -38,9 +38,9 @@ The Abbey, Farm and Blackbell buildings use 4.8 mm stone cores and 3.6 mm timber
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 80-STL High-Polygon Audit Manifest
+## Complete 90-STL High-Polygon Audit Manifest
 
-All **80 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **90 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -124,19 +124,49 @@ All **80 STLs** are verified **100% watertight, single-shell (`1` connected comp
 | 78 | [`78_knell_resonance_mortar_team.stl`](stl/78_knell_resonance_mortar_team.stl) | Order of the Iron Knell (60 mm Artillery) | `215,204` | `60 × 60 × 48` | `28.3` | `2.33%` |
 | 79 | [`79_knell_great_belfry_shrine.stl`](stl/79_knell_great_belfry_shrine.stl) | Order of the Iron Knell (3"+ Shrine) | `308,218` | `115 × 109 × 130` | `120.9` | `0.89%` |
 | 80 | [`80_knell_modular_belfry_wall.stl`](stl/80_knell_modular_belfry_wall.stl) | Order of the Iron Knell (FC-50 Wall) | `219,784` | `120 × 47 × 82` | `54.0` | `0.56%` |
+| 81 | [`81_knell_cantor.stl`](stl/81_knell_cantor.stl) | Order of the Iron Knell (32 mm Elite) | `84,854` | `32 × 32 × 54` | `8.0` | `1.86%` |
+| 82 | [`82_knell_long_toll_marksman.stl`](stl/82_knell_long_toll_marksman.stl) | Order of the Iron Knell (25 mm Elite) | `73,088` | `25 × 25 × 38` | `4.9` | `2.15%` |
+| 83 | [`83_knell_sexton_shield_bearer.stl`](stl/83_knell_sexton_shield_bearer.stl) | Order of the Iron Knell (32 mm Heavy) | `91,758` | `32 × 32 × 45` | `8.0` | `3.38%` |
+| 84 | [`84_knell_penitent_signaller.stl`](stl/84_knell_penitent_signaller.stl) | Order of the Iron Knell (25 mm Core) | `71,458` | `25 × 25 × 40` | `4.9` | `2.61%` |
+| 85 | [`85_knell_penitent_bayonet.stl`](stl/85_knell_penitent_bayonet.stl) | Order of the Iron Knell (25 mm Core) | `74,652` | `25 × 25 × 38` | `4.9` | `2.91%` |
+| 86 | [`86_knell_penitent_raider.stl`](stl/86_knell_penitent_raider.stl) | Order of the Iron Knell (25 mm Core) | `76,898` | `25 × 25 × 39` | `4.9` | `2.37%` |
+| 87 | [`87_knell_penitent_bomber.stl`](stl/87_knell_penitent_bomber.stl) | Order of the Iron Knell (25 mm Core) | `76,418` | `25 × 25 × 42` | `4.9` | `3.38%` |
+| 88 | [`88_knell_penitent_toller.stl`](stl/88_knell_penitent_toller.stl) | Order of the Iron Knell (25 mm Core) | `75,802` | `27 × 25 × 62` | `4.9` | `2.74%` |
+| 89 | [`89_knell_anointer.stl`](stl/89_knell_anointer.stl) | Order of the Iron Knell (25 mm Medic) | `77,018` | `25 × 25 × 38` | `4.9` | `2.37%` |
+| 90 | [`90_knell_furnace_penitent.stl`](stl/90_knell_furnace_penitent.stl) | Order of the Iron Knell (32 mm Specialist) | `87,630` | `32 × 32 × 42` | `8.0` | `3.25%` |
 
-## Original Faction: The Order of the Iron Knell (`75–80`)
+## Original Faction: The Order of the Iron Knell (`75–90`)
 
-[Download all 6 Iron Knell STLs (`27.02 MB`)](stl/iron_knell.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=knell#catalog) · [Contact Sheet 18](previews/sheet_18_iron_knell.png)
+[Download all 16 Iron Knell STLs (`45.64 MB`)](stl/iron_knell.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=knell#catalog) · Contact sheets [18](previews/sheet_18_iron_knell.png), [19](previews/sheet_19_iron_knell_elites.png), [20](previews/sheet_20_iron_knell_penitents.png), [21](previews/sheet_21_iron_knell_support.png)
 
 ![The Order of the Iron Knell Faction Diorama](previews/iron_knell_faction.jpg)
 
 **Bell-Founders of Saint Barbara · The Brass Choir of the Flooded Front** — an original Faithful Trench Crusade faction sworn to Saint Barbara (patron saint of gunners, miners, sappers, and bell-founders) who refused to melt Flanders' cathedral bells into cannon, casting them instead into hermetic bronze diving-bell armor, walking 50 mm **Belfry Anchorite** mech-reliquaries, and inverted-bell **Resonance Mortars** that shatter Heretic morale and cleanse gas-choked trenches with thunderous acoustic tolling.
 
-- **Warband (`75–78`):** the `75` **Bell-Master Warden** stands over a planted clapper maul, a bell hung in the lancet frame on the reliquary pack. The `76` **Clapper-Penitent Sapper** wears a gas mask under a bell helmet and carries a bell-mouthed blunderbuss. The `77` **Belfry Anchorite** walks as a cathedral bell on clawed legs, with a walled-in monk praying behind the lancet in its chest. The `78` **Resonance Bell-Mortar** now has a crew of two behind its sandbags.
+### Fielding a warband
+
+A 700 ducat warband is usually about 8 models. There are no official rules for the Order, so use the figures as stand-ins for a Faithful list. These pairings with New Antioch are suggestions:
+
+| Slot | Models | Stands in for |
+| --- | --- | --- |
+| Leader | `75` | Lieutenant |
+| Elites | `81`, `82` | Trench Cleric, Sniper Priest |
+| Core | `76`, `84–88` | Yeomen or Shocktroopers |
+| Specialists | `89`, `90` | Combat Medic, Combat Engineer |
+| Heavy | `83` | Mechanised Heavy Infantry |
+| Set pieces | `77`, `78` | Agree a profile with your opponent |
+
+An 8-model start: `75`, `81`, `82`, `83`, `76`, `84`, `85`, `86`. Check each unit's base size in the current rulebook before you print, because the bases here are part of the model.
+
+### The models
+
+- **Leader, trooper and heavies (`75–78`):** the `75` **Bell-Master Warden** stands over a planted clapper maul, a bell hung in the lancet frame on the reliquary pack. The `76` **Clapper-Penitent Sapper** wears a gas mask under a bell helmet and carries a bell-mouthed blunderbuss. The `77` **Belfry Anchorite** walks as a cathedral bell on clawed legs, with a walled-in monk praying behind the lancet in its chest. The `78` **Resonance Bell-Mortar** now has a crew of two behind its sandbags.
+- **Elites (`81–83`):** the `81` **Cantor** is a battle priest with a bell in the crook of the crozier. The `82` **Long-Toll Marksman** leans on a long scoped rifle. The `83` **Sexton Shield-Bearer** is heavy infantry behind a lancet tower shield.
+- **Core Clapper-Penitents (`76`, `84–88`):** six poses and three helmets: blunderbuss, signaller with rifle, bayonet, raider with shield and club, bomber, and the Toller with banner and hand bell.
+- **Specialists (`89–90`):** the `89` **Anointer** is a medic with a stretcher and chrism syringe. The `90` **Furnace-Penitent** carries a flamethrower.
 - **Terrain (`79–80`):** the `79` **Fallen Great Belfry** has two vaulted bays that take 32 mm bases, a gallery at 78 mm for 32 mm bases, a ladder, Saint Barbara in her niche and the cracked great bell where it fell. The `80` **Belfry Trench Wall** keeps the `FC-50` cross-section and joins `50–61` flush at both ends.
-- Print upright as supplied with supports off. Use 0.12 mm layers for `75–78` (a 0.2 mm nozzle brings out the finest detail) and 0.16–0.20 mm for `79–80`. Small rams and webs under elbows and pipes are part of the sculpt, and they hold up parts that would otherwise start in mid-air.
-- Run `python3 iron_knell.py` to rebuild the set and all three ZIPs, or `python3 iron_knell.py 77` for one piece. The sculpting kit is in `sculpt.py`. `python3 render_iron_knell.py` redraws the picture above and needs `pip install bpy`.
+- Print upright as supplied with supports off. Use 0.12 mm layers for `75–78` and `81–90` (a 0.2 mm nozzle brings out the finest detail) and 0.16–0.20 mm for `79–80`. Small rams and webs under elbows and pipes are part of the sculpt, and they hold up parts that would otherwise start in mid-air.
+- Run `python3 iron_knell.py` for `75–80` and `python3 iron_knell_warband.py` for `81–90`. Each also refreshes all three ZIPs. Add a number, such as `python3 iron_knell.py 77`, to rebuild one piece. The sculpting kit is in `sculpt.py`. `python3 render_iron_knell.py` redraws the picture above and needs `pip install bpy`.
 
 ## Blackbell Junction
 
@@ -222,6 +252,7 @@ python3 generate_trench_kit.py
 python3 generate_expansion_pack.py
 python3 generate_foam_trench_works.py
 python3 iron_knell.py
+python3 iron_knell_warband.py
 python3 audit_and_render.py
 python3 audit_and_render.py --floorless
 ```
