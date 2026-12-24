@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=120" />
+  <link rel="stylesheet" href="styles.css?v=121" />
 
   <script type="importmap">
     {
@@ -45,9 +45,10 @@
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#frontline-street">Frontline Street</a>
         <a href="#workbench">3D Inspector</a>
         <a data-browse href="?category=all#catalog">All 120 STLs</a>
-        <a href="#slicer-guide">FDM &amp; 50mm Foam Guide</a>
+        <a href="#slicer-guide">Print Guide</a>
       </nav>
 
       <a
@@ -66,6 +67,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>
       Home
     </a>
+    <a href="#frontline-street">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-6h6v6M9 11h6"/></svg>
+      Street
+    </a>
     <a href="#workbench">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
       Inspector
@@ -76,7 +81,7 @@
     </a>
     <a href="#slicer-guide">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
-      Print guide
+      Guide
     </a>
   </nav>
 
@@ -124,7 +129,7 @@
           </nav>
           <div class="set-links" role="navigation" aria-label="Terrain and faction sets">
             <span>Sets</span>
-            <a data-browse href="?category=townhouse#catalog">Frontline Street (4 Buildings)</a>
+            <a href="#frontline-street">Frontline Street (4 Buildings)</a>
             <a data-browse href="?category=deep#catalog">The Deep Cut</a>
             <a data-browse href="?category=knell#catalog">Order of the Iron Knell</a>
             <a data-browse href="?category=rail#catalog">Blackbell Junction</a>
@@ -135,13 +140,253 @@
             <a data-browse href="?category=forest#catalog">Blasted Forest</a>
           </div>
         </div>
-        <a class="hero-plate" data-browse href="?category=townhouse#catalog">
+        <a class="hero-plate" href="#frontline-street">
           <img src="previews/frontline_street.png" alt="Frontline Town Street: 4 detached 3-story magnetized lift-off buildings (Ruined Apothecary, Black Chalice Tavern, Townhouse Strongpoint, and Bell-Tower Gatehouse) with thin 2.4 mm floors and recessed 6x2 mm magnets" width="1350" height="1089" />
           <div class="feature-caption">
             <div><span>4 Lift-Off Buildings · 12 STLs</span><strong>Frontline Town Street</strong></div>
-            <span>Explore →</span>
+            <span>Explore section →</span>
           </div>
         </a>
+      </div>
+    </section>
+
+    <!-- Dedicated Frontline Town Street Section (4 Magnetized Lift-Off Buildings) -->
+    <section id="frontline-street" class="section street-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Magnetized Lift-Off Architecture · 4 Buildings · 12 STLs</p>
+            <h2>Frontline Town Street</h2>
+            <p class="section-sub">
+              Four detached 3-story ruined street buildings engineered for fast, low-filament FDM printing. Every tier prints dead-flat on Z = 0 with zero protruding lugs, locks together with recessed 6 × 2 mm neodymium magnets, and aligns on matching 3.09″ &amp; 5.92″ playable decks.
+            </p>
+          </div>
+          <div class="street-head-actions">
+            <a class="btn btn-primary btn-sm" href="stl/frontline_street.zip" download>Download All 4 Buildings (12 STLs · .zip)</a>
+            <a class="btn btn-secondary btn-sm" href="previews/frontline_street.png" target="_blank" rel="noopener">Full Street Panorama</a>
+          </div>
+        </div>
+
+        <div class="street-specs-strip" aria-label="Shared Frontline Street specifications">
+          <div class="street-spec-pill">
+            <strong>2.4 mm Flat Floors</strong>
+            <span>Dead-flat Z = 0 on all 12 tiers · ~300–350 g PLA / building</span>
+          </div>
+          <div class="street-spec-pill">
+            <strong>6 × 2 mm Magnet Pockets</strong>
+            <span>6.3 × 2.3 mm recesses · 45° self-supporting underside ceilings</span>
+          </div>
+          <div class="street-spec-pill">
+            <strong>3.1″ &amp; 5.9″ Matching Decks</strong>
+            <span>78.4 mm &amp; 150.4 mm floor heights across all 4 buildings</span>
+          </div>
+          <div class="street-spec-pill">
+            <strong>Built-In Traversal</strong>
+            <span>Solid interior staircase + flush attic ladder in every building</span>
+          </div>
+        </div>
+
+        <div class="street-grid">
+          <!-- Building 1: Fortified Townhouse Strongpoint -->
+          <article class="building-card">
+            <a class="building-media" href="previews/fortified_townhouse.png" target="_blank" rel="noopener" title="Open full Assembled &amp; Exploded Townhouse render">
+              <img src="previews/card_townhouse.png" alt="Fortified Townhouse Strongpoint assembled and exploded lift-off stack" loading="lazy" width="760" height="400" />
+              <div class="plate-angle-tags">
+                <span>Assembled Stack</span>
+                <span>Exploded Lift-Off</span>
+              </div>
+            </a>
+            <div class="building-body">
+              <div class="building-head">
+                <span class="building-code">91–93 · Corner Strongpoint</span>
+                <h3>Fortified Townhouse Strongpoint</h3>
+                <p>Ashlar stone ground floor with Gothic reliquary niche &amp; shuttered embrasures, half-timbered 2nd floor, and blown-out 52° slate attic crowned with a stone chimney &amp; Patriarchal Cross.</p>
+              </div>
+              <div class="building-stats">
+                <div><span>Footprint</span><strong>148 × 124 mm</strong></div>
+                <div><span>Height</span><strong>264 mm</strong></div>
+                <div><span>6×2 Magnets</span><strong>18 (4 + 5)</strong></div>
+              </div>
+              <ul class="building-floors" aria-label="Fortified Townhouse floors">
+                <li>
+                  <span><strong>91</strong> Ground Floor · Stone &amp; Stairs</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="91">3D</button>
+                    <a class="chip-btn" href="stl/91_townhouse_ground_floor.stl" download>STL</a>
+                  </div>
+                </li>
+                <li>
+                  <span><strong>92</strong> 2nd Floor · 3.1″ Deck &amp; Ladder</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="92">3D</button>
+                    <a class="chip-btn" href="stl/92_townhouse_second_floor.stl" download>STL</a>
+                  </div>
+                </li>
+                <li>
+                  <span><strong>93</strong> Ruined Attic · 5.9″ Sniper Deck</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="93">3D</button>
+                    <a class="chip-btn" href="stl/93_townhouse_attic_roof.stl" download>STL</a>
+                  </div>
+                </li>
+              </ul>
+              <div class="building-footer">
+                <a class="btn btn-secondary btn-sm" href="previews/sheet_22_fortified_townhouse.png" target="_blank" rel="noopener">Sheet 22</a>
+                <a class="btn btn-primary btn-sm" href="stl/fortified_townhouse.zip" download>Download Building (.zip)</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Building 2: Ruined Apothecary & Field Dressing Station -->
+          <article class="building-card">
+            <a class="building-media" href="previews/sheet_27_ruined_apothecary.png" target="_blank" rel="noopener" title="Open Ruined Apothecary Contact Sheet 27">
+              <img src="previews/card_apothecary.png" alt="Ruined Apothecary and Field Dressing Station assembled and exploded lift-off stack" loading="lazy" width="760" height="400" />
+              <div class="plate-angle-tags">
+                <span>Assembled Stack</span>
+                <span>Exploded Lift-Off</span>
+              </div>
+            </a>
+            <div class="building-body">
+              <div class="building-head">
+                <span class="building-code">112–114 · Street-Gable Townhouse</span>
+                <h3>Ruined Apothecary &amp; Dressing Station</h3>
+                <p>Tall narrow street-facing crow-stepped Flemish Gothic gable with cross finial, arched storefront &amp; apothecary guild plaque, 45° corbeled street sill, and blown-out left firing balcony.</p>
+              </div>
+              <div class="building-stats">
+                <div><span>Footprint</span><strong>116 × 148 mm</strong></div>
+                <div><span>Height</span><strong>248 mm</strong></div>
+                <div><span>6×2 Magnets</span><strong>16 (4 + 4)</strong></div>
+              </div>
+              <ul class="building-floors" aria-label="Ruined Apothecary floors">
+                <li>
+                  <span><strong>112</strong> Ground Floor · Storefront &amp; Stairs</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="112">3D</button>
+                    <a class="chip-btn" href="stl/112_apothecary_ground_floor.stl" download>STL</a>
+                  </div>
+                </li>
+                <li>
+                  <span><strong>113</strong> 2nd Floor · Corbel Sill &amp; Balcony</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="113">3D</button>
+                    <a class="chip-btn" href="stl/113_apothecary_second_floor.stl" download>STL</a>
+                  </div>
+                </li>
+                <li>
+                  <span><strong>114</strong> Stepped-Gable Attic · Slate Roof</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="114">3D</button>
+                    <a class="chip-btn" href="stl/114_apothecary_attic_roof.stl" download>STL</a>
+                  </div>
+                </li>
+              </ul>
+              <div class="building-footer">
+                <a class="btn btn-secondary btn-sm" href="previews/sheet_27_ruined_apothecary.png" target="_blank" rel="noopener">Sheet 27</a>
+                <a class="btn btn-primary btn-sm" href="stl/ruined_apothecary.zip" download>Download Building (.zip)</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Building 3: The Black Chalice Fortified Tavern -->
+          <article class="building-card">
+            <a class="building-media" href="previews/sheet_28_black_chalice_tavern.png" target="_blank" rel="noopener" title="Open Black Chalice Tavern Contact Sheet 28">
+              <img src="previews/card_tavern.png" alt="The Black Chalice Fortified Tavern assembled and exploded lift-off stack" loading="lazy" width="760" height="400" />
+              <div class="plate-angle-tags">
+                <span>Assembled Stack</span>
+                <span>Exploded Lift-Off</span>
+              </div>
+            </a>
+            <div class="building-body">
+              <div class="building-head">
+                <span class="building-code">115–117 · Wide Street Inn</span>
+                <h3>&ldquo;The Black Chalice&rdquo; Fortified Tavern</h3>
+                <p>Broad 42 mm arched taproom entry, Black Chalice signboard, solid stone hearth &amp; chimney stack, bar counter &amp; hooped ale barrels, shelled MG corner, and a street-facing gabled sniper dormer.</p>
+              </div>
+              <div class="building-stats">
+                <div><span>Footprint</span><strong>172 × 116 mm</strong></div>
+                <div><span>Height</span><strong>250 mm</strong></div>
+                <div><span>6×2 Magnets</span><strong>22 (6 + 5)</strong></div>
+              </div>
+              <ul class="building-floors" aria-label="Black Chalice Tavern floors">
+                <li>
+                  <span><strong>115</strong> Ground Taproom · Bar, Hearth &amp; Stairs</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="115">3D</button>
+                    <a class="chip-btn" href="stl/115_tavern_ground_floor.stl" download>STL</a>
+                  </div>
+                </li>
+                <li>
+                  <span><strong>116</strong> Billeting Hall · MG Corner &amp; Ladder</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="116">3D</button>
+                    <a class="chip-btn" href="stl/116_tavern_second_floor.stl" download>STL</a>
+                  </div>
+                </li>
+                <li>
+                  <span><strong>117</strong> Dormer Loft · Sniper Dormer &amp; Chimney</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="117">3D</button>
+                    <a class="chip-btn" href="stl/117_tavern_attic_roof.stl" download>STL</a>
+                  </div>
+                </li>
+              </ul>
+              <div class="building-footer">
+                <a class="btn btn-secondary btn-sm" href="previews/sheet_28_black_chalice_tavern.png" target="_blank" rel="noopener">Sheet 28</a>
+                <a class="btn btn-primary btn-sm" href="stl/black_chalice_tavern.zip" download>Download Building (.zip)</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Building 4: Frontline Bell-Tower Gatehouse -->
+          <article class="building-card">
+            <a class="building-media" href="previews/sheet_29_belltower_gatehouse.png" target="_blank" rel="noopener" title="Open Bell-Tower Gatehouse Contact Sheet 29">
+              <img src="previews/card_belltower.png" alt="Frontline Bell-Tower Gatehouse assembled and exploded lift-off stack" loading="lazy" width="760" height="400" />
+              <div class="plate-angle-tags">
+                <span>Assembled Stack</span>
+                <span>Exploded Lift-Off</span>
+              </div>
+            </a>
+            <div class="building-body">
+              <div class="building-head">
+                <span class="building-code">118–120 · Civic Watchtower (11.6″ Tall)</span>
+                <h3>Frontline Bell-Tower Gatehouse</h3>
+                <p>Pass-through 42 mm Gothic street archway front-to-back, 45° corbeled stone watch-gallery ledges, breached guardroom, cradled cracked war bell, and a 4-sided 52° hipped slate spire with cross finial.</p>
+              </div>
+              <div class="building-stats">
+                <div><span>Footprint</span><strong>116 × 116 mm</strong></div>
+                <div><span>Height</span><strong>295 mm</strong></div>
+                <div><span>6×2 Magnets</span><strong>16 (4 + 4)</strong></div>
+              </div>
+              <ul class="building-floors" aria-label="Bell-Tower Gatehouse floors">
+                <li>
+                  <span><strong>118</strong> Ground Archway · Pass-Through Gate</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="118">3D</button>
+                    <a class="chip-btn" href="stl/118_belltower_ground_arch.stl" download>STL</a>
+                  </div>
+                </li>
+                <li>
+                  <span><strong>119</strong> Guardroom · Corbel Ledges &amp; Ladder</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="119">3D</button>
+                    <a class="chip-btn" href="stl/119_belltower_second_guardroom.stl" download>STL</a>
+                  </div>
+                </li>
+                <li>
+                  <span><strong>120</strong> Belfry &amp; Spire · Cracked Bell &amp; Cross</span>
+                  <div class="floor-btns">
+                    <button type="button" class="chip-btn" data-inspect-id="120">3D</button>
+                    <a class="chip-btn" href="stl/120_belltower_belfry_spire.stl" download>STL</a>
+                  </div>
+                </li>
+              </ul>
+              <div class="building-footer">
+                <a class="btn btn-secondary btn-sm" href="previews/sheet_29_belltower_gatehouse.png" target="_blank" rel="noopener">Sheet 29</a>
+                <a class="btn btn-primary btn-sm" href="stl/belltower_gatehouse.zip" download>Download Building (.zip)</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -492,6 +737,6 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=120"></script>
+  <script type="module" src="app.js?v=121"></script>
 </body>
 </html>

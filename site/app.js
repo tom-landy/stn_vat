@@ -2114,6 +2114,15 @@ function renderGallery() {
 }
 
 function bindEvents() {
+  document.querySelectorAll('[data-inspect-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const piece = PIECES.find((p) => p.id === btn.dataset.inspectId);
+      if (!piece) return;
+      setViewMode('3d');
+      selectPiece(piece, true);
+    });
+  });
+
   document.querySelectorAll('[data-floor]').forEach(button => {
     button.addEventListener('click', () => {
       const next = button.dataset.floor === 'on';

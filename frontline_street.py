@@ -954,7 +954,19 @@ STREET_BUILDINGS = [
 
 
 def pack():
-    """Package frontline_street.zip (all 4 magnetized lift-off buildings: 91-93 + 112-120) and refresh master ZIPs."""
+    """Package frontline_street.zip, per-building ZIPs, and refresh master ZIPs."""
+    per_building_zips = [
+        ("ruined_apothecary.zip", STREET_BUILDINGS[0][1]),
+        ("black_chalice_tavern.zip", STREET_BUILDINGS[1][1]),
+        ("belltower_gatehouse.zip", STREET_BUILDINGS[2][1]),
+    ]
+    for zname, pieces in per_building_zips:
+        zpath = os.path.join(OUT_DIR, zname)
+        with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+            for fn, _ in pieces:
+                zf.write(os.path.join(OUT_DIR, fn), arcname=fn)
+        print(f"Packaged 3 STLs -> {zpath} ({os.path.getsize(zpath) / 1e6:.2f} MB)")
+
     street_files = [
         "91_townhouse_ground_floor.stl",
         "92_townhouse_second_floor.stl",

@@ -1155,3 +1155,247 @@ html { scroll-padding-top: 70px; }
 
 #wall-note { margin: .65rem 0 0; font-size: .85rem; color: var(--ink-parchment); }
 #wall-note a { color: var(--brass-bright); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   Frontline Town Street Dedicated Section (4 Magnetized Lift-Off Buildings)
+   ========================================================================== */
+
+.street-section {
+  background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(197, 155, 87, 0.06), transparent 70%);
+}
+
+.street-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.street-specs-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.street-spec-pill {
+  background: var(--bg-iron);
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--brass);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.95rem;
+}
+
+.street-spec-pill strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  margin-bottom: 0.2rem;
+}
+
+.street-spec-pill span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-parchment);
+  line-height: 1.4;
+}
+
+.street-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.building-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-iron);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.building-card:hover {
+  border-color: var(--brass);
+}
+
+.building-media {
+  position: relative;
+  display: block;
+  background: #141311;
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.building-media img {
+  width: 100%;
+  aspect-ratio: 760 / 400;
+  object-fit: cover;
+  transition: transform 0.28s ease;
+}
+
+.building-media:hover img {
+  transform: scale(1.02);
+}
+
+.building-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.2rem 1.25rem 1.25rem;
+  gap: 1rem;
+}
+
+.building-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 0.3rem;
+}
+
+.building-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.45rem;
+  color: var(--ink-bone);
+}
+
+.building-head p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-parchment);
+  line-height: 1.5;
+}
+
+.building-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.building-stats > div {
+  background: var(--bg-slate);
+  padding: 0.55rem 0.7rem;
+}
+
+.building-stats span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-ash);
+}
+
+.building-stats strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-bone);
+  margin-top: 0.12rem;
+}
+
+.building-floors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.building-floors li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.42rem 0.65rem;
+  background: rgba(18, 17, 15, 0.55);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--ink-parchment);
+}
+
+.building-floors li strong {
+  font-family: var(--font-mono);
+  color: var(--brass-bright);
+  margin-right: 0.35rem;
+}
+
+.floor-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.floor-btns .chip-btn {
+  padding: 0.24rem 0.55rem;
+  font-size: 0.7rem;
+}
+
+.building-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.building-footer .btn-primary {
+  flex: 1;
+}
+
+@media (max-width: 1024px) {
+  .mobile-nav {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .street-specs-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .street-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .street-specs-strip {
+    grid-template-columns: 1fr;
+  }
+  .street-head-actions {
+    width: 100%;
+  }
+  .street-head-actions .btn {
+    flex: 1;
+  }
+  .building-body {
+    padding: 0.95rem;
+  }
+  .building-floors li {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.55rem;
+  }
+  .floor-btns .chip-btn {
+    min-height: 36px;
+    padding: 0.3rem 0.6rem;
+  }
+}

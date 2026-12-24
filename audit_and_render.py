@@ -607,6 +607,45 @@ def render_frontline_street_showcase(stl_dir, out_path):
     print(f"Saved frontline street showcase: {out_path}")
 
 
+def render_street_building_cards(stl_dir, preview_dir):
+    """Render 4 matching side-by-side (Assembled | Exploded) 760x400 card banners for the Frontline Street section."""
+    def load(name):
+        return trimesh.load(os.path.join(stl_dir, name), force="mesh")
+
+    def stack(f1, f2, f3, gap=0.0):
+        m1, m2, m3 = load(f1), load(f2), load(f3)
+        m2.apply_translation([0.0, 0.0, 76.0 + gap])
+        m3.apply_translation([0.0, 0.0, 148.0 + gap * 2.0])
+        return trimesh.util.concatenate([m1, m2, m3])
+
+    cards = [
+        ("card_townhouse.png",
+         ("91_townhouse_ground_floor.stl", "92_townhouse_second_floor.stl", "93_townhouse_attic_roof.stl"),
+         (180, 172, 160)),
+        ("card_apothecary.png",
+         ("112_apothecary_ground_floor.stl", "113_apothecary_second_floor.stl", "114_apothecary_attic_roof.stl"),
+         (182, 174, 162)),
+        ("card_tavern.png",
+         ("115_tavern_ground_floor.stl", "116_tavern_second_floor.stl", "117_tavern_attic_roof.stl"),
+         (184, 172, 156)),
+        ("card_belltower.png",
+         ("118_belltower_ground_arch.stl", "119_belltower_second_guardroom.stl", "120_belltower_belfry_spire.stl"),
+         (176, 174, 166)),
+    ]
+    pw, ph, gap_px = 374, 400, 12
+    for fname, (f1, f2, f3), rgb in cards:
+        asm = stack(f1, f2, f3, gap=0.0)
+        exp = stack(f1, f2, f3, gap=30.0)
+        img_l = render_mesh_view(asm, azim_deg=-124.0, elev_deg=21.0, img_w=pw, img_h=ph, base_rgb=rgb, bg_rgb=(21, 20, 18))
+        img_r = render_mesh_view(exp, azim_deg=-124.0, elev_deg=19.0, img_w=pw, img_h=ph, base_rgb=rgb, bg_rgb=(21, 20, 18))
+        canvas = Image.new("RGB", (pw * 2 + gap_px, ph), (16, 15, 13))
+        canvas.paste(img_l, (0, 0))
+        canvas.paste(img_r, (pw + gap_px, 0))
+        out_path = os.path.join(preview_dir, fname)
+        canvas.save(out_path)
+        print(f"Saved street building card: {out_path}")
+
+
 def main():
     import sys
     from concurrent.futures import ProcessPoolExecutor
@@ -703,6 +742,7 @@ def main():
 
     if only_street or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not floorless and any(f"{n:02d}" in by_prefix for n in range(112, 121))):
         render_frontline_street_showcase(STL_DIR, os.path.join(PREVIEW_DIR, "frontline_street.png"))
+        render_street_building_cards(STL_DIR, PREVIEW_DIR)
 
     if only_townhouse or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_street and not floorless and any(f"{n:02d}" in by_prefix for n in range(91, 94))):
         render_townhouse_showcase(STL_DIR, os.path.join(PREVIEW_DIR, "fortified_townhouse.png"))
