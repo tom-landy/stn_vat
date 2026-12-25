@@ -13,17 +13,16 @@ Engineering specs:
 """
 import math
 import os
-import time
+import sys
 import zipfile
 
 import manifold3d as md
 import numpy as np
 
-from cinderbrook import batten, thin_panel, timber
 from generate_trench_kit import (
-    BASE_DIR, OUT_DIR, box, chamfered_box, export_stl, extrude_x, extrude_y, make_sandbag, union_all,
+    BASE_DIR, OUT_DIR, box, chamfered_box, extrude_x, extrude_y, make_sandbag, union_all,
 )
-from last_vigil import MASONRY, debris, facade, lancet, relief, stone
+from last_vigil import lancet, relief, stone
 
 # ---------------------------------------------------------------------------
 # Shared Modular Footprint, Thin Floors & 6x2 mm Magnet Pocket Spec
@@ -265,277 +264,43 @@ def pitched_slate_roof_section(x_min, x_max, y_half=WY + 2.8, z_eave=FLOOR_T, pi
     return roof
 
 
-# ---------------------------------------------------------------------------
-# 91: Ground Floor (Thin 2.4 mm Flagstone Floor + 4.8 mm Stone + Stairs + 4 Top Magnets)
-# ---------------------------------------------------------------------------
-
-def build_ground_floor():
-    parts = [thin_flagstone_floor(W_OUT, D_OUT, FLOOR_T)]
-    h = H_FLOOR1
-
-    w_front = facade(501, [(-WX, h), (WX, h)], [(-32.0, 42.0, 34.0, 0.0)], thickness=MASONRY)
-    niche_cut = lancet(12.0, 14.0, 38.0, 18.0, -MASONRY / 2 - 4.0, 0.4)
-    niche_frame = lancet(12.0, 19.0, 38.0, 15.0, -MASONRY / 2 - 2.4, -MASONRY / 2 + 0.8) - niche_cut
-    sill = relief(12.0, 18.0, -MASONRY / 2, 13.0, 5.5, 3.2)
-    relic = union_all([
-        stone(12.0, -1.0, 18.0, 5.2, 2.8, 12.0, 0.6),
-        md.Manifold.cylinder(6.0, 2.2, 0.4, 12).translate([12.0, -1.0, 29.5]),
-        box(1.8, 1.4, 14.0, 12.0, -1.8, 20.0, center_xy=True),
-        box(7.5, 1.4, 1.8, 12.0, -1.8, 28.0, center_xy=True),
-        box(5.0, 1.4, 1.5, 12.0, -1.8, 31.5, center_xy=True),
-    ])
-    scar = lancet(-4.0, 13.0, 34.0, 24.0, -MASONRY / 2 - 4.0, MASONRY / 2 + 4.0)
-    w_front = union_all([w_front - niche_cut - scar, niche_frame, sill, relic,
-                         stone(-32.0, -MASONRY / 2 - 2.0, 0.0, 48.0, 6.0, 2.8, 0.4)])
-    parts.append(w_front.translate([0, -WY, 0]))
-
-    w_right = facade(502, [(-WY, h), (WY, h)],
-                     [(-22.0, 16.0, 34.0, 17.0), (22.0, 16.0, 34.0, 17.0)], thickness=MASONRY)
-    shutters = shutter_pair(-22.0, -MASONRY / 2, 17.0, 16.0, 24.0) + shutter_pair(22.0, -MASONRY / 2, 17.0, 16.0, 24.0)
-    parts.append(union_all([w_right] + shutters).rotate([0, 0, 90]).translate([WX, 0, 0]))
-    parts.append(sandbag_stack(WX + 6.8, -22.0, 0.0, n_bot=3, layers=3, bag_l=13.5, bag_w=8.2, bag_h=5.6, rot_z=90, seed=510))
-
-    w_left = facade(503, [(-WY, h), (WY, h)],
-                    [(-24.0, 10.0, 38.0, 22.0), (24.0, 10.0, 38.0, 22.0)], thickness=MASONRY)
-    parts.append(w_left.rotate([0, 0, -90]).translate([-WX, 0, 0]))
-    parts.append(stone(-WX - 4.2, 0.0, 0.0, 8.5, 11.0, 34.0, 0.9))
-    parts.append(stone(-WX - 3.4, 0.0, 32.0, 6.8, 9.5, 28.0, 0.8))
-    parts.append(stone(-WX - 2.6, 0.0, 58.0, 5.2, 8.0, 18.0, 0.7))
-
-    w_back = facade(504, [(-WX, h), (WX, h)], [(-34.0, 36.0, 34.0, 0.0)], thickness=MASONRY)
-    parts.append(w_back.rotate([0, 0, 180]).translate([0, WY, 0]))
-
-    for i, (cx, cy) in enumerate(MAGS_F1_F2):
-        parts.append(corner_quoin(cx, cy, 0.0, h, w=10.2, seed=520 + i))
-    for sy in (-WY, WY):
-        parts.append(relief(0.0, W_OUT + 1.0, sy - MASONRY / 2 - 0.1, h - 3.6, 3.6, 1.4))
-        parts.append(relief(0.0, W_OUT + 1.0, -sy - MASONRY / 2 - 0.1, h - 3.6, 3.6, 1.4).mirror([0, 1, 0]))
-    for sx in (-WX, WX):
-        parts.append(relief(0.0, D_OUT + 1.0, -MASONRY / 2 - 0.1, h - 3.6, 3.6, 1.4).rotate([0, 0, 90 if sx > 0 else -90]).translate([sx, 0, 0]))
-
-    parts.append(interior_staircase(x_start=-62.0, x_end=6.0, y_back=WY - 2.6, z0=FLOOR_T, z1=h - 3.0, width=22.0, n_steps=11))
-    parts.extend(debris(530, -2.0, -52.0, 12.0, 16))
-    parts.append(timber_crate(54.0, -42.0, FLOOR_T, 16.0, 13.0, 12.0, rot_z=12.0))
-
-    ground = union_all(parts)
-    mags_top = union_all([magnet_pocket_top(cx, cy, h) for cx, cy in MAGS_F1_F2])
-    return (ground - mags_top).trim_by_plane([0, 0, 1], 0.0)
-
-
-# ---------------------------------------------------------------------------
-# 92: Second Floor (Thin 2.4 mm Plank Deck + 3.6 mm Half-Timber + Ladder + Magnets)
-# ---------------------------------------------------------------------------
-
-def build_second_floor():
-    h = H_FLOOR2
-    stair_hole = box(54.0, 23.0, 10.0, -38.0, 45.5, -2.0, center_xy=True)
-    parts = [thin_plank_floor(W_OUT, D_OUT, FLOOR_T, seed=601, cutout_boxes=[stair_hole])]
-
-    parts.append(box(54.0, 2.2, 8.5, -38.0, 33.2, FLOOR_T, center_xy=True))
-    for px in (-64.0, -38.0, -12.0):
-        parts.append(stone(px, 33.2, FLOOR_T, 3.6, 3.6, 11.0, 0.35))
-
-    front_prof = [
-        (-WX, h), (-10.0, h), (-6.0, 56.0), (0.0, 46.0), (6.0, 28.0),
-        (14.0, 17.0), (26.0, 15.0), (42.0, 16.0), (54.0, 19.0), (WX, 22.0),
-    ]
-    w_front = timber(602, front_prof,
-                     studs=[-68, -48, -28, -12, 16, 44, 68],
-                     braces=[(-68, -48, 8, 44), (-28, -12, 44, 8)],
-                     rails=[6, 44, h - 5], planks=False)
-    w_front -= lancet(-38.0, 18.0, 40.0, 20.0, -10.0, 10.0)
-    parts.append(thin_panel(w_front).translate([0, -WY, 0]))
-    parts.append(sandbag_stack(-38.0, -WY + 1.0, 19.5, n_bot=2, layers=2, bag_l=11.0, bag_w=7.0, bag_h=4.6, rot_z=0, seed=610))
-    parts.append(sandbag_stack(36.0, -WY + 1.5, 14.5, n_bot=4, layers=2, bag_l=13.5, bag_w=7.8, bag_h=5.0, rot_z=0, seed=615))
-
-    right_prof = [
-        (-WY, 22.0), (-42.0, 18.0), (-26.0, 21.0), (-18.0, 38.0),
-        (-12.0, 54.0), (-4.0, h), (WY, h),
-    ]
-    w_right = timber(603, right_prof,
-                     studs=[-56, -30, -6, 20, 44, 56],
-                     braces=[(20, 44, 8, 44)],
-                     rails=[6, 44, h - 5], planks=False)
-    w_right -= lancet(32.0, 16.0, 42.0, 20.0, -10.0, 10.0)
-    parts.append(thin_panel(w_right).rotate([0, 0, 90]).translate([WX, 0, 0]))
-    parts.append(sandbag_stack(WX - 1.5, -38.0, 17.5, n_bot=3, layers=2, bag_l=13.0, bag_w=7.5, bag_h=4.8, rot_z=90, seed=620))
-
-    w_left = timber(604, [(-WY, h), (WY, h)],
-                    studs=[-56, -28, 0, 28, 56],
-                    braces=[(-56, -28, 8, 44), (28, 56, 44, 8)],
-                    rails=[6, 44, h - 5], planks=False)
-    w_left -= lancet(14.0, 14.0, 42.0, 20.0, -10.0, 10.0)
-    parts.append(thin_panel(w_left).rotate([0, 0, -90]).translate([-WX, 0, 0]))
-    parts.append(wall_ladder(-WX + 2.2, -22.0, FLOOR_T, h, facing_x=1, width=16.0))
-
-    w_back = timber(605, [(-WX, h), (WX, h)],
-                    studs=[-68, -36, 0, 36, 68],
-                    braces=[(-68, -36, 8, 44), (36, 68, 44, 8)],
-                    rails=[6, 44, h - 5], planks=False)
-    w_back -= union_all([lancet(-18.0, 14.0, 42.0, 20.0, -10.0, 10.0),
-                         lancet(18.0, 14.0, 42.0, 20.0, -10.0, 10.0)])
-    parts.append(thin_panel(w_back).rotate([0, 0, 180]).translate([0, WY, 0]))
-
-    col_heights = {(-WX, -WY): h, (WX, -WY): 22.0, (-WX, WY): h, (WX, WY): h}
-    for i, (cx, cy) in enumerate(MAGS_F1_F2):
-        parts.append(corner_quoin(cx, cy, 0.0, col_heights[(cx, cy)], w=10.2, seed=630 + i))
-    parts.append(box(9.6, 9.6, h, -12.0, -WY, 0.0, center_xy=True))
-    parts.append(box(9.6, 9.6, h, WX, -6.0, 0.0, center_xy=True))
-
-    parts.append(timber_crate(46.0, 38.0, FLOOR_T, 18.0, 14.0, 13.0, rot_z=-8.0))
-    parts.append(timber_crate(24.0, 42.0, FLOOR_T, 14.0, 12.0, 10.5, rot_z=14.0))
-
-    floor2 = union_all(parts)
-    mags_bot = union_all([magnet_pocket_bottom(cx, cy, 0.0) for cx, cy in MAGS_F1_F2])
-    mags_top = union_all([magnet_pocket_top(lx, ly, h) for lx, ly in MAGS_F2_F3])
-    return (floor2 - mags_bot - mags_top).trim_by_plane([0, 0, 1], 0.0)
-
-
-# ---------------------------------------------------------------------------
-# 93: Ruined Attic & Sniper Parapet (Thin 2.4 mm Deck + 52° Slate Roof + 5 Bottom Magnets)
-# ---------------------------------------------------------------------------
-
-def build_attic_roof():
-    hatch_cut = box(19.5, 20.0, 10.0, -58.5, -22.0, -2.0, center_xy=True)
-    breach_cut = box(78.0, 56.0, 14.0, 39.0, -37.0, -2.0, center_xy=True)
-    parts = [thin_plank_floor(W_OUT, D_OUT, FLOOR_T, seed=701, cutout_boxes=[hatch_cut, breach_cut])]
-
-    for idx, yj in enumerate([-8.0, 2.0, 12.0, 22.0]):
-        parts.append(box(11.0, 2.6, FLOOR_T - 0.1, -5.5 + (idx % 2) * 3.0, yj, 0.0, center_xy=True))
-    for idx, xj in enumerate([4.0, 16.0, 28.0, 42.0, 56.0]):
-        parts.append(box(2.6, 10.0 + (idx % 2) * 3.5, FLOOR_T - 0.1, xj, -10.0, 0.0, center_xy=True))
-
-    left_roof = pitched_slate_roof_section(-74.0, -22.0, y_half=WY + 2.8, z_eave=FLOOR_T, pitch_deg=52.0, thick=3.8, seed=710)
-    blast_l = extrude_y([(-36.0, 96.0), (-16.0, 96.0), (-16.0, 24.0), (-26.0, 44.0), (-30.0, 62.0)], 150.0, -75.0)
-    parts.append(left_roof - blast_l)
-
-    peak_z = FLOOR_T + (WY + 2.8) * math.tan(math.radians(52.0))
-    g_left = facade(712, [(-WY, FLOOR_T + 2.0), (0.0, peak_z + 3.0), (WY, FLOOR_T + 2.0)],
-                    [(0.0, 15.0, 34.0, 12.0)], thickness=MASONRY)
-    parts.append(g_left.rotate([0, 0, -90]).translate([-WX, 0, 0]))
-    parts.append(stone(-WX, -WY, 0.0, 10.2, 10.2, 14.0, 0.6))
-    parts.append(stone(-WX, WY, 0.0, 10.2, 10.2, 14.0, 0.6))
-
-    right_roof = pitched_slate_roof_section(20.0, 74.0, y_half=WY + 2.8, z_eave=FLOOR_T, pitch_deg=52.0, thick=3.8, seed=720)
-    right_roof ^= box(64.0, 68.0, 140.0, 47.0, 34.0, 0.0, center_xy=True)
-    blast_r = extrude_y([(16.0, 96.0), (36.0, 96.0), (28.0, 56.0), (24.0, 36.0), (16.0, 24.0)], 150.0, -75.0)
-    parts.append(right_roof - blast_r)
-
-    g_right = facade(722, [(-6.0, 16.0), (-2.0, 48.0), (0.0, peak_z + 2.0), (WY, FLOOR_T + 2.0)],
-                     [(22.0, 14.0, 32.0, 12.0)], thickness=MASONRY)
-    parts.append(g_right.rotate([0, 0, 90]).translate([WX, 0, 0]))
-    parts.append(stone(WX, WY, 0.0, 10.2, 10.2, 14.0, 0.6))
-
-    tan_p = math.tan(math.radians(52.0))
-    for rx in (-21.0, -13.0, 21.0):
-        raf_poly = [
-            (WY, FLOOR_T), (WY - 3.6, FLOOR_T),
-            (10.0, FLOOR_T + (WY - 10.0) * tan_p),
-            (10.0 + 3.6, FLOOR_T + (WY - 10.0) * tan_p),
-        ]
-        parts.append(extrude_x(raf_poly, 3.0, rx - 1.5))
-
-    w_rear_knee = facade(725, [(-WX, 18.0), (-20.0, 22.0), (0.0, 16.0), (22.0, 20.0), (WX, 18.0)], thickness=MASONRY)
-    parts.append(w_rear_knee.rotate([0, 0, 180]).translate([0, WY, 0]))
-    parts.append(sandbag_stack(-22.0, -WY + 6.0, FLOOR_T, n_bot=3, layers=3, bag_l=13.0, bag_w=7.8, bag_h=5.2, rot_z=6, seed=730))
-    parts.append(sandbag_stack(42.0, -4.0, FLOOR_T, n_bot=3, layers=2, bag_l=13.0, bag_w=7.6, bag_h=5.0, rot_z=-8, seed=735))
-    parts.append(timber_crate(2.0, 44.0, FLOOR_T, 15.0, 12.0, 10.0, rot_z=5.0))
-
-    ch_x, ch_y = -52.0, -16.0
-    chim = union_all([
-        stone(ch_x, ch_y, FLOOR_T, 18.0, 16.0, 62.0, 0.9),
-        stone(ch_x, ch_y, 62.0, 16.0, 14.0, 32.0, 0.8),
-        stone(ch_x, ch_y, 92.0, 18.5, 16.5, 4.5, 0.7),
-        md.Manifold.cylinder(8.0, 2.6, 2.2, 16).translate([ch_x - 3.6, ch_y, 95.5]),
-        md.Manifold.cylinder(8.0, 2.6, 2.2, 16).translate([ch_x + 3.6, ch_y, 95.5]),
-    ])
-    for row in range(5):
-        zc = 64.0 + row * 5.4
-        for ang in (0, 90, 180, 270):
-            edge = -7.0 if ang % 180 == 0 else -8.0
-            for dx in (-3.2, 3.2):
-                parts.append(relief(dx, 5.8, edge, zc, 4.8, 0.75).rotate([0, 0, ang]).translate([ch_x, ch_y, 0]))
-    parts.append(chim)
-
-    cx_f, cy_f, cz_f = ch_x, ch_y, 95.5
-    cross_parts = [
-        stone(cx_f, cy_f, cz_f, 2.8, 2.8, 20.0, 0.35),
-        box(12.5, 2.6, 2.6, cx_f, cy_f, cz_f + 9.5, center_xy=True),
-        box(8.5, 2.6, 2.4, cx_f, cy_f, cz_f + 14.2, center_xy=True),
-    ]
-    for arm_w, arm_z in ((12.5, cz_f + 9.5), (8.5, cz_f + 14.2)):
-        for s in (-1, 1):
-            g_poly = [(0.0, arm_z - (arm_w * 0.5 - 1.2)), (s * (arm_w * 0.5 - 0.3), arm_z + 0.2), (0.0, arm_z + 0.2)]
-            if s < 0:
-                g_poly = list(reversed(g_poly))
-            cross_parts.append(extrude_y(g_poly, 2.2, cy_f - 1.1).translate([cx_f, 0, 0]))
-    parts.extend(cross_parts)
-
-    for lx, ly in MAGS_F2_F3:
-        parts.append(box(10.0, 10.0, 8.0, lx, ly, 0.0, center_xy=True))
-
-    attic = union_all(parts)
-    mags_bot = union_all([magnet_pocket_bottom(lx, ly, 0.0) for lx, ly in MAGS_F2_F3])
-    return (attic - mags_bot).trim_by_plane([0, 0, 1], 0.0)
-
-
-TOWNHOUSE = [
-    ("91_townhouse_ground_floor.stl", build_ground_floor),
-    ("92_townhouse_second_floor.stl", build_second_floor),
-    ("93_townhouse_attic_roof.stl", build_attic_roof),
-]
+# The floors themselves are sculpted in townhouse_sculpt.py. The parts above also
+# build the other street buildings and the basilica.
+TOWNHOUSE = ["91_townhouse_ground_floor.stl", "92_townhouse_second_floor.stl", "93_townhouse_attic_roof.stl"]
 
 
 def pack():
-    """Package fortified_townhouse.zip and refresh both 93-STL master kit ZIPs."""
+    """Package fortified_townhouse.zip and refresh both full-kit ZIPs."""
     set_zip = os.path.join(OUT_DIR, "fortified_townhouse.zip")
     with zipfile.ZipFile(set_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-        for fn, _ in TOWNHOUSE:
+        for fn in TOWNHOUSE:
             zf.write(os.path.join(OUT_DIR, fn), arcname=fn)
     print(f"Packaged 3 Fortified Townhouse STLs -> {set_zip} ({os.path.getsize(set_zip) / 1e6:.2f} MB)")
 
-    all_stls = sorted(f for f in os.listdir(OUT_DIR) if f.endswith(".stl") and "_deep_" not in f)
-    master_zip = os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip")
-    with zipfile.ZipFile(master_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-        for f in all_stls:
-            zf.write(os.path.join(OUT_DIR, f), arcname=f)
-    print(f"Repackaged {len(all_stls)} total STLs -> {master_zip} ({os.path.getsize(master_zip) / 1e6:.2f} MB)")
-
-    fl_dir = os.path.join(OUT_DIR, "floorless")
-    fl_zip = os.path.join(fl_dir, "terrain_kit.zip")
-    if os.path.isdir(fl_dir):
-        with zipfile.ZipFile(fl_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-            for f in all_stls:
-                alt = os.path.join(fl_dir, f.replace(".stl", "_floorless.stl"))
-                if os.path.exists(alt):
-                    zf.write(alt, arcname=os.path.basename(alt))
-                else:
-                    zf.write(os.path.join(OUT_DIR, f), arcname=f)
-        print(f"Repackaged {len(all_stls)} total STLs (floorless default) -> {fl_zip} ({os.path.getsize(fl_zip) / 1e6:.2f} MB)")
+    from build_kit_zips import build_master_zips
+    build_master_zips()
 
 
 def main():
-    t0 = time.time()
-    print("=" * 78)
-    print("Fortified Frontline Townhouse Strongpoint (3 Magnetized Lift-Off STLs: 91-93)")
-    print("=" * 78)
-    solids = {}
-    for fn, builder in TOWNHOUSE:
-        s = builder()
-        solids[fn] = s
-        print(export_stl(s, fn))
+    """Sculpt any floors named on the command line (all by default), check the stack and repack."""
+    import trimesh
 
-    # Mathematical stack interference check
-    s1 = solids["91_townhouse_ground_floor.stl"]
-    s2 = solids["92_townhouse_second_floor.stl"].translate([0, 0, H_FLOOR1])
-    s3 = solids["93_townhouse_attic_roof.stl"].translate([0, 0, H_FLOOR1 + H_FLOOR2])
-    ov12 = (s1 ^ s2).volume()
-    ov23 = (s2 ^ s3).volume()
-    print(f"[FIT CHECK] Floor1^Floor2 overlap = {ov12:.4f} mm3 | Floor2^Floor3 overlap = {ov23:.4f} mm3")
-    assert ov12 < 0.01 and ov23 < 0.01, f"Stack collision detected: {ov12}, {ov23}"
+    from townhouse_sculpt import TOWNHOUSE as FLOORS, make
+    wanted = [a for a in sys.argv[1:] if a.isdigit()]
+    for fn, build in FLOORS:
+        if "--pack" not in sys.argv and (not wanted or fn.split("_")[0] in wanted):
+            make(fn, build)
 
+    def load(fn, z):
+        t = trimesh.load(os.path.join(OUT_DIR, fn))
+        t.merge_vertices()
+        return md.Manifold(md.Mesh(t.vertices.astype(np.float32), t.faces.astype(np.uint32))).translate([0, 0, z])
+    s1, s2, s3 = (load(fn, z) for fn, z in zip(TOWNHOUSE, (0, H_FLOOR1, H_FLOOR1+H_FLOOR2)))
+    over = (s1 ^ s2).volume(), (s2 ^ s3).volume()
+    print(f"Overlap between floors: {over[0]:.3f} and {over[1]:.3f} mm3")
+    if max(over) > .01:
+        raise SystemExit("The floors collide")
     pack()
-    print(f"Done in {time.time() - t0:.1f}s.")
 
 
 if __name__ == "__main__":

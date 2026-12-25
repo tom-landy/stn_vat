@@ -929,7 +929,7 @@ const PIECES = [
     dims: '162 × 133 × 76 mm',
     overhang: '1.65%',
     bed: '191.0 cm²',
-    desc: 'Ground story of the 3-level lift-off townhouse strongpoint: thin 2.4 mm weathered flagstone floor, 4.8 mm coursed ashlar stone walls, 42 mm-clear arched front doorway, rear breach, shuttered sandbagged windows, Gothic saint shrine niche, built-in interior wooden staircase, and 4 recessed 6×2 mm top magnet pockets.',
+    desc: 'Ground storey, sculpted stone by stone: worn ashlar and quoins, a 39 mm front door with one leaf still hanging, Saint Barbara in her niche, a ragged shell hole with rubble both sides, leaded and shuttered windows, sandbags and a wide rear door. Inside are flagstones, a pointed hearth, dresser, stores, and a timber stair that climbs to the deck above with 45 mm of headroom on every tread. Four 6×2 mm magnet pockets on top.',
   },
   {
     id: '92',
@@ -942,7 +942,7 @@ const PIECES = [
     dims: '155 × 131 × 72 mm',
     overhang: '1.45%',
     bed: '172.2 cm²',
-    desc: 'Lift-off second story (deck sits at 78.4 mm / 3.09" for Trench Crusade Elevation & Diving Charge): thin 2.4 mm scored plank floor, stairwell cutout with safety rail, 3.6 mm half-timber walls, sandbagged MG firing window, blown-out corner parapet, interior crates, flush attic ladder, and 6×2 mm top & bottom magnet pockets.',
+    desc: 'Second storey, deck at 78.4 mm (3.09") for Trench Crusade Elevation and Diving Charge: oak frame and cracked plaster broken back to the laths, one corner blown out behind sandbags. The stairwell rail is open at the head of the stairs so models can step off. Furnished with a hearth, bed, bookcase, longcase clock and dresser, plus a ladder that lines up with the attic hatch. 6×2 mm magnet pockets top and bottom.',
   },
   {
     id: '93',
@@ -955,7 +955,7 @@ const PIECES = [
     dims: '156 × 129 × 116 mm',
     overhang: '1.58%',
     bed: '141.8 cm²',
-    desc: 'Lift-off ruined attic & sniper roof (deck sits at 150.4 mm / 5.92"): thin 2.4 mm plank floor with attic hatch cutout over the 2nd-floor ladder, steep 52° overlapping slate-shingled gables, broken roof joists, sandbagged sniper parapets, coursed stone chimney, Patriarchal Cross finial, and 5 recessed 6×2 mm underside magnet pockets.',
+    desc: 'Ruined attic, deck at 150.4 mm (5.92"): slipped and missing slates on a 52° roof, bare rafters, snapped joists over the drop, a sandbagged firing line, a brick stack clear of the hatch and a Patriarchal cross on the gable. Five 6×2 mm magnet pockets underneath.',
   },
   // The Deep Cut: drop-in trenches for 50 mm foam (94–111)
   {
@@ -1669,14 +1669,14 @@ function edition(piece) {
 }
 
 function resolveSetZip(zipBase) {
-  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=128';
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=129';
   const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
   return { href, download };
 }
 
 function resolveFloorPreview(path) {
   const clean = path.split('?')[0].replace('_floorless.', '.');
-  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=128';
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=129';
 }
 
 function getParentBundle(piece) {
@@ -1684,7 +1684,7 @@ function getParentBundle(piece) {
   if (street) {
     return {
       name: street.name,
-      href: street.zip + '?v=128',
+      href: street.zip + '?v=129',
       download: street.zip.split('/').pop(),
       jumpHref: '#frontline-street',
       btnLabel: `Download ${street.name.split(' ')[0]} (.zip)`,
@@ -1693,7 +1693,7 @@ function getParentBundle(piece) {
   if (['124', '125', '126'].includes(piece.id)) {
     return {
       name: 'Deep Cut FC-50 Links',
-      href: 'stl/deep_cut_links.zip?v=128',
+      href: 'stl/deep_cut_links.zip?v=129',
       download: 'deep_cut_links.zip',
       jumpHref: '#kit-deep',
       btnLabel: 'Download Deep Cut Links (.zip)',
@@ -1701,7 +1701,7 @@ function getParentBundle(piece) {
   }
   const kit = KITS.find(k => k.pieceIds.includes(piece.id)) || KITS[0];
   const dl = kit.downloads[0];
-  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=128', download: dl.href.split('/').pop() };
+  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=129', download: dl.href.split('/').pop() };
   return {
     name: kit.shortName,
     href: resolved.href,
@@ -1725,7 +1725,7 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=128';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=129';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
@@ -2239,7 +2239,7 @@ function renderKits() {
         const res = resolveSetZip(dl.setZip);
         return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
       }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=128" download>${dl.label}</a>`;
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=129" download>${dl.label}</a>`;
     }).join('');
 
     const extrasHtml = (kit.extras || []).map(ex => {

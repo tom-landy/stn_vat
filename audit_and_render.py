@@ -238,6 +238,8 @@ def _audit_and_render_one(args):
         if "corner" in name or "dogleg" in name:
             view = (-135.0, 36.0 if "parapet" in name else 50.0)
         az_front, el_front, az_rear, el_rear = *view, view[0]+180.0, view[1]
+    elif "townhouse" in name:
+        az_front, el_front, az_rear, el_rear = -118.0, 30.0, 40.0, 44.0
     elif "abbey" in name or "farm" in name or "_rail_" in name:
         az_front, el_front, az_rear, el_rear = -63.0, 21.0, 115.0, 38.0
     elif "forest" in name:
@@ -516,10 +518,13 @@ def render_townhouse_showcase(stl_dir, out_path):
     m3_exp = m3.copy(); m3_exp.apply_translation([0.0, 0.0, 218.0])
     exploded = trimesh.util.concatenate([m1, m2_exp, m3_exp])
 
-    img_l = render_mesh_view(assembled, azim_deg=-126.0, elev_deg=22.0, img_w=620, img_h=640,
+    img_l = render_mesh_view(assembled, azim_deg=-126.0, elev_deg=22.0, img_w=1860, img_h=1920,
                              base_rgb=(176, 169, 158), bg_rgb=(22, 23, 27))
-    img_r = render_mesh_view(exploded, azim_deg=-126.0, elev_deg=20.0, img_w=620, img_h=640,
+    img_r = render_mesh_view(exploded, azim_deg=-126.0, elev_deg=20.0, img_w=1860, img_h=1920,
                              base_rgb=(176, 169, 158), bg_rgb=(22, 23, 27))
+
+    # The sculpted floors have triangles smaller than a pixel, so draw large and scale down.
+    img_l, img_r = (im.resize((620, 640), Image.LANCZOS) for im in (img_l, img_r))
 
     pad = 16
     hdr = 64
@@ -535,7 +540,7 @@ def render_townhouse_showcase(stl_dir, out_path):
     draw.text((pad, 14), "3-Story Fortified Frontline Townhouse Strongpoint (91–93) — Lift-Off Magnetized Floors", fill=(242, 224, 184), font=font_t)
     draw.text((pad, 42), "Thin 2.4 mm floors · 4.8 mm stone / 3.6 mm half-timber · Recessed 6×2 mm magnet pockets · Interior stairs & attic ladder · Support-free FDM",
               fill=(192, 198, 206), font=font_s)
-    draw.text((pad + 12, hdr + pad + 10), "Assembled Strongpoint (263.5 mm tall · 3\" & 6\" Decks)", fill=(224, 228, 234), font=font_s)
+    draw.text((pad + 12, hdr + pad + 10), "Assembled Strongpoint (260 mm tall · 3\" & 6\" Decks)", fill=(224, 228, 234), font=font_s)
     draw.text((pad * 2 + 632, hdr + pad + 10), "Exploded Lift-Off Stack (Dead-Flat Z=0 · 6×2 mm Magnets)", fill=(224, 228, 234), font=font_s)
     canvas.save(out_path)
     print(f"Saved fortified townhouse showcase: {out_path}")
@@ -564,8 +569,8 @@ def render_frontline_street_showcase(stl_dir, out_path):
     b_bt_s = b_bt.copy(); b_bt_s.apply_translation([268.0, 0.0, 0.0])
     street_mesh = trimesh.util.concatenate([b_ap_s, b_tv_s, b_th_s, b_bt_s])
 
-    top_img = render_mesh_view(street_mesh, azim_deg=-116.0, elev_deg=20.0, img_w=1320, img_h=520,
-                               base_rgb=(178, 170, 158), bg_rgb=(20, 22, 26))
+    top_img = render_mesh_view(street_mesh, azim_deg=-116.0, elev_deg=20.0, img_w=3960, img_h=1560,
+                               base_rgb=(178, 170, 158), bg_rgb=(20, 22, 26)).resize((1320, 520), Image.LANCZOS)
 
     # Bottom row: 3 exploded individual studio shots of the 3 new buildings
     e_ap = stack("112_apothecary_ground_floor.stl", "113_apothecary_second_floor.stl", "114_apothecary_attic_roof.stl", gap=30.0)
@@ -636,8 +641,11 @@ def render_street_building_cards(stl_dir, preview_dir):
     for fname, (f1, f2, f3), rgb in cards:
         asm = stack(f1, f2, f3, gap=0.0)
         exp = stack(f1, f2, f3, gap=30.0)
-        img_l = render_mesh_view(asm, azim_deg=-124.0, elev_deg=21.0, img_w=pw, img_h=ph, base_rgb=rgb, bg_rgb=(21, 20, 18))
-        img_r = render_mesh_view(exp, azim_deg=-124.0, elev_deg=19.0, img_w=pw, img_h=ph, base_rgb=rgb, bg_rgb=(21, 20, 18))
+        over = 3 if len(asm.faces) > 60_000 else 1
+        img_l = render_mesh_view(asm, azim_deg=-124.0, elev_deg=21.0, img_w=pw*over, img_h=ph*over, base_rgb=rgb, bg_rgb=(21, 20, 18))
+        img_r = render_mesh_view(exp, azim_deg=-124.0, elev_deg=19.0, img_w=pw*over, img_h=ph*over, base_rgb=rgb, bg_rgb=(21, 20, 18))
+        if over > 1:
+            img_l, img_r = (im.resize((pw, ph), Image.LANCZOS) for im in (img_l, img_r))
         canvas = Image.new("RGB", (pw * 2 + gap_px, ph), (16, 15, 13))
         canvas.paste(img_l, (0, 0))
         canvas.paste(img_r, (pw + gap_px, 0))

@@ -1149,8 +1149,8 @@ def pack():
     number = lambda f: int(os.path.basename(f).split("_")[0])
     write(os.path.join(OUT_DIR, "deep_cut.zip"), sorted((f for f in deep if number(f) < 112), key=number))
     write(os.path.join(OUT_DIR, "deep_cut_links.zip"), sorted((f for f in deep if number(f) > 111), key=number))
-    every = [f for f in every if f not in deep]  # one ZIP of everything would pass GitHub's 100 MB limit
     write(os.path.join(OUT_DIR, "iron_knell.zip"), [f for f in every if "_knell_" in f])
+    every = [f for f in every if f not in deep and "_knell_" not in f]  # both have their own ZIPs
     write(os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip"), every)
     bare = os.path.join(OUT_DIR, "floorless")
     if os.path.isdir(bare):
