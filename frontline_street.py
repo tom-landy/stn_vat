@@ -979,7 +979,7 @@ def pack():
             zf.write(os.path.join(OUT_DIR, fn), arcname=fn)
     print(f"Packaged {len(street_files)} Frontline Street STLs (4 buildings) -> {set_zip} ({os.path.getsize(set_zip) / 1e6:.2f} MB)")
 
-    all_stls = sorted(f for f in os.listdir(OUT_DIR) if f.endswith(".stl") and "_deep_" not in f)
+    all_stls = sorted(f for f in os.listdir(OUT_DIR) if f.endswith(".stl") and "_deep_" not in f and "_knell_" not in f)
     master_zip = os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip")
     with zipfile.ZipFile(master_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for f in all_stls:

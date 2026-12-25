@@ -926,10 +926,10 @@ const PIECES = [
     styleLabel: 'Fortified Townhouse',
     category: 'townhouse',
     aliases: 'building ruin townhouse strongpoint modular stackable lift off magnet 6x2 stairs shrine ground floor decimated ruins',
-    dims: '162 × 133 × 76 mm',
-    overhang: '1.65%',
-    bed: '191.0 cm²',
-    desc: 'Ground story of the 3-level lift-off townhouse strongpoint: thin 2.4 mm weathered flagstone floor, 4.8 mm coursed ashlar stone walls, 42 mm-clear arched front doorway, rear breach, shuttered sandbagged windows, Gothic saint shrine niche, built-in interior wooden staircase, and 4 recessed 6×2 mm top magnet pockets.',
+    dims: '163 × 134 × 76 mm',
+    overhang: '0.92%',
+    bed: '191.7 cm²',
+    desc: 'Ground storey, sculpted stone by stone: worn ashlar and quoins, a 39 mm front door with one leaf still hanging, Saint Barbara in her niche, a ragged shell hole with rubble both sides, leaded and shuttered windows, sandbags and a wide rear door. Inside are flagstones, a pointed hearth, dresser, stores, and a timber stair that climbs to the deck above with 45 mm of headroom on every tread. Four 6×2 mm magnet pockets on top.',
   },
   {
     id: '92',
@@ -939,10 +939,10 @@ const PIECES = [
     styleLabel: 'Fortified Townhouse',
     category: 'townhouse',
     aliases: 'building ruin townhouse strongpoint modular stackable lift off magnet 6x2 half timber ladder stairwell crates upper floor',
-    dims: '155 × 131 × 72 mm',
-    overhang: '1.45%',
-    bed: '172.2 cm²',
-    desc: 'Lift-off second story (deck sits at 78.4 mm / 3.09" for Trench Crusade Elevation & Diving Charge): thin 2.4 mm scored plank floor, stairwell cutout with safety rail, 3.6 mm half-timber walls, sandbagged MG firing window, blown-out corner parapet, interior crates, flush attic ladder, and 6×2 mm top & bottom magnet pockets.',
+    dims: '156 × 132 × 72 mm',
+    overhang: '0.90%',
+    bed: '171.7 cm²',
+    desc: 'Second storey, deck at 78.4 mm (3.09") for Trench Crusade Elevation and Diving Charge: oak frame and cracked plaster broken back to the laths, one corner blown out behind sandbags. The stairwell rail is open at the head of the stairs so models can step off. Furnished with a hearth, bed, bookcase, longcase clock and dresser, plus a ladder that lines up with the attic hatch. 6×2 mm magnet pockets top and bottom.',
   },
   {
     id: '93',
@@ -952,10 +952,10 @@ const PIECES = [
     styleLabel: 'Fortified Townhouse',
     category: 'townhouse',
     aliases: 'building ruin townhouse strongpoint modular stackable lift off magnet 6x2 slate roof shingles chimney cross sniper nest attic',
-    dims: '156 × 129 × 116 mm',
-    overhang: '1.58%',
-    bed: '141.8 cm²',
-    desc: 'Lift-off ruined attic & sniper roof (deck sits at 150.4 mm / 5.92"): thin 2.4 mm plank floor with attic hatch cutout over the 2nd-floor ladder, steep 52° overlapping slate-shingled gables, broken roof joists, sandbagged sniper parapets, coursed stone chimney, Patriarchal Cross finial, and 5 recessed 6×2 mm underside magnet pockets.',
+    dims: '155 × 131 × 112 mm',
+    overhang: '0.42%',
+    bed: '154.1 cm²',
+    desc: 'Ruined attic, deck at 150.4 mm (5.92"): slipped and missing slates on a 52° roof, bare rafters, snapped joists over the drop, a sandbagged firing line, a brick stack clear of the hatch and a Patriarchal cross on the gable. Five 6×2 mm magnet pockets underneath.',
   },
   // The Deep Cut: drop-in trenches for 50 mm foam (94–111)
   {
@@ -1669,14 +1669,14 @@ function edition(piece) {
 }
 
 function resolveSetZip(zipBase) {
-  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=128';
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=130';
   const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
   return { href, download };
 }
 
 function resolveFloorPreview(path) {
   const clean = path.split('?')[0].replace('_floorless.', '.');
-  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=128';
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=130';
 }
 
 function getParentBundle(piece) {
@@ -1725,7 +1725,7 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=128';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=130';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
