@@ -119,6 +119,7 @@ def verify_coverage():
         "stl/deep_cut.zip",
         "stl/deep_cut_links.zip",
         "stl/frontline_street.zip",
+        "stl/fortified_bridge.zip",
         "stl/blackbell_junction.zip",
         "stl/last_vigil_abbey.zip",
         "stl/cinderbrook_farm.zip",

@@ -1387,6 +1387,72 @@ const PIECES = [
     bed: '46.2 cm²',
     desc: "A plank bridge over a lane, wide enough for 32 mm bases. Rests on the foam between parapets. The stakes are drilled for a wire or string handrail.",
   },
+  // Ironbound Crossing — 5-Piece Fortified Stone & Iron Bridge Kit (127–131)
+  {
+    id: '127',
+    file: '127_bridge_ramp_approach.stl',
+    preview: 'previews/127_bridge_ramp_approach.png',
+    title: 'Bridge Approach Ramp & Checkpoint',
+    styleLabel: 'Ironbound Crossing · Bridge',
+    category: 'bridge',
+    aliases: 'bridge ramp approach cobblestone incline bollards checkpoint stairs crossing 50mm magnets 6x2',
+    dims: '131 × 115 × 71 mm',
+    overhang: '1.02%',
+    bed: '143.4 cm²',
+    desc: 'Stepped cobblestone approach ramp rising smoothly from Z = 0 to the 50 mm bridge deck for flat battle mats, with ashlar wing walls, iron bollards, sandbag checkpoint, riveted steel shields, supply crate, and 6×2 mm mating magnet pockets.',
+  },
+  {
+    id: '128',
+    file: '128_bridge_arch_span_intact.stl',
+    preview: 'previews/128_bridge_arch_span_intact.png',
+    title: 'Twin-Arch Stone Bridge Span (Intact)',
+    styleLabel: 'Ironbound Crossing · Bridge',
+    category: 'bridge',
+    aliases: 'bridge arch span intact twin arch cutwater pier canal river crossing cobblestone 50mm xps foam magnets 6x2',
+    dims: '150 × 138 × 71 mm',
+    overhang: '2.75%',
+    bed: '64.8 cm²',
+    desc: '150 mm twin-arch fortified stone river span with 86 mm clear cobblestone roadway sitting dead-flush at Z = 50 mm (matches 50 mm XPS foam banks or Approach Ramps), pointed triangular cutwater piers, parapet embrasures, WWI iron repair plates, sandbags & 6×2 mm magnet pockets.',
+  },
+  {
+    id: '129',
+    file: '129_bridge_arch_span_breached.stl',
+    preview: 'previews/129_bridge_arch_span_breached.png',
+    title: 'Artillery-Breached Bridge Span',
+    styleLabel: 'Ironbound Crossing · Bridge',
+    category: 'bridge',
+    aliases: 'bridge damaged blown out breached span steel girders i-beams assault planks crater rubble crossing 50mm magnets 6x2',
+    dims: '150 × 138 × 71 mm',
+    overhang: '3.41%',
+    bed: '114.7 cm²',
+    desc: 'Interchangeable shell-shattered span: heavy artillery blew open the right arch and parapet, exposing twin riveted steel I-beam girders with hasty timber assault planks across the breach (32 mm crossing path), sandbag barricade, rubble riverbed & matching 6×2 mm magnet pockets.',
+  },
+  {
+    id: '130',
+    file: '130_bridge_guardhouse_tower.stl',
+    preview: 'previews/130_bridge_guardhouse_tower.png',
+    title: 'Bridgehead Toll & Bastion Gatehouse (3.1")',
+    styleLabel: 'Ironbound Crossing · Bridge',
+    category: 'bridge',
+    aliases: 'bridge guardhouse gatehouse toll tower bastion archway 3 inch rooftop battlements ladder syncretic cross',
+    dims: '108 × 122 × 118 mm',
+    overhang: '1.74%',
+    bed: '105.6 cm²',
+    desc: 'Fortified 110 mm-wide bridgehead gatehouse matching the exact bridge width: 48 mm-wide pass-through vaulted archway (fits 40 mm bases), firing loopholes, flush exterior climb ladder to a playable 78 mm (3.1") crenellated rooftop watch deck, sandbags & three-barred Syncretic Cross.',
+  },
+  {
+    id: '131',
+    file: '131_bridge_canal_pier_buttress.stl',
+    preview: 'previews/131_bridge_canal_pier_buttress.png',
+    title: 'Canal Quay Wall & Cutwater Buttress (50 mm)',
+    styleLabel: 'Ironbound Crossing · Quay',
+    category: 'bridge',
+    aliases: 'bridge canal quay wall riverbank pier buttress cutwater steps bollards sandbags 50mm xps foam',
+    dims: '120 × 78 × 62 mm',
+    overhang: '0.64%',
+    bed: '81.7 cm²',
+    desc: 'Exact 50 mm-tall fortified canal riverbank wall with projecting triangular cutwater pier, stone waterline steps, iron bollards, sandbag breastwork, and a dead-flat glue-keyed rear face for 50 mm XPS foam banks or freestanding riverfront cover.',
+  },
 ];
 
 const FILAMENTS = {
@@ -1397,6 +1463,25 @@ const FILAMENTS = {
 };
 
 const KITS = [
+  {
+    key: 'bridge',
+    pillar: 'buildings',
+    pillarLabel: 'Bridge, Ruins & Rail',
+    shortName: 'Ironbound Crossing',
+    title: 'Ironbound Crossing — Fortified Stone & Iron Bridge',
+    range: 'Pieces 127–131',
+    desc: '5-piece modular river & canal crossing with a 50 mm-high cobblestone deck (86 mm wide) that sits dead-flush with 50 mm XPS foam banks or connects to flat battle mats via stepped Approach Ramps: intact & shell-breached twin-arch spans (with exposed steel girders & assault planks), 3.1" Bridgehead Gatehouse, and 50 mm Canal Quay Wall.',
+    banner: 'previews/fortified_bridge.png',
+    specs: ['50 mm Foam OR Flat Table', '86 mm Clear Roadway', '6×2 mm Magnet Ends', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Bridge Kit (5 STLs · 1.2 MB .zip)', href: 'stl/fortified_bridge.zip', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 32', href: 'previews/sheet_32_fortified_bridge.png' },
+    ],
+    pieceIds: ['127','128','129','130','131'],
+    aliases: 'bridge crossing river canal ironbound span ramp arch breached girder gatehouse guardhouse quay buttress 50mm xps foam',
+  },
   {
     key: 'deep',
     pillar: 'trenchworks',
@@ -2384,7 +2469,7 @@ function readFilters() {
       requestAnimationFrame(() => scrollToTarget(document.getElementById('frontline-street')));
     } else if (['deep', 'foam', 'trench', 'crooked'].includes(legacy)) {
       activePillar = 'trenchworks';
-    } else if (['rail', 'platform', 'abbey', 'farm', 'buildings'].includes(legacy)) {
+    } else if (['bridge', 'rail', 'platform', 'abbey', 'farm', 'buildings'].includes(legacy)) {
       activePillar = 'buildings';
     } else if (['centerpiece', 'faction', 'forest', 'scatter', 'obstacles', 'artillery', 'objectives'].includes(legacy)) {
       activePillar = 'battlefield';

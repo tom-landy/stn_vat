@@ -1,21 +1,21 @@
-# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (126 STLs)
+# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Architectural Terrain Kit (131 STLs)
 
-A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, **5 magnetized lift-off Frontline Street & Syncretic Basilica buildings (`91–93`, `112–123`)**, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
+A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, **5 magnetized lift-off Frontline Street & Syncretic Basilica buildings (`91–93`, `112–123`)**, **Ironbound Crossing 5-piece Fortified Stone & Iron Bridge (`127–131`)**, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
-Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–68`) shares an identical cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm), while the **`FC-50` 50 mm Foam-Core Sunken Trench Works (`50–65`, plus Iron Knell Belfry Wall `80`)** wrap standard **50 mm (2") XPS foam blocks** on an exact `60 mm` cutting grid.
+Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–68`) shares an identical cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm), while the **`FC-50` 50 mm Foam-Core Sunken Trench Works (`50–65`, plus Iron Knell Belfry Wall `80`)** and **Ironbound Crossing Bridge (`127–131`)** match standard **50 mm (2") XPS foam blocks**.
 
 ## Deploy Interactive 3D Showcase on Render
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **126 STLs** and the ZIP bundles.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click `.zip` kit bundle downloads for all **13 active terrain kits** (`115` catalogue STLs).
 
 ## Building floors
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
 
 - [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and the four buildings from [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71 and 73).
-- [Pieces 01–74, 91–93 & 112–123 with floorless buildings](stl/floorless/terrain_kit.zip) (`46.43 MB`) includes the other 78 models unchanged.
+- [Pieces 01–74, 91–93, 112–123 & 127–131 with floorless buildings](stl/floorless/terrain_kit.zip) (`45.52 MB`, `94` STLs) includes the other 83 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
@@ -25,12 +25,13 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 
 ## Master Bundle with Floors & Contact Sheets
 
-- **Download pieces `01–74`, `91–93` & `112–123` (47.48 MB · 2,948,448 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download pieces `01–74`, `91–93`, `112–123` & `127–131` (94 STLs · 46.53 MB):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download Ironbound Crossing — 5-Piece Fortified Stone & Iron Bridge (`127–131`, 1.24 MB · 100,900 triangles):** [`stl/fortified_bridge.zip`](stl/fortified_bridge.zip)
 - **Download Basilica of the Iron Word — 3-Story Syncretic Orthodox War-Basilica (`121–123`, 1.64 MB · 132,520 triangles):** [`stl/syncretic_basilica.zip`](stl/syncretic_basilica.zip)
-- **Download Frontline Street & Basilica — all 5 Magnetized Lift-Off Buildings (`91–93` & `112–123`, 16.05 MB · 1,303,278 triangles):** [`stl/frontline_street.zip`](stl/frontline_street.zip)
-- **Download The Deep Cut (`94–111`, 87.70 MB · 3,787,394 triangles):** [`stl/deep_cut.zip`](stl/deep_cut.zip), plus [its junction, sap head and footbridge](stl/deep_cut_links.zip) (`124–126`, 11.32 MB). It has its own ZIPs because one file holding everything would pass GitHub's 100 MB limit.
+- **Download Frontline Street & Basilica — all 5 Magnetized Lift-Off Buildings (`91–93` & `112–123`, 15.30 MB · 1,303,278 triangles):** [`stl/frontline_street.zip`](stl/frontline_street.zip)
+- **Download The Deep Cut (`94–111`, 83.64 MB · 3,787,394 triangles):** [`stl/deep_cut.zip`](stl/deep_cut.zip), plus [its junction, sap head and footbridge](stl/deep_cut_links.zip) (`124–126`, 10.80 MB). It has its own ZIPs because one file holding everything would pass GitHub's 100 MB limit.
 - **Download Original Faction: The Order of the Iron Knell (`75–90`, 45.64 MB · 1,952,144 triangles):** [`stl/iron_knell.zip`](stl/iron_knell.zip)
-- **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
+- **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.29 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
 ![Part 1: Modular Walls & 90° Corner](previews/sheet_1_walls_and_corner.png)
@@ -41,9 +42,9 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 126-STL High-Polygon Audit Manifest
+## Complete 131-STL High-Polygon Audit Manifest
 
-All **126 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **131 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -173,6 +174,25 @@ All **126 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 124 | [`124_deep_junction_fc50.stl`](stl/124_deep_junction_fc50.stl) | The Deep Cut (FC-50 Junction) | `240,878` | `180 × 46 × 55` | `81.1` | `0.87%` |
 | 125 | [`125_deep_sap_head.stl`](stl/125_deep_sap_head.stl) | The Deep Cut (Sap Head) | `144,404` | `60 × 60 × 50` | `35.5` | `0.90%` |
 | 126 | [`126_deep_footbridge.stl`](stl/126_deep_footbridge.stl) | The Deep Cut (Footbridge) | `105,774` | `45 × 108 × 22` | `46.2` | `0.57%` |
+| 127 | [`127_bridge_ramp_approach.stl`](stl/127_bridge_ramp_approach.stl) | Ironbound Crossing (Approach Ramp) | `11,994` | `131 × 115 × 71` | `143.4` | `1.02%` |
+| 128 | [`128_bridge_arch_span_intact.stl`](stl/128_bridge_arch_span_intact.stl) | Ironbound Crossing (Intact 150 mm Arch Span) | `23,762` | `150 × 138 × 71` | `64.8` | `2.75%` |
+| 129 | [`129_bridge_arch_span_breached.stl`](stl/129_bridge_arch_span_breached.stl) | Ironbound Crossing (Breached Girder Span) | `28,562` | `150 × 138 × 71` | `114.7` | `3.41%` |
+| 130 | [`130_bridge_guardhouse_tower.stl`](stl/130_bridge_guardhouse_tower.stl) | Ironbound Crossing (Guardhouse Tower) | `22,140` | `108 × 122 × 118` | `105.6` | `1.74%` |
+| 131 | [`131_bridge_canal_pier_buttress.stl`](stl/131_bridge_canal_pier_buttress.stl) | Ironbound Crossing (Canal Pier Buttress) | `14,442` | `120 × 78 × 62` | `81.7` | `0.64%` |
+
+## Ironbound Crossing — Fortified Stone & Iron Bridge (`127–131`)
+
+[Download Bridge Kit — 5 STLs (`1.24 MB`)](stl/fortified_bridge.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=bridge#kits) · [Contact sheet 32](previews/sheet_32_fortified_bridge.png)
+
+![Ironbound Crossing — 5-Piece Modular Fortified Stone & Iron Bridge](previews/fortified_bridge.png)
+
+A **5-piece modular WWI fortified stone river & canal crossing** engineered to work seamlessly **both on 50 mm XPS foam boards** (*The Deep Cut* / *FC-50* — cobblestone roadway sits dead-flush at `Z = 50.0 mm`) **and on flat tabletop battle mats** (using Approach Ramps `127` rising smoothly from `Z = 0` to `Z = 50.0 mm`):
+- **Approach Ramp (`127`):** Stepped cobblestone causeway (`86 mm` clear roadway), ashlar wing walls, steel bollards, sandbag checkpoint, riveted steel blast shields, supply crate, and `6 × 2 mm` end-face magnet pockets.
+- **Intact Twin-Arch Span (`128`):** `150 mm` fortified stone river bridge with projecting triangular cutwater piers, support-free `<=47°` vaulted arches, parapet firing embrasures, WWI iron repair plates, sandbags, and `6 × 2 mm` magnet pockets at both ends.
+- **Breached Girder Span (`129`):** Interchangeable artillery-cratered span with a blown-out right arch and south parapet, twin riveted steel I-beam girders with 45° knee-braces, hasty timber assault planks (`32 mm` crossing), riverbed rubble, and sandbag barricade.
+- **Bridgehead Guardhouse Tower (`130`):** `110 mm`-wide pass-through toll/bastion gatehouse (`48 mm` archway clears `40 mm` bases), firing loopholes, flush exterior climb ladder up to a playable `78 mm` (`3.07"`) crenellated watch deck, and a three-barred Syncretic Cross finial.
+- **Canal Pier Buttress (`131`):** Exact `50.0 mm`-tall fortified riverbank quay wall with projecting cutwater pier, waterline stone steps, iron bollards, sandbag breastwork, and a dead-flat glue-grooved rear face for 50 mm XPS foam canal banks.
+- **Support-free FDM print:** Every piece is verified `100%` watertight (`WT=OK | COMP=1`), flat on `Z = 0`, `0.64%–3.41%` overhangs `>52°`, fits `180 mm` beds. Run `python3 fortified_bridge.py` to regenerate.
 
 ## Basilica of the Iron Word (`121–123`) — Byzantine-Romanesque Syncretic Church
 
@@ -373,6 +393,8 @@ python3 townhouse.py
 python3 deep_cut.py
 python3 frontline_street.py
 python3 syncretic_basilica.py
+python3 fortified_bridge.py
+python3 build_kit_zips.py
 python3 audit_and_render.py
 python3 audit_and_render.py --floorless
 ```

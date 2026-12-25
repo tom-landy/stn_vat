@@ -714,6 +714,65 @@ def render_basilica_showcase(stl_dir, preview_dir):
     print(f"Saved Syncretic Basilica card: {out_card}")
 
 
+def render_bridge_showcase(stl_dir, preview_dir):
+    """Render clean text-free assembled Fortified Bridge kit diorama banner (fortified_bridge.png)."""
+    def load(name):
+        return trimesh.load(os.path.join(stl_dir, name), force="mesh")
+
+    ramp_l = load("127_bridge_ramp_approach.stl")
+    span_ok = load("128_bridge_arch_span_intact.stl")
+    span_br = load("129_bridge_arch_span_breached.stl")
+    tower = load("130_bridge_guardhouse_tower.stl")
+    quay = load("131_bridge_canal_pier_buttress.stl")
+
+    # Assemble full crossing: Guardhouse + Left Ramp + Intact Span + Breached Span + Right Mirrored Ramp + Quay Wall
+    meshes = []
+    # Intact span at X = -75, Breached span at X = +75 (joined flush at X = 0!)
+    m_ok = span_ok.copy()
+    m_ok.apply_translation([-75.0, 0.0, 0.0])
+    meshes.append(m_ok)
+
+    m_br = span_br.copy()
+    m_br.apply_translation([75.0, 0.0, 0.0])
+    meshes.append(m_br)
+
+    # Left approach ramp mating flush at X = -150 (ramp +X end is at +65 -> translate X = -215)
+    m_rl = ramp_l.copy()
+    m_rl.apply_translation([-215.0, 0.0, 0.0])
+    meshes.append(m_rl)
+
+    # Right approach ramp rotated 180 deg around Z mating flush at X = +150
+    m_rr = ramp_l.copy()
+    rot180 = trimesh.transformations.rotation_matrix(np.pi, [0, 0, 1])
+    m_rr.apply_transform(rot180)
+    m_rr.apply_translation([215.0, 0.0, 0.0])
+    meshes.append(m_rr)
+
+    # Bridgehead Guardhouse Tower standing at the far left approach (-330, 0, 0)
+    m_tw = tower.copy()
+    m_tw.apply_translation([-332.0, 0.0, 0.0])
+    meshes.append(m_tw)
+
+    # Canal Quay Wall flanking the downstream bank behind the intact span
+    m_qy = quay.copy()
+    m_qy.apply_translation([-75.0, 108.0, 0.0])
+    meshes.append(m_qy)
+
+    scene_mesh = trimesh.util.concatenate(meshes)
+    img = render_mesh_view(
+        scene_mesh,
+        azim_deg=-62.0,
+        elev_deg=24.0,
+        img_w=1200,
+        img_h=720,
+        base_rgb=(184, 175, 160),
+        bg_rgb=(20, 19, 17),
+    )
+    out_banner = os.path.join(preview_dir, "fortified_bridge.png")
+    img.save(out_banner)
+    print(f"Saved Fortified Bridge diorama banner: {out_banner}")
+
+
 def main():
     import sys
     from concurrent.futures import ProcessPoolExecutor
@@ -724,6 +783,7 @@ def main():
     only_townhouse = "--townhouse" in sys.argv
     only_street = "--street" in sys.argv
     only_basilica = "--basilica" in sys.argv
+    only_bridge = "--bridge" in sys.argv
     only_deep = "--deep" in sys.argv
     floorless = "--floorless" in sys.argv
     pattern = "floorless/*.stl" if floorless else "*.stl"
@@ -732,6 +792,8 @@ def main():
         raise SystemExit(f"Generate the STLs first ({pattern})")
     if only_deep:
         paths = [p for p in paths if "_deep_" in p]
+    elif only_bridge:
+        paths = [p for p in paths if 127 <= piece_number(p) <= 131]
     elif only_basilica:
         paths = [p for p in paths if 121 <= piece_number(p) <= 123]
     elif only_street:
@@ -774,7 +836,7 @@ def main():
         (range(34, 41), "sheet_7_obstacles_objectives.png",   "Trench Crusade High-Poly Expansion (Part 7: Obstacles, Hazards & Scenario Objectives)"),
         (range(41, 44), "sheet_8_blasted_forest.png",         "Trench Crusade (Part 8: Blasted Forest)"),
         (range(44, 47), "sheet_9_last_vigil_abbey.png",       "Trench Crusade (Part 9: Last Vigil Abbey)"),
-        (range(47, 50), "sheet_10_cinderbrook_farm.png",     "Trench Crusade (Part 10: Cinderbrook Farm)"),
+        (range(47, 50), "sheet_10_cinderbrook_farm.png",      "Trench Crusade (Part 10: Cinderbrook Farm)"),
         (range(50, 54), "sheet_11_fc_revetment_walls.png",    "FC-50 Foam-Core Trench Works (Part 11: 50 mm Revetment Walls)"),
         (range(54, 58), "sheet_12_fc_corners_spacers.png",    "FC-50 Foam-Core Trench Works (Part 12: 90°/45° Corners & 60 mm Ladder)"),
         (range(58, 62), "sheet_13_fc_bunkers_breach.png",     "FC-50 Foam-Core Trench Works (Part 13: Dugout, MG Bay, Stairs & Breach)"),
@@ -796,12 +858,12 @@ def main():
         (range(118, 121), "sheet_29_belltower_gatehouse.png", "Frontline Street (Part 29: Frontline Bell-Tower Gatehouse)"),
         (range(121, 124), "sheet_30_syncretic_basilica.png",  "Basilica of the Iron Word (Part 30: 3-Story Syncretic Orthodox War-Basilica)"),
         (range(124, 127), "sheet_31_deep_links.png",         "The Deep Cut (Part 31: Junction, Sap Head and Footbridge)"),
+        (range(127, 132), "sheet_32_fortified_bridge.png",   "Ironbound Crossing (Part 32: 5-Piece Fortified Stone & Iron Bridge Kit)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
         if group:
             if floorless:
-                # Sheets 5 and 17 also include unchanged models.
                 for n in rng_nums:
                     if f"{n:02d}" not in by_prefix:
                         path, = glob.glob(os.path.join(STL_DIR, f"{n:02d}_*.stl"))
@@ -813,20 +875,23 @@ def main():
                 title += " · Floorless hall" if rng_nums.start == 72 else " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
 
-    if only_basilica or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street and not floorless and any(f"{n:02d}" in by_prefix for n in range(121, 124))):
+    if only_bridge or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street and not only_basilica and not floorless and any(f"{n:02d}" in by_prefix for n in range(127, 132))):
+        render_bridge_showcase(STL_DIR, PREVIEW_DIR)
+
+    if only_basilica or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street and not only_bridge and not floorless and any(f"{n:02d}" in by_prefix for n in range(121, 124))):
         render_basilica_showcase(STL_DIR, PREVIEW_DIR)
 
-    if only_street or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_basilica and not floorless and any(f"{n:02d}" in by_prefix for n in range(112, 121))):
+    if only_street or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_basilica and not only_bridge and not floorless and any(f"{n:02d}" in by_prefix for n in range(112, 121))):
         render_frontline_street_showcase(STL_DIR, os.path.join(PREVIEW_DIR, "frontline_street.png"))
         render_street_building_cards(STL_DIR, PREVIEW_DIR)
 
-    if only_townhouse or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_street and not only_basilica and not floorless and any(f"{n:02d}" in by_prefix for n in range(91, 94))):
+    if only_townhouse or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_street and not only_basilica and not only_bridge and not floorless and any(f"{n:02d}" in by_prefix for n in range(91, 94))):
         render_townhouse_showcase(STL_DIR, os.path.join(PREVIEW_DIR, "fortified_townhouse.png"))
 
-    if only_foam or (not only_expansion and not only_knell and not only_deep and not only_townhouse and not only_street and not only_basilica and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
+    if only_foam or (not only_expansion and not only_knell and not only_deep and not only_townhouse and not only_street and not only_basilica and not only_bridge and not floorless and any(f"{n:02d}" in by_prefix for n in range(50, 66))):
         render_foam_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "foam_trench_diorama.png"))
 
-    if not only_expansion and not floorless and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street and not only_basilica:
+    if not only_expansion and not floorless and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street and not only_basilica and not only_bridge:
         render_diorama_assembly(STL_DIR, os.path.join(PREVIEW_DIR, "diorama_assembly.png"))
 
 
