@@ -1684,16 +1684,16 @@ function getParentBundle(piece) {
   if (street) {
     return {
       name: street.name,
-      href: street.zip + '?v=128',
+      href: street.zip + '?v=130',
       download: street.zip.split('/').pop(),
-      jumpHref: '#frontline-street',
+      jumpHref: `#building-${street.key}`,
       btnLabel: `Download ${street.name.split(' ')[0]} (.zip)`,
     };
   }
   if (['124', '125', '126'].includes(piece.id)) {
     return {
       name: 'Deep Cut FC-50 Links',
-      href: 'stl/deep_cut_links.zip?v=128',
+      href: 'stl/deep_cut_links.zip?v=130',
       download: 'deep_cut_links.zip',
       jumpHref: '#kit-deep',
       btnLabel: 'Download Deep Cut Links (.zip)',
@@ -1701,7 +1701,7 @@ function getParentBundle(piece) {
   }
   const kit = KITS.find(k => k.pieceIds.includes(piece.id)) || KITS[0];
   const dl = kit.downloads[0];
-  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=128', download: dl.href.split('/').pop() };
+  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=130', download: dl.href.split('/').pop() };
   return {
     name: kit.shortName,
     href: resolved.href,
@@ -2099,13 +2099,25 @@ function updateInspectorUI(base) {
   });
 }
 
+function scrollToTarget(el, hash) {
+  if (!el) return;
+  if (hash) {
+    const url = new URL(location.href);
+    url.hash = hash.startsWith('#') ? hash : '#' + hash;
+    history.replaceState(null, '', url);
+  }
+  el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  requestAnimationFrame(() => {
+    el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
+}
+
 function selectPiece(piece, scrollToWorkbench = false) {
   activePiece = piece;
   updateInspectorUI(piece);
   loadPieceSTL(piece);
   if (scrollToWorkbench) {
-    location.hash = 'workbench';
-    document.getElementById('workbench').scrollIntoView();
+    scrollToTarget(document.getElementById('workbench'), '#workbench');
   }
 }
 
@@ -2220,12 +2232,17 @@ function renderKits() {
   }
 
   matchedKits.forEach(({ kit, pieces, totalPieces }) => {
-    // Jump pill in sticky bar
+    // Jump pill above sticky bar
     const pill = document.createElement('a');
     pill.className = 'kit-jump-pill';
     pill.href = `#kit-${kit.key}`;
     pill.dataset.kitPill = kit.key;
     pill.textContent = `${kit.shortName} (${pieces.length})`;
+    pill.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      scrollToTarget(document.getElementById(`kit-${kit.key}`), `#kit-${kit.key}`);
+    });
     kitJumpStrip.appendChild(pill);
 
     // Bounded Kit Panel
@@ -2239,7 +2256,7 @@ function renderKits() {
         const res = resolveSetZip(dl.setZip);
         return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
       }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=128" download>${dl.label}</a>`;
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=130" download>${dl.label}</a>`;
     }).join('');
 
     const extrasHtml = (kit.extras || []).map(ex => {
@@ -2258,7 +2275,7 @@ function renderKits() {
     panel.innerHTML = `
       <div class="kit-header">
         <a class="kit-banner" href="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} target="_blank" rel="noopener" title="Open full-resolution ${kit.title} preview">
-          <img src="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} alt="${kit.title} kit overview" loading="lazy" />
+          <img src="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} alt="${kit.title} kit overview" width="800" height="500" loading="lazy" />
           <span class="kit-banner-badge">${totalPieces} STLs in 1 ZIP</span>
         </a>
         <div class="kit-info">
@@ -2303,7 +2320,7 @@ function renderKits() {
       card.className = 'kit-piece-card';
       card.innerHTML = `
         <div class="kit-piece-thumb" title="Inspect ${p.title} in 3D">
-          <img src="${p.preview}" alt="${p.title} studio preview" loading="lazy" />
+          <img src="${p.preview}" alt="${p.title} studio preview" width="1016" height="360" loading="lazy" />
           <span class="kit-piece-num">#${p.id}</span>
         </div>
         <div class="kit-piece-body">
@@ -2332,8 +2349,7 @@ function setPillar(pillar, scrollToKits = false) {
   saveFilters();
   renderKits();
   if (scrollToKits) {
-    const kitsEl = document.getElementById('kits');
-    kitsEl.scrollIntoView({ behavior: 'smooth' });
+    scrollToTarget(document.getElementById('kits'), '#kits');
   }
 }
 
@@ -2365,7 +2381,7 @@ function readFilters() {
   } else if (legacy) {
     if (legacy === 'townhouse') {
       activePillar = 'all';
-      requestAnimationFrame(() => document.getElementById('frontline-street')?.scrollIntoView());
+      requestAnimationFrame(() => scrollToTarget(document.getElementById('frontline-street')));
     } else if (['deep', 'foam', 'trench', 'crooked'].includes(legacy)) {
       activePillar = 'trenchworks';
     } else if (['rail', 'platform', 'abbey', 'farm', 'buildings'].includes(legacy)) {
@@ -2382,7 +2398,7 @@ function readFilters() {
   renderKits();
 
   if (legacy && KITS.some(k => k.key === legacy)) {
-    requestAnimationFrame(() => document.getElementById(`kit-${legacy}`)?.scrollIntoView());
+    requestAnimationFrame(() => scrollToTarget(document.getElementById(`kit-${legacy}`)));
   }
 }
 
@@ -2395,6 +2411,26 @@ function bindEvents() {
       selectPiece(piece, true);
     });
   });
+
+  if (inspJumpKit) {
+    inspJumpKit.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const targetHash = inspJumpKit.getAttribute('href') || '#kits';
+      const targetId = targetHash.replace(/^#/, '');
+      let target = document.getElementById(targetId);
+      if (!target && targetId.startsWith('kit-')) {
+        // Ensure the kit isn't hidden by an active pillar or search filter
+        activePillar = 'all';
+        search.value = '';
+        homeSearch.value = '';
+        saveFilters();
+        renderKits();
+        target = document.getElementById(targetId);
+      }
+      scrollToTarget(target || document.getElementById('kits'), targetHash);
+    });
+  }
 
   document.querySelectorAll('.pillar-tab').forEach(tab => {
     tab.addEventListener('click', () => setPillar(tab.dataset.pillar, false));
@@ -2420,8 +2456,7 @@ function bindEvents() {
       homeSearch.value = '';
       saveFilters();
       renderKits();
-      const target = document.getElementById(`kit-${key}`);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      scrollToTarget(document.getElementById(`kit-${key}`), `#kit-${key}`);
     });
   });
 
@@ -2511,7 +2546,7 @@ function bindEvents() {
     renderKits();
     const kitsEl = document.getElementById('kits');
     kitsEl.focus({ preventScroll: true });
-    kitsEl.scrollIntoView({ behavior: 'smooth' });
+    scrollToTarget(kitsEl, '#kits');
   };
 
   window.addEventListener('popstate', readFilters);
