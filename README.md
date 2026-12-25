@@ -1,21 +1,21 @@
-# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Original Faction Kit (126 STLs)
+# Trench Crusade — Complete Modular FDM, 50 mm Foam-Core & Architectural Terrain Kit (133 STLs)
 
-A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, **5 magnetized lift-off Frontline Street & Syncretic Basilica buildings (`91–93`, `112–123`)**, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
+A complete **32 mm heroic-scale** modular trench warfare terrain, 50 mm XPS foam-core sunken trench works, **5 magnetized lift-off Frontline Street & Syncretic Basilica buildings (`91–93`, `112–123`)**, **Ironbound Crossing 5-piece Fortified Stone & Iron Bridge (`127–131`)**, centerpiece, faction shrine, No-Man's-Land scatter, and **original fan-faction warband** (**The Order of the Iron Knell**, `75–90`) collection engineered for **support-free FDM 3D printing** and **Trench Crusade v1.0.2** tabletop rules (including `3"+ / 76+ mm` elevated playable decks for Elevation & Diving Charge bonuses, LoS blockers, Dangerous/Difficult terrain zones, and scenario objectives).
 
-Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–68`) shares an identical cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm), while the **`FC-50` 50 mm Foam-Core Sunken Trench Works (`50–65`, plus Iron Knell Belfry Wall `80`)** wrap standard **50 mm (2") XPS foam blocks** on an exact `60 mm` cutting grid.
+Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–68`) shares an identical cross-section at its connecting ends (`34 mm` firestep fitting 25–32 mm round bases, `12 mm` wall core, `36 mm` sloped No-Man's-Land mud berm), while the **`FC-50` 50 mm Foam-Core Sunken Trench Works (`50–65`, plus Iron Knell Belfry Wall `80`)** and **Ironbound Crossing Bridge (`127–131`)** match standard **50 mm (2") XPS foam blocks**.
 
 ## Deploy Interactive 3D Showcase on Render
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tom-landy/stn_vat)
 
-Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click downloads for all **126 STLs** and the ZIP bundles.
+Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click `.zip` kit bundle downloads for all **13 active terrain kits** (`117` catalogue STLs).
 
 ## Building floors
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
 
 - [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and the four buildings from [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71 and 73).
-- [Pieces 01–74, 91–93 & 112–123 with floorless buildings](stl/floorless/terrain_kit.zip) (`46.43 MB`) includes the other 78 models unchanged.
+- [Pieces 01–74, 91–93, 112–123 & 127–133 with floorless buildings](stl/floorless/terrain_kit.zip) (`88.59 MB`, `96` STLs) includes the other 85 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
@@ -25,12 +25,13 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 
 ## Master Bundle with Floors & Contact Sheets
 
-- **Download pieces `01–74`, `91–93` & `112–123` (47.48 MB · 2,948,448 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
-- **Download Basilica of the Iron Word — 3-Story Syncretic Orthodox War-Basilica (`121–123`, 1.64 MB · 132,520 triangles):** [`stl/syncretic_basilica.zip`](stl/syncretic_basilica.zip)
-- **Download Frontline Street & Basilica — all 5 Magnetized Lift-Off Buildings (`91–93` & `112–123`, 16.05 MB · 1,303,278 triangles):** [`stl/frontline_street.zip`](stl/frontline_street.zip)
-- **Download The Deep Cut (`94–111`, 87.70 MB · 3,787,394 triangles):** [`stl/deep_cut.zip`](stl/deep_cut.zip), plus [its junction, sap head and footbridge](stl/deep_cut_links.zip) (`124–126`, 11.32 MB). It has its own ZIPs because one file holding everything would pass GitHub's 100 MB limit.
+- **Download pieces `01–74`, `91–93`, `112–123` & `127–133` (96 STLs · 89.60 MB):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download Ironbound Crossing — 5-Piece Fortified Stone & Iron Bridge (`127–131`, 1.24 MB · 100,900 triangles):** [`stl/fortified_bridge.zip`](stl/fortified_bridge.zip)
+- **Download Basilica of the Iron Word — 3-Story Syncretic Orthodox War-Basilica (`121–123` and door `133`, 13.48 MB · 952,460 triangles):** [`stl/syncretic_basilica.zip`](stl/syncretic_basilica.zip)
+- **Download Frontline Street & Basilica — all 5 Magnetized Lift-Off Buildings (`91–93`, `112–123` and doors `132–133`, 58.37 MB · 4,309,284 triangles):** [`stl/frontline_street.zip`](stl/frontline_street.zip)
+- **Download The Deep Cut (`94–111`, 83.64 MB · 3,787,394 triangles):** [`stl/deep_cut.zip`](stl/deep_cut.zip), plus [its junction, sap head and footbridge](stl/deep_cut_links.zip) (`124–126`, 10.80 MB). It has its own ZIPs because one file holding everything would pass GitHub's 100 MB limit.
 - **Download Original Faction: The Order of the Iron Knell (`75–90`, 45.64 MB · 1,952,144 triangles):** [`stl/iron_knell.zip`](stl/iron_knell.zip)
-- **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
+- **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.29 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
 ![Battlefield Assembly](previews/diorama_assembly.png)
 ![Part 1: Modular Walls & 90° Corner](previews/sheet_1_walls_and_corner.png)
@@ -41,9 +42,9 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 ![Part 6: Faction Shrines & Fortifications](previews/sheet_6_faction_terrain.png)
 ![Part 7: Obstacles, Hazards & Scenario Objectives](previews/sheet_7_obstacles_objectives.png)
 
-## Complete 126-STL High-Polygon Audit Manifest
+## Complete 133-STL High-Polygon Audit Manifest
 
-All **126 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
+All **133 STLs** are verified **100% watertight, single-shell (`1` connected component), dead-flat on `Z = 0`**, and **support-free** for standard `0.4 mm` FDM nozzles.
 
 | # | STL File | Category / Faction | Triangles | Dimensions (mm) | Bed (cm²) | Overhang >52° |
 |---|---|---|---:|---|---:|---:|
@@ -158,47 +159,69 @@ All **126 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 109 | [`109_deep_parapet_outer_corner.stl`](stl/109_deep_parapet_outer_corner.stl) | The Deep Cut (Outside Corner Parapet) | `61,042` | `33 × 33 × 19` | `10.7` | `0.73%` |
 | 110 | [`110_deep_parapet_inner_corner.stl`](stl/110_deep_parapet_inner_corner.stl) | The Deep Cut (Inside Corner Parapet) | `80,938` | `56 × 56 × 16` | `23.4` | `1.23%` |
 | 111 | [`111_deep_parapet_half.stl`](stl/111_deep_parapet_half.stl) | The Deep Cut (Sandbag Parapet (60 mm)) | `65,156` | `60 × 30 × 21` | `17.0` | `0.82%` |
-| 112 | [`112_apothecary_ground_floor.stl`](stl/112_apothecary_ground_floor.stl) | Frontline Street · Apothecary (Ground) | `36,322` | `132 × 159 × 76` | `177.9` | `1.67%` |
-| 113 | [`113_apothecary_second_floor.stl`](stl/113_apothecary_second_floor.stl) | Frontline Street · Apothecary (3.1" Deck) | `24,126` | `123 × 156 × 72` | `159.7` | `1.51%` |
-| 114 | [`114_apothecary_attic_roof.stl`](stl/114_apothecary_attic_roof.stl) | Frontline Street · Apothecary (Stepped Gable) | `27,768` | `121 × 156 × 100` | `136.2` | `1.56%` |
-| 115 | [`115_tavern_ground_floor.stl`](stl/115_tavern_ground_floor.stl) | Frontline Street · Black Chalice Tavern (Ground) | `42,350` | `182 × 127 × 76` | `208.3` | `1.92%` |
-| 116 | [`116_tavern_second_floor.stl`](stl/116_tavern_second_floor.stl) | Frontline Street · Black Chalice Tavern (3.1" Deck) | `29,824` | `179 × 123 × 72` | `188.8` | `1.76%` |
-| 117 | [`117_tavern_attic_roof.stl`](stl/117_tavern_attic_roof.stl) | Frontline Street · Black Chalice Tavern (Dormer Loft) | `31,140` | `180 × 122 × 102` | `158.1` | `1.73%` |
-| 118 | [`118_belltower_ground_arch.stl`](stl/118_belltower_ground_arch.stl) | Frontline Street · Bell-Tower Gatehouse (Arch) | `30,370` | `126 × 127 × 76` | `139.8` | `1.56%` |
-| 119 | [`119_belltower_second_guardroom.stl`](stl/119_belltower_second_guardroom.stl) | Frontline Street · Bell-Tower Gatehouse (3.1" Deck) | `21,516` | `125 × 125 × 72` | `125.4` | `1.62%` |
-| 120 | [`120_belltower_belfry_spire.stl`](stl/120_belltower_belfry_spire.stl) | Frontline Street · Bell-Tower Gatehouse (Spire) | `36,090` | `125 × 125 × 147` | `131.7` | `1.86%` |
-| 121 | [`121_basilica_ground_nave.stl`](stl/121_basilica_ground_nave.stl) | Basilica of the Iron Word (Ground Nave & Apse) | `54,664` | `210 × 173 × 76` | `283.0` | `2.56%` |
-| 122 | [`122_basilica_second_gallery.stl`](stl/122_basilica_second_gallery.stl) | Basilica of the Iron Word (3.1" Gallery Deck) | `45,672` | `208 × 160 × 72` | `206.0` | `2.63%` |
-| 123 | [`123_basilica_cupola_dome.stl`](stl/123_basilica_cupola_dome.stl) | Basilica of the Iron Word (Octagonal Dome & Dish) | `32,184` | `175 × 158 × 121` | `237.8` | `4.34%` |
+| 112 | [`112_apothecary_ground_floor.stl`](stl/112_apothecary_ground_floor.stl) | Frontline Street · Apothecary (Ground) | `252,142` | `129 × 161 × 76` | `178.9` | `0.88%` |
+| 113 | [`113_apothecary_second_floor.stl`](stl/113_apothecary_second_floor.stl) | Frontline Street · Apothecary (3.1" Deck) | `252,022` | `124 × 156 × 72` | `159.4` | `0.97%` |
+| 114 | [`114_apothecary_attic_roof.stl`](stl/114_apothecary_attic_roof.stl) | Frontline Street · Apothecary (Stepped Gable) | `260,008` | `124 × 154 × 102` | `152.8` | `0.52%` |
+| 115 | [`115_tavern_ground_floor.stl`](stl/115_tavern_ground_floor.stl) | Frontline Street · Black Chalice Tavern (Ground) | `251,372` | `183 × 127 × 76` | `204.0` | `0.87%` |
+| 116 | [`116_tavern_second_floor.stl`](stl/116_tavern_second_floor.stl) | Frontline Street · Black Chalice Tavern (3.1" Deck) | `262,016` | `180 × 124 × 72` | `187.0` | `0.92%` |
+| 117 | [`117_tavern_attic_roof.stl`](stl/117_tavern_attic_roof.stl) | Frontline Street · Black Chalice Tavern (Dormer Loft) | `275,024` | `179 × 123 × 106` | `171.7` | `0.59%` |
+| 118 | [`118_belltower_ground_arch.stl`](stl/118_belltower_ground_arch.stl) | Frontline Street · Bell-Tower Gatehouse (Arch) | `256,394` | `125 × 133 × 76` | `140.2` | `0.70%` |
+| 119 | [`119_belltower_second_guardroom.stl`](stl/119_belltower_second_guardroom.stl) | Frontline Street · Bell-Tower Gatehouse (3.1" Deck) | `279,952` | `124 × 124 × 72` | `123.4` | `1.11%` |
+| 120 | [`120_belltower_belfry_spire.stl`](stl/120_belltower_belfry_spire.stl) | Frontline Street · Bell-Tower Gatehouse (Spire) | `264,730` | `127 × 127 × 151` | `128.9` | `1.04%` |
+| 121 | [`121_basilica_ground_nave.stl`](stl/121_basilica_ground_nave.stl) | Basilica of the Iron Word (Ground Nave & Apse) | `271,224` | `208 × 161 × 76` | `280.7` | `1.55%` |
+| 122 | [`122_basilica_second_gallery.stl`](stl/122_basilica_second_gallery.stl) | Basilica of the Iron Word (3.1" Gallery Deck) | `280,534` | `207 × 159 × 72` | `206.7` | `1.51%` |
+| 123 | [`123_basilica_cupola_dome.stl`](stl/123_basilica_cupola_dome.stl) | Basilica of the Iron Word (Octagonal Dome & Dish) | `296,368` | `177 × 161 × 146` | `235.0` | `1.89%` |
 | 124 | [`124_deep_junction_fc50.stl`](stl/124_deep_junction_fc50.stl) | The Deep Cut (FC-50 Junction) | `240,878` | `180 × 46 × 55` | `81.1` | `0.87%` |
 | 125 | [`125_deep_sap_head.stl`](stl/125_deep_sap_head.stl) | The Deep Cut (Sap Head) | `144,404` | `60 × 60 × 50` | `35.5` | `0.90%` |
 | 126 | [`126_deep_footbridge.stl`](stl/126_deep_footbridge.stl) | The Deep Cut (Footbridge) | `105,774` | `45 × 108 × 22` | `46.2` | `0.57%` |
+| 127 | [`127_bridge_ramp_approach.stl`](stl/127_bridge_ramp_approach.stl) | Ironbound Crossing (Approach Ramp) | `11,994` | `131 × 115 × 71` | `143.4` | `1.02%` |
+| 128 | [`128_bridge_arch_span_intact.stl`](stl/128_bridge_arch_span_intact.stl) | Ironbound Crossing (Intact 150 mm Arch Span) | `23,762` | `150 × 138 × 71` | `64.8` | `2.75%` |
+| 129 | [`129_bridge_arch_span_breached.stl`](stl/129_bridge_arch_span_breached.stl) | Ironbound Crossing (Breached Girder Span) | `28,562` | `150 × 138 × 71` | `114.7` | `3.41%` |
+| 130 | [`130_bridge_guardhouse_tower.stl`](stl/130_bridge_guardhouse_tower.stl) | Ironbound Crossing (Guardhouse Tower) | `22,140` | `108 × 122 × 118` | `105.6` | `1.74%` |
+| 131 | [`131_bridge_canal_pier_buttress.stl`](stl/131_bridge_canal_pier_buttress.stl) | Ironbound Crossing (Canal Pier Buttress) | `14,442` | `120 × 78 × 62` | `81.7` | `0.64%` |
+| 132 | [`132_door_barricade_street.stl`](stl/132_door_barricade_street.stl) | Frontline Street (Door Barricade, Street) | `111,912` | `37 × 19 × 51` | `4.5` | `2.37%` |
+| 133 | [`133_door_barricade_basilica.stl`](stl/133_door_barricade_basilica.stl) | Frontline Street (Door Barricade, Basilica) | `104,334` | `42 × 19 × 52` | `5.1` | `3.01%` |
+
+## Ironbound Crossing — Fortified Stone & Iron Bridge (`127–131`)
+
+[Download Bridge Kit — 5 STLs (`1.24 MB`)](stl/fortified_bridge.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=bridge#kits) · [Contact sheet 32](previews/sheet_32_fortified_bridge.png)
+
+![Ironbound Crossing — 5-Piece Modular Fortified Stone & Iron Bridge](previews/fortified_bridge.png)
+
+A **5-piece modular WWI fortified stone river & canal crossing** engineered to work seamlessly **both on 50 mm XPS foam boards** (*The Deep Cut* / *FC-50* — cobblestone roadway sits dead-flush at `Z = 50.0 mm`) **and on flat tabletop battle mats** (using Approach Ramps `127` rising smoothly from `Z = 0` to `Z = 50.0 mm`):
+- **Approach Ramp (`127`):** Stepped cobblestone causeway (`86 mm` clear roadway), ashlar wing walls, steel bollards, sandbag checkpoint, riveted steel blast shields, supply crate, and `6 × 2 mm` end-face magnet pockets.
+- **Intact Twin-Arch Span (`128`):** `150 mm` fortified stone river bridge with projecting triangular cutwater piers, support-free `<=47°` vaulted arches, parapet firing embrasures, WWI iron repair plates, sandbags, and `6 × 2 mm` magnet pockets at both ends.
+- **Breached Girder Span (`129`):** Interchangeable artillery-cratered span with a blown-out right arch and south parapet, twin riveted steel I-beam girders with 45° knee-braces, hasty timber assault planks (`32 mm` crossing), riverbed rubble, and sandbag barricade.
+- **Bridgehead Guardhouse Tower (`130`):** `110 mm`-wide pass-through toll/bastion gatehouse (`48 mm` archway clears `40 mm` bases), firing loopholes, flush exterior climb ladder up to a playable `78 mm` (`3.07"`) crenellated watch deck, and a three-barred Syncretic Cross finial.
+- **Canal Pier Buttress (`131`):** Exact `50.0 mm`-tall fortified riverbank quay wall with projecting cutwater pier, waterline stone steps, iron bollards, sandbag breastwork, and a dead-flat glue-grooved rear face for 50 mm XPS foam canal banks.
+- **Support-free FDM print:** Every piece is verified `100%` watertight (`WT=OK | COMP=1`), flat on `Z = 0`, `0.64%–3.41%` overhangs `>52°`, fits `180 mm` beds. Run `python3 fortified_bridge.py` to regenerate.
 
 ## Basilica of the Iron Word (`121–123`) — Byzantine-Romanesque Syncretic Church
 
-[Download Basilica — 3 STLs (`1.64 MB`)](stl/syncretic_basilica.zip) · [All 5 Frontline Buildings — 15 STLs (`16.05 MB`)](stl/frontline_street.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · [Contact sheet 30](previews/sheet_30_syncretic_basilica.png)
+[Download Basilica — 4 STLs (`13.48 MB`)](stl/syncretic_basilica.zip) · [All 5 Frontline Buildings — 17 STLs (`58.37 MB`)](stl/frontline_street.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · [Contact sheet 30](previews/sheet_30_syncretic_basilica.png)
 
 ![Basilica of the Iron Word — Assembled and Exploded Byzantine-Romanesque Syncretic Church](previews/syncretic_basilica.png)
 
-A large **3-story magnetized lift-off Syncretic Orthodox War-Basilica** (`210 × 173 mm` footprint, `269 mm / 10.6"` assembled height) built around Trench Crusade's **New Syncretic Orthodox Church** — heavy **Byzantine-Romanesque** architecture rather than pointy Gothic:
-- **True round semi-circular Romanesque arches** with keystones & impost capitals, vertical pilaster strips (lesenes), 45° Lombard corbel friezes, and a projecting semi-circular **eastern sanctuary apse** capped by a hemispherical half-dome conch.
-- **Octagonal 8-window Byzantine drum & ribbed hemispherical cupola** (artillery-breached on one quadrant for sniper play) topped with a **three-barred Syncretic Orthodox Cross**, WWI riveted concrete blast shields, and a **Synod of Strategic Prophecy** roof listening dish & radio mast.
-- **Full multi-level interior:** 3-arch **Iconostasis screen**, Saint's Reliquary Altar, stepped wooden staircase from ground nave to the `78.4 mm / 3.09"` 2nd-floor triforium gallery, and a flush wall ladder up to the `150.4 mm / 5.92"` dome terrace.
-- **Magnetized low-filament FDM print:** Thin `2.4 mm` dead-flat `Z = 0` floors, `24` recessed `6 × 2 mm` magnet pockets (`6 + 6` pairs, `6.3 × 2.3 mm` with 45° self-supporting ceilings), zero protruding lugs, fits standard `220 × 220 mm` beds, `100%` watertight (`WT=OK | COMP=1`). Run `python3 syncretic_basilica.py` to regenerate.
+A **3-storey church that lifts apart on magnets** (`208 × 161 mm`, `294 mm` tall), built for Trench Crusade's **New Syncretic Orthodox Church** in the Byzantine and Romanesque manner:
+- **Outside:** a stepped west portal on carved columns, stone-screened windows, pilaster strips with a frieze of small arches, a tiled apse, and battlements round the roof.
+- **Inside:** an iconostasis with three gates, saints and icons, an altar in the apse, pews, a font and a stair to the gallery. The gallery has a sacristy, bookcases, a shrine and a breach with a gun position.
+- **Roof:** an eight-sided drum with a doorway, a ribbed dome of lead scales with a shell hole through it, a three-barred cross, a bell gable and the Synod's listening dish. The dome is helmet-shaped, because a true hemisphere has a flat crown that needs supports.
+- **Printing:** `2.4 mm` flat floors, `24` magnets of `6 × 2 mm` (`6 + 6` pairs), supports off, on a `220 × 220 mm` bed or larger. Footprint, storey heights and magnets have not changed, so floors from the first version still stack with these.
 
-## Frontline Town Street — 5 Magnetized Lift-Off Buildings (`91–93` & `112–123`)
+## Frontline Town Street — 5 Magnetized Lift-Off Buildings (`91–93` & `112–123`) and Doors (`132–133`)
 
-[Download all 5 buildings — 15 STLs (`16.05 MB`)](stl/frontline_street.zip) · [Basilica alone (`1.64 MB`)](stl/syncretic_basilica.zip) · [Townhouse alone (`10.71 MB`)](stl/fortified_townhouse.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · Contact sheets [22](previews/sheet_22_fortified_townhouse.png), [27](previews/sheet_27_ruined_apothecary.png), [28](previews/sheet_28_black_chalice_tavern.png), [29](previews/sheet_29_belltower_gatehouse.png), [30](previews/sheet_30_syncretic_basilica.png)
+[Download all 5 buildings — 17 STLs (`58.37 MB`)](stl/frontline_street.zip) · [Basilica alone (`13.48 MB`)](stl/syncretic_basilica.zip) · [Townhouse alone (`11.80 MB`)](stl/fortified_townhouse.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · Contact sheets [22](previews/sheet_22_fortified_townhouse.png), [27](previews/sheet_27_ruined_apothecary.png), [28](previews/sheet_28_black_chalice_tavern.png), [29](previews/sheet_29_belltower_gatehouse.png), [30](previews/sheet_30_syncretic_basilica.png), [33](previews/sheet_33_door_barricades.png)
 
 ![Frontline Town Street — 4 Magnetized Lift-Off Buildings Assembled and Exploded](previews/frontline_street.png)
 
 Five **3-story detached, lift-off ruined street buildings** engineered on matching floor elevations (`78.4 mm / 3.09"` 2nd-floor decks and `150.4 mm / 5.92"` attic/belfry/dome decks) for low-filament FDM printing and full interior skirmish play:
-- **Basilica of the Iron Word (`121–123`):** Large Byzantine-Romanesque Syncretic church centerpiece (`210 × 173 mm`, `269 mm` tall) with round arches, eastern apse conch, Iconostasis & altar, breached hemispherical cupola, Orthodox cross & Synod listening dish (`24` magnets: `6 + 6` pairs).
+- **Basilica of the Iron Word (`121–123`):** The largest building in the set, `294 mm` tall. See above.
 - **Fortified Townhouse Strongpoint (`91–93`):** Corner strongpoint (`148 × 124 mm`, `260 mm` tall), remade as a sculpted ruin: worn ashlar, a shell hole through the front, oak frame with plaster broken back to the laths, and torn slates. Each room is furnished. The stairs and ladder line up with openings a `25 mm` base can step off from (`18` magnets: `4 + 5` pairs). The footprint, storey heights and magnets have not changed, so floors from the first version still stack with these. Run `python3 townhouse.py` for all three, or add a number to rebuild one floor. The sculpting is in `townhouse_sculpt.py`.
-- **Ruined Apothecary & Field Dressing Station (`112–114`):** Tall narrow street-gable townhouse (`116 × 148 mm`, `248 mm` tall) with crow-stepped Flemish Gothic front gable, storefront archway & cross plaque, corbeled 2nd-floor street sill, blown-out left firing balcony, interior stairs + ladder (`16` magnets: `4 + 4` pairs).
-- **"The Black Chalice" Fortified Tavern (`115–117`):** Wide street-frontage inn (`172 × 116 mm`, `250 mm` tall) with `42 mm` arched taproom entry, Black Chalice signboard, solid stone hearth & tall chimney stack, taproom bar & hooped ale barrels, shelled front-right MG corner, projecting street-facing gabled sniper dormer, interior stairs + ladder (`22` magnets: `6 + 5` pairs).
-- **Frontline Bell-Tower Gatehouse (`118–120`):** Square fortified civic watchtower (`116 × 116 mm`, `295 mm / 11.6"` tall) with `42 mm` pass-through Gothic street archway front-to-back, 45° corbeled stone watch-gallery ledges, breached rear guardroom, open Gothic belfry with cracked war bell in an oak cradle, shell-breached 52° 4-sided hipped slate spire & Patriarchal Cross finial (`16` magnets: `4 + 4` pairs).
-- **Thin `2.4 mm` dead-flat floors & recessed `6 × 2 mm` magnets:** Every single tier prints flat on `Z = 0` with **zero protruding lugs** and **supports OFF** (`6.3 × 2.3 mm` pockets with 45°-tapered self-supporting underside ceilings). Slice at `0.16–0.20 mm` layers, `2` walls, `10%` lightning/gyroid infill (`~300–520 g` PLA per 3-story building). Run `python3 townhouse.py`, `python3 frontline_street.py`, and `python3 syncretic_basilica.py` to regenerate.
+- **Ruined Apothecary & Field Dressing Station (`112–114`):** Tall, narrow house with a crow-stepped street gable (`116 × 148 mm`, `250 mm` tall). Shopfront and guild sign, a wall of labelled drawers, a counter with mortar and jars, beds for the wounded, and an upper wall blown out behind sandbags. One brick stack now runs from the hearth to the chimney pots (`16` magnets: `4 + 4` pairs).
+- **"The Black Chalice" Fortified Tavern (`115–117`):** Wide inn (`172 × 116 mm`, `254 mm` tall) with a carved chalice sign. Bar, casks on stillage, tables, stools and a great hearth below; billets above, with the front corner shot away for a gun; a loft with a dormer you can see into (`22` magnets: `6 + 5` pairs).
+- **Frontline Bell-Tower Gatehouse (`118–120`):** Square gate tower (`116 × 116 mm`, `299 mm` tall) with a cobbled, rutted lane straight through it, a fallen portcullis, a town clock stopped at five to twelve, a guardroom, and a cracked bell shored in oak beneath a slate spire with a shell hole (`16` magnets: `4 + 4` pairs).
+- **Door Barricades (`132–133`):** Freestanding doors that seal a building. Boarded and plated outside; barred, propped and sandbagged inside. Door `132` fits the front door of all four street buildings and both ends of the gatehouse lane. Door `133` fits the Basilica's west portal. Stand them in the opening from inside. They need no glue and come in [their own ZIP](stl/door_barricades.zip) (`3.06 MB`) as well as with each building.
+- **Thin `2.4 mm` dead-flat floors & recessed `6 × 2 mm` magnets:** Every single tier prints flat on `Z = 0` with **zero protruding lugs** and **supports OFF** (`6.3 × 2.3 mm` pockets with 45°-tapered self-supporting underside ceilings). Slice at `0.16–0.20 mm` layers, `2` walls, `10%` lightning/gyroid infill (`~300–520 g` PLA per 3-story building). Run `python3 townhouse.py`, `python3 frontline_street.py` and `python3 syncretic_basilica.py` to regenerate, with piece numbers to rebuild only some. The sculpting is in `street_sculpt.py` and `basilica_sculpt.py`.
 
 ## The Deep Cut (`94–111`, `124–126`)
 
@@ -373,6 +396,8 @@ python3 townhouse.py
 python3 deep_cut.py
 python3 frontline_street.py
 python3 syncretic_basilica.py
+python3 fortified_bridge.py
+python3 build_kit_zips.py
 python3 audit_and_render.py
 python3 audit_and_render.py --floorless
 ```

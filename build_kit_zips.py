@@ -2,7 +2,7 @@
 """
 Builds per-kit 1-click ZIP bundles for every Trench Crusade terrain set that
 does not already have its own generator-produced ZIP archive, and verifies that
-every single one of the 128 STLs belongs to at least one kit ZIP.
+every single one of the 133 STLs belongs to at least one kit ZIP.
 """
 import os
 import zipfile
@@ -86,7 +86,7 @@ def build_bundles():
 
 
 def build_master_zips():
-    """Rebuild master bundles for the 91 active non-Deep-Cut catalogue STLs (01-74, 91-93, 112-123, 132-133)."""
+    """Rebuild master bundles for the 96 active non-Deep-Cut catalogue STLs (01-74, 91-93, 112-123, 127-133)."""
     stls = sorted(
         f for f in os.listdir(STL_DIR)
         if f.endswith(".stl")
@@ -119,6 +119,7 @@ def verify_coverage():
         "stl/deep_cut.zip",
         "stl/deep_cut_links.zip",
         "stl/frontline_street.zip",
+        "stl/fortified_bridge.zip",
         "stl/blackbell_junction.zip",
         "stl/last_vigil_abbey.zip",
         "stl/cinderbrook_farm.zip",
