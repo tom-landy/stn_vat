@@ -23,7 +23,7 @@ from townhouse_sculpt import (SLOPE, arch, balustrade, band, bags_on, bed, blast
 TOP1, TOP2 = H_FLOOR1+3, H_FLOOR2+3
 COS = F(math.cos(math.radians(52)))
 ZF = FLOOR_T-.3
-GATE = (39, 21)             # every front door, so the one barricade (127) fits them all
+GATE = (39, 21)             # every front door, so the one barricade (132) fits them all
 
 
 class House:

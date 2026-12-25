@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Basilica of the Iron Word (121-123), sculpted, and the two door barricades (127-128).
+"""Basilica of the Iron Word (121-123), sculpted, and the two door barricades (132-133).
 
 Round arches here lean no more than 57 degrees from upright at the crown, and the dome is
 the Orthodox helmet shape, so both print without supports.
@@ -410,7 +410,7 @@ def build_123(step=.32):
     return h.done(310_000, BA_MAGS)
 
 
-# --- 127-128 barricaded doors -------------------------------------------------
+# --- 132-133 barricaded doors -------------------------------------------------
 
 def door(outline_, w, top, seed, ties, slack, words):
     """Freestanding barricaded door: outside face to -y, shored from within."""
@@ -444,10 +444,10 @@ def door(outline_, w, top, seed, ties, slack, words):
     # Inside: cross bar in brackets, two raking shores on a sole plate, and bags to weigh it down.
     c.add(block(w*.9, 3.4, 3.6, .4).rough(.15, 2, seed).at(0, 3.0, top*.4) & inside, [block(3.2, 5.6, 5.6, .4).at(p*w*.27, 2.6, top*.4-1.6) for p in (-1, 1)])
     foot = w*.36
-    c.add(block(w*.84, 17, 2.4, .5).rough(.2, 2.4, seed+5).at(0, 7.4, -.8))
+    c.add(block(w*.84, 13.6, 2.4, .5).rough(.2, 2.4, seed+5).at(0, 5.6, -.8))
     for p in (-1, 1):
-        c.add(rod((p*foot*.72, 14.4, 1.6), (p*foot*.72, 1.4, top*.46), 1.9).rough(.18, 1.2, seed+p+6), block(5, 3.4, 4.6, .4).at(p*foot*.72, 15, 0))
-    for i, (x, y, z, a) in enumerate(((-3.6, 8.4, 1.2, 4), (4.6, 9.4, 1.2, -9), (.4, 8.2, 5.4, 7))):
+        c.add(rod((p*foot*.72, 10.8, 1.6), (p*foot*.72, 1.4, top*.46), 1.9).rough(.18, 1.2, seed+p+6), block(5, 3.4, 4.6, .4).at(p*foot*.72, 10.5, 0))
+    for i, (x, y, z, a) in enumerate(((-3.2, 6.6, 1.2, 4), (4.2, 7.2, 1.2, -9), (.4, 6.4, 5.4, 7))):
         from deep_cut import bag
         c.add(bag(11.4, 7.4, 5, seed+20+i, i == 1).rot(z=a).at(x, y, z))
 
@@ -456,12 +456,12 @@ def door(outline_, w, top, seed, ties, slack, words):
     return c, 120_000, fit
 
 
-def build_127(step=None):
-    a = lancet(GATE[0]-2.4, GATE[1]-1.6, -.8)
+def build_132(step=None):
+    a = lancet(GATE[0]-2.4, GATE[1]-4.8, -.8)
     return door(outline(a), GATE[0]-2.4, float(a[:, 1].max()), 2701, (8, 33), .6, "SEALED")
 
 
-def build_128(step=None):
+def build_133(step=None):
     a = rounded(PORTAL[0]-2.4, PORTAL[1]-1.6, -.8)
     return door(outline(a), PORTAL[0]-2.4, float(a[:, 1].max()), 2801, (8, 34), .6, "SANCTVARY")
 
@@ -472,8 +472,8 @@ BASILICA = [
     ("123_basilica_cupola_dome.stl", build_123),
 ]
 DOORS = [
-    ("127_door_barricade_street.stl", build_127),
-    ("128_door_barricade_basilica.stl", build_128),
+    ("132_door_barricade_street.stl", build_132),
+    ("133_door_barricade_basilica.stl", build_133),
 ]
 
 

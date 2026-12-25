@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Frontline Street (STLs 112-120) and the door barricades (127-128).
+Frontline Street (STLs 112-120) and the door barricades (132-133).
 
   112-114  Ruined Apothecary and Field Dressing Station (116 x 148 mm)
   115-117  The Black Chalice (172 x 116 mm)
   118-120  Bell-Tower Gatehouse (116 x 116 mm)
-  127-128  Freestanding barricaded doors, for the four street buildings and the Basilica
+  132-133  Freestanding barricaded doors, for the four street buildings and the Basilica
 
 The models are sculpted in street_sculpt.py and basilica_sculpt.py. Storeys lift apart on
 recessed 6 x 2 mm magnets and share the townhouse's 76 and 72 mm heights.
 
     python3 frontline_street.py             build everything, check the stacks and repack
-    python3 frontline_street.py 113 127     build some pieces, then check and repack
+    python3 frontline_street.py 113 132     build some pieces, then check and repack
     python3 frontline_street.py --pack      check and repack the STLs already in stl/
 """
 import os
@@ -24,8 +24,8 @@ import numpy as np
 from generate_trench_kit import OUT_DIR
 from townhouse import H_FLOOR1, H_FLOOR2, TOWNHOUSE
 
-STREET_DOOR = "127_door_barricade_street.stl"
-BASILICA_DOOR = "128_door_barricade_basilica.stl"
+STREET_DOOR = "132_door_barricade_street.stl"
+BASILICA_DOOR = "133_door_barricade_basilica.stl"
 APOTHECARY = ["112_apothecary_ground_floor.stl", "113_apothecary_second_floor.stl", "114_apothecary_attic_roof.stl"]
 TAVERN = ["115_tavern_ground_floor.stl", "116_tavern_second_floor.stl", "117_tavern_attic_roof.stl"]
 BELLTOWER = ["118_belltower_ground_arch.stl", "119_belltower_second_guardroom.stl", "120_belltower_belfry_spire.stl"]

@@ -67,7 +67,7 @@ def pack():
     """Package fortified_townhouse.zip and refresh both full-kit ZIPs."""
     set_zip = os.path.join(OUT_DIR, "fortified_townhouse.zip")
     with zipfile.ZipFile(set_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-        for fn in [*TOWNHOUSE, "127_door_barricade_street.stl"]:
+        for fn in [*TOWNHOUSE, "132_door_barricade_street.stl"]:
             zf.write(os.path.join(OUT_DIR, fn), arcname=fn)
     print(f"Packaged 4 Fortified Townhouse STLs -> {set_zip} ({os.path.getsize(set_zip) / 1e6:.2f} MB)")
 

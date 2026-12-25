@@ -673,7 +673,7 @@ def render_street_building_cards(stl_dir, preview_dir):
 def render_door_card(stl_dir, preview_dir):
     """Site card: the street door from outside and the Basilica door from inside."""
     canvas = Image.new("RGB", (760, 400), (16, 15, 13))
-    for x, name, azim in ((0, "127_door_barricade_street.stl", -112.0), (386, "128_door_barricade_basilica.stl", 55.0)):
+    for x, name, azim in ((0, "132_door_barricade_street.stl", -112.0), (386, "133_door_barricade_basilica.stl", 55.0)):
         mesh = trimesh.load(os.path.join(stl_dir, name), force="mesh")
         canvas.paste(render_smooth(mesh, azim_deg=azim, elev_deg=16.0, img_w=374, img_h=400, base_rgb=(182, 172, 156), bg_rgb=(21, 20, 18)), (x, 0))
     canvas.save(os.path.join(preview_dir, "card_doors.png"))
@@ -760,7 +760,7 @@ def main():
     elif only_basilica:
         paths = [p for p in paths if 121 <= piece_number(p) <= 123]
     elif only_street:
-        paths = [p for p in paths if 112 <= piece_number(p) <= 120 or 127 <= piece_number(p) <= 128]
+        paths = [p for p in paths if 112 <= piece_number(p) <= 120 or 132 <= piece_number(p) <= 133]
     elif only_townhouse:
         paths = [p for p in paths if 91 <= piece_number(p) <= 93]
     elif only_knell:
@@ -821,7 +821,7 @@ def main():
         (range(118, 121), "sheet_29_belltower_gatehouse.png", "Frontline Street (Part 29: Frontline Bell-Tower Gatehouse)"),
         (range(121, 124), "sheet_30_syncretic_basilica.png",  "Basilica of the Iron Word (Part 30: 3-Story Syncretic Orthodox War-Basilica)"),
         (range(124, 127), "sheet_31_deep_links.png",         "The Deep Cut (Part 31: Junction, Sap Head and Footbridge)"),
-        (range(127, 129), "sheet_32_door_barricades.png",    "Frontline Street (Part 32: Door Barricades)"),
+        (range(132, 134), "sheet_33_door_barricades.png",    "Frontline Street (Part 33: Door Barricades)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)

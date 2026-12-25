@@ -86,7 +86,7 @@ def build_bundles():
 
 
 def build_master_zips():
-    """Rebuild master bundles for the 91 active non-Deep-Cut catalogue STLs (01-74, 91-93, 112-123, 127-128)."""
+    """Rebuild master bundles for the 91 active non-Deep-Cut catalogue STLs (01-74, 91-93, 112-123, 132-133)."""
     stls = sorted(
         f for f in os.listdir(STL_DIR)
         if f.endswith(".stl")
