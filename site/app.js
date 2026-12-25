@@ -1605,9 +1605,283 @@ const FILAMENTS = {
   charcoal: { color: 0x3b3a38, roughness: 0.68, metalness: 0.14 },
 };
 
+const KITS = [
+  {
+    key: 'deep',
+    pillar: 'trenchworks',
+    pillarLabel: 'Trenchworks',
+    shortName: 'The Deep Cut',
+    title: 'The Deep Cut — Drop-In 50 mm Foam Trenches',
+    range: 'Pieces 94–111 & 124–126',
+    desc: 'One-piece sunken trench lanes (floor + both walls together) that drop into 60 mm-wide channels cut from standard 50 mm XPS foam, with loose sandbag & wire parapets plus FC-50 junction, sap head, and footbridge.',
+    banner: 'previews/deep_cut.jpg',
+    specs: ['50 mm XPS Foam Drop-In', '60 mm Cut Grid', '32 mm Base Lanes', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Core Set (18 STLs · 83.6 MB .zip)', href: 'stl/deep_cut.zip', primary: true },
+      { label: 'Download FC-50 Links (3 STLs · 10.8 MB .zip)', href: 'stl/deep_cut_links.zip', primary: false },
+    ],
+    extras: [
+      { label: 'Inside view', href: 'previews/deep_cut_inside.jpg' },
+      { label: 'Foam cutting plan', href: 'previews/deep_cut_foam.jpg' },
+      { label: 'FC-50 junction', href: 'previews/deep_cut_links.jpg' },
+      { label: 'Sheets 23–26 & 31', href: 'previews/sheet_23_deep_straights.png' },
+    ],
+    pieceIds: ['94','95','96','97','98','99','100','101','102','103','104','105','106','107','108','109','110','111','124','125','126'],
+    aliases: 'deep cut sunken foam 50mm xps drop in lane trench trenches dugout gun pit parapet junction sap footbridge',
+  },
+  {
+    key: 'foam',
+    pillar: 'trenchworks',
+    pillarLabel: 'Trenchworks',
+    shortName: 'FC-50 Foam-Core',
+    title: '50 mm XPS Foam-Core Trench Works (FC-50)',
+    range: 'Pieces 50–65',
+    desc: 'Modular sunken trench revetment liners with dead-flat 50 mm glue-keyed backs designed to wrap 60 mm-multiple XPS foam blocks — includes 4 wall styles, 90°/45° bastion corners, dugout portal, MG bay, stairs, breach, duckboards, parapet cap & 150 mm bridge.',
+    banner: 'previews/foam_trench_diorama.png',
+    specs: ['50 mm XPS Foam-Wrap', '60 mm Grid Multiples', '32 mm Firestep', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Kit (16 STLs · 8.3 MB .zip)', href: 'stl/foam_trench_works.zip', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 11', href: 'previews/sheet_11_fc_revetment_walls.png' },
+      { label: 'Sheet 12', href: 'previews/sheet_12_fc_corners_spacers.png' },
+      { label: 'Sheet 13', href: 'previews/sheet_13_fc_bunkers_breach.png' },
+      { label: 'Sheet 14', href: 'previews/sheet_14_fc_floors_caps_bridge.png' },
+    ],
+    pieceIds: ['50','51','52','53','54','55','56','57','58','59','60','61','62','63','64','65'],
+    aliases: 'fc50 fc-50 foam core 50mm xps trench revetment sunken bulkhead timber concrete bunker bridge duckboard',
+  },
+  {
+    key: 'trench',
+    pillar: 'trenchworks',
+    pillarLabel: 'Trenchworks',
+    shortName: 'Freestanding Trenches',
+    title: 'Freestanding Modular Trench Network',
+    range: 'Pieces 01–07 & 15–19',
+    desc: 'Complete tabletop trenchworks with sloped outer mud berms (no foam required): corrugated iron, heavy timber & Gothic concrete walls, 90° inner/outer zigzag corners, bunker embrasure, artillery breach, end-caps, assault steps, duckboards & crossing bridge.',
+    banner: 'previews/diorama_assembly.png',
+    specs: ['No Foam Needed', '34 / 12 / 36 mm Profile', 'Zigzag Fire-Bays', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Kit (12 STLs · 6.1 MB .zip)', href: 'stl/modular_trench_network.zip', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 1', href: 'previews/sheet_1_walls_and_corner.png' },
+      { label: 'Sheet 2', href: 'previews/sheet_2_bunker_breach_scatter.png' },
+      { label: 'Sheet 4', href: 'previews/sheet_4_trench_network.png' },
+    ],
+    pieceIds: ['01','02','03','04','05','06','07','15','16','17','18','19'],
+    aliases: 'freestanding modular trench network wall walls corrugated iron timber gothic concrete corner bunker breach duckboard bridge endcap',
+  },
+  {
+    key: 'crooked',
+    pillar: 'trenchworks',
+    pillarLabel: 'Trenchworks',
+    shortName: 'The Crooked Line',
+    title: 'The Crooked Line — 45° Bends & Sally Port',
+    range: 'Pieces 66–68',
+    desc: 'Expansion kit matching the exact 34/12/36 mm Freestanding Trench Network profile: ground-level arched Sally Port gate for 40 mm bases plus inner and outer 45° zigzag trench bends.',
+    banner: 'previews/crooked_line.jpg',
+    specs: ['Matches Freestanding Kit', '45° Zigzag Angles', '40 mm Gate Clearance', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Kit (3 STLs · 2.4 MB .zip)', href: 'stl/crooked_line.zip', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 15', href: 'previews/sheet_15_crooked_line.png' },
+    ],
+    pieceIds: ['66','67','68'],
+    aliases: 'crooked line 45 degree bend bends sally port gate freestanding trench expansion',
+  },
+  {
+    key: 'rail',
+    pillar: 'buildings',
+    pillarLabel: 'Ruins & Railway',
+    shortName: 'Blackbell Junction',
+    title: 'Blackbell Junction — Ruined Railway Yard',
+    range: 'Pieces 69–74',
+    desc: 'Complete shelled WWI railhead complex: Station Clock Hall, sawtooth Freight Shed, vaulted Railway Water Tower, towering Grand Concourse hall, bombed-out passenger carriage, and Steam Shunter locomotive.',
+    banner: 'previews/blackbell_junction_floorless.jpg',
+    floorPreview: true,
+    hasFloorless: true,
+    zipBase: 'blackbell_junction',
+    specs: ['Floorless & With-Floor', 'Thin 4.8 mm Stone Walls', '32–40 mm Lanes', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Kit (6 STLs · 1.4 MB .zip)', setZip: 'blackbell_junction', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 16', href: 'previews/sheet_16_blackbell_junction_floorless.png', floorPreview: true },
+      { label: 'Sheet 17', href: 'previews/sheet_17_blackbell_platform_floorless.png', floorPreview: true },
+    ],
+    pieceIds: ['69','70','71','72','73','74'],
+    aliases: 'blackbell junction railway train station depot concourse freight shed water tower steam shunter carriage last train',
+  },
+  {
+    key: 'abbey',
+    pillar: 'buildings',
+    pillarLabel: 'Ruins & Railway',
+    shortName: 'Last Vigil Abbey',
+    title: 'Last Vigil Abbey — Courtyard Ruin Set',
+    range: 'Pieces 44–46',
+    desc: 'Three single-piece Gothic abbey ruins designed to frame a skirmish courtyard: twin-guardroom West Gatehouse (40 mm clearance), open-nave Chapel of the Vigil, and triple-arched Cloister Infirmary.',
+    banner: 'previews/last_vigil_abbey_floorless.jpg',
+    floorPreview: true,
+    hasFloorless: true,
+    zipBase: 'last_vigil_abbey',
+    specs: ['Floorless & With-Floor', 'Thin 4.8 mm Walls', 'Single-Piece Prints', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Kit (3 STLs · 0.6 MB .zip)', setZip: 'last_vigil_abbey', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 9', href: 'previews/sheet_9_last_vigil_abbey_floorless.png', floorPreview: true },
+      { label: 'Original thick-wall archive (.zip)', href: 'stl/original_farm_abbey.zip', download: true },
+    ],
+    pieceIds: ['44','45','46'],
+    aliases: 'last vigil abbey monastery gatehouse chapel infirmary gothic ruin courtyard building',
+  },
+  {
+    key: 'farm',
+    pillar: 'buildings',
+    pillarLabel: 'Ruins & Railway',
+    shortName: 'Cinderbrook Farm',
+    title: 'Cinderbrook Farm — Rural Strongpoint Set',
+    range: 'Pieces 47–49',
+    desc: 'Shelled countryside hamlet for open-ground firefights: half-timbered Old Farmhouse, wide-lane Threshing Barn (40 mm clearance), and banded Grain Silo & Feed Store LoS blocker.',
+    banner: 'previews/cinderbrook_farm_floorless.jpg',
+    floorPreview: true,
+    hasFloorless: true,
+    zipBase: 'cinderbrook_farm',
+    specs: ['Floorless & With-Floor', 'Thin 3.6–4.8 mm Walls', 'Single-Piece Prints', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Kit (3 STLs · 0.7 MB .zip)', setZip: 'cinderbrook_farm', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 10', href: 'previews/sheet_10_cinderbrook_farm_floorless.png', floorPreview: true },
+      { label: 'Original thick-wall archive (.zip)', href: 'stl/original_farm_abbey.zip', download: true },
+    ],
+    pieceIds: ['47','48','49'],
+    aliases: 'cinderbrook farm farmhouse threshing barn grain silo rural ruins building',
+  },
+  {
+    key: 'centerpiece',
+    pillar: 'battlefield',
+    pillarLabel: 'Battlefield & Scatter',
+    shortName: 'Centerpieces & Artillery',
+    title: '3″+ Battlefield Centerpieces & Heavy Artillery',
+    range: 'Pieces 20–25',
+    desc: 'Six high-impact tabletop focal points built for Trench Crusade Elevation & Diving Charge rules: Hex Pillbox Bunker, Ruined Chapel Apse, Sniper Radio Watchtower, Mark-IV Tank Wreck, Heavy Mortar Pit & Field Howitzer.',
+    banner: 'previews/sheet_5_centerpieces_floorless.png',
+    floorPreview: true,
+    hasFloorless: true,
+    zipBase: 'battlefield_centerpieces',
+    specs: ['3″+ Elevated Decks', 'Heavy LoS Blockers', 'Artillery & Tank', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Kit (6 STLs · 2.5 MB .zip)', setZip: 'battlefield_centerpieces', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 5', href: 'previews/sheet_5_centerpieces_floorless.png', floorPreview: true },
+    ],
+    pieceIds: ['20','21','22','23','24','25'],
+    aliases: 'centerpiece centerpieces pillbox bunker chapel watchtower tank wreck mortar howitzer artillery elevation 3 inch',
+  },
+  {
+    key: 'faction',
+    pillar: 'battlefield',
+    pillarLabel: 'Battlefield & Scatter',
+    shortName: 'All-Faction Shrines',
+    title: 'All-Faction Shrines & Modular Trench Walls',
+    range: 'Pieces 26–33',
+    desc: 'Iconic faction-themed terrain covering all core Trench Crusade armies: Iron Sultanate wall & brazier, Heretic Legion wall & hell-pyramid, Black Grail blight pool & ossuary well, Trench Pilgrim Golgotha cross, and Court of the Serpent infernal altar.',
+    banner: 'previews/sheet_6_faction_terrain.png',
+    specs: ['All Core Factions', 'Walls Match 34/12/36 Profile', 'LoS & Objectives', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Kit (8 STLs · 2.7 MB .zip)', href: 'stl/faction_terrain.zip', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 6', href: 'previews/sheet_6_faction_terrain.png' },
+    ],
+    pieceIds: ['26','27','28','29','30','31','32','33'],
+    aliases: 'faction shrines iron sultanate heretic legion black grail trench pilgrims court serpent altar brazier obelisk cross',
+  },
+  {
+    key: 'forest',
+    pillar: 'battlefield',
+    pillarLabel: 'Battlefield & Scatter',
+    shortName: 'Blasted Forest',
+    title: 'Blasted Forest — Shell-Stripped Woodland',
+    range: 'Pieces 41–43',
+    desc: 'Three artillery-shattered woodland pieces for breaking sightlines across No-Man\'s-Land: Shattered Copse, Shell-Torn Clearing (fits a 32 mm base at center), and Deadfall Barricade.',
+    banner: 'previews/sheet_8_blasted_forest.png',
+    specs: ['Max 28.9° Overhang', 'Flat Bases', 'LoS & Cover', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Kit (3 STLs · 0.9 MB .zip)', href: 'stl/blasted_forest.zip', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 8', href: 'previews/sheet_8_blasted_forest.png' },
+    ],
+    pieceIds: ['41','42','43'],
+    aliases: 'blasted forest woods trees copse clearing deadfall barricade natural cover',
+  },
+  {
+    key: 'scatter',
+    pillar: 'battlefield',
+    pillarLabel: 'Battlefield & Scatter',
+    shortName: 'Scatter & Objectives',
+    title: 'No-Man\'s-Land Scatter, Obstacles & Objectives',
+    range: 'Pieces 08–14 & 34–40',
+    desc: 'Complete 14-piece battlefield dressing & scenario objective kit: sandbag barricades, shell craters, barbed wire, ammo crates, grave cairn, shell dump, shattered shrine, dragon\'s teeth, Czech hedgehogs, field radio post, reliquary chest, mud sump, dugout door & War Organ.',
+    banner: 'previews/sheet_3_no_mans_land_scatter.png',
+    specs: ['14 Battlefield Pieces', 'Scenario Objectives', 'Dangerous & Cover Terrain', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Kit (14 STLs · 3.6 MB .zip)', href: 'stl/scatter_and_objectives.zip', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 3', href: 'previews/sheet_3_no_mans_land_scatter.png' },
+      { label: 'Sheet 7', href: 'previews/sheet_7_obstacles_objectives.png' },
+      { label: 'War Organ render', href: 'previews/war_organ_studio.jpg' },
+    ],
+    pieceIds: ['08','09','10','11','12','13','14','34','35','36','37','38','39','40'],
+    aliases: 'scatter obstacles objectives sandbag crater barbed wire ammo crates grave cross shell dump shrine dragon teeth hedgehog radio reliquary mud sump dugout war organ',
+  },
+  {
+    key: 'knell',
+    pillar: 'warband',
+    pillarLabel: 'Original Faction',
+    shortName: 'Order of the Iron Knell',
+    title: 'The Order of the Iron Knell — Faction & Warband',
+    range: 'Pieces 75–90',
+    desc: 'Complete original Trench Crusade warband & faction terrain set: 14 support-free miniatures on sculpted 25–60 mm bases (Bell-Master Warden, Cantor, Marksman, Sexton, 6 Penitents, Anointer, Furnace-Penitent, Belfry Anchorite & Bell-Mortar) plus Fallen Great Belfry Shrine & FC-50 Belfry Wall.',
+    banner: 'previews/iron_knell_faction.jpg',
+    specs: ['14 Warband Models + 2 Terrain', '25–60 mm Sculpted Bases', '0.12 mm Recommended', 'Supports OFF'],
+    downloads: [
+      { label: 'Download Full Faction (16 STLs · 43.5 MB .zip)', href: 'stl/iron_knell.zip', primary: true },
+    ],
+    extras: [
+      { label: 'Sheet 18', href: 'previews/sheet_18_iron_knell.png' },
+      { label: 'Sheet 19', href: 'previews/sheet_19_iron_knell_elites.png' },
+      { label: 'Sheet 20', href: 'previews/sheet_20_iron_knell_penitents.png' },
+      { label: 'Sheet 21', href: 'previews/sheet_21_iron_knell_support.png' },
+    ],
+    pieceIds: ['75','76','77','78','79','80','81','82','83','84','85','86','87','88','89','90'],
+    aliases: 'order of the iron knell faction warband models miniatures bell warden penitent anchorite mortar cantor marksman sexton anointer furnace belfry',
+  },
+];
+
+const STREET_BUILDINGS = [
+  { key: 'basilica', name: 'Basilica of the Iron Word', zip: 'stl/syncretic_basilica.zip', pieceIds: ['121','122','123'] },
+  { key: 'townhouse', name: 'Fortified Townhouse', zip: 'stl/fortified_townhouse.zip', pieceIds: ['91','92','93'] },
+  { key: 'apothecary', name: 'Ruined Apothecary', zip: 'stl/ruined_apothecary.zip', pieceIds: ['112','113','114'] },
+  { key: 'tavern', name: 'Black Chalice Tavern', zip: 'stl/black_chalice_tavern.zip', pieceIds: ['115','116','117'] },
+  { key: 'belltower', name: 'Bell-Tower Gatehouse', zip: 'stl/belltower_gatehouse.zip', pieceIds: ['118','119','120'] },
+];
+
+const PIECE_BY_ID = new Map(PIECES.map(p => [p.id, p]));
+
 // Keep the catalog identities stable for Prev/Next while changing the printable file.
 let withFloor = false;
 try { withFloor = localStorage.getItem('buildingFloors') === 'on'; } catch { /* private browsing */ }
+
+function hasThinWalls(piece) {
+  return !!piece.floorless && ['abbey', 'farm', 'rail'].includes(piece.category);
+}
 
 function stlPath(piece) {
   return 'stl/' + piece.file + (hasThinWalls(piece) ? '?v=74' : '');
@@ -1625,38 +1899,91 @@ function edition(piece) {
   };
 }
 
+function resolveSetZip(zipBase) {
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=127';
+  const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
+  return { href, download };
+}
+
+function resolveFloorPreview(path) {
+  const clean = path.split('?')[0].replace('_floorless.', '.');
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=127';
+}
+
+function getParentBundle(piece) {
+  const street = STREET_BUILDINGS.find(b => b.pieceIds.includes(piece.id));
+  if (street) {
+    return {
+      name: street.name,
+      href: street.zip + '?v=127',
+      download: street.zip.split('/').pop(),
+      jumpHref: '#frontline-street',
+      btnLabel: `Download ${street.name.split(' ')[0]} (.zip)`,
+    };
+  }
+  if (['124', '125', '126'].includes(piece.id)) {
+    return {
+      name: 'Deep Cut FC-50 Links',
+      href: 'stl/deep_cut_links.zip?v=127',
+      download: 'deep_cut_links.zip',
+      jumpHref: '#kit-deep',
+      btnLabel: 'Download Deep Cut Links (.zip)',
+    };
+  }
+  const kit = KITS.find(k => k.pieceIds.includes(piece.id)) || KITS[0];
+  const dl = kit.downloads[0];
+  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=127', download: dl.href.split('/').pop() };
+  return {
+    name: kit.shortName,
+    href: resolved.href,
+    download: resolved.download,
+    jumpHref: `#kit-${kit.key}`,
+    btnLabel: `Download ${kit.shortName} (.zip)`,
+  };
+}
+
 function updateFloorControls() {
   document.querySelectorAll('[data-floor]').forEach(button => {
     const selected = (button.dataset.floor === 'on') === withFloor;
     button.classList.toggle('is-active', selected);
     button.setAttribute('aria-pressed', String(selected));
   });
-  document.getElementById('floorless-pack').hidden = withFloor;
+  const floorlessPack = document.getElementById('floorless-pack');
+  if (floorlessPack) floorlessPack.hidden = withFloor;
+
   const kit = 'trench_crusade_fdm_terrain_kit';
   document.querySelectorAll('[data-kit], [data-set-zip]').forEach(link => {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=123';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=127';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
     const attr = el.tagName === 'IMG' ? 'src' : 'href';
-    const original = el.getAttribute(attr).split('?')[0].replace('_floorless.', '.');
-    const path = withFloor ? original : original.replace(/\.(jpg|png)$/, '_floorless.$1');
-    el.setAttribute(attr, path + '?v=123');
+    const cur = el.getAttribute(attr);
+    if (!cur) return;
+    el.setAttribute(attr, resolveFloorPreview(cur));
   });
-  document.querySelectorAll('.piece-list-btn').forEach((btn, i) => {
-    if (!PIECES[i].floorless) return;
-    const piece = edition(PIECES[i]);
+  document.querySelectorAll('.piece-list-btn').forEach(btn => {
+    const base = PIECE_BY_ID.get(btn.dataset.id);
+    if (!base || !base.floorless) return;
+    const piece = edition(base);
     btn.querySelector('.piece-dim-mini').textContent = piece.overhang;
     btn.querySelector('.piece-name').textContent = piece.title;
-    pieceSelect.options[i].text = piece.id + ' · ' + piece.title;
+  });
+  [...pieceSelect.options].forEach(opt => {
+    const base = PIECE_BY_ID.get(opt.value);
+    if (!base || !base.floorless) return;
+    const piece = edition(base);
+    opt.text = `${piece.id} · ${piece.title}`;
   });
 }
 
 // State
 let activePiece = PIECES[0];
+let activePillar = 'all';
+let collapseAllPieces = false;
 let viewMode = '3d'; // '3d' | 'studio'
 let wireframe = false;
 let overhangMode = false;
@@ -1681,7 +2008,9 @@ const inspDesc = document.getElementById('insp-desc');
 const inspDims = document.getElementById('insp-dims');
 const inspOv = document.getElementById('insp-ov');
 const inspBed = document.getElementById('insp-bed');
+const inspKitName = document.getElementById('insp-kit-name');
 const inspDownload = document.getElementById('insp-download');
+const inspJumpKit = document.getElementById('insp-jump-kit');
 const inspOpenRender = document.getElementById('insp-open-render');
 
 const btnMode3d = document.getElementById('btn-mode-3d');
@@ -1689,6 +2018,15 @@ const btnModeStudio = document.getElementById('btn-mode-studio');
 const btnWireframe = document.getElementById('btn-wireframe');
 const btnOverhang = document.getElementById('btn-overhang');
 const btnTurntable = document.getElementById('btn-turntable');
+
+const pieceSelect = document.getElementById('piece-select');
+const search = document.getElementById('piece-search');
+const homeSearch = document.getElementById('home-search');
+const resetFilters = document.getElementById('reset-filters');
+const kitsStack = document.getElementById('kits-stack');
+const kitJumpStrip = document.getElementById('kit-jump-strip');
+const toggleAllBtn = document.getElementById('toggle-all-pieces');
+let visiblePieces = PIECES;
 
 function showStatus(msg) {
   viewerStatusText.textContent = msg;
@@ -1794,7 +2132,6 @@ async function initThree() {
   });
   resizeObserver.observe(canvasHost);
 
-  // Pause GPU work while the catalog or guide fills the screen.
   let inView = true;
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
@@ -1875,7 +2212,6 @@ function setCameraPreset(preset) {
   const size = new THREE.Vector3();
   box.getSize(size);
   const maxDim = Math.max(size.x, size.y, size.z, 60);
-  // Allow for tall silhouettes and the narrower horizontal field on phones.
   const dist = maxDim * (size.y > maxDim * 0.75 ? 2.08 : 1.72) / Math.min(1, camera.aspect);
   const targetY = size.y * 0.5;
 
@@ -1889,7 +2225,6 @@ function setCameraPreset(preset) {
   } else if (preset === 'top') {
     camera.position.set(0, dist * 1.35, 16);
   }
-  // Keep the corners of wide foundations in frame throughout a full turn.
   const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
   const limit = Math.atan(Math.tan(halfFov) * Math.min(1, camera.aspect));
   const fit = 0.52 * size.length() / Math.sin(limit);
@@ -1941,7 +2276,6 @@ function loadPieceSTL(base) {
       const cz = (box.min.z + box.max.z) * 0.5;
       const minY = box.min.y;
       rawGeo.translate(-cx, -minY, -cz);
-      // Smooth curved surfaces (<= 36 deg dihedral) while keeping sharp bricks, planks & rivets crisp!
       const smoothGeo = toCreasedNormals ? toCreasedNormals(rawGeo, Math.PI / 5) : rawGeo;
       if (smoothGeo !== rawGeo) rawGeo.dispose();
       smoothGeo.computeBoundingBox();
@@ -1959,112 +2293,35 @@ function loadPieceSTL(base) {
   );
 }
 
-const pieceSelect = document.getElementById('piece-select');
-const categorySelect = document.getElementById('category-select');
-const search = document.getElementById('piece-search');
-const collectionSelect = document.getElementById('collection-select');
-const sortSelect = document.getElementById('sort-select');
-const homeSearch = document.getElementById('home-search');
-const resetFilters = document.getElementById('reset-filters');
-let results = PIECES;
-
-
-function hasThinWalls(piece) {
-  return !!piece.floorless && ['abbey', 'farm', 'rail'].includes(piece.category);
-}
-
-// Terrain types overlap. A faction wall is also trenchwork, for example.
-function terrainTypes(p) {
-  const id = Number(p.id);
-  const types = [];
-  if ((id >= 75 && id <= 78) || (id >= 81 && id <= 90)) types.push('warband');
-  if (['trench', 'foam', 'crooked', 'deep'].includes(p.category) || [26, 29, 39, 80].includes(id)) types.push('trench');
-  if (hasThinWalls(p) || p.category === 'townhouse' || [20, 21, 22, 39, 58, 59, 79].includes(id)) types.push('buildings');
-  if (['scatter', 'forest'].includes(p.category) || [23, 27, 30, 31, 32, 33, 64, 72, 74].includes(id)) types.push('scatter');
-  if ([8, 9, 10, 23, 30, 34, 35, 38, 41, 42, 43, 106, 108].includes(id)) types.push('obstacles');
-  if ([13, 24, 25, 78, 105].includes(id)) types.push('artillery');
-  if ([12, 14, 27, 28, 31, 32, 33, 36, 37, 40, 79].includes(id)) types.push('objectives');
-  if (p.category === 'centerpiece' || p.category === 'townhouse' || [73, 79].includes(id)) types.push('centerpiece');
-  return types;
-}
-
 function normalize(text) {
-  return text.toLowerCase().replace(/[-_]/g, ' ').trim();
+  return (text || '').toLowerCase().replace(/[-_]/g, ' ').trim();
 }
 
-const catalog = PIECES.map(piece => {
-  const types = terrainTypes(piece);
-  const labels = [...categorySelect.options].filter(o => types.includes(o.value)).map(o => o.text);
-
-  const aliases = piece.category === 'rail'
-    ? 'railway railroad rail yard train station depot goods yard'
-    : (piece.category === 'knell'
-      ? 'order of the iron knell faction warband models miniatures'
-      : (piece.category === 'townhouse' ? 'frontline street basilica church cathedral syncretic orthodox byzantine romanesque dome fortified townhouse apothecary tavern black chalice bell tower gatehouse strongpoint magnetized 6x2 lift off multi story ruin'
-        : (piece.category === 'deep' ? 'deep cut foam sunken trench trenches xps drop in' : '')));
-  const walls = hasThinWalls(piece) ? 'thin walls thinner' : '';
-  const text = normalize([piece.title, piece.styleLabel, piece.desc, piece.aliases, aliases, walls, ...labels].join(' '));
-  return { piece, types, text: text + (piece.floorless ? ' floorless no floor' : '') };
-});
-
-function sortable(entry) {
-  const [width, depth, height] = edition(entry.piece).dims.match(/[0-9.]+/g).map(Number);
-  return { ...entry, area: width * depth, height };
+function pieceMatchesWords(piece, kitText, words) {
+  if (!words.length) return true;
+  const pText = normalize([piece.title, piece.styleLabel, piece.desc, piece.aliases || '', kitText].join(' '));
+  return words.every(word => {
+    if (/^#?\d+$/.test(word)) return Number(piece.id) === Number(word.replace('#', ''));
+    return pText.includes(word) || (word.length > 3 && word.endsWith('s') && pText.includes(word.slice(0, -1)));
+  });
 }
-
-function matches(entry, word) {
-  if (/^#?\d+$/.test(word)) return Number(entry.piece.id) === Number(word.replace('#', ''));
-  const type = { warband: 'warband', miniatures: 'warband', models: 'warband',
-    trenchworks: 'trench', buildings: 'buildings', scatter: 'scatter',
-    obstacles: 'obstacles', objectives: 'objectives', artillery: 'artillery' }[word];
-  if (type) return entry.types.includes(type);
-  return entry.text.includes(word) || (word.length > 3 && word.endsWith('s') && entry.text.includes(word.slice(0, -1)));
-}
-
-function setOption(select, value) {
-  select.value = value;
-  if (select.selectedIndex < 0) select.selectedIndex = 0;
-}
-
-// Keep older ?category=abbey and ?category=forest links working.
-function readFilters() {
-  const params = new URLSearchParams(location.search);
-  const category = params.get('category');
-  setOption(categorySelect, category);
-  // The Last Train used to have its own collection and shared links.
-  const collection = params.get('set') || category;
-  setOption(collectionSelect, collection === 'platform' ? 'rail' : collection);
-  setOption(sortSelect, params.get('sort'));
-  search.value = params.get('q') || '';
-  homeSearch.value = search.value;
-  renderGallery();
-}
-
-function saveFilters() {
-  const url = new URL(location.href);
-  for (const [key, value] of Object.entries({
-    category: categorySelect.value, set: collectionSelect.value, sort: sortSelect.value, q: search.value.trim()
-  })) {
-    if (!value || (key !== 'q' && (value === 'all' || value === 'number'))) url.searchParams.delete(key);
-    else url.searchParams.set(key, value);
-  }
-  history.replaceState(null, '', url);
-  homeSearch.value = search.value;
-}
-
 
 function updateInspectorUI(base) {
   const piece = edition(base);
+  const bundle = getParentBundle(base);
   document.getElementById('inspector-floors').hidden = !base.floorless;
   pieceSelect.value = piece.id;
-  inspCode.textContent = `${piece.id} · ${piece.styleLabel.toUpperCase()}${hasThinWalls(piece) ? ' · THIN WALLS' : ''}`;
+  inspCode.textContent = `${piece.id} · ${bundle.name.toUpperCase()}${hasThinWalls(piece) ? ' · THIN WALLS' : ''}`;
   inspTitle.textContent = piece.title;
   inspDesc.textContent = piece.desc;
   inspDims.textContent = piece.dims;
   inspOv.textContent = piece.overhang;
   inspBed.textContent = piece.bed;
-  inspDownload.href = stlPath(piece);
-  inspDownload.download = piece.file.split('/').pop();
+  if (inspKitName) inspKitName.textContent = bundle.name;
+  inspDownload.href = bundle.href;
+  inspDownload.download = bundle.download;
+  inspDownload.textContent = bundle.btnLabel;
+  if (inspJumpKit) inspJumpKit.href = bundle.jumpHref;
   inspOpenRender.href = piece.preview;
 
   document.querySelectorAll('.piece-list-btn').forEach((btn) => {
@@ -2104,101 +2361,308 @@ function refreshMaterial() {
 function renderSidebarList() {
   const ul = document.getElementById('piece-list');
   ul.innerHTML = '';
-  PIECES.forEach((p) => {
-    pieceSelect.add(new Option(`${p.id} · ${p.title}`, p.id));
-    const li = document.createElement('li');
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'piece-list-btn';
-    btn.dataset.id = p.id;
-    btn.setAttribute('role', 'option');
-    btn.innerHTML = `
-      <span><span class="piece-num">${p.id}</span><span class="piece-name">${p.title}</span></span>
-      <span class="piece-dim-mini">${p.overhang}</span>
-    `;
-    btn.addEventListener('click', () => selectPiece(p, false));
-    li.appendChild(btn);
-    ul.appendChild(li);
+  pieceSelect.innerHTML = '';
+
+  const groups = [
+    ...STREET_BUILDINGS.map(b => ({ label: `Street · ${b.name}`, ids: b.pieceIds })),
+    ...KITS.map(k => ({ label: k.shortName, ids: k.pieceIds })),
+  ];
+
+  groups.forEach(group => {
+    const og = document.createElement('optgroup');
+    og.label = `${group.label} (${group.ids.length})`;
+    pieceSelect.appendChild(og);
+
+    const heading = document.createElement('li');
+    heading.className = 'piece-group-heading';
+    heading.setAttribute('role', 'presentation');
+    heading.textContent = `${group.label} · ${group.ids.length}`;
+    ul.appendChild(heading);
+
+    group.ids.forEach(id => {
+      const p = PIECE_BY_ID.get(id);
+      if (!p) return;
+      og.appendChild(new Option(`${p.id} · ${p.title}`, p.id));
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'piece-list-btn';
+      btn.dataset.id = p.id;
+      btn.setAttribute('role', 'option');
+      btn.innerHTML = `
+        <span><span class="piece-num">${p.id}</span><span class="piece-name">${p.title}</span></span>
+        <span class="piece-dim-mini">${p.overhang}</span>
+      `;
+      btn.addEventListener('click', () => selectPiece(p, false));
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
   });
 }
 
-function renderGallery() {
-  const grid = document.getElementById('gallery-grid');
-  grid.innerHTML = '';
-  const type = categorySelect.value;
-  const collection = collectionSelect.value;
-  document.querySelectorAll('[data-collection]').forEach(link => {
-    link.hidden = link.dataset.collection !== collection;
-  });
+function renderKits() {
   const words = normalize(search.value).split(/\s+/).filter(Boolean);
-  const list = catalog.filter(entry =>
-    (type === 'all' || entry.types.includes(type)) &&
-    (collection === 'all' || entry.piece.category === collection) &&
-    words.every(word => matches(entry, word))
-  );
-  const compare = {
-    number: (a, b) => a.piece.id - b.piece.id,
-    newest: (a, b) => b.piece.id - a.piece.id,
-    size: (a, b) => a.area - b.area,
-    height: (a, b) => b.height - a.height,
-  };
-  results = list.map(sortable).sort(compare[sortSelect.value]).map(entry => entry.piece);
-  resetFilters.hidden = !words.length && type === 'all' && collection === 'all' && sortSelect.value === 'number';
-  document.getElementById('result-count').textContent = results.length
-    ? `${results.length} ${results.length === 1 ? 'piece' : 'pieces'}`
-    : 'No matching pieces';
-  document.getElementById('catalog-floors').hidden = !results.some(p => p.floorless);
-  document.getElementById('wall-note').hidden = !results.some(hasThinWalls);
-  results.forEach(base => {
-    const p = edition(base);
-    const card = document.createElement('article');
-    card.className = 'plate-card';
-    const isFcWall = (p.category === 'foam' && !['62','63','64','65'].includes(p.id)) || p.id === '80';
-    const isClassicWall = ['01','02','03','04','05','06','15','16','17','18','26','29','66','67','68'].includes(p.id);
-    const leftLbl = (isFcWall || isClassicWall) ? 'Trench Interior' : 'Front 3/4 View';
-    const rightLbl = isFcWall ? '50mm Foam-Mating Rear' : (isClassicWall ? "No-Man's-Land Exterior" : 'Rear 3/4 View');
-    card.innerHTML = `
-      <div class="plate-media">
-        <img src="${p.preview}" alt="${p.title} — front and rear preview" loading="lazy" />
-        <div class="plate-angle-tags">
-          <span>${leftLbl}</span>
-          <span>${rightLbl}</span>
+  kitsStack.innerHTML = '';
+
+  // Keep the leading Street & Basilica pill, rebuild dynamic kit jump pills
+  kitJumpStrip.querySelectorAll('[data-kit-pill]').forEach(el => el.remove());
+
+  const matchedKits = [];
+  const allShownPieces = [];
+
+  KITS.forEach(kit => {
+    if (activePillar !== 'all' && kit.pillar !== activePillar) return;
+    const kitText = normalize([kit.title, kit.shortName, kit.desc, kit.pillarLabel, kit.aliases].join(' '));
+    const kitPieces = kit.pieceIds.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
+
+    const kitHeaderMatches = words.length > 0 && words.every(w => kitText.includes(w));
+    const matchingPieces = !words.length || kitHeaderMatches
+      ? kitPieces
+      : kitPieces.filter(p => pieceMatchesWords(p, kitText, words));
+
+    if (!matchingPieces.length) return;
+    matchedKits.push({ kit, pieces: matchingPieces, totalPieces: kitPieces.length });
+    allShownPieces.push(...matchingPieces);
+  });
+
+  visiblePieces = allShownPieces.length ? allShownPieces : PIECES;
+  resetFilters.hidden = !words.length && activePillar === 'all';
+
+  document.querySelectorAll('.pillar-tab').forEach(tab => {
+    const active = tab.dataset.pillar === activePillar;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', String(active));
+  });
+
+  const totalPieceCount = allShownPieces.length;
+  document.getElementById('result-count').textContent = matchedKits.length
+    ? `Showing ${matchedKits.length} ${matchedKits.length === 1 ? 'kit' : 'kits'} (${totalPieceCount} ${totalPieceCount === 1 ? 'piece' : 'pieces'}) · Plus 5 magnetized buildings above`
+    : 'No kits match your filter — try clearing the search or check Frontline Street above.';
+
+  if (!matchedKits.length) {
+    const empty = document.createElement('div');
+    empty.className = 'kit-empty';
+    empty.innerHTML = `
+      <p>No matching kits found for <strong>&ldquo;${search.value.replace(/</g, '&lt;')}&rdquo;</strong>.</p>
+      <p style="margin-top:0.5rem;font-size:0.86rem;color:var(--ink-ash)">Looking for the Syncretic Basilica, Townhouse, Apothecary, Tavern, or Bell-Tower? Check the <a href="#frontline-street" style="color:var(--brass-bright);text-decoration:underline">Frontline Street &amp; Basilica</a> section directly above.</p>
+    `;
+    kitsStack.appendChild(empty);
+    return;
+  }
+
+  matchedKits.forEach(({ kit, pieces, totalPieces }) => {
+    // Jump pill in sticky bar
+    const pill = document.createElement('a');
+    pill.className = 'kit-jump-pill';
+    pill.href = `#kit-${kit.key}`;
+    pill.dataset.kitPill = kit.key;
+    pill.textContent = `${kit.shortName} (${pieces.length})`;
+    kitJumpStrip.appendChild(pill);
+
+    // Bounded Kit Panel
+    const panel = document.createElement('article');
+    panel.className = 'kit-panel' + (collapseAllPieces ? ' is-collapsed' : '');
+    panel.id = `kit-${kit.key}`;
+
+    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : kit.banner;
+    const downloadsHtml = kit.downloads.map(dl => {
+      if (dl.setZip) {
+        const res = resolveSetZip(dl.setZip);
+        return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
+      }
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=127" download>${dl.label}</a>`;
+    }).join('');
+
+    const extrasHtml = (kit.extras || []).map(ex => {
+      const href = ex.floorPreview ? resolveFloorPreview(ex.href) : ex.href;
+      const attrs = ex.download ? 'download' : 'target="_blank" rel="noopener"';
+      const fpAttr = ex.floorPreview ? 'data-floor-preview' : '';
+      return `<a ${fpAttr} href="${href}" ${attrs}>${ex.label}</a>`;
+    }).join('');
+
+    const specsHtml = (kit.specs || []).map(s => `<span class="kit-meta-pill">${s}</span>`).join('');
+
+    const filterNote = pieces.length < totalPieces
+      ? `Showing <strong>${pieces.length}</strong> matching of <strong>${totalPieces}</strong> STLs included in this ZIP`
+      : `Included in this ZIP — <strong>${totalPieces}</strong> support-free STLs`;
+
+    panel.innerHTML = `
+      <div class="kit-header">
+        <a class="kit-banner" href="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} target="_blank" rel="noopener" title="Open full-resolution ${kit.title} preview">
+          <img src="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} alt="${kit.title} kit overview" loading="lazy" />
+          <span class="kit-banner-badge">${totalPieces} STLs in 1 ZIP</span>
+        </a>
+        <div class="kit-info">
+          <div>
+            <div class="kit-eyebrow">
+              <span>${kit.pillarLabel}</span>
+              <span>·</span>
+              <span>${kit.range}</span>
+            </div>
+            <h3 class="kit-title">${kit.title}</h3>
+            <p class="kit-desc">${kit.desc}</p>
+          </div>
+          <div class="kit-meta-pills">${specsHtml}</div>
+          <div class="kit-actions">
+            ${downloadsHtml}
+            <div class="kit-extra-links">${extrasHtml}</div>
+          </div>
         </div>
       </div>
-      <div class="plate-body">
-        <div class="plate-top">
-          <h3 class="plate-title">${p.id}. ${p.title}</h3>
-          <span class="plate-style">${p.styleLabel}</span>
+      <div class="kit-contents">
+        <div class="kit-contents-bar">
+          <span class="kit-contents-title">${filterNote}</span>
+          <button type="button" class="chip-btn btn-toggle-kit-pieces" aria-expanded="${String(!collapseAllPieces)}">
+            ${collapseAllPieces ? `Show ${pieces.length} pieces` : 'Hide pieces'}
+          </button>
         </div>
-        <p class="plate-desc">${p.desc}</p>
-        <div class="plate-meta-row">
-          ${p.floorless ? `<span><strong>${withFloor ? 'With floor' : 'No floor'}</strong></span>` : ''}
-          <span>Size: <strong>${p.dims}</strong></span>
-          <span>Bed: <strong>${p.bed}</strong></span>
-          <span>&gt;52° Overhang: <strong>${p.overhang}</strong></span>
-        </div>
-        <div class="plate-actions">
-          <button type="button" class="btn btn-secondary btn-sm btn-inspect-3d">Inspect in 3D</button>
-          <a class="btn btn-primary btn-sm" href="${stlPath(p)}" download="${p.file.split('/').pop()}">Download .STL</a>
-        </div>
+        <div class="kit-piece-grid"></div>
       </div>
     `;
-    card.querySelector('.btn-inspect-3d').addEventListener('click', () => {
-      setViewMode('3d');
-      selectPiece(base, true);
+
+    const toggleBtn = panel.querySelector('.btn-toggle-kit-pieces');
+    toggleBtn.addEventListener('click', () => {
+      const collapsed = panel.classList.toggle('is-collapsed');
+      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      toggleBtn.textContent = collapsed ? `Show ${pieces.length} pieces` : 'Hide pieces';
     });
-    grid.appendChild(card);
+
+    const pieceGrid = panel.querySelector('.kit-piece-grid');
+    pieces.forEach(base => {
+      const p = edition(base);
+      const card = document.createElement('div');
+      card.className = 'kit-piece-card';
+      card.innerHTML = `
+        <div class="kit-piece-thumb" title="Inspect ${p.title} in 3D">
+          <img src="${p.preview}" alt="${p.title} studio preview" loading="lazy" />
+          <span class="kit-piece-num">#${p.id}</span>
+        </div>
+        <div class="kit-piece-body">
+          <h4 class="kit-piece-title">${p.title}</h4>
+          <p class="kit-piece-desc">${p.desc}</p>
+          <div class="kit-piece-foot">
+            <span>${p.dims} · &gt;52° ${p.overhang}</span>
+            <button type="button" class="chip-btn btn-inspect-3d">Inspect 3D</button>
+          </div>
+        </div>
+      `;
+      const open3d = () => {
+        setViewMode('3d');
+        selectPiece(base, true);
+      };
+      card.querySelector('.btn-inspect-3d').addEventListener('click', open3d);
+      card.querySelector('.kit-piece-thumb').addEventListener('click', open3d);
+      pieceGrid.appendChild(card);
+    });
+
+    kitsStack.appendChild(panel);
   });
+}
+
+function setPillar(pillar, scrollToKits = false) {
+  activePillar = pillar;
+  saveFilters();
+  renderKits();
+  if (scrollToKits) {
+    const kitsEl = document.getElementById('kits');
+    kitsEl.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function saveFilters() {
+  const url = new URL(location.href);
+  if (activePillar === 'all') url.searchParams.delete('pillar');
+  else url.searchParams.set('pillar', activePillar);
+  const q = search.value.trim();
+  if (!q) url.searchParams.delete('q');
+  else url.searchParams.set('q', q);
+  url.searchParams.delete('category');
+  url.searchParams.delete('set');
+  history.replaceState(null, '', url);
+  homeSearch.value = search.value;
+}
+
+// Keep legacy ?category=deep / ?set=foam / ?q=... links working cleanly
+function readFilters() {
+  const params = new URLSearchParams(location.search);
+  const q = params.get('q') || '';
+  search.value = q;
+  homeSearch.value = q;
+
+  const pillarParam = params.get('pillar');
+  const legacy = params.get('set') || params.get('category');
+
+  if (pillarParam && ['all', 'trenchworks', 'buildings', 'battlefield', 'warband'].includes(pillarParam)) {
+    activePillar = pillarParam;
+  } else if (legacy) {
+    if (legacy === 'townhouse') {
+      activePillar = 'all';
+      requestAnimationFrame(() => document.getElementById('frontline-street')?.scrollIntoView());
+    } else if (['deep', 'foam', 'trench', 'crooked'].includes(legacy)) {
+      activePillar = 'trenchworks';
+    } else if (['rail', 'platform', 'abbey', 'farm', 'buildings'].includes(legacy)) {
+      activePillar = 'buildings';
+    } else if (['centerpiece', 'faction', 'forest', 'scatter', 'obstacles', 'artillery', 'objectives'].includes(legacy)) {
+      activePillar = 'battlefield';
+    } else if (['knell', 'warband'].includes(legacy)) {
+      activePillar = 'warband';
+    } else {
+      activePillar = 'all';
+    }
+  } else {
+    activePillar = 'all';
+  }
+
+  renderKits();
+
+  if (legacy && KITS.some(k => k.key === legacy)) {
+    requestAnimationFrame(() => document.getElementById(`kit-${legacy}`)?.scrollIntoView());
+  }
 }
 
 function bindEvents() {
   document.querySelectorAll('[data-inspect-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const piece = PIECES.find((p) => p.id === btn.dataset.inspectId);
+      const piece = PIECE_BY_ID.get(btn.dataset.inspectId);
       if (!piece) return;
       setViewMode('3d');
       selectPiece(piece, true);
     });
+  });
+
+  document.querySelectorAll('.pillar-tab').forEach(tab => {
+    tab.addEventListener('click', () => setPillar(tab.dataset.pillar, false));
+  });
+
+  document.querySelectorAll('[data-pillar-link]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      search.value = '';
+      homeSearch.value = '';
+      setPillar(link.dataset.pillarLink, true);
+    });
+  });
+
+  document.querySelectorAll('[data-jump-kit]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const key = link.dataset.jumpKit;
+      activePillar = 'all';
+      search.value = '';
+      homeSearch.value = '';
+      saveFilters();
+      renderKits();
+      const target = document.getElementById(`kit-${key}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  toggleAllBtn.addEventListener('click', () => {
+    collapseAllPieces = !collapseAllPieces;
+    toggleAllBtn.textContent = collapseAllPieces ? 'Expand piece grids' : 'Collapse piece grids';
+    renderKits();
   });
 
   document.querySelectorAll('[data-floor]').forEach(button => {
@@ -2208,8 +2672,9 @@ function bindEvents() {
       withFloor = next;
       try { localStorage.setItem('buildingFloors', button.dataset.floor); } catch { /* session only */ }
       updateFloorControls();
-      renderGallery();
-      if (activePiece.floorless) selectPiece(activePiece);
+      renderKits();
+      updateInspectorUI(activePiece);
+      if (activePiece.floorless) loadPieceSTL(activePiece);
     });
   });
 
@@ -2247,57 +2712,49 @@ function bindEvents() {
     });
   });
 
-  pieceSelect.onchange = () => selectPiece(PIECES[pieceSelect.selectedIndex]);
+  pieceSelect.onchange = () => {
+    const p = PIECE_BY_ID.get(pieceSelect.value);
+    if (p) selectPiece(p);
+  };
+
   function stepPiece(delta) {
-    const pool = results.length > 1 && results.includes(activePiece) ? results : PIECES;
+    const pool = visiblePieces.length > 1 && visiblePieces.includes(activePiece) ? visiblePieces : PIECES;
     selectPiece(pool[(pool.indexOf(activePiece) + delta + pool.length) % pool.length]);
   }
   document.getElementById('piece-prev').onclick = () => stepPiece(-1);
   document.getElementById('piece-next').onclick = () => stepPiece(1);
 
-  function refreshResults() {
-    const tools = document.querySelector('.catalog-tools');
-    const pinned = tools.getBoundingClientRect().top <= document.querySelector('.site-header').offsetHeight;
+  search.oninput = () => {
     saveFilters();
-    renderGallery();
-    if (pinned) document.getElementById('catalog').scrollIntoView({ behavior: 'instant' });
-  }
-  [categorySelect, collectionSelect, sortSelect].forEach(select => select.onchange = refreshResults);
-  search.oninput = refreshResults;
-  resetFilters.onclick = () => {
-    categorySelect.value = collectionSelect.value = 'all';
-    sortSelect.value = 'number';
-    search.value = '';
-    refreshResults();
+    renderKits();
   };
 
-  function browse(url) {
-    history.pushState(null, '', url);
-    readFilters();
-    const catalogSection = document.getElementById('catalog');
-    catalogSection.focus({ preventScroll: true });
-    catalogSection.scrollIntoView({ behavior: 'instant' });
-  }
-  document.querySelectorAll('[data-browse]').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      browse(link.href);
-    });
-  });
+  resetFilters.onclick = () => {
+    activePillar = 'all';
+    search.value = '';
+    homeSearch.value = '';
+    saveFilters();
+    renderKits();
+  };
+
   document.getElementById('terrain-search').onsubmit = event => {
     event.preventDefault();
-    const params = new URLSearchParams();
-    if (homeSearch.value.trim()) params.set('q', homeSearch.value.trim());
-    browse(`?${params}#catalog`);
+    search.value = homeSearch.value.trim();
+    activePillar = 'all';
+    saveFilters();
+    renderKits();
+    const kitsEl = document.getElementById('kits');
+    kitsEl.focus({ preventScroll: true });
+    kitsEl.scrollIntoView({ behavior: 'smooth' });
   };
+
   window.addEventListener('popstate', readFilters);
 
   const tabs = [...document.querySelectorAll('.mobile-nav a')];
   const sections = tabs.map(tab => document.querySelector(tab.hash));
   function markSection() {
-    if (!tabs[0].offsetWidth) return;
-    const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= 85);
+    if (!tabs[0] || !tabs[0].offsetWidth) return;
+    const active = sections.findLastIndex(section => section && section.getBoundingClientRect().top <= 85);
     tabs.forEach((tab, index) => {
       if (index === Math.max(0, active)) tab.setAttribute('aria-current', 'location');
       else tab.removeAttribute('aria-current');
@@ -2320,3 +2777,4 @@ initThree().then(() => {
     loadPieceSTL(activePiece);
   }
 });
+

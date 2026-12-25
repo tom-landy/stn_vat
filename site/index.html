@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trench Crusade — 126-Piece Modular FDM, Foam-Core &amp; Faction Kit</title>
+  <title>Trench Crusade — 13 Complete FDM Terrain &amp; Faction Kits (126 STLs)</title>
   <meta
     name="description"
-    content="Interactive 3D STL viewer and download catalog for a 126-piece 32mm Trench Crusade FDM terrain &amp; original faction kit: 5 magnetized lift-off Frontline Street &amp; Syncretic Basilica buildings (Basilica of the Iron Word, Fortified Townhouse, Ruined Apothecary, Black Chalice Tavern, Bell-Tower Gatehouse), The Deep Cut drop-in foam trenches, The Order of the Iron Knell warband, 50 mm XPS Foam-Core trench works, Blackbell Junction, Cinderbrook Farm, Last Vigil Abbey, Blasted Forest, and all faction shrines."
+    content="Interactive 3D viewer and 1-click kit ZIP bundles for 13 complete 32mm Trench Crusade FDM terrain &amp; faction kits (126 support-free STLs): Basilica of the Iron Word &amp; Frontline Street, The Deep Cut drop-in foam trenches, 50mm XPS Foam-Core Trench Works, Freestanding Modular Trench Network, The Crooked Line, Blackbell Junction, Last Vigil Abbey, Cinderbrook Farm, Battlefield Centerpieces, All-Faction Shrines, Blasted Forest, Scatter &amp; Objectives, and The Order of the Iron Knell."
   />
   <link
     rel="icon"
@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=126" />
+  <link rel="stylesheet" href="styles.css?v=127" />
 
   <script type="importmap">
     {
@@ -40,14 +40,14 @@
         </svg>
         <div>
           <span class="brand-title">Trench Crusade</span>
-          <span class="brand-sub">Modular FDM Terrain &amp; Faction Foundry · 32 mm</span>
+          <span class="brand-sub">Modular FDM Terrain &amp; Faction Foundry · 13 Kits</span>
         </div>
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#frontline-street">Street &amp; Basilica</a>
+        <a href="#kits">All Kits</a>
         <a href="#workbench">3D Inspector</a>
-        <a data-browse href="?category=all#catalog">All 126 STLs</a>
         <a href="#slicer-guide">Print Guide</a>
       </nav>
 
@@ -57,7 +57,7 @@
         data-kit href="stl/floorless/terrain_kit.zip"
         download
       >
-        Download Kit <span class="zip-label">(.zip)</span>
+        Master Bundle <span class="zip-label">(.zip)</span>
       </a>
     </div>
   </header>
@@ -71,13 +71,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-6h6v6M9 11h6"/></svg>
       Street
     </a>
+    <a href="#kits">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+      Kits
+    </a>
     <a href="#workbench">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
-      Inspector
-    </a>
-    <a href="#catalog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
-      Catalog
+      3D
     </a>
     <a href="#slicer-guide">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
@@ -90,61 +90,73 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="finder">
-          <p class="eyebrow">32 mm heroic scale · Support-free FDM</p>
+          <p class="eyebrow">32 mm Heroic Scale · 13 Complete Kits · 1-Click ZIP Bundles</p>
           <h1>Terrain Foundry</h1>
-          <form id="terrain-search" role="search" action="#catalog">
+          <form id="terrain-search" role="search" action="#kits">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="home-search" name="q" type="search" placeholder="Search 126 pieces" aria-label="Search all terrain and faction models by name, number or keyword" enterkeyhint="search" />
-            <button type="submit" class="btn btn-primary">Search</button>
+            <input id="home-search" name="q" type="search" placeholder="Search kits or pieces (e.g. deep cut, basilica, foam)" aria-label="Search all terrain kits and pieces" enterkeyhint="search" />
+            <button type="submit" class="btn btn-primary">Find</button>
           </form>
+
           <div class="browse-head">
-            <h2>Browse by type</h2>
-            <a href="?category=all#catalog" data-browse>View all 126 →</a>
+            <h2>Jump to a Kit Category</h2>
+            <a href="#kits" data-pillar-link="all">All 13 kits →</a>
           </div>
-          <nav class="type-links" aria-label="Terrain types">
-            <a data-browse href="?category=trench#catalog">
+
+          <nav class="pillar-links" aria-label="Kit categories">
+            <a href="#kits" data-pillar-link="trenchworks" class="pillar-card">
               <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M2 23h28M4 22V9h24v13M3 9h26V5H3zm4 4h18M7 18h18M9 9v14M23 9v14M12 5v4m8-4v4"/></svg>
-              Trenchworks
+              <div>
+                <strong>Trenchworks</strong>
+                <span>4 complete sets · 52 pieces</span>
+              </div>
             </a>
-            <a data-browse href="?category=buildings#catalog">
+            <a href="#frontline-street" class="pillar-card">
               <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 24h26M5 24V12L16 3l11 9v12M2 14 16 3l14 11M12 24V14h8v10M16 14v10M8 10V5h3v2"/></svg>
-              Buildings
+              <div>
+                <strong>Street &amp; Basilica</strong>
+                <span>5 lift-off buildings · 15 pieces</span>
+              </div>
             </a>
-            <a data-browse href="?category=scatter#catalog">
-              <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M2 12h13v12H2zM2 12l13 12M15 12 2 24M10 12V4h13v7M10 4l9 8m4-8-9 8M20 12q5-3 9 0v11q-4 3-9 0zM20 12q5 3 9 0m-9 5q5 3 9 0"/></svg>
-              Scatter
+            <a href="#kits" data-pillar-link="buildings" class="pillar-card">
+              <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 24h26M5 24V10h9v14M14 15h13v9M7 14h5M7 18h5M18 19h5M18 15v-4l4-4 4 4v4"/></svg>
+              <div>
+                <strong>Ruins &amp; Railway</strong>
+                <span>3 sets · 12 pieces</span>
+              </div>
             </a>
-            <a data-browse href="?category=obstacles#catalog">
+            <a href="#kits" data-pillar-link="battlefield" class="pillar-card">
               <svg viewBox="0 0 32 28" aria-hidden="true"><path d="m4 23 7-17 7 17H4zm11-7 6-12 8 19H18M11 6v17M21 4v19M2 23h28"/></svg>
-              Obstacles
-            </a>
-            <a data-browse href="?category=artillery#catalog">
-              <svg viewBox="0 0 32 28" aria-hidden="true"><circle cx="12" cy="18" r="6"/><circle cx="12" cy="18" r="1.2"/><path d="m10 12 15-9 3 5-12 6M5 17 2 23h5m11-6 8 6h4M2 24h28M22 5l3 5"/></svg>
-              Artillery
-            </a>
-            <a data-browse href="?category=objectives#catalog">
-              <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M9 24V3m0 2c6-5 10 5 18 0l-3 6 3 5c-8 5-12-5-18 0M4 24h11M9 8H5v8h4"/></svg>
-              Objectives
+              <div>
+                <strong>Battlefield &amp; Warband</strong>
+                <span>5 sets · 47 pieces</span>
+              </div>
             </a>
           </nav>
-          <div class="set-links" role="navigation" aria-label="Terrain and faction sets">
-            <span>Sets</span>
-            <a href="#frontline-street">Frontline Street &amp; Basilica</a>
-            <a data-browse href="?category=deep#catalog">The Deep Cut</a>
-            <a data-browse href="?category=knell#catalog">Order of the Iron Knell</a>
-            <a data-browse href="?category=rail#catalog">Blackbell Junction</a>
-            <a data-browse href="?category=crooked#catalog">The Crooked Line</a>
-            <a data-browse href="?category=foam#catalog">50mm Foam-Core Works</a>
-            <a data-browse href="?category=farm#catalog">Cinderbrook Farm</a>
-            <a data-browse href="?category=abbey#catalog">Last Vigil Abbey</a>
-            <a data-browse href="?category=forest#catalog">Blasted Forest</a>
+
+          <div class="set-links" role="navigation" aria-label="Jump directly to any kit">
+            <span>All 13 Kits</span>
+            <a href="#frontline-street">Frontline Street &amp; Basilica (5)</a>
+            <a href="#kit-deep" data-jump-kit="deep">The Deep Cut (21)</a>
+            <a href="#kit-foam" data-jump-kit="foam">50mm Foam-Core Works (16)</a>
+            <a href="#kit-trench" data-jump-kit="trench">Freestanding Trenches (12)</a>
+            <a href="#kit-crooked" data-jump-kit="crooked">The Crooked Line (3)</a>
+            <a href="#kit-rail" data-jump-kit="rail">Blackbell Junction (6)</a>
+            <a href="#kit-abbey" data-jump-kit="abbey">Last Vigil Abbey (3)</a>
+            <a href="#kit-farm" data-jump-kit="farm">Cinderbrook Farm (3)</a>
+            <a href="#kit-centerpiece" data-jump-kit="centerpiece">Centerpieces &amp; Artillery (6)</a>
+            <a href="#kit-faction" data-jump-kit="faction">All-Faction Shrines (8)</a>
+            <a href="#kit-forest" data-jump-kit="forest">Blasted Forest (3)</a>
+            <a href="#kit-scatter" data-jump-kit="scatter">Scatter &amp; Objectives (14)</a>
+            <a href="#kit-knell" data-jump-kit="knell">Order of the Iron Knell (16)</a>
           </div>
         </div>
+
         <a class="hero-plate" href="#frontline-street">
           <img src="previews/syncretic_basilica.png" alt="Basilica of the Iron Word: 3-story Byzantine-Romanesque Syncretic Orthodox war-basilica with round arches, ribbed hemispherical cupola, eastern apse conch, Synod listening dish, and 24 recessed 6x2 mm magnets" width="1436" height="632" />
           <div class="feature-caption">
-            <div><span>5 Magnetized Buildings · 15 STLs</span><strong>Syncretic Basilica &amp; Frontline Street</strong></div>
-            <span>Explore section →</span>
+            <div><span>5 Magnetized Buildings · 1-Click ZIPs</span><strong>Syncretic Basilica &amp; Frontline Street</strong></div>
+            <span>Jump to buildings →</span>
           </div>
         </a>
       </div>
@@ -158,11 +170,11 @@
             <p class="eyebrow">Magnetized Lift-Off Architecture · 5 Buildings · 15 STLs</p>
             <h2>Frontline Street &amp; Syncretic Basilica</h2>
             <p class="section-sub">
-              Five detached 3-story ruined buildings engineered for fast, low-filament FDM printing — led by the Byzantine-Romanesque <strong>Basilica of the Iron Word</strong>. Every tier prints dead-flat on Z = 0 with zero protruding lugs, locks together with recessed 6 × 2 mm magnets, and aligns on matching 3.09″ &amp; 5.92″ playable decks.
+              Five detached 3-story ruined buildings engineered for fast, low-filament FDM printing — led by the Byzantine-Romanesque <strong>Basilica of the Iron Word</strong>. Every building downloads as a complete 3-floor ZIP; click <strong>3D</strong> on any floor to inspect it before downloading.
             </p>
           </div>
           <div class="street-head-actions">
-            <a class="btn btn-primary btn-sm" href="stl/frontline_street.zip" download>Download All 5 Buildings (15 STLs · .zip)</a>
+            <a class="btn btn-primary btn-sm" href="stl/frontline_street.zip" download>Download All 5 Buildings (15 STLs · 6.4 MB .zip)</a>
             <a class="btn btn-secondary btn-sm" href="previews/frontline_street.png" target="_blank" rel="noopener">Full Street Panorama</a>
           </div>
         </div>
@@ -207,35 +219,33 @@
                 <div><span>Height</span><strong>269 mm</strong></div>
                 <div><span>6×2 Magnets</span><strong>24 (6 + 6)</strong></div>
               </div>
-              <ul class="building-floors" aria-label="Basilica of the Iron Word floors">
+              <ul class="building-floors" aria-label="Basilica of the Iron Word included floors">
                 <li>
                   <span><strong>121</strong> Ground Nave · Apse, Iconostasis, Altar &amp; Stairs</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="121">3D</button>
-                    <a class="chip-btn" href="stl/121_basilica_ground_nave.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="121">Inspect 3D</button>
                   </div>
                 </li>
                 <li>
                   <span><strong>122</strong> Triforium Gallery · Open Atrium, Conch &amp; Ladder</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="122">3D</button>
-                    <a class="chip-btn" href="stl/122_basilica_second_gallery.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="122">Inspect 3D</button>
                   </div>
                 </li>
                 <li>
                   <span><strong>123</strong> Cupola Roof · Breached Dome, Cross &amp; Synod Dish</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="123">3D</button>
-                    <a class="chip-btn" href="stl/123_basilica_cupola_dome.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="123">Inspect 3D</button>
                   </div>
                 </li>
               </ul>
               <div class="building-footer">
                 <a class="btn btn-secondary btn-sm" href="previews/sheet_30_syncretic_basilica.png" target="_blank" rel="noopener">Sheet 30</a>
-                <a class="btn btn-primary btn-sm" href="stl/syncretic_basilica.zip" download>Download Basilica (.zip)</a>
+                <a class="btn btn-primary btn-sm" href="stl/syncretic_basilica.zip" download>Download Basilica (3 STLs · 1.6 MB .zip)</a>
               </div>
             </div>
           </article>
+
           <!-- Building 1: Fortified Townhouse Strongpoint -->
           <article class="building-card">
             <a class="building-media" href="previews/fortified_townhouse.png" target="_blank" rel="noopener" title="Open full Assembled &amp; Exploded Townhouse render">
@@ -256,32 +266,29 @@
                 <div><span>Height</span><strong>264 mm</strong></div>
                 <div><span>6×2 Magnets</span><strong>18 (4 + 5)</strong></div>
               </div>
-              <ul class="building-floors" aria-label="Fortified Townhouse floors">
+              <ul class="building-floors" aria-label="Fortified Townhouse included floors">
                 <li>
                   <span><strong>91</strong> Ground Floor · Stone &amp; Stairs</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="91">3D</button>
-                    <a class="chip-btn" href="stl/91_townhouse_ground_floor.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="91">Inspect 3D</button>
                   </div>
                 </li>
                 <li>
                   <span><strong>92</strong> 2nd Floor · 3.1″ Deck &amp; Ladder</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="92">3D</button>
-                    <a class="chip-btn" href="stl/92_townhouse_second_floor.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="92">Inspect 3D</button>
                   </div>
                 </li>
                 <li>
                   <span><strong>93</strong> Ruined Attic · 5.9″ Sniper Deck</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="93">3D</button>
-                    <a class="chip-btn" href="stl/93_townhouse_attic_roof.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="93">Inspect 3D</button>
                   </div>
                 </li>
               </ul>
               <div class="building-footer">
                 <a class="btn btn-secondary btn-sm" href="previews/sheet_22_fortified_townhouse.png" target="_blank" rel="noopener">Sheet 22</a>
-                <a class="btn btn-primary btn-sm" href="stl/fortified_townhouse.zip" download>Download Building (.zip)</a>
+                <a class="btn btn-primary btn-sm" href="stl/fortified_townhouse.zip" download>Download Building (3 STLs · 1.3 MB .zip)</a>
               </div>
             </div>
           </article>
@@ -306,32 +313,29 @@
                 <div><span>Height</span><strong>248 mm</strong></div>
                 <div><span>6×2 Magnets</span><strong>16 (4 + 4)</strong></div>
               </div>
-              <ul class="building-floors" aria-label="Ruined Apothecary floors">
+              <ul class="building-floors" aria-label="Ruined Apothecary included floors">
                 <li>
                   <span><strong>112</strong> Ground Floor · Storefront &amp; Stairs</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="112">3D</button>
-                    <a class="chip-btn" href="stl/112_apothecary_ground_floor.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="112">Inspect 3D</button>
                   </div>
                 </li>
                 <li>
                   <span><strong>113</strong> 2nd Floor · Corbel Sill &amp; Balcony</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="113">3D</button>
-                    <a class="chip-btn" href="stl/113_apothecary_second_floor.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="113">Inspect 3D</button>
                   </div>
                 </li>
                 <li>
                   <span><strong>114</strong> Stepped-Gable Attic · Slate Roof</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="114">3D</button>
-                    <a class="chip-btn" href="stl/114_apothecary_attic_roof.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="114">Inspect 3D</button>
                   </div>
                 </li>
               </ul>
               <div class="building-footer">
                 <a class="btn btn-secondary btn-sm" href="previews/sheet_27_ruined_apothecary.png" target="_blank" rel="noopener">Sheet 27</a>
-                <a class="btn btn-primary btn-sm" href="stl/ruined_apothecary.zip" download>Download Building (.zip)</a>
+                <a class="btn btn-primary btn-sm" href="stl/ruined_apothecary.zip" download>Download Building (3 STLs · 1.2 MB .zip)</a>
               </div>
             </div>
           </article>
@@ -356,32 +360,29 @@
                 <div><span>Height</span><strong>250 mm</strong></div>
                 <div><span>6×2 Magnets</span><strong>22 (6 + 5)</strong></div>
               </div>
-              <ul class="building-floors" aria-label="Black Chalice Tavern floors">
+              <ul class="building-floors" aria-label="Black Chalice Tavern included floors">
                 <li>
                   <span><strong>115</strong> Ground Taproom · Bar, Hearth &amp; Stairs</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="115">3D</button>
-                    <a class="chip-btn" href="stl/115_tavern_ground_floor.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="115">Inspect 3D</button>
                   </div>
                 </li>
                 <li>
                   <span><strong>116</strong> Billeting Hall · MG Corner &amp; Ladder</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="116">3D</button>
-                    <a class="chip-btn" href="stl/116_tavern_second_floor.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="116">Inspect 3D</button>
                   </div>
                 </li>
                 <li>
                   <span><strong>117</strong> Dormer Loft · Sniper Dormer &amp; Chimney</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="117">3D</button>
-                    <a class="chip-btn" href="stl/117_tavern_attic_roof.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="117">Inspect 3D</button>
                   </div>
                 </li>
               </ul>
               <div class="building-footer">
                 <a class="btn btn-secondary btn-sm" href="previews/sheet_28_black_chalice_tavern.png" target="_blank" rel="noopener">Sheet 28</a>
-                <a class="btn btn-primary btn-sm" href="stl/black_chalice_tavern.zip" download>Download Building (.zip)</a>
+                <a class="btn btn-primary btn-sm" href="stl/black_chalice_tavern.zip" download>Download Building (3 STLs · 1.4 MB .zip)</a>
               </div>
             </div>
           </article>
@@ -406,36 +407,92 @@
                 <div><span>Height</span><strong>295 mm</strong></div>
                 <div><span>6×2 Magnets</span><strong>16 (4 + 4)</strong></div>
               </div>
-              <ul class="building-floors" aria-label="Bell-Tower Gatehouse floors">
+              <ul class="building-floors" aria-label="Bell-Tower Gatehouse included floors">
                 <li>
                   <span><strong>118</strong> Ground Archway · Pass-Through Gate</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="118">3D</button>
-                    <a class="chip-btn" href="stl/118_belltower_ground_arch.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="118">Inspect 3D</button>
                   </div>
                 </li>
                 <li>
                   <span><strong>119</strong> Guardroom · Corbel Ledges &amp; Ladder</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="119">3D</button>
-                    <a class="chip-btn" href="stl/119_belltower_second_guardroom.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="119">Inspect 3D</button>
                   </div>
                 </li>
                 <li>
                   <span><strong>120</strong> Belfry &amp; Spire · Cracked Bell &amp; Cross</span>
                   <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="120">3D</button>
-                    <a class="chip-btn" href="stl/120_belltower_belfry_spire.stl" download>STL</a>
+                    <button type="button" class="chip-btn" data-inspect-id="120">Inspect 3D</button>
                   </div>
                 </li>
               </ul>
               <div class="building-footer">
                 <a class="btn btn-secondary btn-sm" href="previews/sheet_29_belltower_gatehouse.png" target="_blank" rel="noopener">Sheet 29</a>
-                <a class="btn btn-primary btn-sm" href="stl/belltower_gatehouse.zip" download>Download Building (.zip)</a>
+                <a class="btn btn-primary btn-sm" href="stl/belltower_gatehouse.zip" download>Download Building (3 STLs · 1.1 MB .zip)</a>
               </div>
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Kit-Grouped Terrain & Faction Bundles Section (1-Click Kit ZIPs) -->
+    <section id="kits" class="section kits-section" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">1-Click Complete Kit Bundles · No Loose Pieces</p>
+            <h2>Terrain, Trenchworks &amp; Warband Kits</h2>
+            <p class="section-sub">
+              Every set is grouped cleanly inside its own kit box with a 1-click full-set ZIP download and a visual manifest of every STL included. Click <strong>Inspect 3D</strong> on any piece to spin it in the live viewer.
+            </p>
+          </div>
+          <div class="street-head-actions">
+            <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>Master Bundle (01–93 &amp; 112–123 · .zip)</a>
+          </div>
+        </div>
+
+        <!-- Sticky Multi-Level Kit Navigation Bar -->
+        <div class="kits-nav-bar" id="kits-nav-bar">
+          <div class="kits-nav-top">
+            <div class="pillar-tabs" role="tablist" aria-label="Filter kits by category">
+              <button type="button" class="pillar-tab is-active" data-pillar="all" role="tab" aria-selected="true">All Kits <span>12</span></button>
+              <button type="button" class="pillar-tab" data-pillar="trenchworks" role="tab" aria-selected="false">Trenchworks <span>4</span></button>
+              <button type="button" class="pillar-tab" data-pillar="buildings" role="tab" aria-selected="false">Ruins &amp; Railway <span>3</span></button>
+              <button type="button" class="pillar-tab" data-pillar="battlefield" role="tab" aria-selected="false">Battlefield &amp; Scatter <span>4</span></button>
+              <button type="button" class="pillar-tab" data-pillar="warband" role="tab" aria-selected="false">Warband <span>1</span></button>
+            </div>
+
+            <div class="kits-search-wrap">
+              <input id="piece-search" type="search" placeholder="Filter kits or pieces…" aria-label="Filter kits and pieces by keyword or number" autocomplete="off" />
+              <button type="button" id="reset-filters" class="chip-btn" hidden>Clear</button>
+            </div>
+          </div>
+
+          <div class="kits-nav-bottom">
+            <nav class="kit-jump-strip" id="kit-jump-strip" aria-label="Jump to kit">
+              <a href="#frontline-street" class="kit-jump-pill is-street">↑ Street &amp; Basilica (5)</a>
+              <!-- Populated dynamically by app.js -->
+            </nav>
+
+            <div class="floor-choice-inline" id="catalog-floors" role="group" aria-label="Building floors for ruin sets">
+              <span>Ruins:</span>
+              <button type="button" class="chip-btn" data-floor="off" aria-pressed="true">No floor</button>
+              <button type="button" class="chip-btn" data-floor="on" aria-pressed="false">With floor</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kits-status-bar">
+          <p id="result-count" role="status"></p>
+          <div class="kits-status-actions">
+            <a id="floorless-pack" href="stl/floorless/buildings.zip?v=74" download="floorless_buildings.zip">All 11 floorless ruin buildings (.zip) ↓</a>
+            <button type="button" id="toggle-all-pieces" class="chip-btn">Collapse piece grids</button>
+          </div>
+        </div>
+
+        <div id="kits-stack" class="kits-stack"></div>
       </div>
     </section>
 
@@ -447,7 +504,7 @@
             <p class="eyebrow">Interactive STL Verification</p>
             <h2>3D Mesh Inspector</h2>
             <p class="section-sub">
-              Orbit, zoom, and inspect every STL directly in your browser. Toggle the
+              Orbit, zoom, and inspect every piece from any kit directly in your browser. Toggle the
               Overhang Check (&gt;52°) to highlight steep downward faces in crimson before slicing.
             </p>
           </div>
@@ -508,7 +565,7 @@
 
           <aside class="inspector-panel" aria-label="Selected STL details">
             <div class="inspector-header">
-              <span id="insp-code" class="inspector-code">01 · CORRUGATED IRON</span>
+              <span id="insp-code" class="inspector-code">01 · FREESTANDING TRENCH NETWORK</span>
               <h3 id="insp-title" class="inspector-title">Corrugated Iron Trench Wall</h3>
               <p id="insp-desc" class="inspector-desc">
                 Overlapping vertical corrugated panels, 37° corbeled retaining straps, heavy timber posts with 42° knee braces, planked firestep, and settled sandbags.
@@ -522,15 +579,15 @@
               </div>
               <div class="metric-cell">
                 <span class="metric-k">Overhangs &gt; 52°</span>
-                <span id="insp-ov" class="metric-v ok">0.54%</span>
+                <span id="insp-ov" class="metric-v ok">0.53%</span>
               </div>
               <div class="metric-cell">
                 <span class="metric-k">Flat Bed Contact</span>
                 <span id="insp-bed" class="metric-v">98.4 cm²</span>
               </div>
               <div class="metric-cell">
-                <span class="metric-k">Mesh Integrity</span>
-                <span id="insp-wt" class="metric-v ok">Watertight · 1 Shell</span>
+                <span class="metric-k">Parent Kit</span>
+                <span id="insp-kit-name" class="metric-v ok">Freestanding Trenches</span>
               </div>
             </div>
 
@@ -538,10 +595,17 @@
               <a
                 id="insp-download"
                 class="btn btn-primary btn-sm"
-                href="stl/01_wall_corrugated_iron.stl"
+                href="stl/modular_trench_network.zip"
                 download
               >
-                Download .STL
+                Download Kit (.zip)
+              </a>
+              <a
+                id="insp-jump-kit"
+                class="btn btn-secondary btn-sm"
+                href="#kit-trench"
+              >
+                View Kit
               </a>
               <a
                 id="insp-open-render"
@@ -550,92 +614,13 @@
                 target="_blank"
                 rel="noopener"
               >
-                Full PNG
+                PNG
               </a>
             </div>
 
-            <ul id="piece-list" class="piece-list" role="listbox" aria-label="Select STL piece"></ul>
+            <ul id="piece-list" class="piece-list" role="listbox" aria-label="Select STL piece by kit"></ul>
           </aside>
         </div>
-      </div>
-    </section>
-
-    <!-- Full Catalog Gallery -->
-    <section id="catalog" class="section" tabindex="-1">
-      <div class="container">
-        <div class="section-head">
-          <h2>Terrain &amp; Faction catalog</h2>
-          <a id="hero-download-zip" class="btn btn-secondary btn-sm" data-kit href="stl/floorless/terrain_kit.zip" download>Pieces 01–93 &amp; 112–123 · ZIP</a>
-        </div>
-        <div class="catalog-tools">
-          <input id="piece-search" type="search" placeholder="Name or #" aria-label="Search terrain and faction models" autocomplete="off" />
-          <select id="category-select" aria-label="Terrain type">
-            <option value="all">All types</option>
-            <option value="warband">Warband Models</option>
-            <option value="trench">Trenchworks</option>
-            <option value="buildings">Buildings</option>
-            <option value="scatter">Scatter</option>
-            <option value="obstacles">Obstacles</option>
-            <option value="artillery">Artillery</option>
-            <option value="objectives">Objectives</option>
-            <option value="centerpiece">Centerpieces</option>
-          </select>
-          <select id="collection-select" aria-label="Collection">
-            <option value="all">All collections</option>
-            <option value="townhouse">Frontline Street &amp; Basilica (5 Buildings)</option>
-            <option value="deep">The Deep Cut</option>
-            <option value="knell">Order of the Iron Knell</option>
-            <option value="rail">Blackbell Junction</option>
-            <option value="crooked">The Crooked Line</option>
-            <option value="foam">50mm Foam-Core Works</option>
-            <option value="farm">Cinderbrook Farm</option>
-            <option value="abbey">Last Vigil Abbey</option>
-            <option value="forest">Blasted Forest</option>
-            <option value="faction">Faction terrain</option>
-          </select>
-          <select id="sort-select" aria-label="Sort pieces">
-            <option value="number">Piece number</option>
-            <option value="newest">Newest first</option>
-            <option value="size">Smallest footprint</option>
-            <option value="height">Tallest first</option>
-          </select>
-        </div>
-        <div class="floor-choice" id="catalog-floors" role="group" aria-label="Building floors for previews and downloads" hidden>
-          <span>Buildings</span>
-          <button type="button" class="chip-btn" data-floor="off" aria-pressed="true">No floor</button>
-          <button type="button" class="chip-btn" data-floor="on" aria-pressed="false">With floor</button>
-          <a id="floorless-pack" href="stl/floorless/buildings.zip?v=74" download="floorless_buildings.zip">All 11 floorless buildings ↓</a>
-        </div>
-        <p id="wall-note" hidden>
-          <strong>Thin walls</strong> · Blackbell, Cinderbrook and Last Vigil use 4.8 mm stone and 3.6 mm timber cores.
-          <a href="stl/original_farm_abbey.zip" download>Original farm &amp; abbey buildings (.zip)</a>
-        </p>
-        <div class="catalog-summary">
-          <p id="result-count" role="status"></p>
-          <button type="button" id="reset-filters" hidden>Clear filters</button>
-          <a data-collection="townhouse" href="previews/syncretic_basilica.png" target="_blank" rel="noopener" hidden>View Syncretic Basilica</a>
-          <a data-collection="townhouse" href="previews/frontline_street.png" target="_blank" rel="noopener" hidden>View street layout</a>
-          <a id="townhouse-download" data-collection="townhouse" href="stl/frontline_street.zip" download hidden>Download all 5 magnetized buildings (15 STLs · .zip)</a>
-          <a data-collection="deep" href="previews/deep_cut_inside.jpg" target="_blank" rel="noopener" hidden>View from inside</a>
-          <a data-collection="deep" href="previews/deep_cut_foam.jpg" target="_blank" rel="noopener" hidden>View foam layout</a>
-          <a data-collection="deep" href="previews/deep_cut_links.jpg" target="_blank" rel="noopener" hidden>View FC-50 junction</a>
-          <a id="deep-download" data-collection="deep" href="stl/deep_cut.zip" download hidden>Download Deep Cut 94–111 (.zip)</a>
-          <a data-collection="deep" href="stl/deep_cut_links.zip" download hidden>Download junction, sap head and footbridge (.zip)</a>
-          <a data-collection="knell" href="previews/iron_knell_faction.jpg" target="_blank" rel="noopener" hidden>View faction showcase</a>
-          <a id="knell-download" data-collection="knell" href="stl/iron_knell.zip" download hidden>Download all 16 Iron Knell STLs (.zip)</a>
-          <a data-collection="crooked" href="previews/crooked_line.jpg" target="_blank" rel="noopener" hidden>View layout</a>
-          <a id="crooked-download" data-collection="crooked" href="stl/crooked_line.zip" download hidden>Download line (.zip)</a>
-          <a data-collection="foam" href="previews/foam_trench_diorama.png" target="_blank" rel="noopener" hidden>View 50mm foam layout</a>
-          <a id="foam-download" data-collection="foam" href="stl/foam_trench_works.zip" download hidden>Download 16 foam-core STLs (.zip)</a>
-          <a data-collection="rail" data-floor-preview href="previews/blackbell_junction_floorless.jpg" target="_blank" rel="noopener" hidden>View layout</a>
-          <a id="rail-download" data-collection="rail" data-set-zip="blackbell_junction" href="stl/floorless/blackbell_junction.zip" download hidden>Download all 6 railway STLs (.zip)</a>
-          <a id="forest-download" data-collection="forest" href="stl/blasted_forest.zip" download hidden>Download forest set (.zip)</a>
-          <a data-collection="abbey" data-floor-preview href="previews/last_vigil_abbey_floorless.jpg" target="_blank" rel="noopener" hidden>View layout</a>
-          <a id="abbey-download" data-collection="abbey" data-set-zip="last_vigil_abbey" href="stl/floorless/last_vigil_abbey.zip" download hidden>Download abbey (.zip)</a>
-          <a data-collection="farm" data-floor-preview href="previews/cinderbrook_farm_floorless.jpg" target="_blank" rel="noopener" hidden>View layout</a>
-          <a id="farm-download" data-collection="farm" data-set-zip="cinderbrook_farm" href="stl/floorless/cinderbrook_farm.zip" download hidden>Download farm (.zip)</a>
-        </div>
-        <div id="gallery-grid" class="gallery-grid"></div>
       </div>
     </section>
 
@@ -698,7 +683,7 @@
             <h3>Shared Modular Cross-Sections</h3>
             <p>
               <strong>FC-50 Foam-Core Works (50–61, 80):</strong> 32 mm firestep (Z=16) + 14 mm revetment + dead-flat 50 mm rear face with glue grooves for 50 mm XPS foam.<br />
-              <strong>Freestanding Kit (01–39, 66–68):</strong> 34 mm firestep + 12 mm wall + 36 mm sloped outer mud berm (82 mm total).
+              <strong>Freestanding Kit (01–07, 15–19, 66–68):</strong> 34 mm firestep + 12 mm wall + 36 mm sloped outer mud berm (82 mm total).
             </p>
 
             <div class="profile-diagram">
@@ -783,14 +768,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Trench Crusade Modular FDM Terrain &amp; Faction Kit · Procedural CSG via manifold3d</span>
+      <span>Trench Crusade Modular FDM Terrain &amp; Faction Kit · 13 Complete Kits · Procedural CSG via manifold3d</span>
       <div class="footer-links">
-        <a data-kit href="stl/floorless/terrain_kit.zip" download>Download ZIP</a>
+        <a data-kit href="stl/floorless/terrain_kit.zip" download>Master Bundle ZIP</a>
         <a href="https://github.com/tom-landy/stn_vat" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=126"></script>
+  <script type="module" src="app.js?v=127"></script>
 </body>
 </html>
