@@ -2308,10 +2308,9 @@ function renderKits() {
         </div>
         <div class="kit-piece-body">
           <h4 class="kit-piece-title">${p.title}</h4>
-          <p class="kit-piece-desc">${p.desc}</p>
           <div class="kit-piece-foot">
-            <span>${p.dims} · &gt;52° ${p.overhang}</span>
-            <button type="button" class="chip-btn btn-inspect-3d">Inspect 3D</button>
+            <span>${p.dims}</span>
+            <button type="button" class="chip-btn btn-inspect-3d">3D</button>
           </div>
         </div>
       `;

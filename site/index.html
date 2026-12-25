@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=128" />
+  <link rel="stylesheet" href="styles.css?v=129" />
 
   <script type="importmap">
     {
@@ -108,54 +108,43 @@
               <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M2 23h28M4 22V9h24v13M3 9h26V5H3zm4 4h18M7 18h18M9 9v14M23 9v14M12 5v4m8-4v4"/></svg>
               <div>
                 <strong>Trenchworks</strong>
-                <span>4 complete sets · 52 pieces</span>
+                <span>4 sets · 52 STLs</span>
               </div>
             </a>
             <a href="#frontline-street" class="pillar-card">
               <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 24h26M5 24V12L16 3l11 9v12M2 14 16 3l14 11M12 24V14h8v10M16 14v10M8 10V5h3v2"/></svg>
               <div>
                 <strong>Street &amp; Basilica</strong>
-                <span>5 lift-off buildings · 15 pieces</span>
+                <span>5 buildings · 15 STLs</span>
               </div>
             </a>
             <a href="#kits" data-pillar-link="buildings" class="pillar-card">
               <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 24h26M5 24V10h9v14M14 15h13v9M7 14h5M7 18h5M18 19h5M18 15v-4l4-4 4 4v4"/></svg>
               <div>
                 <strong>Ruins &amp; Railway</strong>
-                <span>3 sets · 12 pieces</span>
+                <span>3 sets · 12 STLs</span>
               </div>
             </a>
             <a href="#kits" data-pillar-link="battlefield" class="pillar-card">
               <svg viewBox="0 0 32 28" aria-hidden="true"><path d="m4 23 7-17 7 17H4zm11-7 6-12 8 19H18M11 6v17M21 4v19M2 23h28"/></svg>
               <div>
                 <strong>Battlefield &amp; Scatter</strong>
-                <span>4 sets · 31 pieces</span>
+                <span>4 sets · 31 STLs</span>
               </div>
             </a>
           </nav>
-
-          <div class="set-links" role="navigation" aria-label="Jump directly to any kit">
-            <span>All 12 Kits</span>
-            <a href="#frontline-street">Frontline Street &amp; Basilica (5)</a>
-            <a href="#kit-deep" data-jump-kit="deep">The Deep Cut (21)</a>
-            <a href="#kit-foam" data-jump-kit="foam">50mm Foam-Core Works (16)</a>
-            <a href="#kit-trench" data-jump-kit="trench">Freestanding Trenches (12)</a>
-            <a href="#kit-crooked" data-jump-kit="crooked">The Crooked Line (3)</a>
-            <a href="#kit-rail" data-jump-kit="rail">Blackbell Junction (6)</a>
-            <a href="#kit-abbey" data-jump-kit="abbey">Last Vigil Abbey (3)</a>
-            <a href="#kit-farm" data-jump-kit="farm">Cinderbrook Farm (3)</a>
-            <a href="#kit-centerpiece" data-jump-kit="centerpiece">Centerpieces &amp; Artillery (6)</a>
-            <a href="#kit-faction" data-jump-kit="faction">All-Faction Shrines (8)</a>
-            <a href="#kit-forest" data-jump-kit="forest">Blasted Forest (3)</a>
-            <a href="#kit-scatter" data-jump-kit="scatter">Scatter &amp; Objectives (14)</a>
-          </div>
         </div>
 
         <a class="hero-plate" href="#frontline-street">
-          <img src="previews/syncretic_basilica.png" alt="Basilica of the Iron Word: 3-story Byzantine-Romanesque Syncretic Orthodox war-basilica with round arches, ribbed hemispherical cupola, eastern apse conch, Synod listening dish, and 24 recessed 6x2 mm magnets" width="1436" height="632" />
+          <div class="hero-plate-media">
+            <img src="previews/card_basilica.png" alt="Basilica of the Iron Word: 3-story Byzantine-Romanesque Syncretic Orthodox war-basilica assembled and exploded" width="760" height="400" />
+          </div>
           <div class="feature-caption">
-            <div><span>5 Magnetized Buildings · 1-Click ZIPs</span><strong>Syncretic Basilica &amp; Frontline Street</strong></div>
-            <span>Jump to buildings →</span>
+            <div>
+              <span>5 Magnetized Lift-Off Buildings · 1-Click ZIPs</span>
+              <strong>Basilica &amp; Frontline Street</strong>
+            </div>
+            <span class="feature-cta">Explore →</span>
           </div>
         </a>
       </div>
@@ -452,7 +441,13 @@
           </div>
         </div>
 
-        <!-- Sticky Multi-Level Kit Navigation Bar -->
+        <!-- Full-Width Wrapped Quick-Jump Kit Strip (Zero Scrollbar) -->
+        <nav class="kit-jump-strip" id="kit-jump-strip" aria-label="Jump directly to any kit">
+          <a href="#frontline-street" class="kit-jump-pill is-street">↑ Street &amp; Basilica (5)</a>
+          <!-- Populated dynamically by app.js -->
+        </nav>
+
+        <!-- Slim Single-Row Sticky Filter Bar -->
         <div class="kits-nav-bar" id="kits-nav-bar">
           <div class="kits-nav-top">
             <div class="pillar-tabs" role="tablist" aria-label="Filter kits by category">
@@ -462,22 +457,16 @@
               <button type="button" class="pillar-tab" data-pillar="battlefield" role="tab" aria-selected="false">Battlefield &amp; Scatter <span>4</span></button>
             </div>
 
-            <div class="kits-search-wrap">
-              <input id="piece-search" type="search" placeholder="Filter kits or pieces…" aria-label="Filter kits and pieces by keyword or number" autocomplete="off" />
-              <button type="button" id="reset-filters" class="chip-btn" hidden>Clear</button>
-            </div>
-          </div>
-
-          <div class="kits-nav-bottom">
-            <nav class="kit-jump-strip" id="kit-jump-strip" aria-label="Jump to kit">
-              <a href="#frontline-street" class="kit-jump-pill is-street">↑ Street &amp; Basilica (5)</a>
-              <!-- Populated dynamically by app.js -->
-            </nav>
-
-            <div class="floor-choice-inline" id="catalog-floors" role="group" aria-label="Building floors for ruin sets">
-              <span>Ruins:</span>
-              <button type="button" class="chip-btn" data-floor="off" aria-pressed="true">No floor</button>
-              <button type="button" class="chip-btn" data-floor="on" aria-pressed="false">With floor</button>
+            <div class="kits-nav-right">
+              <div class="kits-search-wrap">
+                <input id="piece-search" type="search" placeholder="Filter kits or pieces…" aria-label="Filter kits and pieces by keyword or number" autocomplete="off" />
+                <button type="button" id="reset-filters" class="chip-btn" hidden>Clear</button>
+              </div>
+              <div class="floor-choice-inline" id="catalog-floors" role="group" aria-label="Building floors for ruin sets">
+                <span>Ruins:</span>
+                <button type="button" class="chip-btn" data-floor="off" aria-pressed="true">No floor</button>
+                <button type="button" class="chip-btn" data-floor="on" aria-pressed="false">With floor</button>
+              </div>
             </div>
           </div>
         </div>
@@ -769,6 +758,6 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=128"></script>
+  <script type="module" src="app.js?v=129"></script>
 </body>
 </html>
