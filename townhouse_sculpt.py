@@ -629,7 +629,9 @@ def compact(path):
 def make(fname, build):
     start = time.time()
     body, triangles, fit = build()
-    solid = body.finish().solid(triangles)
+    body.finish()
+    body.add(getattr(body, "last", []))   # screens for openings cut after corbelling
+    solid = body.solid(triangles)
     loose = [i for i in body.islands() if i[2] > 0]
     if loose:
         print(f"[!!] {fname}: starts in mid-air at {loose}")
