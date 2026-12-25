@@ -15,7 +15,7 @@ Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
 
 - [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and the four buildings from [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71 and 73).
-- [Pieces 01–93 & 112–123 with floorless buildings](stl/floorless/terrain_kit.zip) (`82.70 MB`) includes the other 94 models unchanged.
+- [Pieces 01–74, 91–93 & 112–123 with floorless buildings](stl/floorless/terrain_kit.zip) (`46.43 MB`) includes the other 78 models unchanged.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
@@ -25,9 +25,9 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 
 ## Master Bundle with Floors & Contact Sheets
 
-- **Download pieces `01–93` & `112–123` (83.76 MB · 4,105,580 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download pieces `01–74`, `91–93` & `112–123` (47.48 MB · 2,948,448 triangles):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 - **Download Basilica of the Iron Word — 3-Story Syncretic Orthodox War-Basilica (`121–123`, 1.64 MB · 132,520 triangles):** [`stl/syncretic_basilica.zip`](stl/syncretic_basilica.zip)
-- **Download Frontline Street & Basilica — all 5 Magnetized Lift-Off Buildings (`91–93` & `112–123`, 6.68 MB · 508,266 triangles):** [`stl/frontline_street.zip`](stl/frontline_street.zip)
+- **Download Frontline Street & Basilica — all 5 Magnetized Lift-Off Buildings (`91–93` & `112–123`, 16.05 MB · 1,303,278 triangles):** [`stl/frontline_street.zip`](stl/frontline_street.zip)
 - **Download The Deep Cut (`94–111`, 87.70 MB · 3,787,394 triangles):** [`stl/deep_cut.zip`](stl/deep_cut.zip), plus [its junction, sap head and footbridge](stl/deep_cut_links.zip) (`124–126`, 11.32 MB). It has its own ZIPs because one file holding everything would pass GitHub's 100 MB limit.
 - **Download Original Faction: The Order of the Iron Knell (`75–90`, 45.64 MB · 1,952,144 triangles):** [`stl/iron_knell.zip`](stl/iron_knell.zip)
 - **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.69 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
@@ -137,9 +137,9 @@ All **126 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 88 | [`88_knell_penitent_toller.stl`](stl/88_knell_penitent_toller.stl) | Order of the Iron Knell (25 mm Core) | `75,802` | `27 × 25 × 62` | `4.9` | `2.74%` |
 | 89 | [`89_knell_anointer.stl`](stl/89_knell_anointer.stl) | Order of the Iron Knell (25 mm Medic) | `77,018` | `25 × 25 × 38` | `4.9` | `2.37%` |
 | 90 | [`90_knell_furnace_penitent.stl`](stl/90_knell_furnace_penitent.stl) | Order of the Iron Knell (32 mm Specialist) | `87,630` | `32 × 32 × 42` | `8.0` | `3.25%` |
-| 91 | [`91_townhouse_ground_floor.stl`](stl/91_townhouse_ground_floor.stl) | Fortified Townhouse (Ground · 6×2 Magnets) | `38,406` | `162 × 133 × 76` | `191.0` | `1.65%` |
-| 92 | [`92_townhouse_second_floor.stl`](stl/92_townhouse_second_floor.stl) | Fortified Townhouse (2nd Floor · 3.1" Deck) | `27,514` | `155 × 131 × 72` | `172.2` | `1.45%` |
-| 93 | [`93_townhouse_attic_roof.stl`](stl/93_townhouse_attic_roof.stl) | Fortified Townhouse (Ruined Attic · 6" Deck) | `30,320` | `156 × 129 × 116` | `141.8` | `1.58%` |
+| 91 | [`91_townhouse_ground_floor.stl`](stl/91_townhouse_ground_floor.stl) | Fortified Townhouse (Ground · 6×2 Magnets) | `311,956` | `163 × 134 × 76` | `191.7` | `0.92%` |
+| 92 | [`92_townhouse_second_floor.stl`](stl/92_townhouse_second_floor.stl) | Fortified Townhouse (2nd Floor · 3.1" Deck) | `286,544` | `156 × 132 × 72` | `171.7` | `0.90%` |
+| 93 | [`93_townhouse_attic_roof.stl`](stl/93_townhouse_attic_roof.stl) | Fortified Townhouse (Ruined Attic · 6" Deck) | `292,752` | `155 × 131 × 112` | `154.1` | `0.42%` |
 | 94 | [`94_deep_straight_wattle.stl`](stl/94_deep_straight_wattle.stl) | The Deep Cut (Wattle Straight) | `210,382` | `120 × 60 × 50` | `71.3` | `1.36%` |
 | 95 | [`95_deep_straight_iron.stl`](stl/95_deep_straight_iron.stl) | The Deep Cut (Corrugated Iron Straight) | `243,810` | `120 × 60 × 50` | `71.3` | `0.99%` |
 | 96 | [`96_deep_straight_flooded.stl`](stl/96_deep_straight_flooded.stl) | The Deep Cut (Flooded Sandbag Straight) | `244,310` | `120 × 60 × 50` | `71.3` | `0.85%` |
@@ -176,7 +176,7 @@ All **126 STLs** are verified **100% watertight, single-shell (`1` connected com
 
 ## Basilica of the Iron Word (`121–123`) — Byzantine-Romanesque Syncretic Church
 
-[Download Basilica — 3 STLs (`1.64 MB`)](stl/syncretic_basilica.zip) · [All 5 Frontline Buildings — 15 STLs (`6.68 MB`)](stl/frontline_street.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · [Contact sheet 30](previews/sheet_30_syncretic_basilica.png)
+[Download Basilica — 3 STLs (`1.64 MB`)](stl/syncretic_basilica.zip) · [All 5 Frontline Buildings — 15 STLs (`16.05 MB`)](stl/frontline_street.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · [Contact sheet 30](previews/sheet_30_syncretic_basilica.png)
 
 ![Basilica of the Iron Word — Assembled and Exploded Byzantine-Romanesque Syncretic Church](previews/syncretic_basilica.png)
 
@@ -188,7 +188,7 @@ A large **3-story magnetized lift-off Syncretic Orthodox War-Basilica** (`210 ×
 
 ## Frontline Town Street — 5 Magnetized Lift-Off Buildings (`91–93` & `112–123`)
 
-[Download all 5 buildings — 15 STLs (`6.68 MB`)](stl/frontline_street.zip) · [Basilica alone (`1.64 MB`)](stl/syncretic_basilica.zip) · [Townhouse alone (`1.35 MB`)](stl/fortified_townhouse.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · Contact sheets [22](previews/sheet_22_fortified_townhouse.png), [27](previews/sheet_27_ruined_apothecary.png), [28](previews/sheet_28_black_chalice_tavern.png), [29](previews/sheet_29_belltower_gatehouse.png), [30](previews/sheet_30_syncretic_basilica.png)
+[Download all 5 buildings — 15 STLs (`16.05 MB`)](stl/frontline_street.zip) · [Basilica alone (`1.64 MB`)](stl/syncretic_basilica.zip) · [Townhouse alone (`10.71 MB`)](stl/fortified_townhouse.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · Contact sheets [22](previews/sheet_22_fortified_townhouse.png), [27](previews/sheet_27_ruined_apothecary.png), [28](previews/sheet_28_black_chalice_tavern.png), [29](previews/sheet_29_belltower_gatehouse.png), [30](previews/sheet_30_syncretic_basilica.png)
 
 ![Frontline Town Street — 4 Magnetized Lift-Off Buildings Assembled and Exploded](previews/frontline_street.png)
 

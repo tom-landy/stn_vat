@@ -616,13 +616,12 @@ TOWNHOUSE = [
 
 
 def compact(path):
-    """Round the facet normals, which slicers work out again, and place points to a
-    thousandth of a millimetre. The file is the same size but zips about 40% smaller."""
+    """Round the facet normals, which slicers work out again. The points are left alone.
+    The file is the same size but zips about a third smaller."""
     with open(path, "rb") as f:
         head, raw = f.read(84), f.read()
     facets = np.frombuffer(raw, np.dtype([("n", "<f4", 3), ("v", "<f4", 9), ("a", "<u2")])).copy()
     facets["n"] = np.round(facets["n"]*16)/16+0
-    facets["v"] = np.round(facets["v"]*1024)/1024+0
     with open(path, "wb") as f:
         f.write(head+facets.tobytes())
 
