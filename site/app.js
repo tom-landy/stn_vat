@@ -917,215 +917,6 @@ const PIECES = [
     bed: '69.9 cm²',
     desc: 'A short yard locomotive with a banded boiler, spoked wheels and a shattered cab. Park the engine across a siding for cover or line it up with the wrecked coach.',
   },
-  // Original Faction: The Order of the Iron Knell (75–90)
-  {
-    id: '75',
-    file: '75_knell_bell_master_warden.stl',
-    preview: 'previews/75_knell_bell_master_warden.png',
-    title: 'Bell-Master Warden (32 mm Leader)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature leader bell master warden bronze diving helmet clapper maul saint barbara',
-    dims: '32 × 32 × 55 mm',
-    overhang: '2.64%',
-    bed: '8.0 cm²',
-    desc: "The Order's warband leader in a riveted bell helm and bell-shaped pauldrons, both hands on a clapper maul planted before them. A bronze bell hangs in the lancet frame of the reliquary pack. On a sculpted 32 mm base.",
-  },
-  {
-    id: '76',
-    file: '76_knell_clapper_penitent.stl',
-    preview: 'previews/76_knell_clapper_penitent.png',
-    title: 'Clapper-Penitent Sapper (25 mm Trooper)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature trooper sapper blunderbuss bell helmet trench coat saint barbara',
-    dims: '25 × 25 × 40 mm',
-    overhang: '3.36%',
-    bed: '4.9 cm²',
-    desc: "A sapper in gas mask and bell helmet, stepping forward with a bell-mouthed blunderbuss. Includes a torn greatcoat, canvas satchels, spade and three tubular chimes on the back. On a 25 mm base.",
-  },
-  {
-    id: '77',
-    file: '77_knell_belfry_anchorite.stl',
-    preview: 'previews/77_knell_belfry_anchorite.png',
-    title: 'Belfry Anchorite Mech-Reliquary (50 mm)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature heavy elite mech shrine anchorite belfry organ cannon bell hammer 50mm',
-    dims: '50 × 50 × 88 mm',
-    overhang: '2.75%',
-    bed: '19.6 cm²',
-    desc: "A cathedral bell walking on clawed legs. A walled-in monk prays behind the lancet in its chest, under an open belfry and spire. Carries a three-rank organ gun and a bell cast as a hammer. On a 50 mm base.",
-  },
-  {
-    id: '78',
-    file: '78_knell_resonance_mortar_team.stl',
-    preview: 'previews/78_knell_resonance_mortar_team.png',
-    title: 'Resonance Bell-Mortar Emplacement (60 mm)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband artillery mortar gun inverted cathedral bell gunshield emplacement 60mm',
-    dims: '60 × 60 × 48 mm',
-    overhang: '2.33%',
-    bed: '28.3 cm²',
-    desc: "An upturned cathedral bell on a pierced iron carriage, with hand wheels, elevating gear and a riveted shield. A loader hugs the next round while the gunner stands by with a maul. Sandbags cover the front of the 60 mm base.",
-  },
-  {
-    id: '79',
-    file: '79_knell_great_belfry_shrine.stl',
-    preview: 'previews/79_knell_great_belfry_shrine.png',
-    title: 'Fallen Great Belfry Shrine (3"+ Centerpiece)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction centerpiece terrain building shrine bell tower 3 inch elevated deck diving charge belfry',
-    dims: '115 × 109 × 130 mm',
-    overhang: '0.89%',
-    bed: '120.9 cm²',
-    desc: "A ruined belfry with two vaulted bays, a paved gallery 78 mm up and a ladder to reach it. The great bell lies cracked where it fell, still bolted to its headstock. 32 mm bases fit in the bays and on the gallery.",
-  },
-  {
-    id: '80',
-    file: '80_knell_modular_belfry_wall.stl',
-    preview: 'previews/80_knell_modular_belfry_wall.png',
-    title: 'Iron Knell Belfry Trench Wall (FC-50)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction trench wall foam core fc50 50mm xps bronze chime relief parapet bell cross',
-    dims: '120 × 47 × 82 mm',
-    overhang: '0.56%',
-    bed: '54.0 cm²',
-    desc: "A 50 mm foam-core trench wall with an alarm bell in a gabled shrine, bronze gongs, clustered shafts and a sandbagged parapet. Joins FC-50 pieces 50–61 flush at both ends, with a flat glue-keyed back.",
-  },
-  {
-    id: '81',
-    file: '81_knell_cantor.stl',
-    preview: 'previews/81_knell_cantor.png',
-    title: 'Cantor of the Knell (32 mm Elite)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature elite cleric priest bishop chaplain crozier bell book mitre 32mm',
-    dims: '32 × 32 × 54 mm',
-    overhang: '1.86%',
-    bed: '8.0 cm²',
-    desc: "The Order's battle priest, in mitre and cope with candles on the shoulders. Holds a crozier with a bell hung in its crook, and reads from a chained book. On a 32 mm base.",
-  },
-  {
-    id: '82',
-    file: '82_knell_long_toll_marksman.stl',
-    preview: 'previews/82_knell_long_toll_marksman.png',
-    title: 'Long-Toll Marksman (25 mm Elite)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature elite sniper marksman scoped rifle hood cape scrim 25mm',
-    dims: '25 × 25 × 38 mm',
-    overhang: '2.15%',
-    bed: '4.9 cm²',
-    desc: "A hooded sniper in a scrim-netted cape, both hands on a long scoped rifle grounded beside them. On a 25 mm base.",
-  },
-  {
-    id: '83',
-    file: '83_knell_sexton_shield_bearer.stl',
-    preview: 'previews/83_knell_sexton_shield_bearer.png',
-    title: 'Sexton Shield-Bearer (32 mm Heavy)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature elite heavy infantry mechanised armour tower shield pavise mace 32mm',
-    dims: '32 × 32 × 45 mm',
-    overhang: '3.38%',
-    bed: '8.0 cm²',
-    desc: "Gravedigger turned heavy infantry. Full plate over the coat, a crested great helm, a lancet tower shield and a bell-headed mace, with a grave shovel across the back. On a 32 mm base.",
-  },
-  {
-    id: '84',
-    file: '84_knell_penitent_signaller.stl',
-    preview: 'previews/84_knell_penitent_signaller.png',
-    title: 'Clapper-Penitent Signaller (25 mm)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature core trooper rifle bayonet pointing sergeant kettle hat candle 25mm',
-    dims: '25 × 25 × 40 mm',
-    overhang: '2.61%',
-    bed: '4.9 cm²',
-    desc: "Grounds a bayoneted rifle and points the line forward, a candle burning on their kettle hat. On a 25 mm base.",
-  },
-  {
-    id: '85',
-    file: '85_knell_penitent_bayonet.stl',
-    preview: 'previews/85_knell_penitent_bayonet.png',
-    title: 'Clapper-Penitent with Bayonet (25 mm)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature core trooper rifle bayonet charge melee sallet 25mm',
-    dims: '25 × 25 × 38 mm',
-    overhang: '2.91%',
-    bed: '4.9 cm²',
-    desc: "Lunges over the front foot and drives a bayonet down into the mud. Closed bell sallet and gas mask. On a 25 mm base.",
-  },
-  {
-    id: '86',
-    file: '86_knell_penitent_raider.stl',
-    preview: 'previews/86_knell_penitent_raider.png',
-    title: 'Clapper-Penitent Raider (25 mm)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature core trooper trench raider shield pavise club mace melee 25mm',
-    dims: '25 × 25 × 39 mm',
-    overhang: '2.37%',
-    bed: '4.9 cm²',
-    desc: "A trench raider behind a planted lancet shield, with a bell-headed club ready to swing. On a 25 mm base.",
-  },
-  {
-    id: '87',
-    file: '87_knell_penitent_bomber.stl',
-    preview: 'previews/87_knell_penitent_bomber.png',
-    title: 'Clapper-Penitent Bomber (25 mm)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature core trooper grenadier grenade bomb thrower basket 25mm',
-    dims: '25 × 25 × 42 mm',
-    overhang: '3.38%',
-    bed: '4.9 cm²',
-    desc: "Arm back to throw a bell-headed stick bomb, with a second in hand, three on the belt and a wicker pannier of spares. On a 25 mm base.",
-  },
-  {
-    id: '88',
-    file: '88_knell_penitent_toller.stl',
-    preview: 'previews/88_knell_penitent_toller.png',
-    title: 'Clapper-Penitent Toller (25 mm)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature core trooper standard bearer banner flag musician bell 25mm',
-    dims: '27 × 25 × 62 mm',
-    overhang: '2.74%',
-    bed: '4.9 cm²',
-    desc: "Carries the Order's colours on a fork-topped pole and rings a hand bell. The banner overhangs the 25 mm base by about 2 mm.",
-  },
-  {
-    id: '89',
-    file: '89_knell_anointer.stl',
-    preview: 'previews/89_knell_anointer.png',
-    title: 'Anointer (25 mm Medic)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature specialist combat medic surgeon syringe stretcher apron 25mm',
-    dims: '25 × 25 × 38 mm',
-    overhang: '2.37%',
-    bed: '4.9 cm²',
-    desc: "Field medic in hood, mask and apron. Raises a syringe of chrism, sets down a medical case and carries a rolled stretcher on the back. On a 25 mm base.",
-  },
-  {
-    id: '90',
-    file: '90_knell_furnace_penitent.stl',
-    preview: 'previews/90_knell_furnace_penitent.png',
-    title: 'Furnace-Penitent (32 mm Specialist)',
-    styleLabel: 'Order of the Iron Knell',
-    category: 'knell',
-    aliases: 'faction warband miniature specialist combat engineer flamethrower fire tanks diving helmet 32mm',
-    dims: '32 × 32 × 42 mm',
-    overhang: '3.25%',
-    bed: '8.0 cm²',
-    desc: "A flamethrower engineer in diving helm and leather apron. The lance ends in a bell nozzle, fed by a ribbed hose from twin tanks and a small furnace. On a 32 mm base.",
-  },
   // Fortified Frontline Townhouse Strongpoint (91–93 · 3 Magnetized Lift-Off Floors)
   {
     id: '91',
@@ -1841,28 +1632,6 @@ const KITS = [
     pieceIds: ['08','09','10','11','12','13','14','34','35','36','37','38','39','40'],
     aliases: 'scatter obstacles objectives sandbag crater barbed wire ammo crates grave cross shell dump shrine dragon teeth hedgehog radio reliquary mud sump dugout war organ',
   },
-  {
-    key: 'knell',
-    pillar: 'warband',
-    pillarLabel: 'Original Faction',
-    shortName: 'Order of the Iron Knell',
-    title: 'The Order of the Iron Knell — Faction & Warband',
-    range: 'Pieces 75–90',
-    desc: 'Complete original Trench Crusade warband & faction terrain set: 14 support-free miniatures on sculpted 25–60 mm bases (Bell-Master Warden, Cantor, Marksman, Sexton, 6 Penitents, Anointer, Furnace-Penitent, Belfry Anchorite & Bell-Mortar) plus Fallen Great Belfry Shrine & FC-50 Belfry Wall.',
-    banner: 'previews/iron_knell_faction.jpg',
-    specs: ['14 Warband Models + 2 Terrain', '25–60 mm Sculpted Bases', '0.12 mm Recommended', 'Supports OFF'],
-    downloads: [
-      { label: 'Download Full Faction (16 STLs · 43.5 MB .zip)', href: 'stl/iron_knell.zip', primary: true },
-    ],
-    extras: [
-      { label: 'Sheet 18', href: 'previews/sheet_18_iron_knell.png' },
-      { label: 'Sheet 19', href: 'previews/sheet_19_iron_knell_elites.png' },
-      { label: 'Sheet 20', href: 'previews/sheet_20_iron_knell_penitents.png' },
-      { label: 'Sheet 21', href: 'previews/sheet_21_iron_knell_support.png' },
-    ],
-    pieceIds: ['75','76','77','78','79','80','81','82','83','84','85','86','87','88','89','90'],
-    aliases: 'order of the iron knell faction warband models miniatures bell warden penitent anchorite mortar cantor marksman sexton anointer furnace belfry',
-  },
 ];
 
 const STREET_BUILDINGS = [
@@ -1900,14 +1669,14 @@ function edition(piece) {
 }
 
 function resolveSetZip(zipBase) {
-  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=127';
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=128';
   const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
   return { href, download };
 }
 
 function resolveFloorPreview(path) {
   const clean = path.split('?')[0].replace('_floorless.', '.');
-  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=127';
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=128';
 }
 
 function getParentBundle(piece) {
@@ -1915,7 +1684,7 @@ function getParentBundle(piece) {
   if (street) {
     return {
       name: street.name,
-      href: street.zip + '?v=127',
+      href: street.zip + '?v=128',
       download: street.zip.split('/').pop(),
       jumpHref: '#frontline-street',
       btnLabel: `Download ${street.name.split(' ')[0]} (.zip)`,
@@ -1924,7 +1693,7 @@ function getParentBundle(piece) {
   if (['124', '125', '126'].includes(piece.id)) {
     return {
       name: 'Deep Cut FC-50 Links',
-      href: 'stl/deep_cut_links.zip?v=127',
+      href: 'stl/deep_cut_links.zip?v=128',
       download: 'deep_cut_links.zip',
       jumpHref: '#kit-deep',
       btnLabel: 'Download Deep Cut Links (.zip)',
@@ -1932,7 +1701,7 @@ function getParentBundle(piece) {
   }
   const kit = KITS.find(k => k.pieceIds.includes(piece.id)) || KITS[0];
   const dl = kit.downloads[0];
-  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=127', download: dl.href.split('/').pop() };
+  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=128', download: dl.href.split('/').pop() };
   return {
     name: kit.shortName,
     href: resolved.href,
@@ -1956,7 +1725,7 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=127';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=128';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
@@ -2470,7 +2239,7 @@ function renderKits() {
         const res = resolveSetZip(dl.setZip);
         return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
       }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=127" download>${dl.label}</a>`;
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=128" download>${dl.label}</a>`;
     }).join('');
 
     const extrasHtml = (kit.extras || []).map(ex => {
@@ -2592,7 +2361,7 @@ function readFilters() {
   const pillarParam = params.get('pillar');
   const legacy = params.get('set') || params.get('category');
 
-  if (pillarParam && ['all', 'trenchworks', 'buildings', 'battlefield', 'warband'].includes(pillarParam)) {
+  if (pillarParam && ['all', 'trenchworks', 'buildings', 'battlefield'].includes(pillarParam)) {
     activePillar = pillarParam;
   } else if (legacy) {
     if (legacy === 'townhouse') {
@@ -2604,8 +2373,6 @@ function readFilters() {
       activePillar = 'buildings';
     } else if (['centerpiece', 'faction', 'forest', 'scatter', 'obstacles', 'artillery', 'objectives'].includes(legacy)) {
       activePillar = 'battlefield';
-    } else if (['knell', 'warband'].includes(legacy)) {
-      activePillar = 'warband';
     } else {
       activePillar = 'all';
     }

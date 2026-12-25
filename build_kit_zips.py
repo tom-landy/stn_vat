@@ -85,6 +85,32 @@ def build_bundles():
         print(f"Built {rel_zip:44s} -> {len(files):2d} STLs ({mb:.2f} MB)")
 
 
+def build_master_zips():
+    """Rebuild master bundles for the 89 active non-Deep-Cut catalogue STLs (01-74, 91-93, 112-123)."""
+    stls = sorted(
+        f for f in os.listdir(STL_DIR)
+        if f.endswith(".stl")
+        and "_deep_" not in f
+        and "_knell_" not in f
+    )
+    master_zip = os.path.join(ROOT, "trench_crusade_fdm_terrain_kit.zip")
+    with zipfile.ZipFile(master_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for f in stls:
+            zf.write(os.path.join(STL_DIR, f), arcname=f)
+    print(f"Rebuilt trench_crusade_fdm_terrain_kit.zip       -> {len(stls):2d} STLs ({os.path.getsize(master_zip)/(1024*1024):.2f} MB)")
+
+    fl_master_zip = os.path.join(FLOORLESS_DIR, "terrain_kit.zip")
+    with zipfile.ZipFile(fl_master_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for f in stls:
+            fl_name = f.replace(".stl", "_floorless.stl")
+            fl_path = os.path.join(FLOORLESS_DIR, fl_name)
+            if os.path.isfile(fl_path):
+                zf.write(fl_path, arcname=fl_name)
+            else:
+                zf.write(os.path.join(STL_DIR, f), arcname=f)
+    print(f"Rebuilt stl/floorless/terrain_kit.zip            -> {len(stls):2d} STLs ({os.path.getsize(fl_master_zip)/(1024*1024):.2f} MB)")
+
+
 def verify_coverage():
     kit_zips = [
         "stl/modular_trench_network.zip",
@@ -100,7 +126,6 @@ def verify_coverage():
         "stl/faction_terrain.zip",
         "stl/blasted_forest.zip",
         "stl/scatter_and_objectives.zip",
-        "stl/iron_knell.zip",
     ]
     covered = set()
     for rel_zip in kit_zips:
@@ -111,14 +136,15 @@ def verify_coverage():
             mb = os.path.getsize(zip_path) / (1024 * 1024)
             print(f"  [OK] {rel_zip:40s} {len(names):2d} STLs  {mb:5.2f} MB")
 
-    all_stls = {f for f in os.listdir(STL_DIR) if f.endswith(".stl")}
-    missing = sorted(all_stls - covered)
+    active_stls = {f for f in os.listdir(STL_DIR) if f.endswith(".stl") and "_knell_" not in f}
+    missing = sorted(active_stls - covered)
     if missing:
-        raise RuntimeError(f"Uncovered STLs: {missing}")
-    print(f"\nVerified 100% coverage: {len(covered)}/{len(all_stls)} STLs packaged into per-kit ZIP bundles.")
+        raise RuntimeError(f"Uncovered active catalogue STLs: {missing}")
+    print(f"\nVerified 100% coverage: {len(covered)}/{len(active_stls)} active catalogue STLs packaged into per-kit ZIP bundles.")
 
 
 if __name__ == "__main__":
     build_bundles()
+    build_master_zips()
     print("\nKit bundle inventory:")
     verify_coverage()
