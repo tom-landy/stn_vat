@@ -40,7 +40,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=139" />
+  <link rel="stylesheet" href="styles.css?v=140" />
 
   <script type="importmap">
     {
@@ -212,9 +212,6 @@
 
         <div class="kits-status-bar">
           <p>Showing 6 Frontline Street sets (17 STLs) · Each building ZIP includes its matching door barricade · PLA estimates at 10% infill</p>
-          <div class="kits-status-actions">
-            <button type="button" id="toggle-street-pieces" class="chip-btn">Expand piece grids</button>
-          </div>
         </div>
 
         <div id="street-stack" class="kits-stack"></div>
@@ -229,7 +226,7 @@
             <p class="eyebrow">1-Click Complete Kit Bundles · No Loose Pieces</p>
             <h2>Terrain &amp; Trenchworks Kits</h2>
             <p class="section-sub">
-              Every set is grouped cleanly inside its own kit box with a 1-click full-set ZIP download. Expand any kit to browse its STLs or click <strong>3D</strong> to inspect before printing.
+              Every set sits cleanly in its own card with a 1-click full-set ZIP download. Click <strong>View pieces</strong> on any card to browse its STLs or open any piece in the <strong>3D</strong> inspector.
             </p>
           </div>
         </div>
@@ -269,7 +266,6 @@
           <p id="result-count" role="status"></p>
           <div class="kits-status-actions">
             <a id="floorless-pack" href="stl/floorless/buildings.zip?v=74" download="floorless_buildings.zip">All 11 floorless ruin buildings (.zip) ↓</a>
-            <button type="button" id="toggle-all-pieces" class="chip-btn">Expand piece grids</button>
           </div>
         </div>
 
@@ -687,6 +683,39 @@
     </div>
   </footer>
 
+  <!-- In-Page Kit Contents Modal (Zero Grid Layout Shift) -->
+  <div id="kit-modal" class="kit-modal" role="dialog" aria-modal="true" aria-labelledby="kit-modal-title" hidden>
+    <div class="kit-modal-backdrop" data-kit-modal-close></div>
+    <div class="kit-modal-dialog">
+      <div class="kit-modal-head">
+        <div class="kit-modal-heading">
+          <div id="kit-modal-eyebrow" class="kit-eyebrow"></div>
+          <h3 id="kit-modal-title" class="kit-modal-title"></h3>
+        </div>
+        <div class="kit-modal-nav">
+          <button type="button" id="kit-modal-prev" class="chip-btn" aria-label="Previous kit">‹ Prev</button>
+          <button type="button" id="kit-modal-next" class="chip-btn" aria-label="Next kit">Next ›</button>
+          <button type="button" id="kit-modal-close" class="chip-btn" data-kit-modal-close aria-label="Close kit contents">✕ Close</button>
+        </div>
+      </div>
+      <div class="kit-modal-toolbar">
+        <div id="kit-modal-pills" class="kit-meta-pills"></div>
+        <div id="kit-modal-downloads" class="kit-modal-downloads"></div>
+        <div id="kit-modal-extras" class="kit-extra-links"></div>
+      </div>
+      <div class="kit-modal-body">
+        <div class="kit-modal-subbar">
+          <span id="kit-modal-count" class="kit-contents-title"></span>
+          <div class="kit-modal-subbar-right">
+            <button type="button" id="kit-modal-show-all" class="chip-btn" hidden>Show all pieces</button>
+            <span class="kit-modal-hint">Click any piece or <strong>3D</strong> to inspect in live 3D</span>
+          </div>
+        </div>
+        <div id="kit-modal-grid" class="kit-piece-grid"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- In-Page Diorama & Contact Sheet Lightbox -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox-backdrop" data-lightbox-close></div>
@@ -704,7 +733,7 @@
     </figure>
   </div>
 
-  <script type="module" src="app.js?v=138"></script>
+  <script type="module" src="app.js?v=140"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3e909914e42c4707b568dc661054fe1a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -47,6 +47,7 @@
 
 html {
   scroll-behavior: auto;
+  scrollbar-gutter: stable;
   background-color: var(--bg-obsidian);
   color: var(--ink-bone);
   font-family: var(--font-sans);
@@ -2542,7 +2543,7 @@ html { scroll-padding-top: 70px; }
 
 /* ==========================================================================
    Unified 3-Column Card Grid for #frontline-street & #kits
-   (Matches #table-builds; expanded panels span full width for piece grids)
+   (Matches #table-builds; pieces open in #kit-modal with zero grid reflow)
    ========================================================================== */
 
 .kits-stack {
@@ -2562,16 +2563,12 @@ html { scroll-padding-top: 70px; }
   transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
-.kit-panel:not(.is-collapsed) {
-  grid-column: 1 / -1;
-}
-
-.kit-panel.is-collapsed:hover {
+.kit-panel:hover {
   border-color: var(--brass);
   transform: translateY(-2px);
 }
 
-.kit-panel.is-collapsed .kit-header {
+.kit-panel:not(.is-wide) .kit-header {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -2579,48 +2576,54 @@ html { scroll-padding-top: 70px; }
   border-bottom: 1px solid var(--rule);
 }
 
-.kit-panel.is-collapsed .kit-banner {
+.kit-panel:not(.is-wide) .kit-banner {
   min-height: 0;
   border-right: 0;
   border-bottom: 1px solid var(--rule);
   aspect-ratio: 16 / 10;
 }
 
-.kit-panel.is-collapsed .kit-info {
+.kit-panel:not(.is-wide) .kit-info {
   padding: 1.1rem 1.15rem 1.15rem;
   justify-content: flex-start;
   gap: 0.75rem;
   flex: 1;
 }
 
-.kit-panel.is-collapsed .kit-eyebrow {
-  font-size: 0.62rem;
-  letter-spacing: 0.07em;
-  gap: 0.3rem;
+.kit-panel:not(.is-wide) .kit-eyebrow {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
 }
 
-.kit-panel.is-collapsed .kit-title {
+.kit-eyebrow-range {
+  color: var(--ink-ash);
+}
+
+.kit-panel:not(.is-wide) .kit-title {
   font-size: 1.04rem;
   line-height: 1.28;
   letter-spacing: 0.03em;
-  margin: 0.2rem 0 0.4rem;
+  margin: 0.28rem 0 0.4rem;
 }
 
-.kit-panel.is-collapsed .kit-desc {
+.kit-panel:not(.is-wide) .kit-desc {
   font-size: 0.83rem;
   line-height: 1.46;
 }
 
-.kit-panel.is-collapsed .kit-meta-pills {
+.kit-panel:not(.is-wide) .kit-meta-pills {
   gap: 0.35rem;
 }
 
-.kit-panel.is-collapsed .kit-meta-pill {
+.kit-panel:not(.is-wide) .kit-meta-pill {
   font-size: 0.67rem;
   padding: 0.2rem 0.46rem;
 }
 
-.kit-panel.is-collapsed .kit-actions {
+.kit-panel:not(.is-wide) .kit-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
@@ -2630,21 +2633,21 @@ html { scroll-padding-top: 70px; }
   border-top: 1px solid var(--rule);
 }
 
-.kit-panel.is-collapsed .kit-actions .btn-primary {
+.kit-panel:not(.is-wide) .kit-actions .btn-primary {
   flex: 1 0 100%;
   padding: 0.52rem 0.55rem;
   font-size: 0.68rem;
   letter-spacing: 0.03em;
 }
 
-.kit-panel.is-collapsed .kit-actions .btn-secondary {
+.kit-panel:not(.is-wide) .kit-actions .btn-secondary {
   flex: 1 1 calc(50% - 0.25rem);
   padding: 0.36rem 0.32rem;
   font-size: 0.62rem;
   letter-spacing: 0.01em;
 }
 
-.kit-panel.is-collapsed .kit-extra-links {
+.kit-panel:not(.is-wide) .kit-extra-links {
   flex: 1 0 100%;
   margin-left: 0;
   justify-content: center;
@@ -2653,17 +2656,168 @@ html { scroll-padding-top: 70px; }
   font-size: 0.7rem;
 }
 
-.kit-panel.is-collapsed .kit-contents {
-  padding: 0.6rem 1.15rem 0.72rem;
+.kit-panel:not(.is-wide) .kit-contents {
+  padding: 0.62rem 1.15rem 0.72rem;
 }
 
-.kit-panel.is-collapsed .kit-contents-title {
+.btn-open-kit-modal {
+  width: 100%;
+  padding: 0.44rem 0.75rem;
+  color: var(--ink-bone);
+  border-color: var(--rule-strong);
+  background: rgba(24, 22, 19, 0.8);
+}
+
+.btn-open-kit-modal:hover {
+  background: var(--brass-dim);
+  border-color: var(--brass);
+  color: var(--brass-bright);
+}
+
+/* Optional full-width wide launch format for brand-new featured releases */
+.kit-panel.is-wide {
+  grid-column: 1 / -1;
+}
+
+/* ==========================================================================
+   In-Page Kit Contents Modal (#kit-modal) — Zero Grid Layout Shift
+   ========================================================================== */
+
+.kit-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2.5vw, 1.75rem);
+}
+
+.kit-modal[hidden] {
   display: none;
 }
 
-.kit-panel.is-collapsed .btn-toggle-kit-pieces {
-  width: 100%;
-  padding: 0.42rem 0.75rem;
+.kit-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 7, 0.84);
+  backdrop-filter: blur(8px);
+}
+
+.kit-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, 96vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-iron);
+  border: 1px solid rgba(197, 155, 87, 0.5);
+  border-top: 3px solid var(--brass);
+  border-radius: var(--radius-md);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
+  overflow: hidden;
+  animation: kitModalIn 0.16s ease-out;
+}
+
+@keyframes kitModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kit-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.85rem;
+  background: var(--bg-slate);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kit-modal-heading {
+  min-width: 0;
+}
+
+.kit-modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.38rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0.2rem 0 0;
+  color: var(--ink-bone);
+}
+
+.kit-modal-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.kit-modal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(20, 18, 16, 0.88);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kit-modal-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.kit-modal-toolbar .kit-extra-links {
+  margin-left: auto;
+}
+
+.kit-modal-body {
+  padding: 1rem 1.25rem 1.35rem;
+  overflow-y: auto;
+  flex: 1;
+  background: rgba(15, 14, 12, 0.75);
+}
+
+.kit-modal-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.kit-modal-subbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.kit-modal-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-ash);
+}
+
+.kit-modal-hint strong {
+  color: var(--brass-bright);
+}
+
+/* Keep Lightbox layered cleanly above #kit-modal */
+.lightbox {
+  z-index: 220;
 }
 
 @media (max-width: 1080px) {
@@ -2676,7 +2830,24 @@ html { scroll-padding-top: 70px; }
   .kits-stack {
     grid-template-columns: 1fr;
   }
+  .kit-modal-head {
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+  }
+  .kit-modal-nav {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .kit-modal-toolbar,
+  .kit-modal-body {
+    padding-inline: 1rem;
+  }
+  .kit-modal-toolbar .kit-extra-links {
+    margin-left: 0;
+  }
 }
+
 
 
 
