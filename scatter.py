@@ -376,7 +376,7 @@ def build_13():
     c.put([box, *[lathe([(1.35, 0), (1.35, 1.6), (.9, 2.6), (.5, 4.2), (0, 4.4)]).at(x, y, 3) for x in (-5, -1.7, 1.7, 5) for y in (-2, 2)]], 13, -16, turn=-9)
     c.put(plank(16, 10, 1.4, 1307), 27, -17.5, -.2, 12)
     c.add(log(22, 1.7, 1308).rot(y=90).at(-30, -21.5, 3.6))
-    c.put(pick(19).rot(x=88, z=30), 0, -22, .7)
+    c.put(pick(16).rot(x=88, z=86), -6, -20.8, .7)
     return c, 105_000
 
 
@@ -622,7 +622,7 @@ def build_39():
                 c.add(bag(12.8, 9, 5.4, int(rng.integers(1e6)), rng.random() < .25).rot(z=rng.uniform(-5, 5)+s*7, x=rng.uniform(-4, 4)).at(s*(29.2+j*11.4+(r % 2)*2.6-.25*r), front+1.2+j*2.6+.35*r, 1.4+4.4*r), k=.15)
     c.add([bag(12.8, 9, 5.4, 3960+i).rot(z=rng.uniform(-6, 6)).at(x, front+9.4, 49.5) for i, x in enumerate((-19, -6.4, 6.4, 19))], k=.15)
     c.add([bag(12.6, 8.6, 5.3, 3970+i).rot(z=rng.uniform(-6, 6)).at(x, front+9.6, 53.7) for i, x in enumerate((-12.6, 0))], k=.15)
-    c.add(sign("HOTEL PURGATORY", 31, 7, 3.1, 13, 1).at(0, front-5.4, 40.2))
+    c.add(sign("HOTEL PURGATORY", 31, 7, 3.1, 13).at(0, front-5.3, 42.1))
     c.add(lathe([(2.4, 0), (2.4, 11), (2.9, 11.3), (2.9, 12.4), (2.4, 12.8), (2.4, 15.4), (4.1, 17.4), (4.1, 18), (0, 21)]).at(23, 7, 40))
     c.add(shovel(25).rot(x=-7, y=6).at(-31, front-9, 2.6), bucket(3, 6.4).at(32, front-8.5, 2))
     return c, 135_000
@@ -1036,10 +1036,9 @@ def make(n):
     name, build = SCATTER[n]
     c, triangles = build()
     c.finish()
-    solid = c.solid(triangles)
-    loose = [i for i in c.islands() if i[2] > 0]
-    if loose:
-        print(f"[!!] {name}: starts in mid-air at {loose}")
+    solid = c.settle(triangles)
+    if c.unsettled:
+        print(f"[!!] {name}: still floating at {np.round(c.unsettled, 1).tolist()}")
     info = export_stl(solid, name+".stl")
     compact(info["path"])
     print(f"[OK] {name} {info['triangles']:,} tris | WT={info['watertight']} | {info['dims_mm']} | {info['volume_cm3']:.0f} cm3 | props {getattr(c, 'props', 0)} | within {c.tolerance:.3f} mm | {time.time()-start:.0f}s", flush=True)

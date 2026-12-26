@@ -98,7 +98,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'sandbag barricade cover rifle',
     dims: '92 × 39 × 30 mm',
-    overhang: '1.59%',
+    overhang: '1.44%',
     bed: '30.3 cm²',
     desc: 'Two courses of bags bowed towards the enemy, with a firing notch, iron stakes, and a rifle, helmet and shovel left behind.',
   },
@@ -111,7 +111,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'shell crater dud blast pit',
     dims: '119 × 102 × 28 mm',
-    overhang: '0.37%',
+    overhang: '0.35%',
     bed: '102.0 cm²',
     desc: 'Torn-up crater with a flat, flooded floor that takes a 32 mm base and a lip high enough to lie behind. A dud shell and broken boards stick out of the side.',
   },
@@ -137,7 +137,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'ammo crates supply dump tarpaulin',
     dims: '78 × 58 × 37 mm',
-    overhang: '0.96%',
+    overhang: '0.77%',
     bed: '37.3 cm²',
     desc: 'Crates on dunnage, one broken open and one under a tarpaulin.',
   },
@@ -162,8 +162,8 @@ const PIECES = [
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
     aliases: 'artillery shell pile dump',
-    dims: '84 × 60 × 37 mm',
-    overhang: '1.60%',
+    dims: '84 × 57 × 37 mm',
+    overhang: '1.49%',
     bed: '39.3 cm²',
     desc: 'Shells racked on their sides and standing on their bases, with fuses, a wicker carrier and an open crate.',
   },
@@ -176,7 +176,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'ruined shrine pillar saint candles',
     dims: '75 × 67 × 62 mm',
-    overhang: '0.32%',
+    overhang: '0.31%',
     bed: '41.6 cm²',
     desc: 'One pier still up, with a saint in the niche and candles on the steps.',
   },
@@ -435,7 +435,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'czech hedgehog steel girder anti tank',
     dims: '110 × 49 × 40 mm',
-    overhang: '0.84%',
+    overhang: '0.60%',
     bed: '44.8 cm²',
     desc: 'Two riveted steel hedgehogs, a spare joist and the wire that caught on them.',
   },
@@ -474,7 +474,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'mud sump duckboard flooded difficult',
     dims: '116 × 89 × 28 mm',
-    overhang: '2.09%',
+    overhang: '1.53%',
     bed: '86.6 cm²',
     desc: 'A drowned stretch of path: boards going under, a wheel, a helmet, and a sign that says DEEP. A 32 mm base stands on the boards.',
   },
@@ -487,7 +487,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'trench dugout entrance bunker door',
     dims: '105 × 82 × 61 mm',
-    overhang: '1.39%',
+    overhang: '1.23%',
     bed: '70.5 cm²',
     desc: 'Log portal under a sandbagged bank, with a stovepipe and the name HOTEL PURGATORY over the door. The doorway takes a 32 mm base.',
   },
@@ -1502,7 +1502,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'machine gun nest mg emplacement sandbag',
     dims: '96 × 82 × 26 mm',
-    overhang: '1.36%',
+    overhang: '1.21%',
     bed: '63.6 cm²',
     desc: 'A horseshoe of sandbags with the gun laid over the top and ammunition behind it. A 32 mm base fits behind the gun.',
   },
@@ -1515,8 +1515,8 @@ const PIECES = [
     category: 'scatter',
     aliases: 'supply cart wagon bogged barrels',
     dims: '107 × 67 × 27 mm',
-    overhang: '2.23%',
-    bed: '57.0 cm²',
+    overhang: '2.09%',
+    bed: '56.9 cm²',
     desc: 'Cart sunk to its axle with one wheel off and half its load over the side.',
   },
   {
@@ -1528,7 +1528,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'field kitchen stove cooker flue goulash',
     dims: '86 × 61 × 61 mm',
-    overhang: '1.93%',
+    overhang: '1.64%',
     bed: '44.0 cm²',
     desc: 'Twin coppers on a wheeled stove, with a tall flue, a ladle and the wood to feed it.',
   },
@@ -1554,7 +1554,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'fuel dump oil drums petrol cans',
     dims: '86 × 60 × 49 mm',
-    overhang: '0.77%',
+    overhang: '0.56%',
     bed: '42.4 cm²',
     desc: 'Oil drums stacked two high, petrol cans, and one drum shot through and draining.',
   },
@@ -1567,7 +1567,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'fallen angel statue monument wing',
     dims: '103 × 74 × 69 mm',
-    overhang: '1.09%',
+    overhang: '1.01%',
     bed: '59.7 cm²',
     desc: 'A plinth with the hem of the robe still on it, and the rest of the angel in the mud beside it, hands still together and one wing whole. The plinth reads SHE FELL FIRST.',
   },
@@ -1580,7 +1580,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'crashed scout plane aeroplane aircraft wreck tail',
     dims: '97 × 69 × 77 mm',
-    overhang: '1.08%',
+    overhang: '0.92%',
     bed: '55.5 cm²',
     desc: 'The tail of a scout that went straight in, fabric gone and ribs showing, with a wheel and a propeller blade nearby.',
   },
@@ -1593,7 +1593,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'gabion wicker basket barricade fascine',
     dims: '93 × 42 × 37 mm',
-    overhang: '0.66%',
+    overhang: '0.59%',
     bed: '29.4 cm²',
     desc: 'Three wicker baskets of spoil and a bundle of brushwood. The oldest cover there is.',
   },
@@ -1606,7 +1606,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'ossuary cairn skulls sword objective',
     dims: '62 × 58 × 57 mm',
-    overhang: '1.33%',
+    overhang: '1.09%',
     bed: '29.6 cm²',
     desc: 'A mound of skulls ringed with candles, and one sword.',
   },
@@ -1619,7 +1619,7 @@ const PIECES = [
     category: 'scatter',
     aliases: 'poisoned well water village objective',
     dims: '73 × 67 × 58 mm',
-    overhang: '0.80%',
+    overhang: '0.76%',
     bed: '40.0 cm²',
     desc: 'Worn stone kerb under a timber tripod, with a bucket and a painted warning.',
   },
@@ -2042,14 +2042,14 @@ function edition(piece) {
 }
 
 function resolveSetZip(zipBase) {
-  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=137';
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=138';
   const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
   return { href, download };
 }
 
 function resolveFloorPreview(path) {
   const clean = path.split('?')[0].replace('_floorless.', '.');
-  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=137';
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=138';
 }
 
 function getParentBundle(piece) {
@@ -2057,7 +2057,7 @@ function getParentBundle(piece) {
   if (street) {
     return {
       name: street.name,
-      href: street.zip + '?v=137',
+      href: street.zip + '?v=138',
       download: street.zip.split('/').pop(),
       jumpHref: `#building-${street.key}`,
       btnLabel: `Download ${street.name.split(' ')[0]} (.zip)`,
@@ -2066,7 +2066,7 @@ function getParentBundle(piece) {
   if (['124', '125', '126'].includes(piece.id)) {
     return {
       name: 'Deep Cut FC-50 Links',
-      href: 'stl/deep_cut_links.zip?v=137',
+      href: 'stl/deep_cut_links.zip?v=138',
       download: 'deep_cut_links.zip',
       jumpHref: '#kit-deep',
       btnLabel: 'Download Deep Cut Links (.zip)',
@@ -2074,7 +2074,7 @@ function getParentBundle(piece) {
   }
   const kit = KITS.find(k => k.pieceIds.includes(piece.id)) || KITS[0];
   const dl = kit.downloads[0];
-  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=137', download: dl.href.split('/').pop() };
+  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=138', download: dl.href.split('/').pop() };
   return {
     name: kit.shortName,
     href: resolved.href,
@@ -2098,7 +2098,7 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=137';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=138';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
@@ -2605,7 +2605,7 @@ function renderStreetBuildings() {
     panel.className = 'kit-panel' + (collapseStreetPieces ? ' is-collapsed' : '');
     panel.id = `building-${b.key}`;
 
-    const bannerSrc = `${b.banner}?v=137`;
+    const bannerSrc = `${b.banner}?v=138`;
     const specsHtml = renderSpecPills(b.specs);
     const extrasHtml = (b.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
 
@@ -2627,7 +2627,7 @@ function renderStreetBuildings() {
           </div>
           <div class="kit-meta-pills">${specsHtml}</div>
           <div class="kit-actions">
-            <a class="btn btn-primary btn-sm" href="${b.zip}?v=137" download>${b.btnLabel}</a>
+            <a class="btn btn-primary btn-sm" href="${b.zip}?v=138" download>${b.btnLabel}</a>
             <div class="kit-extra-links">${extrasHtml}</div>
           </div>
         </div>
@@ -2764,7 +2764,7 @@ function renderKits() {
     panel.className = 'kit-panel' + (isSearching ? ' is-street-match' : '') + (panelCollapsed ? ' is-collapsed' : '');
     panel.id = targetId;
 
-    const bannerSrc = `${building.banner}?v=137`;
+    const bannerSrc = `${building.banner}?v=138`;
     const specsHtml = renderSpecPills(building.specs);
     const extrasHtml = (building.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
     const contentsTitle = isSearching && pieces.length < totalPieces
@@ -2789,7 +2789,7 @@ function renderKits() {
           </div>
           <div class="kit-meta-pills">${specsHtml}</div>
           <div class="kit-actions">
-            <a class="btn btn-primary btn-sm" href="${building.zip}?v=137" download>${building.btnLabel}</a>
+            <a class="btn btn-primary btn-sm" href="${building.zip}?v=138" download>${building.btnLabel}</a>
             <div class="kit-extra-links">
               ${extrasHtml}
               <a href="#building-${building.key}" data-jump-street="${building.key}">Top Section ↑</a>
@@ -2840,13 +2840,13 @@ function renderKits() {
     panel.className = 'kit-panel' + (startCollapsed ? ' is-collapsed' : '');
     panel.id = `kit-${kit.key}`;
 
-    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=137`;
+    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=138`;
     const downloadsHtml = kit.downloads.map(dl => {
       if (dl.setZip) {
         const res = resolveSetZip(dl.setZip);
         return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
       }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=137" download>${dl.label}</a>`;
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=138" download>${dl.label}</a>`;
     }).join('');
 
     const extrasHtml = (kit.extras || []).map(ex => {

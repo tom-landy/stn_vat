@@ -26,7 +26,7 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 ## Master Bundle with Floors & Contact Sheets
 
 - **Download pieces `01–07`, `15–33`, `41–68`, `91–93`, `112–123` & `127–133` (76 STLs · 84.54 MB):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
-- **Download Scatter & Objectives (`08–14`, `34–40` and `134–143`, 24 STLs · 36.48 MB):** [`stl/scatter_and_objectives.zip`](stl/scatter_and_objectives.zip), or [ready-packed bed plates](#scatter-and-objectives-0814-3440-and-134143)
+- **Download Scatter & Objectives (`08–14`, `34–40` and `134–143`, 24 STLs · 36.52 MB):** [`stl/scatter_and_objectives.zip`](stl/scatter_and_objectives.zip), or [ready-packed bed plates](#scatter-and-objectives-0814-3440-and-134143)
 - **Download Blackbell Junction (`69–74`, 21.30 MB):** [`stl/blackbell_junction.zip`](stl/blackbell_junction.zip)
 - **Download Ironbound Crossing — 5-Piece Fortified Stone & Iron Bridge (`127–131`, 1.24 MB · 100,900 triangles):** [`stl/fortified_bridge.zip`](stl/fortified_bridge.zip)
 - **Download Basilica of the Iron Word — 3-Story Syncretic Orthodox War-Basilica (`121–123` and door `133`, 13.48 MB · 952,460 triangles):** [`stl/syncretic_basilica.zip`](stl/syncretic_basilica.zip)
@@ -57,13 +57,13 @@ All **143 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 05 | [`05_bunker_embrasure_wall.stl`](stl/05_bunker_embrasure_wall.stl) | Trench Network | `13,854` | `120 × 82 × 64` | `98.4` | `0.01%` |
 | 06 | [`06_wall_breached_damaged.stl`](stl/06_wall_breached_damaged.stl) | Trench Network | `29,810` | `120 × 83 × 53` | `98.4` | `0.10%` |
 | 07 | [`07_duckboard_floor_tile.stl`](stl/07_duckboard_floor_tile.stl) | Trench Network | `19,488` | `120 × 70 × 7` | `84.0` | `0.00%` |
-| 08 | [`08_scatter_sandbag_barricade.stl`](stl/08_scatter_sandbag_barricade.stl) | Scatter | `81,672` | `92 × 39 × 30` | `30.3` | `1.59%` |
-| 09 | [`09_scatter_shell_crater.stl`](stl/09_scatter_shell_crater.stl) | Scatter | `118,404` | `119 × 102 × 28` | `102.0` | `0.37%` |
+| 08 | [`08_scatter_sandbag_barricade.stl`](stl/08_scatter_sandbag_barricade.stl) | Scatter | `82,574` | `92 × 39 × 30` | `30.3` | `1.44%` |
+| 09 | [`09_scatter_shell_crater.stl`](stl/09_scatter_shell_crater.stl) | Scatter | `118,218` | `119 × 102 × 28` | `102.0` | `0.35%` |
 | 10 | [`10_scatter_barbed_wire_entanglement.stl`](stl/10_scatter_barbed_wire_entanglement.stl) | Scatter | `103,036` | `109 × 46 × 28` | `40.6` | `0.48%` |
-| 11 | [`11_scatter_ammo_crates_supply.stl`](stl/11_scatter_ammo_crates_supply.stl) | Scatter | `89,160` | `78 × 58 × 37` | `37.3` | `0.96%` |
+| 11 | [`11_scatter_ammo_crates_supply.stl`](stl/11_scatter_ammo_crates_supply.stl) | Scatter | `89,810` | `78 × 58 × 37` | `37.3` | `0.77%` |
 | 12 | [`12_scatter_grave_crosses_cairn.stl`](stl/12_scatter_grave_crosses_cairn.stl) | Scatter | `90,056` | `89 × 59 × 49` | `42.5` | `1.31%` |
-| 13 | [`13_scatter_artillery_shell_pile.stl`](stl/13_scatter_artillery_shell_pile.stl) | Scatter | `99,322` | `84 × 60 × 37` | `39.3` | `1.60%` |
-| 14 | [`14_scatter_ruined_shrine_pillar.stl`](stl/14_scatter_ruined_shrine_pillar.stl) | Scatter | `119,080` | `75 × 67 × 62` | `41.6` | `0.32%` |
+| 13 | [`13_scatter_artillery_shell_pile.stl`](stl/13_scatter_artillery_shell_pile.stl) | Scatter | `101,504` | `84 × 57 × 37` | `39.3` | `1.49%` |
+| 14 | [`14_scatter_ruined_shrine_pillar.stl`](stl/14_scatter_ruined_shrine_pillar.stl) | Scatter | `119,310` | `75 × 67 × 62` | `41.6` | `0.31%` |
 | 15 | [`15_trench_corner_outer_90deg.stl`](stl/15_trench_corner_outer_90deg.stl) | Trench Network | `49,580` | `110 × 110 × 57` | `113.2` | `0.19%` |
 | 16 | [`16_trench_endcap_left.stl`](stl/16_trench_endcap_left.stl) | Trench Network | `13,034` | `62 × 82 × 56` | `48.4` | `0.22%` |
 | 17 | [`17_trench_endcap_right.stl`](stl/17_trench_endcap_right.stl) | Trench Network | `13,034` | `62 × 82 × 56` | `48.4` | `0.22%` |
@@ -84,11 +84,11 @@ All **143 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 32 | [`32_faction_pilgrim_calvary_cross.stl`](stl/32_faction_pilgrim_calvary_cross.stl) | Trench Pilgrims (3.9") | `14,750` | `84 × 76 × 98` | `50.7` | `0.28%` |
 | 33 | [`33_faction_court_infernal_altar.stl`](stl/33_faction_court_infernal_altar.stl) | Court of the Serpent | `17,010` | `97 × 85 × 66` | `63.3` | `0.93%` |
 | 34 | [`34_obstacle_dragons_teeth_row.stl`](stl/34_obstacle_dragons_teeth_row.stl) | Obstacle | `92,252` | `120 × 54 × 40` | `53.2` | `0.69%` |
-| 35 | [`35_obstacle_czech_hedgehogs.stl`](stl/35_obstacle_czech_hedgehogs.stl) | Obstacle (Dangerous) | `81,066` | `110 × 49 × 40` | `44.8` | `0.84%` |
+| 35 | [`35_obstacle_czech_hedgehogs.stl`](stl/35_obstacle_czech_hedgehogs.stl) | Obstacle (Dangerous) | `81,684` | `110 × 49 × 40` | `44.8` | `0.60%` |
 | 36 | [`36_objective_field_radio_post.stl`](stl/36_objective_field_radio_post.stl) | Scenario Objective | `115,310` | `81 × 65 × 84` | `43.2` | `0.66%` |
 | 37 | [`37_objective_reliquary_chest_shrine.stl`](stl/37_objective_reliquary_chest_shrine.stl) | Scenario Objective | `116,816` | `65 × 57 × 44` | `31.0` | `0.66%` |
-| 38 | [`38_obstacle_mud_sump_duckboard.stl`](stl/38_obstacle_mud_sump_duckboard.stl) | Difficult / Dangerous | `107,912` | `116 × 89 × 28` | `86.6` | `2.09%` |
-| 39 | [`39_scatter_trench_dugout_entrance.stl`](stl/39_scatter_trench_dugout_entrance.stl) | Scatter / Spawn Portal | `118,710` | `105 × 82 × 61` | `70.5` | `1.39%` |
+| 38 | [`38_obstacle_mud_sump_duckboard.stl`](stl/38_obstacle_mud_sump_duckboard.stl) | Difficult / Dangerous | `108,512` | `116 × 89 × 28` | `86.6` | `1.53%` |
+| 39 | [`39_scatter_trench_dugout_entrance.stl`](stl/39_scatter_trench_dugout_entrance.stl) | Scatter / Spawn Portal | `118,086` | `105 × 82 × 61` | `70.5` | `1.23%` |
 | 40 | [`40_objective_war_organ.stl`](stl/40_objective_war_organ.stl) | Scenario Objective | `31,948` | `104 × 60 × 108` | `62.4` | `0.00%` |
 | 41 | [`41_forest_shattered_copse.stl`](stl/41_forest_shattered_copse.stl) | Blasted Forest | `18,840` | `121 × 70 × 93` | `65.0` | `0.00%` |
 | 42 | [`42_forest_shell_torn_clearing.stl`](stl/42_forest_shell_torn_clearing.stl) | Blasted Forest | `9,292` | `123 × 105 × 49` | `98.2` | `0.00%` |
@@ -183,16 +183,16 @@ All **143 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 131 | [`131_bridge_canal_pier_buttress.stl`](stl/131_bridge_canal_pier_buttress.stl) | Ironbound Crossing (Canal Pier Buttress) | `14,442` | `120 × 78 × 62` | `81.7` | `0.64%` |
 | 132 | [`132_door_barricade_street.stl`](stl/132_door_barricade_street.stl) | Frontline Street (Door Barricade, Street) | `111,912` | `37 × 19 × 51` | `4.5` | `2.37%` |
 | 133 | [`133_door_barricade_basilica.stl`](stl/133_door_barricade_basilica.stl) | Frontline Street (Door Barricade, Basilica) | `104,334` | `42 × 19 × 52` | `5.1` | `3.01%` |
-| 134 | [`134_scatter_machine_gun_nest.stl`](stl/134_scatter_machine_gun_nest.stl) | Scatter | `121,898` | `96 × 82 × 26` | `63.6` | `1.36%` |
-| 135 | [`135_scatter_bogged_supply_cart.stl`](stl/135_scatter_bogged_supply_cart.stl) | Scatter | `132,714` | `107 × 67 × 27` | `57.0` | `2.23%` |
-| 136 | [`136_scatter_field_kitchen.stl`](stl/136_scatter_field_kitchen.stl) | Scatter | `126,246` | `86 × 61 × 61` | `44.0` | `1.93%` |
+| 134 | [`134_scatter_machine_gun_nest.stl`](stl/134_scatter_machine_gun_nest.stl) | Scatter | `121,878` | `96 × 82 × 26` | `63.6` | `1.21%` |
+| 135 | [`135_scatter_bogged_supply_cart.stl`](stl/135_scatter_bogged_supply_cart.stl) | Scatter | `131,926` | `107 × 67 × 27` | `56.9` | `2.09%` |
+| 136 | [`136_scatter_field_kitchen.stl`](stl/136_scatter_field_kitchen.stl) | Scatter | `124,992` | `86 × 61 × 61` | `44.0` | `1.64%` |
 | 137 | [`137_scatter_standing_orders_board.stl`](stl/137_scatter_standing_orders_board.stl) | Scatter | `104,262` | `81 × 39 × 45` | `25.8` | `1.51%` |
-| 138 | [`138_scatter_fuel_dump.stl`](stl/138_scatter_fuel_dump.stl) | Scatter | `104,008` | `86 × 60 × 49` | `42.4` | `0.77%` |
-| 139 | [`139_scatter_fallen_angel.stl`](stl/139_scatter_fallen_angel.stl) | Scatter | `138,580` | `103 × 74 × 69` | `59.7` | `1.09%` |
-| 140 | [`140_scatter_crashed_scout_plane.stl`](stl/140_scatter_crashed_scout_plane.stl) | Scatter | `131,568` | `97 × 69 × 77` | `55.5` | `1.08%` |
-| 141 | [`141_scatter_gabion_barricade.stl`](stl/141_scatter_gabion_barricade.stl) | Scatter | `115,998` | `93 × 42 × 37` | `29.4` | `0.66%` |
-| 142 | [`142_objective_ossuary_cairn.stl`](stl/142_objective_ossuary_cairn.stl) | Scenario Objective | `137,622` | `62 × 58 × 57` | `29.6` | `1.33%` |
-| 143 | [`143_objective_poisoned_well.stl`](stl/143_objective_poisoned_well.stl) | Scenario Objective | `109,164` | `73 × 67 × 58` | `40.0` | `0.80%` |
+| 138 | [`138_scatter_fuel_dump.stl`](stl/138_scatter_fuel_dump.stl) | Scatter | `104,772` | `86 × 60 × 49` | `42.4` | `0.56%` |
+| 139 | [`139_scatter_fallen_angel.stl`](stl/139_scatter_fallen_angel.stl) | Scatter | `138,646` | `103 × 74 × 69` | `59.7` | `1.01%` |
+| 140 | [`140_scatter_crashed_scout_plane.stl`](stl/140_scatter_crashed_scout_plane.stl) | Scatter | `131,614` | `97 × 69 × 77` | `55.5` | `0.92%` |
+| 141 | [`141_scatter_gabion_barricade.stl`](stl/141_scatter_gabion_barricade.stl) | Scatter | `115,856` | `93 × 42 × 37` | `29.4` | `0.59%` |
+| 142 | [`142_objective_ossuary_cairn.stl`](stl/142_objective_ossuary_cairn.stl) | Scenario Objective | `138,034` | `62 × 58 × 57` | `29.6` | `1.09%` |
+| 143 | [`143_objective_poisoned_well.stl`](stl/143_objective_poisoned_well.stl) | Scenario Objective | `108,576` | `73 × 67 × 58` | `40.0` | `0.76%` |
 
 ## Ironbound Crossing — Fortified Stone & Iron Bridge (`127–131`)
 
@@ -393,7 +393,7 @@ Print upright as supplied, with supports off. Each piece has a single flat base.
 
 ## Scatter and Objectives (`08–14`, `34–40` and `134–143`)
 
-[Download all 24 STLs (`36.48 MB`)](stl/scatter_and_objectives.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=scatter#kits) · Contact sheets [3](previews/sheet_3_no_mans_land_scatter.png), [7](previews/sheet_7_obstacles_objectives.png), [34](previews/sheet_34_supply_lines.png), [35](previews/sheet_35_ruin_and_relics.png)
+[Download all 24 STLs (`36.52 MB`)](stl/scatter_and_objectives.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=scatter#kits) · Contact sheets [3](previews/sheet_3_no_mans_land_scatter.png), [7](previews/sheet_7_obstacles_objectives.png), [34](previews/sheet_34_supply_lines.png), [35](previews/sheet_35_ruin_and_relics.png)
 
 ![The whole scatter set](previews/scatter_objectives_diorama.jpg)
 ![The ten new pieces](previews/scatter_new_pieces.jpg)
@@ -407,13 +407,13 @@ Everything except the War Organ (`40`) was sculpted again, and `134–143` are n
 | Plate | Pieces | Time | PLA |
 |---|---|---:|---:|
 | [1. Wire, craters and obstacles](stl/plates/scatter_plate_1_no_mans_land.3mf) | Shell Crater, Barbed-Wire Entanglement, Dragon’s Teeth, Czech Hedgehogs, Sandbag Barricade, Gabion Barricade | 8.7 h | 138 g |
-| [2. Stores and support](stl/plates/scatter_plate_2_supply_lines.3mf) | Ammunition & Supply Crates, Heavy Shell Dump, Bogged Supply Cart, Field Kitchen, Fuel Dump, Machine-Gun Nest | 10.2 h | 176 g |
+| [2. Stores and support](stl/plates/scatter_plate_2_supply_lines.3mf) | Ammunition & Supply Crates, Heavy Shell Dump, Bogged Supply Cart, Field Kitchen, Fuel Dump, Machine-Gun Nest | 10.2 h | 175 g |
 | [3. Graves, shrines and wreckage](stl/plates/scatter_plate_3_faith_and_ruin.3mf) | Soldiers’ Graves, Wayside Shrine, Fallen Angel, Crashed Scout Plane, Ossuary Cairn, Reliquary Casket, Poisoned Well | 9.7 h | 154 g |
 | [4. Dugout, sump and objectives](stl/plates/scatter_plate_4_strongpoints.3mf) | Dugout Entrance, Flooded Sump & Duckboards, Field Wireless Post, Standing Orders Board, War Organ | 13.6 h | 241 g |
 
 The plates suit any 256 mm bed. Pieces stay 10 mm or more from the edge, which also clears the strip the Centauri Carbon profile blocks off at the front right, and at least 3 mm apart. Every piece is a separate object, so you can delete or copy them. If your slicer moves things when it opens the file, press Arrange.
 
-Print with supports off: 0.4 mm nozzle, 0.2 mm layers. Times and weights come from PrusaSlicer with assumed speeds, so expect ElegooSlicer to differ. It found no floating parts or collapsing overhangs, but it does flag the wire, rifles and poles as thin. Slow the outer walls down for plates 1 and 4 and lift the pieces off a cold plate. None of these have been test printed yet.
+Print with supports off: 0.4 mm nozzle, 0.2 mm layers. Times and weights come from PrusaSlicer with assumed speeds, so expect ElegooSlicer to differ. It flags the wire, rifles and poles as thin. `slicer_check.py` repeats ElegooSlicer's own "floating regions" test, and all 24 pieces pass it at 0.12, 0.16, 0.2, 0.24 and 0.28 mm layers. Slow the outer walls down for plates 1 and 4 and lift the pieces off a cold plate. None of these have been test printed yet.
 
 Run `python3 scatter.py` to rebuild the models (`python3 scatter.py 134` for one) and `python3 plates.py --slice` to pack and time the plates.
 

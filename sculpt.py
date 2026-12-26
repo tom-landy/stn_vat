@@ -418,14 +418,32 @@ class Clay:
         self.cut(self.late)
         return self
 
-    def _prop(self, spot):
+    def settle(self, triangles, rounds=9):
+        """Solid with nothing left for a slicer to call floating. Checks the finished mesh, props
+        whatever starts in mid-air or reaches too far, and goes round again."""
+        from slicer_check import anywhere, profiles
+        for turn in range(rounds):
+            body = self.solid(triangles)
+            body = body.translate((0, 0, -body.bounding_box()[2]))     # as it will be exported
+            spots = anywhere(body, limit=4.5 if turn < 3 else 5.5)     # slicers complain at 6 mm
+            spots = spots or profiles(body)
+            if not spots:
+                break
+            props = [p for p in (self._prop(s, sure=.25+.05*turn) for s in spots) if p]
+            self.props = getattr(self, "props", 0)+len(props)
+            self.add(props, k=.3)
+            self.corbel()
+        self.unsettled = spots
+        return body
+
+    def _prop(self, spot, sure=.15):
         """Short web from a floating start down to the nearest material within 45 degrees."""
         x, y, z = spot[:3]
         reach = 14
         i, j, k = [int(round((v-o)/self.step)) for v, o in zip((x, y, z), self.lo)]
         r = int(reach/self.step)
         a, b, c = max(0, i-r), max(0, j-r), max(0, k-r)
-        q = np.argwhere(self.f[a:i+r+1:2, b:j+r+1:2, c:k-1:2] < -.15)*2 + [a, b, c] - [i, j, k]
+        q = np.argwhere(self.f[a:i+r+1:2, b:j+r+1:2, c:k-1:2] < -sure)*2 + [a, b, c] - [i, j, k]
         side = np.hypot(q[:, 0], q[:, 1])
         q = q[side <= .9*-q[:, 2]]
         if not len(q):
