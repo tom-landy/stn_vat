@@ -34,7 +34,7 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 - **Download pieces `01–07`, `15–33`, `41–68`, `91–93`, `112–123` & `127–133` (76 STLs · 79.43 MB):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
 - **Download Scatter & Objectives (`08–14`, `34–40` and `134–143`, 24 STLs · 36.52 MB):** [`stl/scatter_and_objectives.zip`](stl/scatter_and_objectives.zip), or [ready-packed bed plates](#scatter-and-objectives-0814-3440-and-134143)
 - **Download Objective Markers (`144–149`, 7.18 MB):** [`stl/objective_markers.zip`](stl/objective_markers.zip), or [all six on one plate](stl/plates/objective_markers_plate.3mf)
-- **Download Blackbell Junction (`69–74`, 21.00 MB):** [`stl/blackbell_junction.zip`](stl/blackbell_junction.zip)
+- **Download Blackbell Junction (`69–74`, 20.79 MB):** [`stl/blackbell_junction.zip`](stl/blackbell_junction.zip)
 - **Download Ironbound Crossing — 5-Piece Fortified Stone & Iron Bridge (`127–131`, 0.97 MB · 102,572 triangles):** [`stl/fortified_bridge.zip`](stl/fortified_bridge.zip)
 - **Download Basilica of the Iron Word — 3-Story Syncretic Orthodox War-Basilica (`121–123` and door `133`, 12.69 MB · 956,126 triangles):** [`stl/syncretic_basilica.zip`](stl/syncretic_basilica.zip)
 - **Download Frontline Street & Basilica — all 5 Magnetized Lift-Off Buildings (`91–93`, `112–123` and doors `132–133`, 55.91 MB · 4,322,522 triangles):** [`stl/frontline_street.zip`](stl/frontline_street.zip)
@@ -129,7 +129,7 @@ All **149 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 70 | [`70_rail_freight_shed.stl`](stl/70_rail_freight_shed.stl) | Blackbell Junction | `260,560` | `148 × 160 × 109` | `236.8` | `1.10%` |
 | 71 | [`71_rail_water_tower.stl`](stl/71_rail_water_tower.stl) | Blackbell Junction | `232,966` | `110 × 110 × 113` | `121.0` | `2.65%` |
 | 72 | [`72_rail_bombed_carriage.stl`](stl/72_rail_bombed_carriage.stl) | Blackbell Junction | `257,598` | `227 × 54 × 81` | `80.8` | `2.14%` |
-| 73 | [`73_rail_grand_concourse.stl`](stl/73_rail_grand_concourse.stl) | Blackbell Junction | `286,578` | `240.1 × 180.1 × 157.5` | `432.0` | `1.60%` |
+| 73 | [`73_rail_grand_concourse.stl`](stl/73_rail_grand_concourse.stl) | Blackbell Junction | `290,514` | `240.1 × 180.1 × 157.5` | `432.0` | `1.57%` |
 | 74 | [`74_rail_steam_shunter.stl`](stl/74_rail_steam_shunter.stl) | Blackbell Junction | `251,314` | `163 × 57 × 112` | `52.6` | `2.13%` |
 | 75 | [`75_knell_bell_master_warden.stl`](stl/75_knell_bell_master_warden.stl) | Order of the Iron Knell (32 mm Leader) | `118,622` | `32 × 32 × 55` | `8.0` | `2.64%` |
 | 76 | [`76_knell_clapper_penitent.stl`](stl/76_knell_clapper_penitent.stl) | Order of the Iron Knell (25 mm Trooper) | `117,708` | `25 × 25 × 40` | `4.9` | `3.33%` |
@@ -426,7 +426,7 @@ Everything except the War Organ (`40`) was sculpted again, and `134–143` are n
 
 The plates suit any 256 mm bed. Pieces stay 10 mm or more from the edge, which also clears the strip the Centauri Carbon profile blocks off at the front right, and at least 3 mm apart. Every piece is a separate object, so you can delete or copy them. If your slicer moves things when it opens the file, press Arrange.
 
-Print with supports off: 0.4 mm nozzle, 0.2 mm layers. Times and weights come from PrusaSlicer with assumed speeds, so expect ElegooSlicer to differ. It flags the wire, rifles and poles as thin. `slicer_check.py` repeats ElegooSlicer's own "floating regions" test, and every STL in the repo, floorless copies included, passes it at 0.12, 0.16, 0.2, 0.24 and 0.28 mm layers, apart from the Grand Concourse (`73`), which is being rebuilt. `export_stl` runs the same test on every rebuild and adds a small prop under anything loose. Slow the outer walls down for plates 1 and 4 and lift the pieces off a cold plate. None of these have been test printed yet.
+Print with supports off: 0.4 mm nozzle, 0.2 mm layers. Times and weights come from PrusaSlicer with assumed speeds, so expect ElegooSlicer to differ. It flags the wire, rifles and poles as thin. `slicer_check.py` repeats ElegooSlicer's own "floating regions" test, and every STL in the repo, floorless copies included, passes it at 0.12, 0.16, 0.2, 0.24 and 0.28 mm layers. `export_stl` runs the same test on every rebuild and adds a small prop under anything loose. Slow the outer walls down for plates 1 and 4 and lift the pieces off a cold plate. None of these have been test printed yet.
 
 Run `python3 scatter.py` to rebuild the models (`python3 scatter.py 134` for one) and `python3 plates.py --slice` to pack and time the plates.
 
@@ -450,6 +450,10 @@ Each base is a true 32 mm circle and nothing overhangs it, so you can measure fr
 Print upright with supports off: 0.4 mm nozzle, 0.12 to 0.2 mm layers. PrusaSlicer puts the whole plate at about 2.4 h and 34 g at 0.2 mm. All six pass `slicer_check.py`. The mast's lacing is 1.4 mm thick, so lift that one by its base. None have been test printed yet.
 
 Run `python3 objectives.py` to rebuild them.
+
+## Listing Pictures
+
+`listing_photos/` holds plain studio pictures of the five Frontline Street buildings for shop listings: 1600 px square, bare grey plastic, no text or borders, numbered in upload order. They are renders of the STLs, not photographs. `python3 ebay_shots.py` makes them again.
 
 ## The Last Choir — War Organ
 

@@ -182,6 +182,8 @@ def shots(roof, *details):
            ("storeys_lifted_apart", "apart", -32, 14), ("everything_included", "box", 14, 42),
            ("ground_floor", 0, -30, 48), ("ground_floor_from_behind", 0, 150, 48), ("second_floor", 1, -30, 48), ("second_floor_from_behind", 1, 150, 48),
            ("roof", 2, roof, 40), ("roof_from_behind", 2, roof-180 if roof > 0 else roof+180, 40)]
+    if roof > 0:            # the open side makes the better first picture
+        out[0], out[1] = (out[0][0], *out[1][1:]), (out[1][0], *out[0][1:])
     out += [("detail_"+d[0], *d[1:]) for d in details]
     out += [("door_front_and_back", "door", -20, 22), ("scale_with_miniature_NOT_INCLUDED", "scale", -24, 12)]
     return [(f"{i:02d}_{s[0]}", *s[1:]) for i, s in enumerate(out, 1)]

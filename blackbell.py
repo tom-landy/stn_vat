@@ -13,6 +13,7 @@ import sys
 import time
 import zipfile
 
+import manifold3d as md
 import numpy as np
 
 from deep_cut import bag, barrel, beam, bucket, crate, fitted, helmet, ladder, lantern, poster, rat, shovel, sign
@@ -977,6 +978,11 @@ def make(n):
     start = time.time()
     name, build = {**BUILDINGS, **TRAINS}[n]
     c, solid = sculpt(build)
+    if n == 73:         # haunches under the flat crown of the front arch, tied to its ring
+        for shape in (((3.6, 45.2), (12.6, 36.2), (12.6, 45.2)), ((11.8, 37), (12.4, 36.1), (14.6, 36.1), (14.6, 38))):
+            for k in (-1, 1):
+                solid += md.Manifold.hull_points(np.array([(k*x+.3, y, z) for x, z in shape for y in (-72.2, -68.2)], float))
+        solid += md.Manifold.cube([2.2, 1.2, 1.4]).translate([-15.4, -72.2, 35.8])
     loose = [i for i in c.islands() if i[2] > 0]
     if loose:
         print(f"[!!] {name}: starts in mid-air at {loose}")

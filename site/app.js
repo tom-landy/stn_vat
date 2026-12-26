@@ -905,7 +905,7 @@ const PIECES = [
   },
   {
     id: '73',
-    floorless: { dims: '228.4 × 165.5 × 154.2 mm', bed: '72.8 cm²' },
+    floorless: { dims: '228.4 × 165.5 × 154.2 mm', bed: '73.0 cm²' },
     file: '73_rail_grand_concourse.stl',
     preview: 'previews/73_rail_grand_concourse.png',
     title: 'Grand Concourse',
@@ -913,7 +913,7 @@ const PIECES = [
     category: 'rail',
     aliases: 'The Last Train',
     dims: '240.1 × 180.1 × 157.5 mm',
-    overhang: '1.60%',
+    overhang: '1.57%',
     bed: '432.0 cm²',
     desc: 'Two routes for 40 mm bases cross inside the ruined station hall. Round-headed windows with iron glazing bars, a clock gable and a booking office below. Climb the ladder to the signal gallery and its lever frame.',
   },
@@ -1852,7 +1852,7 @@ const KITS = [
     zipBase: 'blackbell_junction',
     specs: ['~935 g PLA', '256 mm Bed', 'Floorless & With-Floor', 'Sculpted Brick & Iron'],
     downloads: [
-      { label: 'Download Full Kit (6 STLs · 21.0 MB .zip)', setZip: 'blackbell_junction', primary: true },
+      { label: 'Download Full Kit (6 STLs · 20.8 MB .zip)', setZip: 'blackbell_junction', primary: true },
     ],
     extras: [
       { label: 'Sheet 16', href: 'previews/sheet_16_blackbell_junction_floorless.png', floorPreview: true },
@@ -2142,14 +2142,14 @@ function edition(piece) {
 }
 
 function resolveSetZip(zipBase) {
-  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=139';
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=140';
   const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
   return { href, download };
 }
 
 function resolveFloorPreview(path) {
   const clean = path.split('?')[0].replace('_floorless.', '.');
-  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=139';
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=140';
 }
 
 function getParentBundle(piece) {
@@ -2157,7 +2157,7 @@ function getParentBundle(piece) {
   if (street) {
     return {
       name: street.name,
-      href: street.zip + '?v=139',
+      href: street.zip + '?v=140',
       download: street.zip.split('/').pop(),
       jumpHref: `#building-${street.key}`,
       btnLabel: `Download ${street.name.split(' ')[0]} (.zip)`,
@@ -2166,7 +2166,7 @@ function getParentBundle(piece) {
   if (['124', '125', '126'].includes(piece.id)) {
     return {
       name: 'Deep Cut FC-50 Links',
-      href: 'stl/deep_cut_links.zip?v=139',
+      href: 'stl/deep_cut_links.zip?v=140',
       download: 'deep_cut_links.zip',
       jumpHref: '#kit-deep',
       btnLabel: 'Download Deep Cut Links (.zip)',
@@ -2174,7 +2174,7 @@ function getParentBundle(piece) {
   }
   const kit = KITS.find(k => k.pieceIds.includes(piece.id)) || KITS[0];
   const dl = kit.downloads[0];
-  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=139', download: dl.href.split('/').pop() };
+  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=140', download: dl.href.split('/').pop() };
   return {
     name: kit.shortName,
     href: resolved.href,
@@ -2198,7 +2198,7 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=139';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=140';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
@@ -2707,7 +2707,7 @@ function buildStreetModalItem(b, filteredPieces = null) {
     eyebrow: `${b.pillarLabel} · ${b.range}`,
     title: b.title,
     specs: b.specs || [],
-    downloadsHtml: `<a class="btn btn-primary btn-sm" href="${b.zip}?v=139" download>${b.btnLabel}</a>`,
+    downloadsHtml: `<a class="btn btn-primary btn-sm" href="${b.zip}?v=140" download>${b.btnLabel}</a>`,
     extrasHtml: (b.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join(''),
     allPieces,
     pieces: shown,
@@ -2722,7 +2722,7 @@ function buildKitModalItem(kit, filteredPieces = null) {
       const res = resolveSetZip(dl.setZip);
       return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
     }
-    return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=139" download>${dl.label}</a>`;
+    return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=140" download>${dl.label}</a>`;
   }).join('');
   const extrasHtml = (kit.extras || []).map(ex => {
     const href = ex.floorPreview ? resolveFloorPreview(ex.href) : ex.href;
@@ -2756,7 +2756,7 @@ function renderStreetBuildings() {
     panel.className = 'kit-panel';
     panel.id = `building-${b.key}`;
 
-    const bannerSrc = `${b.banner}?v=139`;
+    const bannerSrc = `${b.banner}?v=140`;
     const specsHtml = renderSpecPills(b.specs);
     const extrasHtml = (b.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
     const safeTitle = escapeAttr(b.title);
@@ -2778,7 +2778,7 @@ function renderStreetBuildings() {
           </div>
           <div class="kit-meta-pills">${specsHtml}</div>
           <div class="kit-actions">
-            <a class="btn btn-primary btn-sm" href="${b.zip}?v=139" download>${b.btnLabel}</a>
+            <a class="btn btn-primary btn-sm" href="${b.zip}?v=140" download>${b.btnLabel}</a>
             <div class="kit-extra-links">${extrasHtml}</div>
           </div>
         </div>
@@ -2908,7 +2908,7 @@ function renderKits() {
     panel.className = 'kit-panel' + (isSearching ? ' is-street-match' : '');
     panel.id = targetId;
 
-    const bannerSrc = `${building.banner}?v=139`;
+    const bannerSrc = `${building.banner}?v=140`;
     const specsHtml = renderSpecPills(building.specs);
     const extrasHtml = (building.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
     const safeTitle = escapeAttr(building.title);
@@ -2933,7 +2933,7 @@ function renderKits() {
           </div>
           <div class="kit-meta-pills">${specsHtml}</div>
           <div class="kit-actions">
-            <a class="btn btn-primary btn-sm" href="${building.zip}?v=139" download>${building.btnLabel}</a>
+            <a class="btn btn-primary btn-sm" href="${building.zip}?v=140" download>${building.btnLabel}</a>
             <div class="kit-extra-links">
               ${extrasHtml}
               <a href="#building-${building.key}" data-jump-street="${building.key}">Top Section ↑</a>
@@ -2974,13 +2974,13 @@ function renderKits() {
     panel.className = 'kit-panel' + (kit.launch ? ' is-wide' : '');
     panel.id = `kit-${kit.key}`;
 
-    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=139`;
+    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=140`;
     const downloadsHtml = kit.downloads.map(dl => {
       if (dl.setZip) {
         const res = resolveSetZip(dl.setZip);
         return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
       }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=139" download>${dl.label}</a>`;
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=140" download>${dl.label}</a>`;
     }).join('');
 
     const extrasHtml = (kit.extras || []).map(ex => {
