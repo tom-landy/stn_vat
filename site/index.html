@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=133" />
+  <link rel="stylesheet" href="styles.css?v=135" />
 
   <script type="importmap">
     {
@@ -51,15 +51,30 @@
         <a href="#slicer-guide">Print Guide</a>
       </nav>
 
-      <a
-        id="header-download-zip"
-        class="btn btn-primary btn-sm"
-        data-kit href="stl/floorless/terrain_kit.zip"
-        title="90 STLs (87 MB). The Deep Cut and Blackbell Junction have their own ZIPs (GitHub limits files to 100 MB)"
-        download
-      >
-        Master Bundle <span class="zip-label">(90 STLs)</span>
-      </a>
+      <div class="header-actions">
+        <a
+          id="header-download-zip"
+          class="btn btn-primary btn-sm"
+          data-kit href="stl/floorless/terrain_kit.zip"
+          title="90 STLs (87 MB). The Deep Cut and Blackbell Junction have their own ZIPs (GitHub limits files to 100 MB)"
+          download
+        >
+          Master Bundle <span class="zip-label">(90 STLs)</span>
+        </a>
+        <a
+          class="btn btn-secondary btn-sm header-x-link"
+          href="https://x.com/tomlandy"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow @tomlandy on X"
+          title="Follow @tomlandy on X"
+        >
+          <svg class="x-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span class="x-handle">@tomlandy</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -138,7 +153,7 @@
 
         <a class="hero-plate" href="#frontline-street">
           <div class="hero-plate-media">
-            <img src="previews/frontline_street.jpg?v=133" alt="Frontline Street and Basilica of the Iron Word: five 3-story magnetized wargaming buildings on a cobbled tabletop diorama board" width="1440" height="900" />
+            <img src="previews/frontline_street.jpg?v=135" alt="Frontline Street and Basilica of the Iron Word: five 3-story magnetized wargaming buildings on a cobbled tabletop diorama board" width="1440" height="900" />
           </div>
           <div class="feature-caption">
             <div>
@@ -164,7 +179,7 @@
           </div>
           <div class="street-head-actions">
             <a class="btn btn-primary btn-sm" href="stl/frontline_street.zip" download>Download All 5 Buildings (17 STLs · 58.4 MB .zip)</a>
-            <a class="btn btn-secondary btn-sm" href="previews/frontline_street.jpg?v=133" target="_blank" rel="noopener">Full Street Panorama</a>
+            <a class="btn btn-secondary btn-sm" href="previews/frontline_street.jpg?v=135" target="_blank" rel="noopener">Full Street Panorama</a>
           </div>
         </div>
 
@@ -187,283 +202,14 @@
           </div>
         </div>
 
-        <div class="street-grid">
-          <!-- Featured Landmark: Basilica of the Iron Word (121-123) -->
-          <article id="building-basilica" class="building-card is-featured">
-            <a class="building-media" href="previews/card_basilica.jpg?v=133" target="_blank" rel="noopener" title="Open full-resolution Syncretic Basilica diorama">
-              <img src="previews/card_basilica.jpg?v=133" alt="Basilica of the Iron Word painted 3-story Byzantine-Romanesque war-basilica tabletop diorama" loading="lazy" width="1440" height="900" />
-              <div class="plate-angle-tags">
-                <span>3-Story Lift-Off Basilica (294 mm)</span>
-                <span>24 × 6×2 mm Magnets</span>
-              </div>
-            </a>
-            <div class="building-body">
-              <div class="building-head">
-                <span class="building-code">121–123 · Flagship Centerpiece · New Syncretic Orthodox Church</span>
-                <h3>Basilica of the Iron Word</h3>
-                <p>Our largest building. A stepped west portal, pierced stone windows and a tiled apse outside. Inside, an iconostasis with three gates, an altar, pews and an open gallery above. The roof is battlemented round a ribbed dome with a shell hole through it, a bell gable and the Synod&rsquo;s listening dish. Fits a 220 mm bed.</p>
-              </div>
-              <div class="building-stats">
-                <div><span>Footprint</span><strong>208 × 161 mm</strong></div>
-                <div><span>Height</span><strong>294 mm</strong></div>
-                <div><span>6×2 Magnets</span><strong>24 (6 + 6)</strong></div>
-              </div>
-              <ul class="building-floors" aria-label="Basilica of the Iron Word included floors">
-                <li>
-                  <span><strong>121</strong> Ground Nave · Apse, Iconostasis, Altar &amp; Stairs</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="121">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>122</strong> Gallery · Open Atrium, Sacristy &amp; Ladder</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="122">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>123</strong> Cupola Roof · Breached Dome, Cross &amp; Synod Dish</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="123">Inspect 3D</button>
-                  </div>
-                </li>
-              </ul>
-              <div class="building-footer">
-                <a class="btn btn-secondary btn-sm" href="previews/syncretic_basilica.png" target="_blank" rel="noopener">Exploded</a>
-                <a class="btn btn-secondary btn-sm" href="previews/sheet_30_syncretic_basilica.png" target="_blank" rel="noopener">Sheet 30</a>
-                <a class="btn btn-primary btn-sm" href="stl/syncretic_basilica.zip" download>Download Basilica + Door (4 STLs · 13.5 MB .zip)</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Building 1: Fortified Townhouse Strongpoint -->
-          <article id="building-townhouse" class="building-card">
-            <a class="building-media" href="previews/card_townhouse.jpg?v=133" target="_blank" rel="noopener" title="Open full-resolution Fortified Townhouse diorama">
-              <img src="previews/card_townhouse.jpg?v=133" alt="Fortified Townhouse Strongpoint painted 3-story ruined street diorama" loading="lazy" width="1440" height="900" />
-              <div class="plate-angle-tags">
-                <span>3-Story Lift-Off Strongpoint</span>
-                <span>18 × 6×2 mm Magnets</span>
-              </div>
-            </a>
-            <div class="building-body">
-              <div class="building-head">
-                <span class="building-code">91–93 · Corner Strongpoint</span>
-                <h3>Fortified Townhouse Strongpoint</h3>
-                <p>Remade in full detail: worn ashlar with Saint Barbara’s niche and a shell hole through the front, a half-timbered 2nd floor broken back to the laths, and a torn slate attic. Every room is furnished, and models can climb from street to roof.</p>
-              </div>
-              <div class="building-stats">
-                <div><span>Footprint</span><strong>148 × 124 mm</strong></div>
-                <div><span>Height</span><strong>260 mm</strong></div>
-                <div><span>6×2 Magnets</span><strong>18 (4 + 5)</strong></div>
-              </div>
-              <ul class="building-floors" aria-label="Fortified Townhouse included floors">
-                <li>
-                  <span><strong>91</strong> Ground Floor · Stone &amp; Stairs</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="91">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>92</strong> 2nd Floor · 3.1″ Deck &amp; Ladder</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="92">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>93</strong> Ruined Attic · 5.9″ Sniper Deck</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="93">Inspect 3D</button>
-                  </div>
-                </li>
-              </ul>
-              <div class="building-footer">
-                <a class="btn btn-secondary btn-sm" href="previews/fortified_townhouse.png" target="_blank" rel="noopener">Exploded</a>
-                <a class="btn btn-secondary btn-sm" href="previews/sheet_22_fortified_townhouse.png" target="_blank" rel="noopener">Sheet 22</a>
-                <a class="btn btn-primary btn-sm" href="stl/fortified_townhouse.zip" download>Download Building + Door (4 STLs · 11.8 MB .zip)</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Building 2: Ruined Apothecary & Field Dressing Station -->
-          <article id="building-apothecary" class="building-card">
-            <a class="building-media" href="previews/card_apothecary.jpg?v=133" target="_blank" rel="noopener" title="Open full-resolution Ruined Apothecary diorama">
-              <img src="previews/card_apothecary.jpg?v=133" alt="Ruined Apothecary and Field Dressing Station painted 3-story tabletop diorama" loading="lazy" width="1440" height="900" />
-              <div class="plate-angle-tags">
-                <span>3-Story Stepped Gable</span>
-                <span>16 × 6×2 mm Magnets</span>
-              </div>
-            </a>
-            <div class="building-body">
-              <div class="building-head">
-                <span class="building-code">112–114 · Street-Gable Townhouse</span>
-                <h3>Ruined Apothecary &amp; Dressing Station</h3>
-                <p>Tall, narrow house with a crow-stepped street gable. Shopfront and guild sign, a wall of labelled drawers, beds for the wounded, and an upper wall blown out behind sandbags. One brick stack runs from hearth to chimney pots.</p>
-              </div>
-              <div class="building-stats">
-                <div><span>Footprint</span><strong>116 × 148 mm</strong></div>
-                <div><span>Height</span><strong>250 mm</strong></div>
-                <div><span>6×2 Magnets</span><strong>16 (4 + 4)</strong></div>
-              </div>
-              <ul class="building-floors" aria-label="Ruined Apothecary included floors">
-                <li>
-                  <span><strong>112</strong> Ground Floor · Shop, Dispensary &amp; Stairs</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="112">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>113</strong> 2nd Floor · Ward, Breach &amp; Ladder</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="113">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>114</strong> Stepped-Gable Attic · Slate Roof</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="114">Inspect 3D</button>
-                  </div>
-                </li>
-              </ul>
-              <div class="building-footer">
-                <a class="btn btn-secondary btn-sm" href="previews/card_apothecary.png" target="_blank" rel="noopener">Exploded</a>
-                <a class="btn btn-secondary btn-sm" href="previews/sheet_27_ruined_apothecary.png" target="_blank" rel="noopener">Sheet 27</a>
-                <a class="btn btn-primary btn-sm" href="stl/ruined_apothecary.zip" download>Download Building + Door (4 STLs · 12.3 MB .zip)</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Building 3: The Black Chalice Fortified Tavern -->
-          <article id="building-tavern" class="building-card">
-            <a class="building-media" href="previews/card_tavern.jpg?v=133" target="_blank" rel="noopener" title="Open full-resolution Black Chalice Tavern diorama">
-              <img src="previews/card_tavern.jpg?v=133" alt="The Black Chalice Fortified Tavern painted 3-story tabletop diorama" loading="lazy" width="1440" height="900" />
-              <div class="plate-angle-tags">
-                <span>3-Story Wide Street Inn</span>
-                <span>22 × 6×2 mm Magnets</span>
-              </div>
-            </a>
-            <div class="building-body">
-              <div class="building-head">
-                <span class="building-code">115–117 · Wide Street Inn</span>
-                <h3>&ldquo;The Black Chalice&rdquo; Fortified Tavern</h3>
-                <p>Wide inn under a carved chalice sign. Bar, casks, tables and a great hearth below, billets above with the front corner shot away for a gun, and a loft with a hollow dormer a model can shoot from.</p>
-              </div>
-              <div class="building-stats">
-                <div><span>Footprint</span><strong>172 × 116 mm</strong></div>
-                <div><span>Height</span><strong>254 mm</strong></div>
-                <div><span>6×2 Magnets</span><strong>22 (6 + 5)</strong></div>
-              </div>
-              <ul class="building-floors" aria-label="Black Chalice Tavern included floors">
-                <li>
-                  <span><strong>115</strong> Ground Taproom · Bar, Hearth &amp; Stairs</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="115">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>116</strong> Billeting Hall · MG Corner &amp; Ladder</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="116">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>117</strong> Dormer Loft · Sniper Dormer &amp; Chimney</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="117">Inspect 3D</button>
-                  </div>
-                </li>
-              </ul>
-              <div class="building-footer">
-                <a class="btn btn-secondary btn-sm" href="previews/card_tavern.png" target="_blank" rel="noopener">Exploded</a>
-                <a class="btn btn-secondary btn-sm" href="previews/sheet_28_black_chalice_tavern.png" target="_blank" rel="noopener">Sheet 28</a>
-                <a class="btn btn-primary btn-sm" href="stl/black_chalice_tavern.zip" download>Download Building + Door (4 STLs · 12.7 MB .zip)</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Building 4: Frontline Bell-Tower Gatehouse -->
-          <article id="building-belltower" class="building-card">
-            <a class="building-media" href="previews/card_belltower.jpg?v=133" target="_blank" rel="noopener" title="Open full-resolution Bell-Tower Gatehouse diorama">
-              <img src="previews/card_belltower.jpg?v=133" alt="Frontline Bell-Tower Gatehouse painted 3-story civic watchtower diorama" loading="lazy" width="1440" height="900" />
-              <div class="plate-angle-tags">
-                <span>3-Story Watchtower (295 mm)</span>
-                <span>16 × 6×2 mm Magnets</span>
-              </div>
-            </a>
-            <div class="building-body">
-              <div class="building-head">
-                <span class="building-code">118–120 · Civic Watchtower (11.8″ Tall)</span>
-                <h3>Frontline Bell-Tower Gatehouse</h3>
-                <p>A cobbled lane runs straight through the tower. Fallen portcullis, a town clock stopped at five to twelve, a guardroom, and a cracked bell shored in oak below a slate spire with a shell hole.</p>
-              </div>
-              <div class="building-stats">
-                <div><span>Footprint</span><strong>116 × 116 mm</strong></div>
-                <div><span>Height</span><strong>299 mm</strong></div>
-                <div><span>6×2 Magnets</span><strong>16 (4 + 4)</strong></div>
-              </div>
-              <ul class="building-floors" aria-label="Bell-Tower Gatehouse included floors">
-                <li>
-                  <span><strong>118</strong> Ground Archway · Pass-Through Gate</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="118">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>119</strong> Guardroom · Town Clock, Breach &amp; Ladder</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="119">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>120</strong> Belfry &amp; Spire · Cracked Bell &amp; Cross</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="120">Inspect 3D</button>
-                  </div>
-                </li>
-              </ul>
-              <div class="building-footer">
-                <a class="btn btn-secondary btn-sm" href="previews/card_belltower.png" target="_blank" rel="noopener">Exploded</a>
-                <a class="btn btn-secondary btn-sm" href="previews/sheet_29_belltower_gatehouse.png" target="_blank" rel="noopener">Sheet 29</a>
-                <a class="btn btn-primary btn-sm" href="stl/belltower_gatehouse.zip" download>Download Building + Door (4 STLs · 12.8 MB .zip)</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Freestanding doors for all five buildings -->
-          <article id="building-doors" class="building-card is-addon">
-            <a class="building-media" href="previews/card_doors.jpg?v=133" target="_blank" rel="noopener" title="Open full-resolution Door Barricades diorama">
-              <img src="previews/card_doors.jpg?v=133" alt="Painted tabletop diorama of the barricaded Street Door (outside) and Basilica Door (inside with sandbags and timber props)" loading="lazy" width="1440" height="900" />
-              <div class="plate-angle-tags">
-                <span>Street Door · Outside</span>
-                <span>Basilica Door · Braced Inside</span>
-              </div>
-            </a>
-            <div class="building-body">
-              <div class="building-head">
-                <span class="building-code">132–133 · Freestanding Add-On · Fits All 5 Buildings</span>
-                <h3>Door Barricades</h3>
-                <p>Seal any building by standing one of these in its front door. Boarded and plated outside; barred, propped and sandbagged inside. No glue needed, so doors can come and go during a game — also bundled inside each building&rsquo;s ZIP above.</p>
-              </div>
-              <ul class="building-floors" aria-label="Door Barricades included pieces">
-                <li>
-                  <span><strong>132</strong> Street Door · Townhouse, Apothecary, Tavern &amp; Gatehouse</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="132">Inspect 3D</button>
-                  </div>
-                </li>
-                <li>
-                  <span><strong>133</strong> Basilica Door · West Portal</span>
-                  <div class="floor-btns">
-                    <button type="button" class="chip-btn" data-inspect-id="133">Inspect 3D</button>
-                  </div>
-                </li>
-              </ul>
-              <div class="building-footer">
-                <a class="btn btn-secondary btn-sm" href="previews/sheet_33_door_barricades.png" target="_blank" rel="noopener">Sheet 33</a>
-                <a class="btn btn-primary btn-sm" href="stl/door_barricades.zip" download>Download Doors (2 STLs · 3.1 MB .zip)</a>
-              </div>
-            </div>
-          </article>
+        <div class="kits-status-bar">
+          <p>Showing 6 Frontline Street sets (17 STLs) · Each building ZIP includes its matching door barricade</p>
+          <div class="kits-status-actions">
+            <button type="button" id="toggle-street-pieces" class="chip-btn">Expand piece grids</button>
+          </div>
         </div>
+
+        <div id="street-stack" class="kits-stack"></div>
       </div>
     </section>
 
@@ -827,6 +573,6 @@
     </figure>
   </div>
 
-  <script type="module" src="app.js?v=133"></script>
+  <script type="module" src="app.js?v=135"></script>
 </body>
 </html>

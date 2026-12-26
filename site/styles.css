@@ -170,6 +170,36 @@ button {
   color: var(--brass-bright);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.header-x-link {
+  gap: 0.42rem;
+  padding-inline: 0.72rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+}
+
+.header-x-link .x-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .header-x-link .x-handle {
+    display: none;
+  }
+  .header-x-link {
+    padding-inline: 0.6rem;
+  }
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
