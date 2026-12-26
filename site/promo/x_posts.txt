@@ -3,15 +3,15 @@ TRENCH CRUSADE TERRAIN FOUNDRY — X (TWITTER) PROMO PACK
 Live Site: https://trench-crusade-terrain-yevg.onrender.com
 Tip Jar:   https://ko-fi.com/tomlandycryar
 
-Every post below is a SINGLE all-in-one post (copy, attach the matching
-numbered JPG, and hit Post). Verified <= 270 X characters (X counts every
+Every block below is ONE single all-in-one X post (copy, attach the matching
+numbered JPG, and hit Post). Verified <= 265 X characters (X counts each
 URL as 23 chars via t.co).
 
 ------------------------------------------------------------------------
 01. Main Hero — Frontline Street & Basilica (Launch / Pinned)
 Image: images/01_hero_frontline_street.jpg  (257/280 X chars)
 
-Free, support-free 32mm FDM terrain for Trench Crusade — 13 kits (117 STLs) in 1-click ZIPs: magnetized 3-story town, basilica, foam trenches, bridge & scatter.
+Free, support-free 32mm FDM terrain for Trench Crusade — 13 kits (127 STLs) in 1-click ZIPs: magnetized 3-story town, basilica, foam trenches, bridge & scatter.
 
 Free STLs: https://trench-crusade-terrain-yevg.onrender.com
 Tip jar: https://ko-fi.com/tomlandycryar
@@ -206,10 +206,21 @@ Tip jar: https://ko-fi.com/tomlandycryar
 #TrenchCrusade
 
 ------------------------------------------------------------------------
-19. No-Man's-Land Scatter, Obstacles & Objectives
-Image: images/19_scatter_objectives.jpg  (259/280 X chars)
+19. No-Man's-Land Scatter, Obstacles & Objectives (24 STLs)
+Image: images/19_scatter_objectives.jpg  (250/280 X chars)
 
-14 pieces of support-free Trench Crusade scatter in 1 free ZIP (~410g PLA): sandbags, craters, barbed wire, dragon's teeth, hedgehogs, field radio, reliquary, dugout & War Organ.
+24 pieces of support-free Trench Crusade scatter & objectives in 1 free ZIP + pre-packed 3MF build plates: sandbags, craters, barbed wire, hedgehogs, dugout & War Organ.
+
+Free ZIP: https://trench-crusade-terrain-yevg.onrender.com#kit-scatter
+Tips: https://ko-fi.com/tomlandycryar
+
+#TrenchCrusade
+
+------------------------------------------------------------------------
+20. New Scatter Expansion — Supply Lines, Crashed Biplane & Relics
+Image: images/20_new_scatter_expansion.jpg  (255/280 X chars)
+
+10 brand-new free Trench Crusade scatter STLs: MG nest, crashed scout plane, fallen angel statue, field kitchen, bogged supply cart, fuel dump, ossuary cairn & poisoned well.
 
 Free ZIP: https://trench-crusade-terrain-yevg.onrender.com#kit-scatter
 Tips: https://ko-fi.com/tomlandycryar
