@@ -4,8 +4,6 @@ import zipfile
 
 import manifold3d as md
 
-from blackbell import YARD
-from blackbell_platform import HALL, PLATFORM
 from cinderbrook import FARM
 from generate_trench_kit import OUT_DIR, export_stl, extrude_x, union_all
 from last_vigil import ABBEY, emblem, facade, lancet, stone
@@ -50,7 +48,7 @@ def main():
     output = root / "floorless"
     output.mkdir(exist_ok=True)
     variants = {}
-    buildings = [("21_centerpiece_ruined_chapel_apse.stl", apse), *ABBEY, *FARM, *YARD, *HALL]
+    buildings = [("21_centerpiece_ruined_chapel_apse.stl", apse), *ABBEY, *FARM]
     for name, build in buildings:
         solid = build() if build is apse else build(floorless=True)
         target = output / name.replace(".stl", "_floorless.stl")
@@ -65,10 +63,11 @@ def main():
 
     archive("last_vigil_abbey.zip", [name for name, _ in ABBEY])
     archive("cinderbrook_farm.zip", [name for name, _ in FARM])
-    archive("blackbell_junction.zip", [name for name, _ in YARD + PLATFORM])
-    archive("blackbell_platform.zip", [name for name, _ in PLATFORM])
+    # Blackbell Junction (69-74) makes its own floorless copies in blackbell.py.
+    for path in sorted(output.glob("*_rail_*_floorless.stl")):
+        variants[path.name.replace("_floorless", "")] = path
     archive("buildings.zip", variants)
-    archive("terrain_kit.zip", sorted(p.name for p in root.glob("*.stl") if "_deep_" not in p.name))
+    archive("terrain_kit.zip", sorted(p.name for p in root.glob("*.stl") if "_deep_" not in p.name and "_rail_" not in p.name))
 
 
 if __name__ == "__main__":

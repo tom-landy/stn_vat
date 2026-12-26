@@ -810,12 +810,15 @@ def main():
     only_basilica = "--basilica" in sys.argv
     only_bridge = "--bridge" in sys.argv
     only_deep = "--deep" in sys.argv
+    only_rail = "--rail" in sys.argv
     floorless = "--floorless" in sys.argv
     pattern = "floorless/*.stl" if floorless else "*.stl"
     paths = sorted(glob.glob(os.path.join(STL_DIR, pattern)))
     if not paths:
         raise SystemExit(f"Generate the STLs first ({pattern})")
-    if only_deep:
+    if only_rail:
+        paths = [p for p in paths if 69 <= piece_number(p) <= 74]
+    elif only_deep:
         paths = [p for p in paths if "_deep_" in p]
     elif only_bridge:
         paths = [p for p in paths if 127 <= piece_number(p) <= 131]
@@ -901,6 +904,8 @@ def main():
                 title += " · Floorless hall" if rng_nums.start == 72 else " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
 
+    if only_rail:
+        return
     if only_bridge or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street and not only_basilica and not floorless and any(f"{n:02d}" in by_prefix for n in range(127, 132))):
         render_bridge_showcase(STL_DIR, PREVIEW_DIR)
 

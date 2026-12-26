@@ -86,12 +86,16 @@ def build_bundles():
 
 
 def build_master_zips():
-    """Rebuild master bundles for the 96 active non-Deep-Cut catalogue STLs (01-74, 91-93, 112-123, 127-133)."""
+    """Rebuild master bundles for the 90 catalogue STLs that share a ZIP (01-68, 91-93, 112-123, 127-133).
+
+    The Deep Cut and Blackbell Junction have their own: one file holding everything
+    would pass GitHub's 100 MB limit."""
     stls = sorted(
         f for f in os.listdir(STL_DIR)
         if f.endswith(".stl")
         and "_deep_" not in f
         and "_knell_" not in f
+        and "_rail_" not in f
     )
     master_zip = os.path.join(ROOT, "trench_crusade_fdm_terrain_kit.zip")
     with zipfile.ZipFile(master_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:

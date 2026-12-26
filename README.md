@@ -15,7 +15,7 @@ Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
 
 - [All eleven floorless buildings](stl/floorless/buildings.zip) include the ruined chapel apse (21), [Last Vigil Abbey](stl/floorless/last_vigil_abbey.zip) (44–46), [Cinderbrook Farm](stl/floorless/cinderbrook_farm.zip) (47–49) and the four buildings from [Blackbell Junction](stl/floorless/blackbell_junction.zip) (69–71 and 73).
-- [Pieces 01–74, 91–93, 112–123 & 127–133 with floorless buildings](stl/floorless/terrain_kit.zip) (`88.59 MB`, `96` STLs) includes the other 85 models unchanged.
+- [Pieces 01–68, 91–93, 112–123 & 127–133 with floorless buildings](stl/floorless/terrain_kit.zip) (`87.28 MB`, `90` STLs) includes the other 83 models unchanged. Blackbell Junction and the Deep Cut have their own ZIPs, which keeps every file under GitHub's 100 MB limit.
 
 Print upright as supplied. The walls sit directly on the mat. Fittings attach to the walls, and the rebuilt apse retains its elevated choir balcony. Use `python3 floorless_buildings.py` after generating the originals to rebuild just the floorless versions and ZIPs.
 
@@ -25,7 +25,8 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 
 ## Master Bundle with Floors & Contact Sheets
 
-- **Download pieces `01–74`, `91–93`, `112–123` & `127–133` (96 STLs · 89.60 MB):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download pieces `01–68`, `91–93`, `112–123` & `127–133` (90 STLs · 88.15 MB):** [`trench_crusade_fdm_terrain_kit.zip`](trench_crusade_fdm_terrain_kit.zip)
+- **Download Blackbell Junction (`69–74`, 21.30 MB):** [`stl/blackbell_junction.zip`](stl/blackbell_junction.zip)
 - **Download Ironbound Crossing — 5-Piece Fortified Stone & Iron Bridge (`127–131`, 1.24 MB · 100,900 triangles):** [`stl/fortified_bridge.zip`](stl/fortified_bridge.zip)
 - **Download Basilica of the Iron Word — 3-Story Syncretic Orthodox War-Basilica (`121–123` and door `133`, 13.48 MB · 952,460 triangles):** [`stl/syncretic_basilica.zip`](stl/syncretic_basilica.zip)
 - **Download Frontline Street & Basilica — all 5 Magnetized Lift-Off Buildings (`91–93`, `112–123` and doors `132–133`, 58.37 MB · 4,309,284 triangles):** [`stl/frontline_street.zip`](stl/frontline_street.zip)
@@ -33,7 +34,7 @@ The Abbey, Farm, Blackbell, Frontline Street and Syncretic Basilica buildings (`
 - **Download Original Faction: The Order of the Iron Knell (`75–90`, 45.64 MB · 1,952,144 triangles):** [`stl/iron_knell.zip`](stl/iron_knell.zip)
 - **Download 16-piece 50 mm Foam-Core Trench Works (`50–65`, 8.29 MB · 424,914 triangles):** [`stl/foam_trench_works.zip`](stl/foam_trench_works.zip)
 
-![Battlefield Assembly](previews/diorama_assembly.png)
+![Battlefield Assembly](previews/diorama_assembly.jpg)
 ![Part 1: Modular Walls & 90° Corner](previews/sheet_1_walls_and_corner.png)
 ![Part 2: Bunker, Breach, Duckboards & Barricade](previews/sheet_2_bunker_breach_scatter.png)
 ![Part 3: No-Man's-Land Scatter](previews/sheet_3_no_mans_land_scatter.png)
@@ -116,12 +117,12 @@ All **133 STLs** are verified **100% watertight, single-shell (`1` connected com
 | 66 | [`66_trench_sally_port.stl`](stl/66_trench_sally_port.stl) | The Crooked Line | `35,052` | `120 × 82 × 100` | `98.4` | `0.00%` |
 | 67 | [`67_trench_bend_inner_45deg.stl`](stl/67_trench_bend_inner_45deg.stl) | The Crooked Line | `44,416` | `136 × 114 × 57` | `103.2` | `0.12%` |
 | 68 | [`68_trench_bend_outer_45deg.stl`](stl/68_trench_bend_outer_45deg.stl) | The Crooked Line | `42,206` | `126 × 110 × 57` | `93.6` | `0.08%` |
-| 69 | [`69_rail_station.stl`](stl/69_rail_station.stl) | Blackbell Junction | `16,164` | `168 × 104 × 132` | `174.7` | `0.00%` |
-| 70 | [`70_rail_freight_shed.stl`](stl/70_rail_freight_shed.stl) | Blackbell Junction | `27,298` | `148 × 160 × 105` | `236.8` | `0.00%` |
-| 71 | [`71_rail_water_tower.stl`](stl/71_rail_water_tower.stl) | Blackbell Junction | `13,290` | `110 × 110 × 113` | `121.0` | `0.00%` |
-| 72 | [`72_rail_bombed_carriage.stl`](stl/72_rail_bombed_carriage.stl) | Blackbell Junction | `21,690` | `230 × 58.8 × 81` | `102.4` | `0.00%` |
-| 73 | [`73_rail_grand_concourse.stl`](stl/73_rail_grand_concourse.stl) | Blackbell Junction | `43,048` | `240 × 180 × 164` | `432.0` | `0.00%` |
-| 74 | [`74_rail_steam_shunter.stl`](stl/74_rail_steam_shunter.stl) | Blackbell Junction | `16,216` | `166 × 58.8 × 112` | `69.9` | `0.00%` |
+| 69 | [`69_rail_station.stl`](stl/69_rail_station.stl) | Blackbell Junction | `256,286` | `168 × 104 × 131.3` | `174.7` | `2.00%` |
+| 70 | [`70_rail_freight_shed.stl`](stl/70_rail_freight_shed.stl) | Blackbell Junction | `259,244` | `148.1 × 160.1 × 108.8` | `236.8` | `1.10%` |
+| 71 | [`71_rail_water_tower.stl`](stl/71_rail_water_tower.stl) | Blackbell Junction | `231,452` | `110 × 110.1 × 112.8` | `121.0` | `2.90%` |
+| 72 | [`72_rail_bombed_carriage.stl`](stl/72_rail_bombed_carriage.stl) | Blackbell Junction | `254,798` | `226.8 × 53.5 × 80.6` | `80.8` | `2.16%` |
+| 73 | [`73_rail_grand_concourse.stl`](stl/73_rail_grand_concourse.stl) | Blackbell Junction | `286,578` | `240.1 × 180.1 × 157.5` | `432.0` | `1.60%` |
+| 74 | [`74_rail_steam_shunter.stl`](stl/74_rail_steam_shunter.stl) | Blackbell Junction | `248,036` | `162.8 × 56.6 × 112.2` | `52.6` | `2.17%` |
 | 75 | [`75_knell_bell_master_warden.stl`](stl/75_knell_bell_master_warden.stl) | Order of the Iron Knell (32 mm Leader) | `118,622` | `32 × 32 × 55` | `8.0` | `2.64%` |
 | 76 | [`76_knell_clapper_penitent.stl`](stl/76_knell_clapper_penitent.stl) | Order of the Iron Knell (25 mm Trooper) | `117,226` | `25 × 25 × 40` | `4.9` | `3.36%` |
 | 77 | [`77_knell_belfry_anchorite.stl`](stl/77_knell_belfry_anchorite.stl) | Order of the Iron Knell (50 mm Mech) | `183,514` | `50 × 50 × 88` | `19.6` | `2.75%` |
@@ -313,17 +314,19 @@ An 8-model start: `75`, `81`, `82`, `83`, `76`, `84`, `85`, `86`. Check each uni
 
 ![Station clock hall, freight shed, water tower, wrecked carriage, Grand Concourse and steam shunter](previews/blackbell_junction_floorless.jpg)
 
+The yard is sculpted brick, slate and riveted iron, with round-headed windows, glazing bars, platform canopies and a signal lever frame. It replaces a plainer Gothic version on the same footprints.
+
 Both ZIPs contain the same carriage and engine. The floor choice applies to the clock hall, freight shed, water tower and Grand Concourse.
 
 Face the station clock toward the main approach. Leave a lane to the open freight shed for a 40 mm base. The station entrance and both passages under the water tower clear 32 mm bases. A 40 mm base fits on the tank lid.
 
 Set the wrecked carriage beside one of the side exits. A 40 mm base fits on its open deck, on the signal gallery and through both routes across the ticket hall. The steam shunter makes a shorter block of cover at the other end of the platform.
 
-Print each piece separately, upright as supplied with supports off. The train decks are integral to the vehicles. The floorless hall measures 229.4 × 160.2 × 160.8 mm. The tiled version leaves 8 mm on either end when centred on a [256 mm Centauri Carbon bed](https://www.elegoo.com/products/centauri-carbon). The hall and carriage exceed the compact 180 mm bed target.
+Print each piece separately, upright as supplied with supports off. The train decks are integral to the vehicles. The floorless hall measures 228.4 × 165.5 × 154.2 mm. The tiled version leaves 8 mm on either end when centred on a [256 mm Centauri Carbon bed](https://www.elegoo.com/products/centauri-carbon). The hall and carriage exceed the compact 180 mm bed target.
 
 The [Trench Crusade rulebook, p. 30](https://www.trenchcrusade.com/app/uploads/2026/12/Trench-Crusade-Digital-Rulebook.pdf#page=30) allows ruins of any size or height and recommends a maximum span of 12″. Even the tiled hall measures just 300 mm (11.81″) corner to corner. Both versions exceed 8″ in length, so either counts as two buildings towards the minimum of six in [Decimated Ruins, p. 32](https://www.trenchcrusade.com/app/uploads/2026/12/Trench-Crusade-Digital-Rulebook.pdf#page=32).
 
-Suggested settings are a 0.4 mm nozzle, 0.16–0.20 mm layers, three walls and 10% gyroid infill. Run `python3 verify_buildings.py` to check both editions for steep faces, disconnected layers and miniature clearance.
+Suggested settings are a 0.4 mm nozzle, 0.16–0.20 mm layers, three walls and 10% gyroid infill. `python3 blackbell.py` rebuilds the six pieces (add a number for one) and `python3 blackbell.py --pack` refreshes the ZIPs. Run `python3 verify_buildings.py` to check both editions for steep faces, disconnected layers and miniature clearance.
 
 ## The Crooked Line
 
@@ -400,5 +403,5 @@ python3 fortified_bridge.py
 python3 build_kit_zips.py
 python3 audit_and_render.py
 python3 audit_and_render.py --floorless
-blender -b --python render_kit_dioramas.py
+python3 render_kit_dioramas.py        # painted pictures of every set; needs pip install bpy scipy
 ```

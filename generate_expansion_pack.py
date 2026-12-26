@@ -29,8 +29,6 @@ import manifold3d as m3d
 from blasted_forest import FOREST
 from last_vigil import ABBEY
 from cinderbrook import FARM
-from blackbell import YARD
-from blackbell_platform import PLATFORM
 from crooked_line import CROOKED_LINE
 from floorless_buildings import main as build_floorless
 from war_organ import FILENAME as ORGAN_FILENAME, build_40_war_organ
@@ -1598,8 +1596,6 @@ def main():
         *ABBEY,
         *FARM,
         *CROOKED_LINE,
-        *YARD,
-        *PLATFORM,
     ]
 
     t_total = time.time()
@@ -1617,15 +1613,13 @@ def main():
         )
 
     for archive, collection in [("blasted_forest.zip", FOREST), ("last_vigil_abbey.zip", ABBEY),
-                                ("cinderbrook_farm.zip", FARM), ("crooked_line.zip", CROOKED_LINE),
-                                ("blackbell_junction.zip", YARD + PLATFORM),
-                                ("blackbell_platform.zip", PLATFORM)]:
+                                ("cinderbrook_farm.zip", FARM), ("crooked_line.zip", CROOKED_LINE)]:
         with zipfile.ZipFile(os.path.join(OUT_DIR, archive), "w", compression=zipfile.ZIP_DEFLATED) as zf:
             for name, _ in collection:
                 zf.write(os.path.join(OUT_DIR, name), arcname=name)
 
-    # Rebuild master ZIP bundle with ALL STLs in stl/ (01 through 74!)
-    all_stls = sorted(p for p in glob.glob(os.path.join(OUT_DIR, "*.stl")) if "_deep_" not in p)
+    # Rebuild master ZIP bundle with ALL STLs in stl/ except the sets with their own
+    all_stls = sorted(p for p in glob.glob(os.path.join(OUT_DIR, "*.stl")) if "_deep_" not in p and "_rail_" not in p)
     zip_path = os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip")
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for p in all_stls:

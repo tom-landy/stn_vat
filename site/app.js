@@ -840,42 +840,42 @@ const PIECES = [
   // Blackbell Junction (69–74)
   {
     id: '69',
-    floorless: { dims: '148 × 84.4 × 128.8 mm', bed: '32.0 cm²' },
+    floorless: { dims: '152.8 × 97.7 × 128 mm', bed: '26.9 cm²' },
     file: '69_rail_station.stl',
     preview: 'previews/69_rail_station.png',
     title: 'Station Clock Hall',
     styleLabel: 'Blackbell Junction',
     category: 'rail',
-    dims: '168 × 104 × 132 mm',
-    overhang: '0.00%',
+    dims: '168 × 104 × 131.3 mm',
+    overhang: '2.00%',
     bed: '174.7 cm²',
-    desc: 'The station clock stopped at ten past ten. A 32 mm base can pass beneath it, between the waiting benches and out through the shattered rear wall.',
+    desc: 'A brick clock hall with quoined corners, an iron platform canopy and a ticket hatch. The clock stopped at ten past ten. A 32 mm base can pass through the arch beneath it and out through the shattered rear wall.',
   },
   {
     id: '70',
-    floorless: { dims: '124 × 138.3 × 101.8 mm', bed: '47.9 cm²' },
+    floorless: { dims: '134.8 × 142.3 × 105.5 mm', bed: '50.5 cm²' },
     file: '70_rail_freight_shed.stl',
     preview: 'previews/70_rail_freight_shed.png',
     title: 'Freight Shed',
     styleLabel: 'Blackbell Junction',
     category: 'rail',
-    dims: '148 × 160 × 105 mm',
-    overhang: '0.00%',
+    dims: '148.1 × 160.1 × 108.8 mm',
+    overhang: '1.10%',
     bed: '236.8 cm²',
-    desc: 'The sliding doors stand open on a lane wide enough for a 40 mm base. Stacked crates and casks shelter the flanks beneath a broken sawtooth roofline.',
+    desc: 'The sliding doors stand open on a lane wide enough for a 40 mm base. Half the slate roof still hangs from its trusses over stacked crates and casks.',
   },
   {
     id: '71',
-    floorless: { dims: '88.9 × 92.2 × 109.8 mm', bed: '16.4 cm²' },
+    floorless: { dims: '100.8 × 92.6 × 109.5 mm', bed: '16.2 cm²' },
     file: '71_rail_water_tower.stl',
     preview: 'previews/71_rail_water_tower.png',
     title: 'Railway Water Tower',
     styleLabel: 'Blackbell Junction',
     category: 'rail',
-    dims: '110 × 110 × 113 mm',
-    overhang: '0.00%',
+    dims: '110 × 110.1 × 112.8 mm',
+    overhang: '2.90%',
     bed: '121.0 cm²',
-    desc: 'Two vaulted routes for 32 mm bases cross beneath a riveted tank. A service ladder leads to a lookout with room for a 40 mm base.',
+    desc: 'Two brick arches for 32 mm bases cross beneath a riveted iron tank. A service ladder leads to a lookout with room for a 40 mm base.',
   },
   {
     id: '72',
@@ -885,24 +885,24 @@ const PIECES = [
     styleLabel: 'Blackbell Junction',
     category: 'rail',
     aliases: 'The Last Train',
-    dims: '230 × 58.8 × 81 mm',
-    overhang: '0.00%',
-    bed: '102.4 cm²',
-    desc: 'A blast tore the roof off this train car and opened both sides. A 40 mm base fits on the exposed deck between the surviving rows of seats.',
+    dims: '226.8 × 53.5 × 80.6 mm',
+    overhang: '2.16%',
+    bed: '80.8 cm²',
+    desc: 'A panelled third-class coach with its roof blown off and both sides opened up. A 40 mm base fits on the exposed deck between the surviving compartments.',
   },
   {
     id: '73',
-    floorless: { dims: '229.4 × 160.2 × 160.8 mm', bed: '79.8 cm²' },
+    floorless: { dims: '228.4 × 165.5 × 154.2 mm', bed: '72.8 cm²' },
     file: '73_rail_grand_concourse.stl',
     preview: 'previews/73_rail_grand_concourse.png',
     title: 'Grand Concourse',
     styleLabel: 'Blackbell Junction',
     category: 'rail',
     aliases: 'The Last Train',
-    dims: '240 × 180 × 164 mm',
-    overhang: '0.00%',
+    dims: '240.1 × 180.1 × 157.5 mm',
+    overhang: '1.60%',
     bed: '432.0 cm²',
-    desc: 'Two routes for 40 mm bases cross inside the ruined station hall. Climb the rear ladder to the signal gallery for a view over the ticket counters.',
+    desc: 'Two routes for 40 mm bases cross inside the ruined station hall. Round-headed windows with iron glazing bars, a clock gable and a booking office below. Climb the ladder to the signal gallery and its lever frame.',
   },
   {
     id: '74',
@@ -912,10 +912,10 @@ const PIECES = [
     styleLabel: 'Blackbell Junction',
     category: 'rail',
     aliases: 'The Last Train',
-    dims: '166 × 58.8 × 112 mm',
-    overhang: '0.00%',
-    bed: '69.9 cm²',
-    desc: 'A short yard locomotive with a banded boiler, spoked wheels and a shattered cab. Park the engine across a siding for cover or line it up with the wrecked coach.',
+    dims: '162.8 × 56.6 × 112.2 mm',
+    overhang: '2.17%',
+    bed: '52.6 cm²',
+    desc: 'A short tank engine with riveted plates, coupled spoked wheels, a dome, whistle and shattered cab. Park the engine across a siding for cover or line it up with the wrecked coach.',
   },
   // Fortified Frontline Townhouse Strongpoint (91–93 · 3 Magnetized Lift-Off Floors)
   {
@@ -1601,14 +1601,14 @@ const KITS = [
     shortName: 'Blackbell Junction',
     title: 'Blackbell Junction — Ruined Railway Yard',
     range: 'Pieces 69–74',
-    desc: 'Complete shelled WWI railhead complex: Station Clock Hall, sawtooth Freight Shed, vaulted Railway Water Tower, towering Grand Concourse hall, bombed-out passenger carriage, and Steam Shunter locomotive.',
+    desc: 'A shelled First World War railhead in brick, slate and riveted iron: clock hall, freight shed, water tower, Grand Concourse, bombed-out carriage and steam shunter. Every lane still takes 32 or 40 mm bases.',
     banner: 'previews/blackbell_junction_floorless.jpg',
     floorPreview: true,
     hasFloorless: true,
     zipBase: 'blackbell_junction',
-    specs: ['Floorless & With-Floor', 'Thin 4.8 mm Stone Walls', '32–40 mm Lanes', 'Supports OFF'],
+    specs: ['Floorless & With-Floor', 'Sculpted Brick & Iron', '32–40 mm Lanes', 'Supports OFF'],
     downloads: [
-      { label: 'Download Full Kit (6 STLs · 1.4 MB .zip)', setZip: 'blackbell_junction', primary: true },
+      { label: 'Download Full Kit (6 STLs · 21.3 MB .zip)', setZip: 'blackbell_junction', primary: true },
     ],
     extras: [
       { label: 'Sheet 16', href: 'previews/sheet_16_blackbell_junction_floorless.png', floorPreview: true },
@@ -1782,14 +1782,14 @@ function edition(piece) {
 }
 
 function resolveSetZip(zipBase) {
-  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=132';
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=133';
   const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
   return { href, download };
 }
 
 function resolveFloorPreview(path) {
   const clean = path.split('?')[0].replace('_floorless.', '.');
-  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=132';
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=133';
 }
 
 function getParentBundle(piece) {
@@ -1797,7 +1797,7 @@ function getParentBundle(piece) {
   if (street) {
     return {
       name: street.name,
-      href: street.zip + '?v=132',
+      href: street.zip + '?v=133',
       download: street.zip.split('/').pop(),
       jumpHref: `#building-${street.key}`,
       btnLabel: `Download ${street.name.split(' ')[0]} (.zip)`,
@@ -1806,7 +1806,7 @@ function getParentBundle(piece) {
   if (['124', '125', '126'].includes(piece.id)) {
     return {
       name: 'Deep Cut FC-50 Links',
-      href: 'stl/deep_cut_links.zip?v=132',
+      href: 'stl/deep_cut_links.zip?v=133',
       download: 'deep_cut_links.zip',
       jumpHref: '#kit-deep',
       btnLabel: 'Download Deep Cut Links (.zip)',
@@ -1814,7 +1814,7 @@ function getParentBundle(piece) {
   }
   const kit = KITS.find(k => k.pieceIds.includes(piece.id)) || KITS[0];
   const dl = kit.downloads[0];
-  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=132', download: dl.href.split('/').pop() };
+  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=133', download: dl.href.split('/').pop() };
   return {
     name: kit.shortName,
     href: resolved.href,
@@ -1838,7 +1838,7 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=132';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=133';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
@@ -2363,13 +2363,13 @@ function renderKits() {
     panel.className = 'kit-panel' + (collapseAllPieces ? ' is-collapsed' : '');
     panel.id = `kit-${kit.key}`;
 
-    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=132`;
+    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=133`;
     const downloadsHtml = kit.downloads.map(dl => {
       if (dl.setZip) {
         const res = resolveSetZip(dl.setZip);
         return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
       }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=132" download>${dl.label}</a>`;
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=133" download>${dl.label}</a>`;
     }).join('');
 
     const extrasHtml = (kit.extras || []).map(ex => {
