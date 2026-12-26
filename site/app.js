@@ -1750,80 +1750,112 @@ const STREET_BUILDINGS = [
   {
     key: 'basilica',
     name: 'Basilica of the Iron Word',
+    pillarLabel: 'Flagship Centerpiece · New Syncretic Orthodox Church',
     title: 'Basilica of the Iron Word — 3-Story Syncretic War-Basilica',
     range: 'Pieces 121–123 + Door 133',
-    desc: 'Large 3-story magnetized Byzantine-Romanesque church: stepped west portal, iconostasis, apse, open gallery, ribbed lead-scale dome with shell breach, bell gable & Synod listening dish.',
+    desc: 'Our largest building. A stepped west portal, pierced stone windows and a tiled apse outside. Inside, an iconostasis with three gates, an altar, pews and an open gallery above. The roof is battlemented round a ribbed dome with a shell hole through it, a bell gable and the Synod’s listening dish. Fits a 220 mm bed.',
     banner: 'previews/card_basilica.jpg',
     zip: 'stl/syncretic_basilica.zip',
     btnLabel: 'Download Basilica + Door (4 STLs · 13.5 MB .zip)',
     specs: ['208 × 161 × 294 mm', '24 × 6×2 mm Magnets', 'Fits 220 mm Bed', 'Supports OFF'],
+    extras: [
+      { label: 'Exploded view', href: 'previews/syncretic_basilica.png' },
+      { label: 'Sheet 30', href: 'previews/sheet_30_syncretic_basilica.png' },
+    ],
     aliases: 'basilica church syncretic orthodox cathedral dome cupola apse iconostasis altar synod dish frontline street building',
     pieceIds: ['121','122','123'],
+    zipPieceIds: ['121','122','123','133'],
   },
   {
     key: 'townhouse',
     name: 'Fortified Townhouse',
+    pillarLabel: 'Frontline Street · Corner Strongpoint',
     title: 'Fortified Townhouse Strongpoint',
     range: 'Pieces 91–93 + Door 132',
-    desc: 'Sculpted 3-story corner strongpoint with worn ashlar, Saint Barbara niche, shell hole, half-timbered 2nd floor, torn slate attic, furnished rooms & interior stairs/ladder.',
+    desc: 'Remade in full detail: worn ashlar with Saint Barbara’s niche and a shell hole through the front, a half-timbered 2nd floor broken back to the laths, and a torn slate attic. Every room is furnished, and models can climb from street to roof.',
     banner: 'previews/card_townhouse.jpg',
     zip: 'stl/fortified_townhouse.zip',
     btnLabel: 'Download Building + Door (4 STLs · 11.8 MB .zip)',
     specs: ['148 × 124 × 260 mm', '18 × 6×2 mm Magnets', '3.1" & 5.9" Decks', 'Supports OFF'],
+    extras: [
+      { label: 'Exploded view', href: 'previews/fortified_townhouse.png' },
+      { label: 'Sheet 22', href: 'previews/sheet_22_fortified_townhouse.png' },
+    ],
     aliases: 'townhouse house strongpoint corner saint barbara half timber frontline street building',
     pieceIds: ['91','92','93'],
+    zipPieceIds: ['91','92','93','132'],
   },
   {
     key: 'apothecary',
     name: 'Ruined Apothecary',
-    title: 'Ruined Apothecary & Field Dressing Station',
+    pillarLabel: 'Frontline Street · Street-Gable Townhouse',
+    title: 'Ruined Apothecary & Dressing Station',
     range: 'Pieces 112–114 + Door 132',
-    desc: 'Narrow stepped-gable street townhouse with apothecary storefront, labelled drawers, hospital beds, continuous brick chimney stack & blown-out upper firing balcony.',
+    desc: 'Tall narrow street house with a crow-stepped Flemish gable and cross finial. Shopfront and guild sign, labelled drawers, a counter with mortar and jars, hospital beds and a blown-out upper wall behind sandbags. One brick stack runs from hearth to chimney pots.',
     banner: 'previews/card_apothecary.jpg',
     zip: 'stl/ruined_apothecary.zip',
     btnLabel: 'Download Building + Door (4 STLs · 12.3 MB .zip)',
     specs: ['116 × 148 × 250 mm', '16 × 6×2 mm Magnets', 'Crow-Stepped Gable', 'Supports OFF'],
+    extras: [
+      { label: 'Sheet 27', href: 'previews/sheet_27_ruined_apothecary.png' },
+    ],
     aliases: 'apothecary hospital dressing station medic gable storefront balcony chimney frontline street building',
     pieceIds: ['112','113','114'],
+    zipPieceIds: ['112','113','114','132'],
   },
   {
     key: 'tavern',
     name: 'Black Chalice Tavern',
+    pillarLabel: 'Frontline Street · Wide Street Inn',
     title: '“The Black Chalice” Fortified Tavern',
     range: 'Pieces 115–117 + Door 132',
-    desc: 'Wide street inn with carved chalice sign, taproom bar, ale casks, stone hearth, billeting floor with shelled MG corner & sniper dormer loft.',
+    desc: 'Wide inn with a carved chalice sign. Bar, casks on stillage, tables, stools and a great hearth below; billets above, with the front corner shot away for a gun; a loft with a dormer you can see into.',
     banner: 'previews/card_tavern.jpg',
     zip: 'stl/black_chalice_tavern.zip',
     btnLabel: 'Download Building + Door (4 STLs · 12.7 MB .zip)',
     specs: ['172 × 116 × 254 mm', '22 × 6×2 mm Magnets', 'Dormer Loft', 'Supports OFF'],
+    extras: [
+      { label: 'Sheet 28', href: 'previews/sheet_28_black_chalice_tavern.png' },
+    ],
     aliases: 'tavern inn pub black chalice bar taproom barrels hearth dormer frontline street building',
     pieceIds: ['115','116','117'],
+    zipPieceIds: ['115','116','117','132'],
   },
   {
     key: 'belltower',
     name: 'Bell-Tower Gatehouse',
+    pillarLabel: 'Frontline Street · Civic Watchtower (11.8″ Tall)',
     title: 'Frontline Bell-Tower Gatehouse',
     range: 'Pieces 118–120 + Door 132',
-    desc: '299 mm-tall square civic watchtower with cobbled pass-through street arch, fallen portcullis, stopped town clock, guardroom & cracked war bell under a shelled spire.',
+    desc: 'Cobbled, rutted lane straight through a 42 mm street arch, fallen portcullis, town clock stopped at five to twelve, guardroom above, and a cracked bell shored in oak beneath a slate spire with a shell hole.',
     banner: 'previews/card_belltower.jpg',
     zip: 'stl/belltower_gatehouse.zip',
     btnLabel: 'Download Building + Door (4 STLs · 12.8 MB .zip)',
     specs: ['116 × 116 × 299 mm', '16 × 6×2 mm Magnets', '42 mm Street Arch', 'Supports OFF'],
+    extras: [
+      { label: 'Sheet 29', href: 'previews/sheet_29_belltower_gatehouse.png' },
+    ],
     aliases: 'belltower bell tower gatehouse clock portcullis belfry spire watchtower frontline street building',
     pieceIds: ['118','119','120'],
+    zipPieceIds: ['118','119','120','132'],
   },
   {
     key: 'doors',
     name: 'Door Barricades',
-    title: 'Freestanding Door Barricades (Street & Basilica)',
+    pillarLabel: 'Frontline Street · Freestanding Add-On',
+    title: 'Door Barricades — Street & Basilica Portals',
     range: 'Pieces 132–133',
-    desc: 'Freestanding timber & iron door barricades to seal any Frontline Street building or Basilica west portal during play — boarded outside, propped & sandbagged inside.',
+    desc: 'Seal any building by standing one of these in its front door. Boarded and plated outside; barred, propped and sandbagged inside. No glue needed, so doors can come and go during a game — also bundled inside each building’s ZIP above.',
     banner: 'previews/card_doors.jpg',
     zip: 'stl/door_barricades.zip',
     btnLabel: 'Download Doors (2 STLs · 3.1 MB .zip)',
     specs: ['No Glue Required', 'Fits All 5 Buildings', 'Boarded & Braced', 'Supports OFF'],
+    extras: [
+      { label: 'Sheet 33', href: 'previews/sheet_33_door_barricades.png' },
+    ],
     aliases: 'door doors barricade barricades sealed portal entrance frontline street basilica',
     pieceIds: ['132','133'],
+    zipPieceIds: ['132','133'],
   },
 ];
 
@@ -1939,6 +1971,7 @@ function updateFloorControls() {
 let activePiece = DEFAULT_PIECE;
 let activePillar = 'all';
 let collapseAllPieces = true;
+let collapseStreetPieces = true;
 let viewMode = '3d'; // '3d' | 'studio'
 let wireframe = false;
 let overhangMode = false;
@@ -1978,6 +2011,8 @@ const pieceSelect = document.getElementById('piece-select');
 const search = document.getElementById('piece-search');
 const homeSearch = document.getElementById('home-search');
 const resetFilters = document.getElementById('reset-filters');
+const streetStack = document.getElementById('street-stack');
+const toggleStreetBtn = document.getElementById('toggle-street-pieces');
 const kitsStack = document.getElementById('kits-stack');
 const kitJumpStrip = document.getElementById('kit-jump-strip');
 const toggleAllBtn = document.getElementById('toggle-all-pieces');
@@ -2367,6 +2402,97 @@ function renderSidebarList() {
   });
 }
 
+function appendPieceCards(pieceGrid, pieces) {
+  pieces.forEach(base => {
+    const p = edition(base);
+    const card = document.createElement('div');
+    card.className = 'kit-piece-card';
+    card.innerHTML = `
+      <div class="kit-piece-thumb" title="Inspect ${p.title} in 3D">
+        <img src="${p.preview}" alt="${p.title} studio preview" width="1016" height="360" loading="lazy" />
+        <span class="kit-piece-num">#${p.id}</span>
+      </div>
+      <div class="kit-piece-body">
+        <h4 class="kit-piece-title">${p.title}</h4>
+        <div class="kit-piece-foot">
+          <span>${p.dims}</span>
+          <button type="button" class="chip-btn btn-inspect-3d">3D</button>
+        </div>
+      </div>
+    `;
+    const open3d = () => {
+      setViewMode('3d');
+      selectPiece(base, true);
+    };
+    card.querySelector('.btn-inspect-3d').addEventListener('click', open3d);
+    card.querySelector('.kit-piece-thumb').addEventListener('click', open3d);
+    pieceGrid.appendChild(card);
+  });
+}
+
+function renderStreetBuildings() {
+  if (!streetStack) return;
+  streetStack.innerHTML = '';
+
+  STREET_BUILDINGS.forEach(b => {
+    const pieceIds = b.zipPieceIds || b.pieceIds;
+    const pieces = pieceIds.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
+    const totalPieces = pieces.length;
+
+    const panel = document.createElement('article');
+    panel.className = 'kit-panel' + (collapseStreetPieces ? ' is-collapsed' : '');
+    panel.id = `building-${b.key}`;
+
+    const bannerSrc = `${b.banner}?v=134`;
+    const specsHtml = (b.specs || []).map(s => `<span class="kit-meta-pill">${s}</span>`).join('');
+    const extrasHtml = (b.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
+
+    panel.innerHTML = `
+      <div class="kit-header">
+        <a class="kit-banner" href="${bannerSrc}" target="_blank" rel="noopener" title="${b.title}">
+          <img src="${bannerSrc}" alt="${b.title}" width="1440" height="900" loading="lazy" />
+          <span class="kit-banner-badge">${totalPieces} STLs in 1 ZIP</span>
+        </a>
+        <div class="kit-info">
+          <div>
+            <div class="kit-eyebrow">
+              <span>${b.pillarLabel}</span>
+              <span>·</span>
+              <span>${b.range}</span>
+            </div>
+            <h3 class="kit-title">${b.title}</h3>
+            <p class="kit-desc">${b.desc}</p>
+          </div>
+          <div class="kit-meta-pills">${specsHtml}</div>
+          <div class="kit-actions">
+            <a class="btn btn-primary btn-sm" href="${b.zip}?v=134" download>${b.btnLabel}</a>
+            <div class="kit-extra-links">${extrasHtml}</div>
+          </div>
+        </div>
+      </div>
+      <div class="kit-contents">
+        <div class="kit-contents-bar">
+          <span class="kit-contents-title">Included in this ZIP — <strong>${totalPieces}</strong> support-free STLs</span>
+          <button type="button" class="chip-btn btn-toggle-kit-pieces" aria-expanded="${String(!collapseStreetPieces)}">
+            ${collapseStreetPieces ? `Show ${totalPieces} pieces ▾` : 'Hide pieces ▴'}
+          </button>
+        </div>
+        <div class="kit-piece-grid"></div>
+      </div>
+    `;
+
+    const toggleBtn = panel.querySelector('.btn-toggle-kit-pieces');
+    toggleBtn.addEventListener('click', () => {
+      const collapsed = panel.classList.toggle('is-collapsed');
+      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      toggleBtn.textContent = collapsed ? `Show ${totalPieces} pieces ▾` : 'Hide pieces ▴';
+    });
+
+    appendPieceCards(panel.querySelector('.kit-piece-grid'), pieces);
+    streetStack.appendChild(panel);
+  });
+}
+
 function renderKits() {
   const words = normalize(search.value).split(/\s+/).filter(Boolean);
   const isSearching = words.length > 0;
@@ -2438,34 +2564,6 @@ function renderKits() {
     `;
     kitsStack.appendChild(empty);
     return;
-  }
-
-  function appendPieceCards(pieceGrid, pieces) {
-    pieces.forEach(base => {
-      const p = edition(base);
-      const card = document.createElement('div');
-      card.className = 'kit-piece-card';
-      card.innerHTML = `
-        <div class="kit-piece-thumb" title="Inspect ${p.title} in 3D">
-          <img src="${p.preview}" alt="${p.title} studio preview" width="1016" height="360" loading="lazy" />
-          <span class="kit-piece-num">#${p.id}</span>
-        </div>
-        <div class="kit-piece-body">
-          <h4 class="kit-piece-title">${p.title}</h4>
-          <div class="kit-piece-foot">
-            <span>${p.dims}</span>
-            <button type="button" class="chip-btn btn-inspect-3d">3D</button>
-          </div>
-        </div>
-      `;
-      const open3d = () => {
-        setViewMode('3d');
-        selectPiece(base, true);
-      };
-      card.querySelector('.btn-inspect-3d').addEventListener('click', open3d);
-      card.querySelector('.kit-piece-thumb').addEventListener('click', open3d);
-      pieceGrid.appendChild(card);
-    });
   }
 
   // Render matched Frontline Street & Basilica cards first during search
@@ -2776,6 +2874,14 @@ function bindEvents() {
     });
   });
 
+  if (toggleStreetBtn) {
+    toggleStreetBtn.addEventListener('click', () => {
+      collapseStreetPieces = !collapseStreetPieces;
+      toggleStreetBtn.textContent = collapseStreetPieces ? 'Expand piece grids' : 'Collapse piece grids';
+      renderStreetBuildings();
+    });
+  }
+
   toggleAllBtn.addEventListener('click', () => {
     collapseAllPieces = !collapseAllPieces;
     toggleAllBtn.textContent = collapseAllPieces ? 'Expand piece grids' : 'Collapse piece grids';
@@ -2884,6 +2990,7 @@ function bindEvents() {
 
 // Boot
 renderSidebarList();
+renderStreetBuildings();
 updateFloorControls();
 bindEvents();
 readFilters();
