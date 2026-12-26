@@ -1471,7 +1471,7 @@ const KITS = [
     title: 'Ironbound Crossing — Fortified Stone & Iron Bridge',
     range: 'Pieces 127–131',
     desc: '5-piece modular river & canal crossing with a 50 mm-high cobblestone deck (86 mm wide) that sits dead-flush with 50 mm XPS foam banks or connects to flat battle mats via stepped Approach Ramps: intact & shell-breached twin-arch spans (with exposed steel girders & assault planks), 3.1" Bridgehead Gatehouse, and 50 mm Canal Quay Wall.',
-    banner: 'previews/fortified_bridge.png',
+    banner: 'previews/fortified_bridge_diorama.jpg',
     specs: ['50 mm Foam OR Flat Table', '86 mm Clear Roadway', '6×2 mm Magnet Ends', 'Supports OFF'],
     downloads: [
       { label: 'Download Full Bridge Kit (5 STLs · 1.2 MB .zip)', href: 'stl/fortified_bridge.zip', primary: true },
@@ -1513,12 +1513,13 @@ const KITS = [
     title: '50 mm XPS Foam-Core Trench Works (FC-50)',
     range: 'Pieces 50–65',
     desc: 'Modular sunken trench revetment liners with dead-flat 50 mm glue-keyed backs designed to wrap 60 mm-multiple XPS foam blocks — includes 4 wall styles, 90°/45° bastion corners, dugout portal, MG bay, stairs, breach, duckboards, parapet cap & 150 mm bridge.',
-    banner: 'previews/foam_trench_diorama.png',
+    banner: 'previews/foam_trench_diorama.jpg',
     specs: ['50 mm XPS Foam-Wrap', '60 mm Grid Multiples', '32 mm Firestep', 'Supports OFF'],
     downloads: [
       { label: 'Download Full Kit (16 STLs · 8.3 MB .zip)', href: 'stl/foam_trench_works.zip', primary: true },
     ],
     extras: [
+      { label: 'Foam diagram', href: 'previews/foam_trench_diorama.png' },
       { label: 'Sheet 11', href: 'previews/sheet_11_fc_revetment_walls.png' },
       { label: 'Sheet 12', href: 'previews/sheet_12_fc_corners_spacers.png' },
       { label: 'Sheet 13', href: 'previews/sheet_13_fc_bunkers_breach.png' },
@@ -1535,7 +1536,7 @@ const KITS = [
     title: 'Freestanding Modular Trench Network',
     range: 'Pieces 01–07 & 15–19',
     desc: 'Complete tabletop trenchworks with sloped outer mud berms (no foam required): corrugated iron, heavy timber & Gothic concrete walls, 90° inner/outer zigzag corners, bunker embrasure, artillery breach, end-caps, assault steps, duckboards & crossing bridge.',
-    banner: 'previews/diorama_assembly.png',
+    banner: 'previews/diorama_assembly.jpg',
     specs: ['No Foam Needed', '34 / 12 / 36 mm Profile', 'Zigzag Fire-Bays', 'Supports OFF'],
     downloads: [
       { label: 'Download Full Kit (12 STLs · 6.1 MB .zip)', href: 'stl/modular_trench_network.zip', primary: true },
@@ -1570,7 +1571,7 @@ const KITS = [
   {
     key: 'rail',
     pillar: 'buildings',
-    pillarLabel: 'Ruins & Railway',
+    pillarLabel: 'Bridge, Ruins & Rail',
     shortName: 'Blackbell Junction',
     title: 'Blackbell Junction — Ruined Railway Yard',
     range: 'Pieces 69–74',
@@ -1593,7 +1594,7 @@ const KITS = [
   {
     key: 'abbey',
     pillar: 'buildings',
-    pillarLabel: 'Ruins & Railway',
+    pillarLabel: 'Bridge, Ruins & Rail',
     shortName: 'Last Vigil Abbey',
     title: 'Last Vigil Abbey — Courtyard Ruin Set',
     range: 'Pieces 44–46',
@@ -1616,7 +1617,7 @@ const KITS = [
   {
     key: 'farm',
     pillar: 'buildings',
-    pillarLabel: 'Ruins & Railway',
+    pillarLabel: 'Bridge, Ruins & Rail',
     shortName: 'Cinderbrook Farm',
     title: 'Cinderbrook Farm — Rural Strongpoint Set',
     range: 'Pieces 47–49',
@@ -1644,7 +1645,7 @@ const KITS = [
     title: '3″+ Battlefield Centerpieces & Heavy Artillery',
     range: 'Pieces 20–25',
     desc: 'Six high-impact tabletop focal points built for Trench Crusade Elevation & Diving Charge rules: Hex Pillbox Bunker, Ruined Chapel Apse, Sniper Radio Watchtower, Mark-IV Tank Wreck, Heavy Mortar Pit & Field Howitzer.',
-    banner: 'previews/sheet_5_centerpieces_floorless.png',
+    banner: 'previews/battlefield_centerpieces_floorless.jpg',
     floorPreview: true,
     hasFloorless: true,
     zipBase: 'battlefield_centerpieces',
@@ -1666,7 +1667,7 @@ const KITS = [
     title: 'All-Faction Shrines & Modular Trench Walls',
     range: 'Pieces 26–33',
     desc: 'Iconic faction-themed terrain covering all core Trench Crusade armies: Iron Sultanate wall & brazier, Heretic Legion wall & hell-pyramid, Black Grail blight pool & ossuary well, Trench Pilgrim Golgotha cross, and Court of the Serpent infernal altar.',
-    banner: 'previews/sheet_6_faction_terrain.png',
+    banner: 'previews/faction_terrain_diorama.jpg',
     specs: ['All Core Factions', 'Walls Match 34/12/36 Profile', 'LoS & Objectives', 'Supports OFF'],
     downloads: [
       { label: 'Download Full Kit (8 STLs · 2.7 MB .zip)', href: 'stl/faction_terrain.zip', primary: true },
@@ -1685,7 +1686,7 @@ const KITS = [
     title: 'Blasted Forest — Shell-Stripped Woodland',
     range: 'Pieces 41–43',
     desc: 'Three artillery-shattered woodland pieces for breaking sightlines across No-Man\'s-Land: Shattered Copse, Shell-Torn Clearing (fits a 32 mm base at center), and Deadfall Barricade.',
-    banner: 'previews/sheet_8_blasted_forest.png',
+    banner: 'previews/blasted_forest_diorama.jpg',
     specs: ['Max 28.9° Overhang', 'Flat Bases', 'LoS & Cover', 'Supports OFF'],
     downloads: [
       { label: 'Download Full Kit (3 STLs · 0.9 MB .zip)', href: 'stl/blasted_forest.zip', primary: true },
@@ -1704,7 +1705,7 @@ const KITS = [
     title: 'No-Man\'s-Land Scatter, Obstacles & Objectives',
     range: 'Pieces 08–14 & 34–40',
     desc: 'Complete 14-piece battlefield dressing & scenario objective kit: sandbag barricades, shell craters, barbed wire, ammo crates, grave cairn, shell dump, shattered shrine, dragon\'s teeth, Czech hedgehogs, field radio post, reliquary chest, mud sump, dugout door & War Organ.',
-    banner: 'previews/sheet_3_no_mans_land_scatter.png',
+    banner: 'previews/scatter_objectives_diorama.jpg',
     specs: ['14 Battlefield Pieces', 'Scenario Objectives', 'Dangerous & Cover Terrain', 'Supports OFF'],
     downloads: [
       { label: 'Download Full Kit (14 STLs · 3.6 MB .zip)', href: 'stl/scatter_and_objectives.zip', primary: true },
@@ -1754,14 +1755,14 @@ function edition(piece) {
 }
 
 function resolveSetZip(zipBase) {
-  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=130';
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=132';
   const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
   return { href, download };
 }
 
 function resolveFloorPreview(path) {
   const clean = path.split('?')[0].replace('_floorless.', '.');
-  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=130';
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=132';
 }
 
 function getParentBundle(piece) {
@@ -2335,13 +2336,13 @@ function renderKits() {
     panel.className = 'kit-panel' + (collapseAllPieces ? ' is-collapsed' : '');
     panel.id = `kit-${kit.key}`;
 
-    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : kit.banner;
+    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=132`;
     const downloadsHtml = kit.downloads.map(dl => {
       if (dl.setZip) {
         const res = resolveSetZip(dl.setZip);
         return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
       }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=130" download>${dl.label}</a>`;
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=132" download>${dl.label}</a>`;
     }).join('');
 
     const extrasHtml = (kit.extras || []).map(ex => {

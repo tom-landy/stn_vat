@@ -1233,7 +1233,7 @@ html { scroll-padding-top: 70px; }
 
 .building-media img {
   width: 100%;
-  aspect-ratio: 760 / 400;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   transition: transform 0.28s ease;
 }
@@ -1384,9 +1384,9 @@ html { scroll-padding-top: 70px; }
 
 .building-card.is-featured .building-media img {
   width: 100%;
-  height: auto;
-  aspect-ratio: 760 / 400;
-  object-fit: contain;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
 }
 
 @media (max-width: 1024px) {
@@ -1404,7 +1404,8 @@ html { scroll-padding-top: 70px; }
     border-bottom: 1px solid var(--rule);
   }
   .building-card.is-featured .building-media img {
-    aspect-ratio: 760 / 400;
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
 }
 

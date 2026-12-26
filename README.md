@@ -184,7 +184,7 @@ All **131 STLs** are verified **100% watertight, single-shell (`1` connected com
 
 [Download Bridge Kit — 5 STLs (`1.24 MB`)](stl/fortified_bridge.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=bridge#kits) · [Contact sheet 32](previews/sheet_32_fortified_bridge.png)
 
-![Ironbound Crossing — 5-Piece Modular Fortified Stone & Iron Bridge](previews/fortified_bridge.png)
+![Ironbound Crossing — 5-Piece Modular Fortified Stone & Iron Bridge](previews/fortified_bridge_diorama.jpg)
 
 A **5-piece modular WWI fortified stone river & canal crossing** engineered to work seamlessly **both on 50 mm XPS foam boards** (*The Deep Cut* / *FC-50* — cobblestone roadway sits dead-flush at `Z = 50.0 mm`) **and on flat tabletop battle mats** (using Approach Ramps `127` rising smoothly from `Z = 0` to `Z = 50.0 mm`):
 - **Approach Ramp (`127`):** Stepped cobblestone causeway (`86 mm` clear roadway), ashlar wing walls, steel bollards, sandbag checkpoint, riveted steel blast shields, supply crate, and `6 × 2 mm` end-face magnet pockets.
@@ -196,9 +196,9 @@ A **5-piece modular WWI fortified stone river & canal crossing** engineered to w
 
 ## Basilica of the Iron Word (`121–123`) — Byzantine-Romanesque Syncretic Church
 
-[Download Basilica — 3 STLs (`1.64 MB`)](stl/syncretic_basilica.zip) · [All 5 Frontline Buildings — 15 STLs (`16.05 MB`)](stl/frontline_street.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · [Contact sheet 30](previews/sheet_30_syncretic_basilica.png)
+[Download Basilica — 3 STLs (`1.64 MB`)](stl/syncretic_basilica.zip) · [All 5 Frontline Buildings — 15 STLs (`15.30 MB`)](stl/frontline_street.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · [Contact sheet 30](previews/sheet_30_syncretic_basilica.png)
 
-![Basilica of the Iron Word — Assembled and Exploded Byzantine-Romanesque Syncretic Church](previews/syncretic_basilica.png)
+![Basilica of the Iron Word — Painted 3-Story Byzantine-Romanesque Syncretic Church Diorama](previews/card_basilica.jpg)
 
 A large **3-story magnetized lift-off Syncretic Orthodox War-Basilica** (`210 × 173 mm` footprint, `269 mm / 10.6"` assembled height) built around Trench Crusade's **New Syncretic Orthodox Church** — heavy **Byzantine-Romanesque** architecture rather than pointy Gothic:
 - **True round semi-circular Romanesque arches** with keystones & impost capitals, vertical pilaster strips (lesenes), 45° Lombard corbel friezes, and a projecting semi-circular **eastern sanctuary apse** capped by a hemispherical half-dome conch.
@@ -208,9 +208,9 @@ A large **3-story magnetized lift-off Syncretic Orthodox War-Basilica** (`210 ×
 
 ## Frontline Town Street — 5 Magnetized Lift-Off Buildings (`91–93` & `112–123`)
 
-[Download all 5 buildings — 15 STLs (`16.05 MB`)](stl/frontline_street.zip) · [Basilica alone (`1.64 MB`)](stl/syncretic_basilica.zip) · [Townhouse alone (`10.71 MB`)](stl/fortified_townhouse.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · Contact sheets [22](previews/sheet_22_fortified_townhouse.png), [27](previews/sheet_27_ruined_apothecary.png), [28](previews/sheet_28_black_chalice_tavern.png), [29](previews/sheet_29_belltower_gatehouse.png), [30](previews/sheet_30_syncretic_basilica.png)
+[Download all 5 buildings — 15 STLs (`15.30 MB`)](stl/frontline_street.zip) · [Basilica alone (`1.64 MB`)](stl/syncretic_basilica.zip) · [Townhouse alone (`10.20 MB`)](stl/fortified_townhouse.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/#frontline-street) · Contact sheets [22](previews/sheet_22_fortified_townhouse.png), [27](previews/sheet_27_ruined_apothecary.png), [28](previews/sheet_28_black_chalice_tavern.png), [29](previews/sheet_29_belltower_gatehouse.png), [30](previews/sheet_30_syncretic_basilica.png)
 
-![Frontline Town Street — 4 Magnetized Lift-Off Buildings Assembled and Exploded](previews/frontline_street.png)
+![Frontline Town Street — 5 Magnetized Lift-Off Buildings Tabletop Diorama](previews/frontline_street.jpg)
 
 Five **3-story detached, lift-off ruined street buildings** engineered on matching floor elevations (`78.4 mm / 3.09"` 2nd-floor decks and `150.4 mm / 5.92"` attic/belfry/dome decks) for low-filament FDM printing and full interior skirmish play:
 - **Basilica of the Iron Word (`121–123`):** Large Byzantine-Romanesque Syncretic church centerpiece (`210 × 173 mm`, `269 mm` tall) with round arches, eastern apse conch, Iconostasis & altar, breached hemispherical cupola, Orthodox cross & Synod listening dish (`24` magnets: `6 + 6` pairs).
@@ -338,7 +338,7 @@ Print upright as supplied with supports off. Use a 0.4 mm nozzle and 0.16–0.20
 
 [Download the 16 Foam-Core STLs](stl/foam_trench_works.zip) · [Inspect in 3D](https://trench-crusade-terrain.onrender.com/?category=foam#catalog) · [Sheets 11–14](previews/sheet_11_fc_revetment_walls.png)
 
-![50 mm XPS Foam-Core Sunken Trench Works Diorama](previews/foam_trench_diorama.png)
+![50 mm XPS Foam-Core Sunken Trench Works Diorama](previews/foam_trench_diorama.jpg)
 
 Engineered specifically so you fill large raised No-Man's-Land plateaus and bastions with cheap **50 mm (2") XPS insulation foam blocks** cut on a simple **60 mm grid** (`120`, `180`, `240`, `300`, `360`… mm):
 - Every wall & corner (`50–61`) shares an identical **32 mm firestep** (`Z = 16 mm`) + **14 mm revetment shell** + **dead-flat `50.0 mm` vertical rear face** with recessed PVA/hot-glue keying grooves.
@@ -397,4 +397,5 @@ python3 fortified_bridge.py
 python3 build_kit_zips.py
 python3 audit_and_render.py
 python3 audit_and_render.py --floorless
+blender -b --python render_kit_dioramas.py
 ```
