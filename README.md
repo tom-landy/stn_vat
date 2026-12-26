@@ -12,9 +12,10 @@ Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a
 
 ### Website Layout & New Releases
 
-When adding a new terrain section or flagship kit to `site/`:
-1. **Launch in the Hero & wide format:** Feature the newest release in the top hero spotlight (`.hero-plate` in `site/index.html`) and present its card/section in **wide full-width format** (horizontal layout spanning all 3 columns) while it is the latest addition.
-2. **Move to the 3-column grid when replaced:** Once an even newer release takes over the hero & wide spotlight, rotate the previous release down into the standard **3-column vertical card grid** (`.kits-stack`, where cards stay compact until `Show X pieces ▾` expands them full-width).
+When adding a new terrain section or kit to `site/`:
+1. **Top Hero Spotlight (`.hero-plate`):** Keep **Frontline Street & Syncretic Basilica** (`previews/frontline_street.jpg`) as the default hero header image unless explicitly asked to replace it with a major new flagship.
+2. **Launch in wide format:** Present the newest release in **wide full-width format** (`launch: true` / `.is-wide`, spanning all 3 columns) at the top of `#kits` while it is the latest addition.
+3. **Move to the 3-column grid when replaced:** Once an even newer release takes over the wide spotlight, rotate the previous release into the standard **3-column vertical card grid** (`.kits-stack`, with pieces opening in `#kit-modal`).
 
 ## Building floors
 
