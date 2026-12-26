@@ -1150,12 +1150,8 @@ def pack():
     write(os.path.join(OUT_DIR, "deep_cut.zip"), sorted((f for f in deep if number(f) < 112), key=number))
     write(os.path.join(OUT_DIR, "deep_cut_links.zip"), sorted((f for f in deep if number(f) > 111), key=number))
     write(os.path.join(OUT_DIR, "iron_knell.zip"), [f for f in every if "_knell_" in f])
-    every = [f for f in every if f not in deep and "_knell_" not in f]  # both have their own ZIPs
-    write(os.path.join(BASE_DIR, "trench_crusade_fdm_terrain_kit.zip"), every)
-    bare = os.path.join(OUT_DIR, "floorless")
-    if os.path.isdir(bare):
-        swap = {f.replace("_floorless.stl", ".stl"): os.path.join(bare, f) for f in os.listdir(bare) if f.endswith("_floorless.stl")}
-        write(os.path.join(bare, "terrain_kit.zip"), [swap.get(os.path.basename(f), f) for f in every])
+    from build_kit_zips import build_master_zips
+    build_master_zips()
 
 
 def run(models):

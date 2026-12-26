@@ -36,7 +36,7 @@ PAINT = dict(
     tile=((.095, .045, .03), (.31, .19, .125)), slate=((.06, .062, .065), (.27, .27, .26)), lead=((.07, .09, .08), (.3, .34, .28)),
     plaster=((.15, .118, .075), (.46, .385, .27)), green=((.035, .055, .042), (.2, .23, .165)), maroon=((.05, .014, .015), (.27, .115, .09)),
     blight=((.055, .058, .026), (.27, .27, .13)), basalt=((.042, .026, .022), (.24, .135, .09)), dead=((.08, .06, .042), (.38, .31, .22)),
-    bronze=((.085, .058, .03), (.36, .275, .15)))
+    bronze=((.085, .058, .03), (.36, .275, .15)), bone=((.15, .115, .07), (.55, .48, .35)), linen=((.12, .1, .07), (.5, .43, .31)))
 
 
 def path(piece, bare):
@@ -210,6 +210,8 @@ def footprint(file):
 
 def put(piece, x, y, z=0, turn=0, paint="timber", bare=False, settle=True, frame=True, **how):
     file = path(piece, bare)
+    if how == SCRAP:
+        how = DEEP_MUD.get(piece, how)
     if file not in _meshes:
         bpy.ops.wm.stl_import(filepath=file)
         first = bpy.context.object
@@ -472,7 +474,9 @@ def shoot(name, board, view=(-165, -822, 800), sun=(-900, 640, 880), power=.86, 
 LINE, INNER, OUTER = ("MAXIMUM", [(0, 1, 47)]), ("MAXIMUM", [(0, 1, 75), (1, 0, 75)]), ("MINIMUM", [(0, 1, 47), (1, 0, 47)])
 Q = math.sqrt(.5)
 BENDS = {67: ("MAXIMUM", [(0, 1, 47), (Q, Q, 94*Q+13)]), 68: ("MINIMUM", [(0, 1, 47), (-Q, Q, -26*Q+13)])}
-SCRAP = dict(foot=2.6)
+SCRAP = dict(foot=3.9)
+# Scatter with deeper ground of its own.
+DEEP_MUD = {"12": dict(foot=7.2), "40": dict(foot=2.6), "39": dict(foot=3.9, back=("MINIMUM", [(0, 1, -15.5)])), "38": dict(foot=2.9), "140": dict(foot=5.2), "135": dict(foot=5)}
 
 
 def wall(piece, x, y, turn, paint="timber", bags=46.5, **kw):
@@ -715,18 +719,35 @@ def forest():
 
 
 def scatter():
-    b = Board(-265, 275, -178, 168, 25, 2.2, 1.6)
-    b.ruts([(-265, -45), (-140, -28), (0, -35), (130, -10), (270, -40)], 28, 7, 2)
-    for p, x, y, a, c in (("40", -20, 105, 0, "bronze"), ("39", -190, 95, 0, "timber"), ("36", 70, 100, -12, "iron"), ("37", -95, 60, 8, "stone"), ("14", 232, 95, -10, "stone"), ("12", 150, 112, 12, "stone"),
-                          ("38", -10, 25, 6, "timber"), ("35", 82, 26, -8, "iron"), ("34", 200, 18, 12, "concrete"), ("09", -190, -100, 20, "earth"), ("13", -95, -85, -12, "iron"), ("11", -20, -92, 14, "timber"),
-                          ("08", 30, -118, 4, "canvas"), ("10", 185, -75, -10, "timber"), ("10", -70, -150, 4, "timber")):
+    b = Board(-345, 350, -212, 205, 25, 2.2, 1.6)
+    b.ruts([(-345, -8), (-200, 2), (-40, -4), (120, -2), (350, -12)], 28, 6, 2)
+    for p, x, y, a, c in (("39", -268, 140, 6, "timber"), ("40", -150, 158, 0, "bronze"), ("140", -36, 150, 0, "linen"), ("36", 72, 152, -10, "iron"), ("14", 164, 148, -6, "stone"), ("139", 272, 140, 16, "bone"),
+                          ("143", -296, 38, 0, "stone"), ("136", -204, 58, 6, "iron"), ("138", -104, 62, -6, "iron"), ("37", -14, 66, 6, "bronze"), ("142", 66, 60, 0, "bone"), ("135", 166, 56, -8, "timber"), ("12", 284, 42, -8, "dead"),
+                          ("134", -286, -62, 14, "canvas"), ("13", -182, -58, -8, "iron"), ("11", -86, -62, 8, "timber"), ("38", 32, -60, 4, "timber"), ("35", 160, -48, -8, "iron"), ("34", 284, -46, 8, "concrete"),
+                          ("09", -262, -152, 12, "earth"), ("137", -146, -142, -4, "timber"), ("141", -42, -150, 5, "timber"), ("08", 72, -146, 4, "canvas"), ("10", 186, -134, -8, "timber"), ("10", 292, -128, 10, "timber")):
         put(p, x, y, 0, a, c, **SCRAP)
-    for c in ((-120, 125, 20, 6), (75, 150, 22, 6), (225, -140, 24, 7), (-235, 5, 20, 6), (125, -145, 18, 5), (160, 145, 18, 5)):
+    for c in ((-214, -8, 18, 5), (118, 104, 20, 6), (-90, -190, 18, 5), (232, -186, 20, 6), (330, 96, 18, 5), (-330, 90, 14, 4), (12, -182, 18, 5), (118, -182, 18, 5)):
         b.crater(*c)
-    b.rubble(500, [(200, 80, 50), (-20, 60, 60)], 3)
+    b.rubble(600, [(160, 100, 60), (-20, 60, 60)], 2.6)
     b.flood(-4.2)
-    crew(("75", -40, 55, 0, 0), ("84", 60, -45, 0, 150), ("85", -190, 55, 0, 10), ("88", 120, -10, 0, 240), ("89", -125, -45, 0, 120), ("86", 115, -75, 0, 170))
-    shoot("scatter_objectives_diorama", b, view=(-200, -822, 740), sun=(-900, -200, 860), floor=b.finish(), ground=.86)
+    crew(("75", -246, 12, 0, 0), ("84", 112, -92, 0, 150), ("85", -140, 2, 0, 10), ("88", 228, 4, 0, 240), ("89", -226, -112, 0, 120), ("86", 16, 6, 0, 170))
+    shoot("scatter_objectives_diorama", b, view=(-160, -822, 860), sun=(-900, -260, 860), floor=b.finish(), ground=.86)
+
+
+def newcomers():
+    """The ten additions, 134-143, closer to."""
+    b = Board(-228, 232, -138, 142, 25, 2.2, 1.6)
+    b.ruts([(-228, 8), (-90, 12), (40, 2), (232, 12)], 28, 6, 2)
+    for p, x, y, a, c in (("136", -176, 82, 8, "iron"), ("140", -64, 90, 6, "linen"), ("143", 38, 88, 0, "stone"), ("139", 152, 82, 14, "bone"),
+                          ("138", -172, -26, 6, "iron"), ("142", -74, -8, 0, "bone"), ("135", 24, -14, -6, "timber"), ("137", 134, -14, -8, "timber"),
+                          ("134", -92, -92, 14, "canvas"), ("141", 48, -98, 5, "timber")):
+        put(p, x, y, 0, a, c, **SCRAP)
+    for c in ((-186, -98, 26, 8), (184, -84, 28, 8), (196, 14, 16, 5), (-208, 28, 14, 4), (-16, 42, 14, 4)):
+        b.crater(*c)
+    b.rubble(420, [(130, 40, 50), (30, 40, 50)], 2.4)
+    b.flood(-4.2)
+    crew(("75", 92, 46, 0, 0), ("85", -118, 36, 0, 20), ("88", 128, -66, 0, 340), ("84", -18, -58, 0, 150))
+    shoot("scatter_new_pieces", b, view=(-130, -822, 800), sun=(-900, -300, 820), floor=b.finish(), ground=.86)
 
 
 HOMES = dict(
@@ -776,7 +797,7 @@ def doors():
 
 
 SCENES = dict(
-    bridge=bridge, trench=trench, foam=foam, crooked=crooked, faction=faction, forest=forest, scatter=scatter, street=street, doors=doors,
+    bridge=bridge, trench=trench, foam=foam, crooked=crooked, faction=faction, forest=forest, scatter=scatter, newcomers=newcomers, street=street, doors=doors,
     **{n: lambda f=f: f(True) for n, f in dict(rail=rail, platform=platform, abbey=abbey, farm=farm, centre=centre).items()},
     **{n+"_floor": lambda f=f: f(False) for n, f in dict(rail=rail, platform=platform, abbey=abbey, farm=farm, centre=centre).items()},
     apothecary=lambda: home("apothecary", 31, [("08", -85, -125, 8, "canvas"), ("11", 95, -110, -15, "timber")], [("75", 5, -118, 0, 0), ("89", -40, -105, 0, 330), ("84", 60, -140, 0, 200)], craters=[(-105, -70, 18, 5)]),

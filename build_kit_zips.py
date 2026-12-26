@@ -41,6 +41,16 @@ NEW_BUNDLES = {
         "38_obstacle_mud_sump_duckboard.stl",
         "39_scatter_trench_dugout_entrance.stl",
         "40_objective_war_organ.stl",
+        "134_scatter_machine_gun_nest.stl",
+        "135_scatter_bogged_supply_cart.stl",
+        "136_scatter_field_kitchen.stl",
+        "137_scatter_standing_orders_board.stl",
+        "138_scatter_fuel_dump.stl",
+        "139_scatter_fallen_angel.stl",
+        "140_scatter_crashed_scout_plane.stl",
+        "141_scatter_gabion_barricade.stl",
+        "142_objective_ossuary_cairn.stl",
+        "143_objective_poisoned_well.stl",
     ],
     "stl/battlefield_centerpieces.zip": [
         "20_centerpiece_hex_pillbox_bunker.stl",
@@ -86,9 +96,9 @@ def build_bundles():
 
 
 def build_master_zips():
-    """Rebuild master bundles for the 90 catalogue STLs that share a ZIP (01-68, 91-93, 112-123, 127-133).
+    """Rebuild master bundles for the 76 catalogue STLs that share a ZIP (01-07, 15-33, 41-68, 91-93, 112-123, 127-133).
 
-    The Deep Cut and Blackbell Junction have their own: one file holding everything
+    The Deep Cut, Blackbell Junction and the scatter set have their own: one file holding everything
     would pass GitHub's 100 MB limit."""
     stls = sorted(
         f for f in os.listdir(STL_DIR)
@@ -96,6 +106,7 @@ def build_master_zips():
         and "_deep_" not in f
         and "_knell_" not in f
         and "_rail_" not in f
+        and not any(k in f for k in ("_scatter_", "_obstacle_", "_objective_"))
     )
     master_zip = os.path.join(ROOT, "trench_crusade_fdm_terrain_kit.zip")
     with zipfile.ZipFile(master_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:

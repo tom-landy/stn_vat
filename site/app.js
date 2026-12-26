@@ -93,85 +93,92 @@ const PIECES = [
     id: '08',
     file: '08_scatter_sandbag_barricade.stl',
     preview: 'previews/08_scatter_sandbag_barricade.png',
-    title: 'Sandbag & Iron-Stake Barricade',
+    title: 'Sandbag Barricade',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '88 × 37 × 30 mm',
-    overhang: '0.90%',
-    bed: '25.5 cm²',
-    desc: 'Curved freestanding 3-course pyramidal burlap sandbag barricade reinforced with three chunky angled iron stakes on a sculpted flat-bottomed mud base.',
+    aliases: 'sandbag barricade cover rifle',
+    dims: '92 × 39 × 30 mm',
+    overhang: '1.59%',
+    bed: '30.3 cm²',
+    desc: 'Two courses of bags bowed towards the enemy, with a firing notch, iron stakes, and a rifle, helmet and shovel left behind.',
   },
   {
     id: '09',
     file: '09_scatter_shell_crater.stl',
     preview: 'previews/09_scatter_shell_crater.png',
-    title: 'Artillery Shell Crater & Blast Pit',
+    title: 'Shell Crater',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '124 × 105 × 24 mm',
-    overhang: '0.41%',
-    bed: '94.7 cm²',
-    desc: 'Asymmetric blown-out WWI shell crater with a flat playable inner mud basin (~58 mm diameter for 25–40 mm bases), jagged blast rim, half-buried broken planks, rubble, and a dud shell tail.',
+    aliases: 'shell crater dud blast pit',
+    dims: '119 × 102 × 28 mm',
+    overhang: '0.37%',
+    bed: '102.0 cm²',
+    desc: 'Torn-up crater with a flat, flooded floor that takes a 32 mm base and a lip high enough to lie behind. A dud shell and broken boards stick out of the side.',
   },
   {
     id: '10',
     file: '10_scatter_barbed_wire_entanglement.stl',
     preview: 'previews/10_scatter_barbed_wire_entanglement.png',
-    title: 'Barbed-Wire Spool Posts & Cheval-de-Frise',
+    title: 'Barbed-Wire Entanglement',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '110 × 45 × 27 mm',
-    overhang: '0.33%',
-    bed: '39.2 cm²',
-    desc: 'Sculpted mud strip with three X-crossed iron knife-rest posts, spiked cheval-de-frise spine, and two upright wire cable spools — print ready as-is or wrap with craft wire.',
+    aliases: 'barbed wire fence entanglement obstacle',
+    dims: '109 × 46 × 28 mm',
+    overhang: '0.48%',
+    bed: '40.6 cm²',
+    desc: 'Double-apron fence with barbed wire already on it. Every strand slopes at 45° or steeper, so it prints as real wire with nothing to add.',
   },
   {
     id: '11',
     file: '11_scatter_ammo_crates_supply.stl',
     preview: 'previews/11_scatter_ammo_crates_supply.png',
-    title: 'Trench Supply & Ammo Crate Stack',
+    title: 'Ammunition & Supply Crates',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '76 × 58 × 31 mm',
-    overhang: '0.44%',
-    bed: '34.4 cm²',
-    desc: 'Three stacked wooden ammunition crates with plank grooves, corner battens, and corbeled latch clasps on a mud-caked pallet beside a jerrycan and two standing shells.',
+    aliases: 'ammo crates supply dump tarpaulin',
+    dims: '78 × 58 × 37 mm',
+    overhang: '0.96%',
+    bed: '37.3 cm²',
+    desc: 'Crates on dunnage, one broken open and one under a tarpaulin.',
   },
   {
     id: '12',
     file: '12_scatter_grave_crosses_cairn.stl',
     preview: 'previews/12_scatter_grave_crosses_cairn.png',
-    title: 'Pilgrim Grave Crosses & Shrine Cairn',
+    title: 'Soldiers’ Graves',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '85 × 57 × 49 mm',
-    overhang: '0.07%',
-    bed: '37.4 cm²',
-    desc: 'Rocky battlefield grave mound crowned by a tall double-barred Patriarchal iron cross, two flanking tilted crosses, a settled sandbag, and a Brodie trench helmet atop a memorial stake.',
+    aliases: 'grave crosses cairn burial',
+    dims: '89 × 59 × 49 mm',
+    overhang: '1.31%',
+    bed: '42.5 cm²',
+    desc: 'Timber crosses, a rifle for the man with no timber left, and one grave still open. The board reads KNOWN TO GOD.',
   },
   {
     id: '13',
     file: '13_scatter_artillery_shell_pile.stl',
     preview: 'previews/13_scatter_artillery_shell_pile.png',
-    title: 'Artillery Shell Stack & Ordnance Dump',
+    title: 'Heavy Shell Dump',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '79 × 59 × 31 mm',
-    overhang: '0.34%',
-    bed: '36.1 cm²',
-    desc: '3-2-1 pyramid stack of six heavy howitzer shells cradled between timber rack chocks on a planked ordnance deck, staged alongside three upright brass shells and a fuse crate.',
+    aliases: 'artillery shell pile dump',
+    dims: '84 × 60 × 37 mm',
+    overhang: '1.60%',
+    bed: '39.3 cm²',
+    desc: 'Shells racked on their sides and standing on their bases, with fuses, a wicker carrier and an open crate.',
   },
   {
     id: '14',
     file: '14_scatter_ruined_shrine_pillar.stl',
     preview: 'previews/14_scatter_ruined_shrine_pillar.png',
-    title: 'Shattered Wayside Shrine Pillar',
+    title: 'Wayside Shrine',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '70 × 65 × 56 mm',
-    overhang: '0.28%',
-    bed: '35.8 cm²',
-    desc: 'Stepped octagonal Gothic stone plinth supporting a shell-shattered shrine corner pillar with a pointed lancet niche, raised double-barred cross, riveted buttress pier, and fallen masonry.',
+    aliases: 'ruined shrine pillar saint candles',
+    dims: '75 × 67 × 62 mm',
+    overhang: '0.32%',
+    bed: '41.6 cm²',
+    desc: 'One pier still up, with a saint in the niche and candles on the steps.',
   },
   // --- Expansion Pack: Trench Network & Traversal (15-19) ---
   {
@@ -410,73 +417,79 @@ const PIECES = [
     id: '34',
     file: '34_obstacle_dragons_teeth_row.stl',
     preview: 'previews/34_obstacle_dragons_teeth_row.png',
-    title: 'Anti-Tank Dragon\'s Teeth Row',
+    title: 'Dragon’s Teeth',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '120 × 51 × 37 mm',
-    overhang: '0.13%',
-    bed: '48.0 cm²',
-    desc: 'Five staggered battle-chipped concrete pyramid tank traps rooted in a churned mud strip with an exposed rebar stub for heavy cover and armor denial.',
+    aliases: 'dragons teeth anti tank concrete',
+    dims: '120 × 54 × 40 mm',
+    overhang: '0.69%',
+    bed: '53.2 cm²',
+    desc: 'Five cast teeth showing their shutter boards: three standing, one sheared to its bars, one blown over.',
   },
   {
     id: '35',
     file: '35_obstacle_czech_hedgehogs.stl',
     preview: 'previews/35_obstacle_czech_hedgehogs.png',
-    title: 'Twin Steel Czech Hedgehog Traps',
+    title: 'Czech Hedgehogs',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '108 × 47 × 33 mm',
-    overhang: '0.01%',
-    bed: '39.8 cm²',
-    desc: 'Pair of chunky bolted steel-girder anti-tank hedgehogs (35° beam pitch -> zero supports!) anchored on mud mounds for Dangerous / Obstacle terrain.',
+    aliases: 'czech hedgehog steel girder anti tank',
+    dims: '110 × 49 × 40 mm',
+    overhang: '0.84%',
+    bed: '44.8 cm²',
+    desc: 'Two riveted steel hedgehogs, a spare joist and the wire that caught on them.',
   },
   {
     id: '36',
     file: '36_objective_field_radio_post.stl',
     preview: 'previews/36_objective_field_radio_post.png',
-    title: 'Field Radio & Telegraph Comms Post',
+    title: 'Field Wireless Post',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '78 × 66 × 70 mm',
-    overhang: '1.40%',
-    bed: '40.4 cm²',
-    desc: 'Inspired by Trench Crusade\'s Radio Tower scenario: sandbag-shielded crate desk, vacuum-tube field transceiver with dials, battery bank, and 70 mm dipole mast.',
+    aliases: 'field radio telegraph wireless mast objective',
+    dims: '81 × 65 × 84 mm',
+    overhang: '0.66%',
+    bed: '43.2 cm²',
+    desc: 'Set, horn, batteries and cable drum beside a braced lattice mast, 84 mm tall. The sign asks for SILENCE.',
   },
   {
     id: '37',
     file: '37_objective_reliquary_chest_shrine.stl',
     preview: 'previews/37_objective_reliquary_chest_shrine.png',
-    title: 'Sacred Reliquary Chest Objective',
+    title: 'Reliquary Casket',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '58 × 54 × 40 mm',
-    overhang: '0.22%',
-    bed: '24.6 cm²',
-    desc: '50 mm-class scenario Objective Marker: stepped Gothic stone pedestal holding a banded peaked reliquary casket crowned with a cross finial and four pillar candles.',
+    aliases: 'reliquary chest shrine objective casket',
+    dims: '65 × 57 × 44 mm',
+    overhang: '0.66%',
+    bed: '31.0 cm²',
+    desc: 'Arcaded casket with a scaled roof on worn steps, surrounded by candles.',
   },
   {
     id: '38',
     file: '38_obstacle_mud_sump_duckboard.stl',
     preview: 'previews/38_obstacle_mud_sump_duckboard.png',
-    title: 'Flooded Mud Sump & Sunken Duckboards',
+    title: 'Flooded Sump & Duckboards',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '116 × 89 × 12 mm',
-    overhang: '0.25%',
-    bed: '74.5 cm²',
-    desc: 'Difficult / Dangerous Terrain mire hazard with irregular slick mud banks, half-submerged tilted duckboard slats, sunken barrel rim, and rubble.',
+    aliases: 'mud sump duckboard flooded difficult',
+    dims: '116 × 89 × 28 mm',
+    overhang: '2.09%',
+    bed: '86.6 cm²',
+    desc: 'A drowned stretch of path: boards going under, a wheel, a helmet, and a sign that says DEEP. A 32 mm base stands on the boards.',
   },
   {
     id: '39',
     file: '39_scatter_trench_dugout_entrance.stl',
     preview: 'previews/39_scatter_trench_dugout_entrance.png',
-    title: 'Reinforced Trench Dugout Blast Door',
+    title: 'Dugout Entrance',
     styleLabel: 'Scatter & Objectives',
     category: 'scatter',
-    dims: '96 × 77 × 54 mm',
-    overhang: '1.01%',
-    bed: '70.9 cm²',
-    desc: 'Earthwork hillside bunker entrance with recessed Gothic concrete portal, riveted steel blast door with locking wheel, 37° blast hood, timber posts, and sandbag crown.',
+    aliases: 'trench dugout entrance bunker door',
+    dims: '105 × 82 × 61 mm',
+    overhang: '1.39%',
+    bed: '70.5 cm²',
+    desc: 'Log portal under a sandbagged bank, with a stovepipe and the name HOTEL PURGATORY over the door. The doorway takes a 32 mm base.',
   },
   {
     id: '40',
@@ -1479,6 +1492,137 @@ const PIECES = [
     bed: '5.1 cm²',
     desc: 'Freestanding barricaded door for the Basilica\'s west portal. Boarded and plated outside; barred, propped and sandbagged inside. Stands in the opening without glue.',
   },
+  // Scatter, second batch (134–143)
+  {
+    id: '134',
+    file: '134_scatter_machine_gun_nest.stl',
+    preview: 'previews/134_scatter_machine_gun_nest.png',
+    title: 'Machine-Gun Nest',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    aliases: 'machine gun nest mg emplacement sandbag',
+    dims: '96 × 82 × 26 mm',
+    overhang: '1.36%',
+    bed: '63.6 cm²',
+    desc: 'A horseshoe of sandbags with the gun laid over the top and ammunition behind it. A 32 mm base fits behind the gun.',
+  },
+  {
+    id: '135',
+    file: '135_scatter_bogged_supply_cart.stl',
+    preview: 'previews/135_scatter_bogged_supply_cart.png',
+    title: 'Bogged Supply Cart',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    aliases: 'supply cart wagon bogged barrels',
+    dims: '107 × 67 × 27 mm',
+    overhang: '2.23%',
+    bed: '57.0 cm²',
+    desc: 'Cart sunk to its axle with one wheel off and half its load over the side.',
+  },
+  {
+    id: '136',
+    file: '136_scatter_field_kitchen.stl',
+    preview: 'previews/136_scatter_field_kitchen.png',
+    title: 'Field Kitchen',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    aliases: 'field kitchen stove cooker flue goulash',
+    dims: '86 × 61 × 61 mm',
+    overhang: '1.93%',
+    bed: '44.0 cm²',
+    desc: 'Twin coppers on a wheeled stove, with a tall flue, a ladle and the wood to feed it.',
+  },
+  {
+    id: '137',
+    file: '137_scatter_standing_orders_board.stl',
+    preview: 'previews/137_scatter_standing_orders_board.png',
+    title: 'Standing Orders Board',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    aliases: 'standing orders notice board sign gas hoarding',
+    dims: '81 × 39 × 45 mm',
+    overhang: '1.51%',
+    bed: '25.8 cm²',
+    desc: 'A plank hoarding with notices (NO FIRES, NO PRAYERS, NO RETREAT), a gas gong and a lamp. Solid enough to hide a 32 mm base.',
+  },
+  {
+    id: '138',
+    file: '138_scatter_fuel_dump.stl',
+    preview: 'previews/138_scatter_fuel_dump.png',
+    title: 'Fuel Dump',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    aliases: 'fuel dump oil drums petrol cans',
+    dims: '86 × 60 × 49 mm',
+    overhang: '0.77%',
+    bed: '42.4 cm²',
+    desc: 'Oil drums stacked two high, petrol cans, and one drum shot through and draining.',
+  },
+  {
+    id: '139',
+    file: '139_scatter_fallen_angel.stl',
+    preview: 'previews/139_scatter_fallen_angel.png',
+    title: 'Fallen Angel',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    aliases: 'fallen angel statue monument wing',
+    dims: '103 × 74 × 69 mm',
+    overhang: '1.09%',
+    bed: '59.7 cm²',
+    desc: 'A plinth with the hem of the robe still on it, and the rest of the angel in the mud beside it, hands still together and one wing whole. The plinth reads SHE FELL FIRST.',
+  },
+  {
+    id: '140',
+    file: '140_scatter_crashed_scout_plane.stl',
+    preview: 'previews/140_scatter_crashed_scout_plane.png',
+    title: 'Crashed Scout Plane',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    aliases: 'crashed scout plane aeroplane aircraft wreck tail',
+    dims: '97 × 69 × 77 mm',
+    overhang: '1.08%',
+    bed: '55.5 cm²',
+    desc: 'The tail of a scout that went straight in, fabric gone and ribs showing, with a wheel and a propeller blade nearby.',
+  },
+  {
+    id: '141',
+    file: '141_scatter_gabion_barricade.stl',
+    preview: 'previews/141_scatter_gabion_barricade.png',
+    title: 'Gabion Barricade',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    aliases: 'gabion wicker basket barricade fascine',
+    dims: '93 × 42 × 37 mm',
+    overhang: '0.66%',
+    bed: '29.4 cm²',
+    desc: 'Three wicker baskets of spoil and a bundle of brushwood. The oldest cover there is.',
+  },
+  {
+    id: '142',
+    file: '142_objective_ossuary_cairn.stl',
+    preview: 'previews/142_objective_ossuary_cairn.png',
+    title: 'Ossuary Cairn',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    aliases: 'ossuary cairn skulls sword objective',
+    dims: '62 × 58 × 57 mm',
+    overhang: '1.33%',
+    bed: '29.6 cm²',
+    desc: 'A mound of skulls ringed with candles, and one sword.',
+  },
+  {
+    id: '143',
+    file: '143_objective_poisoned_well.stl',
+    preview: 'previews/143_objective_poisoned_well.png',
+    title: 'Poisoned Well',
+    styleLabel: 'Scatter & Objectives',
+    category: 'scatter',
+    aliases: 'poisoned well water village objective',
+    dims: '73 × 67 × 58 mm',
+    overhang: '0.80%',
+    bed: '40.0 cm²',
+    desc: 'Worn stone kerb under a timber tripod, with a bucket and a painted warning.',
+  },
 ];
 
 const FILAMENTS = {
@@ -1729,20 +1873,28 @@ const KITS = [
     pillarLabel: 'Battlefield & Scatter',
     shortName: 'Scatter & Objectives',
     title: 'No-Man\'s-Land Scatter, Obstacles & Objectives',
-    range: 'Pieces 08–14 & 34–40',
-    desc: 'Complete 14-piece battlefield dressing & scenario objective kit: sandbag barricades, shell craters, barbed wire, ammo crates, grave cairn, shell dump, shattered shrine, dragon\'s teeth, Czech hedgehogs, field radio post, reliquary chest, mud sump, dugout door & War Organ.',
+    range: 'Pieces 08–14, 34–40 & 134–143',
+    desc: 'Twenty-four pieces of battlefield dressing and scenario objectives: wire, craters, graves, a machine-gun nest, a bogged cart, a field kitchen, a crashed plane, a fallen angel, the War Organ and more. Print them singly, or load one of four bed plates packed for the Elegoo Centauri Carbon and other 256 mm beds.',
     banner: 'previews/scatter_objectives_diorama.jpg',
-    specs: ['~410 g PLA', '180 mm Bed', '14 Battlefield Pieces', 'Scenario Objectives'],
+    specs: ['~710 g PLA', '180 mm Bed', '24 Battlefield Pieces', '4 Plates for 256 mm Beds'],
     downloads: [
-      { label: 'Download Full Kit (14 STLs · 3.6 MB .zip)', href: 'stl/scatter_and_objectives.zip', primary: true },
+      { label: 'Download Full Kit (24 STLs · 36.5 MB .zip)', href: 'stl/scatter_and_objectives.zip', primary: true },
+      { label: 'Plate 1 (6 pieces · 6.0 MB .3mf)', href: 'stl/plates/scatter_plate_1_no_mans_land.3mf', primary: false },
+      { label: 'Plate 2 (6 pieces · 6.7 MB .3mf)', href: 'stl/plates/scatter_plate_2_supply_lines.3mf', primary: false },
+      { label: 'Plate 3 (7 pieces · 8.3 MB .3mf)', href: 'stl/plates/scatter_plate_3_faith_and_ruin.3mf', primary: false },
+      { label: 'Plate 4 (5 pieces · 4.7 MB .3mf)', href: 'stl/plates/scatter_plate_4_strongpoints.3mf', primary: false },
     ],
     extras: [
+      { label: 'Bed plates', href: 'previews/scatter_plates.png' },
+      { label: 'New pieces', href: 'previews/scatter_new_pieces.jpg' },
       { label: 'Sheet 3', href: 'previews/sheet_3_no_mans_land_scatter.png' },
       { label: 'Sheet 7', href: 'previews/sheet_7_obstacles_objectives.png' },
+      { label: 'Sheet 34', href: 'previews/sheet_34_supply_lines.png' },
+      { label: 'Sheet 35', href: 'previews/sheet_35_ruin_and_relics.png' },
       { label: 'War Organ render', href: 'previews/war_organ_studio.jpg' },
     ],
-    pieceIds: ['08','09','10','11','12','13','14','34','35','36','37','38','39','40'],
-    aliases: 'scatter obstacles objectives sandbag crater barbed wire ammo crates grave cross shell dump shrine dragon teeth hedgehog radio reliquary mud sump dugout war organ',
+    pieceIds: ['08','09','10','11','12','13','14','34','35','36','37','38','39','40','134','135','136','137','138','139','140','141','142','143'],
+    aliases: 'scatter obstacles objectives sandbag crater barbed wire ammo crates grave cross shell dump shrine dragon teeth hedgehog radio reliquary mud sump dugout war organ machine gun cart kitchen fuel drums angel plane gabion skulls well plate 3mf centauri carbon elegoo',
   },
 ];
 
@@ -1890,14 +2042,14 @@ function edition(piece) {
 }
 
 function resolveSetZip(zipBase) {
-  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=135';
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=137';
   const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
   return { href, download };
 }
 
 function resolveFloorPreview(path) {
   const clean = path.split('?')[0].replace('_floorless.', '.');
-  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=135';
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=137';
 }
 
 function getParentBundle(piece) {
@@ -1905,7 +2057,7 @@ function getParentBundle(piece) {
   if (street) {
     return {
       name: street.name,
-      href: street.zip + '?v=135',
+      href: street.zip + '?v=137',
       download: street.zip.split('/').pop(),
       jumpHref: `#building-${street.key}`,
       btnLabel: `Download ${street.name.split(' ')[0]} (.zip)`,
@@ -1914,7 +2066,7 @@ function getParentBundle(piece) {
   if (['124', '125', '126'].includes(piece.id)) {
     return {
       name: 'Deep Cut FC-50 Links',
-      href: 'stl/deep_cut_links.zip?v=135',
+      href: 'stl/deep_cut_links.zip?v=137',
       download: 'deep_cut_links.zip',
       jumpHref: '#kit-deep',
       btnLabel: 'Download Deep Cut Links (.zip)',
@@ -1922,7 +2074,7 @@ function getParentBundle(piece) {
   }
   const kit = KITS.find(k => k.pieceIds.includes(piece.id)) || KITS[0];
   const dl = kit.downloads[0];
-  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=135', download: dl.href.split('/').pop() };
+  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=137', download: dl.href.split('/').pop() };
   return {
     name: kit.shortName,
     href: resolved.href,
@@ -1946,7 +2098,7 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=135';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=137';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
@@ -2453,7 +2605,7 @@ function renderStreetBuildings() {
     panel.className = 'kit-panel' + (collapseStreetPieces ? ' is-collapsed' : '');
     panel.id = `building-${b.key}`;
 
-    const bannerSrc = `${b.banner}?v=136`;
+    const bannerSrc = `${b.banner}?v=137`;
     const specsHtml = renderSpecPills(b.specs);
     const extrasHtml = (b.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
 
@@ -2475,7 +2627,7 @@ function renderStreetBuildings() {
           </div>
           <div class="kit-meta-pills">${specsHtml}</div>
           <div class="kit-actions">
-            <a class="btn btn-primary btn-sm" href="${b.zip}?v=136" download>${b.btnLabel}</a>
+            <a class="btn btn-primary btn-sm" href="${b.zip}?v=137" download>${b.btnLabel}</a>
             <div class="kit-extra-links">${extrasHtml}</div>
           </div>
         </div>
@@ -2612,7 +2764,7 @@ function renderKits() {
     panel.className = 'kit-panel' + (isSearching ? ' is-street-match' : '') + (panelCollapsed ? ' is-collapsed' : '');
     panel.id = targetId;
 
-    const bannerSrc = `${building.banner}?v=136`;
+    const bannerSrc = `${building.banner}?v=137`;
     const specsHtml = renderSpecPills(building.specs);
     const extrasHtml = (building.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
     const contentsTitle = isSearching && pieces.length < totalPieces
@@ -2637,7 +2789,7 @@ function renderKits() {
           </div>
           <div class="kit-meta-pills">${specsHtml}</div>
           <div class="kit-actions">
-            <a class="btn btn-primary btn-sm" href="${building.zip}?v=136" download>${building.btnLabel}</a>
+            <a class="btn btn-primary btn-sm" href="${building.zip}?v=137" download>${building.btnLabel}</a>
             <div class="kit-extra-links">
               ${extrasHtml}
               <a href="#building-${building.key}" data-jump-street="${building.key}">Top Section ↑</a>
@@ -2688,13 +2840,13 @@ function renderKits() {
     panel.className = 'kit-panel' + (startCollapsed ? ' is-collapsed' : '');
     panel.id = `kit-${kit.key}`;
 
-    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=136`;
+    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=137`;
     const downloadsHtml = kit.downloads.map(dl => {
       if (dl.setZip) {
         const res = resolveSetZip(dl.setZip);
         return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
       }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=136" download>${dl.label}</a>`;
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=137" download>${dl.label}</a>`;
     }).join('');
 
     const extrasHtml = (kit.extras || []).map(ex => {

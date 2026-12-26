@@ -1,0 +1,243 @@
+{
+ "scatter_plate_1_no_mans_land": {
+  "title": "Wire, craters and obstacles",
+  "pieces": [
+   9,
+   10,
+   34,
+   35,
+   8,
+   141
+  ],
+  "places": {
+   "9": [
+    0,
+    81.0,
+    73.0
+   ],
+   "34": [
+    0,
+    81.0,
+    156.0
+   ],
+   "35": [
+    270,
+    168.0,
+    77.0
+   ],
+   "10": [
+    0,
+    76.0,
+    211.0
+   ],
+   "141": [
+    315,
+    169.0,
+    170.0
+   ],
+   "8": [
+    90,
+    215.0,
+    68.0
+   ]
+  },
+  "covered": 0.56,
+  "hours": 8.7,
+  "grams": 138,
+  "layers": 199,
+  "box": [
+   [
+    17.901,
+    18.414
+   ],
+   [
+    237.681,
+    237.479
+   ]
+  ],
+  "notes": [
+   "Thin fragile part",
+   "09_scatter_shell_crater, 10_scatter_barbed_wire_entanglement, 34_obstacle_dragons_teeth_row, 35_obstacle_czech_hedgehogs, 141_scatter_gabion_barricade"
+  ]
+ },
+ "scatter_plate_2_supply_lines": {
+  "title": "Stores and support",
+  "pieces": [
+   11,
+   13,
+   135,
+   136,
+   138,
+   134
+  ],
+  "places": {
+   "134": [
+    0,
+    65.0,
+    61.0
+   ],
+   "135": [
+    0,
+    71.0,
+    139.0
+   ],
+   "136": [
+    90,
+    147.0,
+    63.0
+   ],
+   "138": [
+    90,
+    160.0,
+    152.0
+   ],
+   "13": [
+    0,
+    59.0,
+    206.0
+   ],
+   "11": [
+    90,
+    210.0,
+    59.0
+   ]
+  },
+  "covered": 0.53,
+  "hours": 10.2,
+  "grams": 176,
+  "layers": 306,
+  "box": [
+   [
+    13.753,
+    16.454
+   ],
+   [
+    242.306,
+    239.513
+   ]
+  ],
+  "notes": []
+ },
+ "scatter_plate_3_faith_and_ruin": {
+  "title": "Graves, shrines and wreckage",
+  "pieces": [
+   12,
+   14,
+   139,
+   140,
+   142,
+   37,
+   143
+  ],
+  "places": {
+   "139": [
+    45,
+    61.0,
+    61.0
+   ],
+   "140": [
+    0,
+    64.0,
+    145.0
+   ],
+   "12": [
+    270,
+    139.0,
+    60.0
+   ],
+   "14": [
+    90,
+    150.0,
+    146.0
+   ],
+   "143": [
+    90,
+    206.0,
+    52.0
+   ],
+   "37": [
+    0,
+    48.0,
+    212.0
+   ],
+   "142": [
+    30,
+    115.0,
+    208.0
+   ]
+  },
+  "covered": 0.56,
+  "hours": 9.7,
+  "grams": 154,
+  "layers": 387,
+  "box": [
+   [
+    11.785,
+    11.973
+   ],
+   [
+    242.912,
+    243.75
+   ]
+  ],
+  "notes": [
+   "12_scatter_grave_crosses_cairn",
+   "Thin fragile part"
+  ]
+ },
+ "scatter_plate_4_strongpoints": {
+  "title": "Dugout, sump and objectives",
+  "pieces": [
+   39,
+   38,
+   36,
+   137,
+   40
+  ],
+  "places": {
+   "38": [
+    0,
+    93.0,
+    64.0
+   ],
+   "39": [
+    0,
+    88.0,
+    153.0
+   ],
+   "40": [
+    90,
+    185.0,
+    71.0
+   ],
+   "36": [
+    150,
+    180.0,
+    166.0
+   ],
+   "137": [
+    0,
+    76.0,
+    217.0
+   ]
+  },
+  "covered": 0.54,
+  "hours": 13.6,
+  "grams": 241,
+  "layers": 540,
+  "box": [
+   [
+    31.765,
+    15.643
+   ],
+   [
+    223.999,
+    239.802
+   ]
+  ],
+  "notes": [
+   "Thin fragile part",
+   "39_scatter_trench_dugout_entrance, 38_obstacle_mud_sump_duckboard, 36_objective_field_radio_post"
+  ]
+ }
+}
