@@ -831,7 +831,7 @@ def build_48_fc_bunker_dugout_facade():
         details.append(spoke.translate([60.0, 31.8, 22.0]))
 
     # Trench Crusade Pilgrim Cross relief emblem above portal lintel
-    details.append(make_iron_cross(60.0, 22.5, 46.5, height=11.0, width=7.5, thick=2.4, double_bar=True, root_ext=1.5))
+    details.append(make_iron_cross(60.0, 22.5, 48.4, height=11.0, width=7.5, thick=2.4, double_bar=True, root_ext=0.4))
 
     # Armored flank ventilation louver boxes on left/right cheeks
     for vx in [35.0, 85.0]:

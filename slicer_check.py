@@ -51,7 +51,7 @@ def _reaches(here, below, layer, line, limit):
         rim = part.to_polygons()[0]
         far = np.sqrt(((rim[:, None]-near[None])**2).sum(2).min(1))
         if far.max() > limit:
-            yield (*map(float, rim[far.argmax()]), float(far.max()))
+            yield (*map(float, rim[far.argmax()]), float(far.max()), part)
 
 
 def _layer(body, z, line):
@@ -67,7 +67,7 @@ def floating(body, layer=.2, line=LINE, first=.2, limit=6):
         here = _layer(body, z, line)
         if below is not None:
             found += [(*np.round((*_middle(p), z, p.area()), 2).tolist(),) for p in here.decompose() if _start(p, below, line)]
-            reaching += [(*np.round((x, y, z, far), 1).tolist(),) for x, y, far in _reaches(here, below, layer, line, limit)]
+            reaching += [(*np.round((x, y, z, far), 1).tolist(),) for x, y, far, _ in _reaches(here, below, layer, line, limit)]
         below = here
     return found, reaching
 
@@ -85,7 +85,7 @@ def anywhere(body, line=LINE, step=.05, limit=4.5):
             if any(_start(part, layers[n], line) for n in (2, 4, 6)):
                 spots.append((*_middle(part), float(z)))
         if i % 2 == 0:
-            spots += [(x, y, float(z)) for x, y, _ in _reaches(here, layers[4], .2, line, limit)]
+            spots += [(x, y, float(z)) for x, y, *_ in _reaches(here, layers[4], .2, line, limit)]
     apart = []
     for s in spots:
         if all(math.hypot(s[0]-t[0], s[1]-t[1]) > .5 or s[2]-t[2] > 1.2 for t in apart):
@@ -96,6 +96,109 @@ def anywhere(body, line=LINE, step=.05, limit=4.5):
 def profiles(body, limit=5.5):
     """The same, at exactly the layers of the usual profiles."""
     return [tuple(s[:3]) for h in (.2, .16, .12, .24, .28) for kind in floating(body, h, limit=limit) for s in kind]
+
+
+# ---------------------------------------------------------------- mending
+def _starts(body, layer, line=LINE, first=.2, limit=5.5):
+    """Floating starts with their outlines, and long reaches as a bare point: (z, x, y, outline, what to
+    stand on the bed if nothing is below)."""
+    below, spots = None, []
+    for z in [first/2, *np.arange(first+layer/2, body.bounding_box()[5], layer)]:
+        here = _layer(body, z, line)
+        if below is not None:
+            spots += [(float(z), *_middle(p), np.concatenate(p.to_polygons()), p) for p in here.decompose() if _start(p, below, line)]
+            spots += [(float(z), x, y, None, p.offset(.6, MITRE) ^ here) for x, y, _, p in _reaches(here, below, layer, line, limit)]
+        below = here
+    return spots
+
+
+def _wedge(body, spot, reach, thick):
+    """Bracket from a floating start down to the nearest solid material, never flatter than 45 degrees."""
+    z, x, y, rim = spot[:4]
+    at = np.array([x, y])
+    if rim is None or np.hypot(*(rim-at).T).max() < .4:
+        rim = at+thick*.55*np.array([(math.cos(a), math.sin(a)) for a in np.linspace(0, 2*math.pi, 9)[:-1]])
+    near = body ^ md.Manifold.cube([2*reach, 2*reach, reach+1]).translate([x-reach, y-reach, z-reach-1])
+    for drop in np.arange(.3, reach, .3):
+        if z-drop < .15:
+            break
+        solid = near.slice(float(z-drop)).offset(-thick*.5, MITRE)
+        if solid.is_empty():
+            continue
+        pts = np.concatenate([p+(np.roll(p, -1, 0)-p)*t for p in solid.to_polygons() for t in np.linspace(0, 1, 9)[:-1]])
+        dot = md.CrossSection.circle(.02, 8).translate((x, y))
+        if not (dot ^ solid).is_empty():
+            pts = np.vstack([pts, at])
+        far = np.sqrt(((pts[:, None]-rim[None])**2).sum(2)).max(1)
+        if far.min() > .97*drop+.1:
+            continue
+        foot = pts[far.argmin()]
+        ring = foot+thick*.45*np.array([(math.cos(a), math.sin(a)) for a in np.linspace(0, 2*math.pi, 9)[:-1]])
+        cloud = [(*q, h) for q in rim for h in (z-.05, z+.35)]+[(*q, h) for q in ring for h in (z-drop-.5, z-drop)]
+        return md.Manifold.hull_points(np.array(cloud, np.float64))
+    return None
+
+
+def _under(body, spot, reach, thick):
+    """Whatever it takes to carry one spot: a wedge, a row of them, or solid down to the bed."""
+    z, x, y, rim, part = spot
+    one = _wedge(body, spot, reach, thick)
+    if one:
+        return [one]
+    if rim is not None and np.ptp(rim, 0).max() > 3:
+        side = np.concatenate([rim+(np.roll(rim, -1, 0)-rim)*t for t in np.linspace(0, 1, 9)[:-1]])
+        row = []
+        for q in side:
+            if all(np.hypot(*(q-o)) > 3.5 for o in row):
+                row.append(q)
+        row.sort(key=lambda q: q[np.ptp(rim, 0).argmax()])
+        row = [(q, w) for q, w in ((q, _wedge(body, (z, *q, None), reach, thick)) for q in row) if w]
+        if row:     # neighbours run together into one fillet
+            deep = [w.bounding_box()[5]-w.bounding_box()[2] for _, w in row]
+            return [w for _, w in row]+[md.Manifold.batch_hull([row[i][1], row[i+1][1]]) for i in range(len(row)-1)
+                                        if np.hypot(*(row[i][0]-row[i+1][0])) < 7 and max(deep[i:i+2]) < 4]
+    if z < 8 and (body ^ md.Manifold.extrude(part, z-.3)).volume() < .2*part.area()*z:
+        return [md.Manifold.extrude(part, z+.1)]
+    # A flat span over an opening: brackets as far in from each side as 45 degrees allows.
+    side = np.concatenate([p+(np.roll(p, -1, 0)-p)*t for p in part.to_polygons() for t in np.linspace(0, 1, 13)[:-1]])
+    side = side[np.argsort(np.hypot(*(side-[x, y]).T))]
+    tried, row = [], []
+    for q in side:
+        if len(row) == 2 or len(tried) == 60:
+            break
+        if all(np.hypot(*(q-o)) > .5 for o in tried) and all(np.hypot(*(q-o)) > 5 for o, _ in row):
+            tried.append(q)
+            w = _wedge(body, (z, *q, None), reach, thick)
+            if w:
+                row.append((q, w))
+    return [w for _, w in row]
+
+
+def mend(body, rounds=8, thick=.9, reach=16, heights=(.2, .16, .12, .24, .28), say=None, side=None):
+    """Prop every floating start, checking all the usual layer heights. No prop reaches past
+    x = +-side, for pieces that push into an opening. Returns (body, props, spots left)."""
+    drop = body.bounding_box()[2]
+    body = body.translate((0, 0, -drop))
+    count, stuck = 0, []
+    for layer in (*heights, *heights):
+        for turn in range(rounds):
+            stuck, props = [], []
+            for s in _starts(body, layer):
+                got = _under(body, s, reach, thick)
+                if side:
+                    got = [g.trim_by_plane((1, 0, 0), -side).trim_by_plane((-1, 0, 0), -side) for g in got]
+                props += got
+                if not got:
+                    stuck.append(tuple(round(v, 1) for v in s[:3]))
+            if not props:
+                break
+            count += len(props)
+            body = md.Manifold.batch_boolean([body, *props], md.OpType.Add)
+        if say:
+            say(layer, count, stuck)
+        if layer == heights[-1] and count == 0:
+            break
+    return body.translate((0, 0, drop)), count, stuck
 
 
 def check(job):

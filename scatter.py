@@ -1039,7 +1039,7 @@ def make(n):
     solid = c.settle(triangles)
     if c.unsettled:
         print(f"[!!] {name}: still floating at {np.round(c.unsettled, 1).tolist()}")
-    info = export_stl(solid, name+".stl")
+    info = export_stl(solid, name+".stl", settled=True)
     compact(info["path"])
     print(f"[OK] {name} {info['triangles']:,} tris | WT={info['watertight']} | {info['dims_mm']} | {info['volume_cm3']:.0f} cm3 | props {getattr(c, 'props', 0)} | within {c.tolerance:.3f} mm | {time.time()-start:.0f}s", flush=True)
 

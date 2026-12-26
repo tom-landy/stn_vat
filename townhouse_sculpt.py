@@ -635,7 +635,8 @@ def make(fname, build):
     loose = [i for i in body.islands() if i[2] > 0]
     if loose:
         print(f"[!!] {fname}: starts in mid-air at {loose}")
-    info = export_stl(fit(solid).trim_by_plane([0, 0, 1], 0), fname)
+    side = {"132": 18.28, "133": 20.78}.get(fname[:3])     # the doors push into an opening
+    info = export_stl(fit(solid).trim_by_plane([0, 0, 1], 0), fname, side=side)
     compact(info["path"])
     print(f"[OK] {fname} {info['triangles']:,} tris | WT={info['watertight']} | {info['dims_mm']} | within {body.tolerance:.3f} mm | {time.time()-start:.0f}s", flush=True)
 

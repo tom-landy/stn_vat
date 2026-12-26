@@ -725,8 +725,18 @@ def keep_main_shell(solid):
     return union_all(kept)
 
 
-def export_stl(manifold_obj, filename):
+def export_stl(manifold_obj, filename, settled=False, side=None):
+    """Write one piece. Unless it is already settled, anything a slicer would call a floating
+    region gets a small prop first, none of them past x = +-side (see slicer_check.py)."""
     manifold_obj = keep_main_shell(manifold_obj)
+    if not settled:
+        from sculpt import _separate
+        from slicer_check import mend
+        manifold_obj, props, left = mend(manifold_obj, side=side)
+        if props:
+            manifold_obj = _separate(keep_main_shell(manifold_obj))
+        if left:
+            print(f"[!!] {filename}: still floating at {left}")
     status = manifold_obj.status()
     if str(status) != "Error.NoError" and "No error" not in str(status):
         raise RuntimeError(f"Manifold error on {filename}: {status}")
@@ -1223,8 +1233,9 @@ def build_05_bunker_embrasure_wall():
         ))
 
     # 38-deg beveled concrete masonry grooves
+    # (open well past the weathered face, or its bulges leave loose slivers in front of the groove)
     for mz in [22.0, 29.5, 55.0]:
-        v_prof = [[-1.4, mz], [0.0, mz - 1.0], [1.0, mz], [0.0, mz + 1.35]]
+        v_prof = [[-3.0, mz - 1.0], [0.0, mz - 1.0], [1.0, mz], [-3.0, mz + 5.4]]
         cutters.append(extrude_x(v_prof, 84.0, x0=18.0).translate([0.0, Y_STEP_END - 2.4, 0.0]))
 
     bunker_carved = diff_all(bunker_body, cutters)
