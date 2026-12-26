@@ -768,11 +768,11 @@ def scene_street():
 # ---------------------------------------------------------------------------
 def scene_basilica():
     pal = setup_scene(
-        board_center=(10, -5, 118),
-        board_span=480,
+        board_center=(10, -5, 134),
+        board_span=520,
         table_z=-18.2,
-        cam_pos=(-385, -585, 410),
-        cam_target=(10, -5, 122),
+        cam_pos=(-420, -640, 445),
+        cam_target=(10, -5, 136),
         lens=44.0,
     )
     make_board(-175, 200, -155, 145, z_top=0.0, thickness=18.0, look=pal["cobble"], roll=0.9, clod=0.6)
@@ -863,11 +863,11 @@ def scene_tavern():
 
 def scene_belltower():
     pal = setup_scene(
-        board_center=(0, 0, 140),
-        board_span=460,
+        board_center=(0, 0, 142),
+        board_span=470,
         table_z=-16.2,
-        cam_pos=(-420, -625, 450),
-        cam_target=(0, 0, 142),
+        cam_pos=(-430, -640, 460),
+        cam_target=(0, 0, 144),
         lens=44.0,
     )
     make_board(-140, 140, -130, 130, z_top=0.0, thickness=16.0, look=pal["cobble"], roll=0.9, clod=0.6)
@@ -883,6 +883,25 @@ def scene_belltower():
         ("85",   15.0, -25.0, 150.6, 165.0),
     ], pal)
     return "card_belltower.jpg"
+
+
+def scene_doors():
+    pal = setup_scene(
+        board_center=(0, 0, 24),
+        board_span=190,
+        table_z=-12.2,
+        cam_pos=(-60, -175, 118),
+        cam_target=(0, 0, 24),
+        lens=48.0,
+    )
+    make_board(-78, 78, -56, 56, z_top=0.0, thickness=12.0, look=pal["cobble"], roll=0.7, clod=0.5, subs_x=64, subs_y=48)
+    # Street Door (132) showing plated/boarded outside; Basilica Door (133) turned 180° showing braced sandbagged inside!
+    put(132, -32.0,  6.0, 0.0,  -15.0, pal["timber"])
+    put(133,  34.0,  6.0, 0.0,  162.0, pal["timber"])
+    add_figures([
+        ("84", -4.0, -24.0, 0.2, 168.0),
+    ], pal)
+    return "card_doors.jpg"
 
 
 SCENES = {
@@ -907,6 +926,7 @@ SCENES = {
     "apothecary":           scene_apothecary,
     "tavern":               scene_tavern,
     "belltower":            scene_belltower,
+    "doors":                scene_doors,
 }
 
 
