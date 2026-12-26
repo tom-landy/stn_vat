@@ -8,6 +8,26 @@
     name="description"
     content="Interactive 3D viewer and 1-click kit ZIP bundles for 13 complete 32mm Trench Crusade FDM terrain kits (117 support-free STLs): Basilica of the Iron Word &amp; Frontline Street, Ironbound Crossing Fortified Bridge, The Deep Cut drop-in foam trenches, 50mm XPS Foam-Core Trench Works, Freestanding Modular Trench Network, The Crooked Line, Blackbell Junction, Last Vigil Abbey, Cinderbrook Farm, Battlefield Centerpieces, All-Faction Shrines, Blasted Forest, and Scatter &amp; Objectives."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Trench Crusade Terrain Foundry" />
+  <meta property="og:title" content="Trench Crusade — 13 Complete FDM Terrain Kits (117 STLs)" />
+  <meta
+    property="og:description"
+    content="117 support-free 32mm FDM terrain STLs in 1-click kit ZIPs: Syncretic Basilica &amp; 5 magnetized 3-story buildings, Ironbound Crossing bridge, 50mm XPS foam trenches, ruined railway &amp; scatter."
+  />
+  <meta property="og:url" content="https://trench-crusade-terrain.onrender.com/" />
+  <meta property="og:image" content="https://trench-crusade-terrain.onrender.com/previews/frontline_street.jpg" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Frontline Street and Basilica of the Iron Word 32mm FDM terrain diorama" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@tomlandy" />
+  <meta name="twitter:title" content="Trench Crusade — 13 Complete FDM Terrain Kits (117 STLs)" />
+  <meta
+    name="twitter:description"
+    content="117 support-free 32mm FDM terrain STLs in 1-click kit ZIPs: Syncretic Basilica, magnetized 3-story town street, fortified bridge, foam trenches &amp; scatter."
+  />
+  <meta name="twitter:image" content="https://trench-crusade-terrain.onrender.com/previews/frontline_street.jpg" />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -20,7 +40,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=135" />
+  <link rel="stylesheet" href="styles.css?v=136" />
 
   <script type="importmap">
     {
@@ -48,6 +68,7 @@
         <a href="#frontline-street">Street &amp; Basilica</a>
         <a href="#kits">All Kits</a>
         <a href="#workbench">3D Inspector</a>
+        <a href="#table-builds">Table Builds</a>
         <a href="#slicer-guide">Print Guide</a>
       </nav>
 
@@ -174,7 +195,7 @@
             <p class="eyebrow">Magnetized Lift-Off Architecture · 5 Buildings · 17 STLs</p>
             <h2>Frontline Street &amp; Syncretic Basilica</h2>
             <p class="section-sub">
-              Five detached 3-story ruined buildings engineered for fast, low-filament FDM printing — led by the Byzantine-Romanesque <strong>Basilica of the Iron Word</strong>. Every building downloads as a complete 3-floor ZIP; click <strong>3D</strong> on any floor to inspect it before downloading.
+              Five detached 3-story ruined buildings with dead-flat <strong>2.4 mm floors</strong>, recessed <strong>6 × 2 mm</strong> lift-off magnets, matching <strong>3.1″ &amp; 5.9″ decks</strong>, and built-in stairs — led by the Byzantine-Romanesque <strong>Basilica of the Iron Word</strong>.
             </p>
           </div>
           <div class="street-head-actions">
@@ -183,27 +204,8 @@
           </div>
         </div>
 
-        <div class="street-specs-strip" aria-label="Shared Frontline Street specifications">
-          <div class="street-spec-pill">
-            <strong>2.4 mm Flat Floors</strong>
-            <span>Dead-flat Z = 0 on all 15 tiers · low filament, zero lugs</span>
-          </div>
-          <div class="street-spec-pill">
-            <strong>6 × 2 mm Magnet Pockets</strong>
-            <span>6.3 × 2.3 mm recesses · 45° self-supporting underside ceilings</span>
-          </div>
-          <div class="street-spec-pill">
-            <strong>3.1″ &amp; 5.9″ Matching Decks</strong>
-            <span>78.4 mm &amp; 150.4 mm floor heights across all 5 buildings</span>
-          </div>
-          <div class="street-spec-pill">
-            <strong>Built-In Traversal</strong>
-            <span>Solid interior staircase + flush attic ladder in every building</span>
-          </div>
-        </div>
-
         <div class="kits-status-bar">
-          <p>Showing 6 Frontline Street sets (17 STLs) · Each building ZIP includes its matching door barricade</p>
+          <p>Showing 6 Frontline Street sets (17 STLs) · Each building ZIP includes its matching door barricade · PLA estimates at 10% infill</p>
           <div class="kits-status-actions">
             <button type="button" id="toggle-street-pieces" class="chip-btn">Expand piece grids</button>
           </div>
@@ -240,6 +242,7 @@
           <div class="kits-nav-top">
             <div class="pillar-tabs" role="tablist" aria-label="Filter kits by category">
               <button type="button" class="pillar-tab is-active" data-pillar="all" role="tab" aria-selected="true">All Kits <span>12</span></button>
+              <button type="button" class="pillar-tab" data-pillar="street" role="tab" aria-selected="false">Street &amp; Basilica <span>6</span></button>
               <button type="button" class="pillar-tab" data-pillar="trenchworks" role="tab" aria-selected="false">Trenchworks <span>4</span></button>
               <button type="button" class="pillar-tab" data-pillar="buildings" role="tab" aria-selected="false">Bridge, Ruins &amp; Rail <span>4</span></button>
               <button type="button" class="pillar-tab" data-pillar="battlefield" role="tab" aria-selected="false">Battlefield &amp; Scatter <span>4</span></button>
@@ -247,7 +250,7 @@
 
             <div class="kits-nav-right">
               <div class="kits-search-wrap">
-                <input id="piece-search" type="search" placeholder="Filter kits or pieces…" aria-label="Filter kits and pieces by keyword or number" autocomplete="off" />
+                <input id="piece-search" type="search" placeholder="Filter kits…" aria-label="Filter kits and pieces by keyword or number" autocomplete="off" />
                 <button type="button" id="reset-filters" class="chip-btn" hidden>Clear</button>
               </div>
               <div class="floor-choice-inline" id="catalog-floors" role="group" aria-label="Building floors for ruin sets">
@@ -395,6 +398,105 @@
 
             <ul id="piece-list" class="piece-list" role="listbox" aria-label="Select STL piece by kit"></ul>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Build a 4×4 Table — Starter Print Recipes -->
+    <section id="table-builds" class="section table-builds-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Where To Start · 4×4 ft Trench Crusade Layouts</p>
+            <h2>Build a 4×4 Table — Print Recipes</h2>
+            <p class="section-sub">
+              Three proven starter lists with estimated PLA weight (2–3 walls, 10% infill), minimum build-plate size, and magnet counts so you can fill a full 4×4 ft table without guessing.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-builds-grid">
+          <article class="table-recipe-card">
+            <a class="table-recipe-media" href="previews/deep_cut.jpg?v=136" target="_blank" rel="noopener" title="4×4 Deep Cut Foam Trench Board">
+              <img src="previews/deep_cut.jpg?v=136" alt="4×4 Deep Cut 50 mm XPS foam trench board layout" width="1440" height="900" loading="lazy" />
+              <span class="kit-banner-badge">Recipe 01 · Sunken Trenches</span>
+            </a>
+            <div class="table-recipe-body">
+              <h3 class="table-recipe-title">4×4 Deep Cut Foam Trench Board</h3>
+              <div class="kit-meta-pills">
+                <span class="kit-meta-pill is-print-stat">~1.8 kg PLA</span>
+                <span class="kit-meta-pill is-print-stat">220 mm Bed</span>
+                <span class="kit-meta-pill">50 mm XPS Foam</span>
+              </div>
+              <ul class="table-recipe-list">
+                <li><strong>1× The Deep Cut Core</strong> (~1,365 g) — cut 60 mm lanes out of 50 mm XPS foam for 1 ft trenches on each side</li>
+                <li><strong>1× Scatter &amp; Objectives</strong> (~410 g) — craters, wire, dragon’s teeth &amp; shrines across the 2 ft center</li>
+                <li><strong>Optional link:</strong> add <strong>FC-50 Links</strong> (124–126) or drop <strong>Ironbound Crossing</strong> over a lane</li>
+              </ul>
+              <div class="table-recipe-actions">
+                <a class="btn btn-primary btn-sm" href="stl/deep_cut.zip?v=136" download>Download Deep Cut (.zip)</a>
+                <div class="kit-extra-links">
+                  <a href="#kit-deep" data-jump-kit="deep">Deep Cut</a>
+                  <a href="#kit-scatter" data-jump-kit="scatter">Scatter</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="table-recipe-card">
+            <a class="table-recipe-media" href="previews/frontline_street.jpg?v=136" target="_blank" rel="noopener" title="4×4 Ruined Frontline Town & Basilica">
+              <img src="previews/frontline_street.jpg?v=136" alt="4×4 Ruined Frontline Town and Basilica of the Iron Word layout" width="1440" height="900" loading="lazy" />
+              <span class="kit-banner-badge">Recipe 02 · Urban Skirmish</span>
+            </a>
+            <div class="table-recipe-body">
+              <h3 class="table-recipe-title">4×4 Ruined Frontline Town &amp; Basilica</h3>
+              <div class="kit-meta-pills">
+                <span class="kit-meta-pill is-print-stat">~3.0 kg PLA</span>
+                <span class="kit-meta-pill is-print-stat">220 mm Bed</span>
+                <span class="kit-meta-pill">96× 6×2 Magnets</span>
+              </div>
+              <ul class="table-recipe-list">
+                <li><strong>1× Frontline Street Bundle</strong> (~2,980 g, 17 STLs) — Basilica + 4 lift-off 3-story buildings &amp; doors</li>
+                <li><strong>1× Scatter &amp; Objectives</strong> (~410 g) — street barricades, shell craters &amp; scenario objectives</li>
+                <li><strong>Rulebook fit:</strong> Basilica counts as two ruins (&gt;8″), meeting the 6-ruin <em>Decimated Ruins</em> spec</li>
+              </ul>
+              <div class="table-recipe-actions">
+                <a class="btn btn-primary btn-sm" href="stl/frontline_street.zip?v=136" download>Download Street Bundle (.zip)</a>
+                <div class="kit-extra-links">
+                  <a href="#frontline-street">View Street ↑</a>
+                  <a href="#kit-scatter" data-jump-kit="scatter">Scatter</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="table-recipe-card">
+            <a class="table-recipe-media" href="previews/fortified_bridge_diorama.jpg?v=136" target="_blank" rel="noopener" title="4×4 Canal Crossing & Ruined Strongpoint">
+              <img src="previews/fortified_bridge_diorama.jpg?v=136" alt="4×4 Ironbound Crossing canal bridge and ruined strongpoint layout" width="1440" height="900" loading="lazy" />
+              <span class="kit-banner-badge">Recipe 03 · 180 mm Mini-Bed Ready</span>
+            </a>
+            <div class="table-recipe-body">
+              <h3 class="table-recipe-title">4×4 Canal Crossing &amp; Ruined Strongpoint</h3>
+              <div class="kit-meta-pills">
+                <span class="kit-meta-pill is-print-stat">~2.3 kg PLA</span>
+                <span class="kit-meta-pill is-print-stat">180 mm Bed</span>
+                <span class="kit-meta-pill">12× 6×2 Magnets</span>
+              </div>
+              <ul class="table-recipe-list">
+                <li><strong>1× Ironbound Crossing</strong> (~900 g) — central canal bridge with swappable intact &amp; breached spans</li>
+                <li><strong>1× Abbey + 1× Farm</strong> (~565 g floorless) — fast single-piece ruins anchoring both flanks</li>
+                <li><strong>1× Freestanding Trenches</strong> (~790 g) — mud-berm firing lines with zero foam cutting required</li>
+              </ul>
+              <div class="table-recipe-actions">
+                <a class="btn btn-primary btn-sm" href="stl/fortified_bridge.zip?v=136" download>Download Bridge Kit (.zip)</a>
+                <div class="kit-extra-links">
+                  <a href="#kit-bridge" data-jump-kit="bridge">Bridge</a>
+                  <a href="#kit-abbey" data-jump-kit="abbey">Abbey</a>
+                  <a href="#kit-trench" data-jump-kit="trench">Trenches</a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -573,6 +675,6 @@
     </figure>
   </div>
 
-  <script type="module" src="app.js?v=135"></script>
+  <script type="module" src="app.js?v=136"></script>
 </body>
 </html>

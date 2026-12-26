@@ -1498,7 +1498,7 @@ const KITS = [
     range: 'Pieces 127–131',
     desc: '5-piece modular river & canal crossing with a 50 mm-high cobblestone deck (86 mm wide) that sits dead-flush with 50 mm XPS foam banks or connects to flat battle mats via stepped Approach Ramps: intact & shell-breached twin-arch spans (with exposed steel girders & assault planks), 3.1" Bridgehead Gatehouse, and 50 mm Canal Quay Wall.',
     banner: 'previews/fortified_bridge_diorama.jpg',
-    specs: ['50 mm Foam OR Flat Table', '86 mm Clear Roadway', '6×2 mm Magnet Ends', 'Supports OFF'],
+    specs: ['~900 g PLA', '180 mm Bed', '50 mm Foam OR Flat Table', '6×2 mm Magnet Ends'],
     downloads: [
       { label: 'Download Full Bridge Kit (5 STLs · 1.2 MB .zip)', href: 'stl/fortified_bridge.zip', primary: true },
     ],
@@ -1517,7 +1517,7 @@ const KITS = [
     range: 'Pieces 94–111 & 124–126',
     desc: 'One-piece sunken trench lanes (floor + both walls together) that drop into 60 mm-wide channels cut from standard 50 mm XPS foam, with loose sandbag & wire parapets plus FC-50 junction, sap head, and footbridge.',
     banner: 'previews/deep_cut.jpg',
-    specs: ['50 mm XPS Foam Drop-In', '60 mm Cut Grid', '32 mm Base Lanes', 'Supports OFF'],
+    specs: ['~1,365 g PLA', '220 mm Bed', '50 mm XPS Drop-In', '60 mm Cut Grid'],
     downloads: [
       { label: 'Download Core Set (18 STLs · 83.6 MB .zip)', href: 'stl/deep_cut.zip', primary: true },
       { label: 'Download FC-50 Links (3 STLs · 10.8 MB .zip)', href: 'stl/deep_cut_links.zip', primary: false },
@@ -1540,7 +1540,7 @@ const KITS = [
     range: 'Pieces 50–65',
     desc: 'Modular sunken trench revetment liners with dead-flat 50 mm glue-keyed backs designed to wrap 60 mm-multiple XPS foam blocks — includes 4 wall styles, 90°/45° bastion corners, dugout portal, MG bay, stairs, breach, duckboards, parapet cap & 150 mm bridge.',
     banner: 'previews/foam_trench_diorama.jpg',
-    specs: ['50 mm XPS Foam-Wrap', '60 mm Grid Multiples', '32 mm Firestep', 'Supports OFF'],
+    specs: ['~900 g PLA', '180 mm Bed', '50 mm XPS Foam-Wrap', '60 mm Grid Multiples'],
     downloads: [
       { label: 'Download Full Kit (16 STLs · 8.3 MB .zip)', href: 'stl/foam_trench_works.zip', primary: true },
     ],
@@ -1563,7 +1563,7 @@ const KITS = [
     range: 'Pieces 01–07 & 15–19',
     desc: 'Complete tabletop trenchworks with sloped outer mud berms (no foam required): corrugated iron, heavy timber & Gothic concrete walls, 90° inner/outer zigzag corners, bunker embrasure, artillery breach, end-caps, assault steps, duckboards & crossing bridge.',
     banner: 'previews/diorama_assembly.jpg',
-    specs: ['No Foam Needed', '34 / 12 / 36 mm Profile', 'Zigzag Fire-Bays', 'Supports OFF'],
+    specs: ['~790 g PLA', '180 mm Bed', 'No Foam Needed', '34 / 12 / 36 mm Profile'],
     downloads: [
       { label: 'Download Full Kit (12 STLs · 6.1 MB .zip)', href: 'stl/modular_trench_network.zip', primary: true },
     ],
@@ -1584,7 +1584,7 @@ const KITS = [
     range: 'Pieces 66–68',
     desc: 'Expansion kit matching the exact 34/12/36 mm Freestanding Trench Network profile: ground-level arched Sally Port gate for 40 mm bases plus inner and outer 45° zigzag trench bends.',
     banner: 'previews/crooked_line.jpg',
-    specs: ['Matches Freestanding Kit', '45° Zigzag Angles', '40 mm Gate Clearance', 'Supports OFF'],
+    specs: ['~240 g PLA', '180 mm Bed', 'Matches Freestanding Kit', '45° Zigzag Angles'],
     downloads: [
       { label: 'Download Full Kit (3 STLs · 2.4 MB .zip)', href: 'stl/crooked_line.zip', primary: true },
     ],
@@ -1606,7 +1606,7 @@ const KITS = [
     floorPreview: true,
     hasFloorless: true,
     zipBase: 'blackbell_junction',
-    specs: ['Floorless & With-Floor', 'Sculpted Brick & Iron', '32–40 mm Lanes', 'Supports OFF'],
+    specs: ['~935 g PLA', '256 mm Bed', 'Floorless & With-Floor', 'Sculpted Brick & Iron'],
     downloads: [
       { label: 'Download Full Kit (6 STLs · 21.3 MB .zip)', setZip: 'blackbell_junction', primary: true },
     ],
@@ -1629,7 +1629,7 @@ const KITS = [
     floorPreview: true,
     hasFloorless: true,
     zipBase: 'last_vigil_abbey',
-    specs: ['Floorless & With-Floor', 'Thin 4.8 mm Walls', 'Single-Piece Prints', 'Supports OFF'],
+    specs: ['~290 g PLA', '180 mm Bed', 'Floorless & With-Floor', 'Thin 4.8 mm Walls'],
     downloads: [
       { label: 'Download Full Kit (3 STLs · 0.6 MB .zip)', setZip: 'last_vigil_abbey', primary: true },
     ],
@@ -1652,7 +1652,7 @@ const KITS = [
     floorPreview: true,
     hasFloorless: true,
     zipBase: 'cinderbrook_farm',
-    specs: ['Floorless & With-Floor', 'Thin 3.6–4.8 mm Walls', 'Single-Piece Prints', 'Supports OFF'],
+    specs: ['~275 g PLA', '180 mm Bed', 'Floorless & With-Floor', 'Thin 3.6–4.8 mm Walls'],
     downloads: [
       { label: 'Download Full Kit (3 STLs · 0.7 MB .zip)', setZip: 'cinderbrook_farm', primary: true },
     ],
@@ -1675,7 +1675,7 @@ const KITS = [
     floorPreview: true,
     hasFloorless: true,
     zipBase: 'battlefield_centerpieces',
-    specs: ['3″+ Elevated Decks', 'Heavy LoS Blockers', 'Artillery & Tank', 'Supports OFF'],
+    specs: ['~560 g PLA', '180 mm Bed', '3″+ Elevated Decks', 'Heavy LoS Blockers'],
     downloads: [
       { label: 'Download Full Kit (6 STLs · 2.5 MB .zip)', setZip: 'battlefield_centerpieces', primary: true },
     ],
@@ -1694,7 +1694,7 @@ const KITS = [
     range: 'Pieces 26–33',
     desc: 'Iconic faction-themed terrain covering all core Trench Crusade armies: Iron Sultanate wall & brazier, Heretic Legion wall & hell-pyramid, Black Grail blight pool & ossuary well, Trench Pilgrim Golgotha cross, and Court of the Serpent infernal altar.',
     banner: 'previews/faction_terrain_diorama.jpg',
-    specs: ['All Core Factions', 'Walls Match 34/12/36 Profile', 'LoS & Objectives', 'Supports OFF'],
+    specs: ['~395 g PLA', '180 mm Bed', 'All Core Factions', 'Matches 34/12/36 Profile'],
     downloads: [
       { label: 'Download Full Kit (8 STLs · 2.7 MB .zip)', href: 'stl/faction_terrain.zip', primary: true },
     ],
@@ -1713,7 +1713,7 @@ const KITS = [
     range: 'Pieces 41–43',
     desc: 'Three artillery-shattered woodland pieces for breaking sightlines across No-Man\'s-Land: Shattered Copse, Shell-Torn Clearing (fits a 32 mm base at center), and Deadfall Barricade.',
     banner: 'previews/blasted_forest_diorama.jpg',
-    specs: ['Max 28.9° Overhang', 'Flat Bases', 'LoS & Cover', 'Supports OFF'],
+    specs: ['~120 g PLA', '180 mm Bed', 'Max 28.9° Overhang', 'Flat Bases'],
     downloads: [
       { label: 'Download Full Kit (3 STLs · 0.9 MB .zip)', href: 'stl/blasted_forest.zip', primary: true },
     ],
@@ -1732,7 +1732,7 @@ const KITS = [
     range: 'Pieces 08–14 & 34–40',
     desc: 'Complete 14-piece battlefield dressing & scenario objective kit: sandbag barricades, shell craters, barbed wire, ammo crates, grave cairn, shell dump, shattered shrine, dragon\'s teeth, Czech hedgehogs, field radio post, reliquary chest, mud sump, dugout door & War Organ.',
     banner: 'previews/scatter_objectives_diorama.jpg',
-    specs: ['14 Battlefield Pieces', 'Scenario Objectives', 'Dangerous & Cover Terrain', 'Supports OFF'],
+    specs: ['~410 g PLA', '180 mm Bed', '14 Battlefield Pieces', 'Scenario Objectives'],
     downloads: [
       { label: 'Download Full Kit (14 STLs · 3.6 MB .zip)', href: 'stl/scatter_and_objectives.zip', primary: true },
     ],
@@ -1757,7 +1757,7 @@ const STREET_BUILDINGS = [
     banner: 'previews/card_basilica.jpg',
     zip: 'stl/syncretic_basilica.zip',
     btnLabel: 'Download Basilica + Door (4 STLs · 13.5 MB .zip)',
-    specs: ['208 × 161 × 294 mm', '24 × 6×2 mm Magnets', 'Fits 220 mm Bed', 'Supports OFF'],
+    specs: ['~790 g PLA', '220 mm Bed', '208 × 161 × 294 mm', '24 × 6×2 mm Magnets'],
     extras: [
       { label: 'Exploded view', href: 'previews/syncretic_basilica.png' },
       { label: 'Sheet 30', href: 'previews/sheet_30_syncretic_basilica.png' },
@@ -1776,7 +1776,7 @@ const STREET_BUILDINGS = [
     banner: 'previews/card_townhouse.jpg',
     zip: 'stl/fortified_townhouse.zip',
     btnLabel: 'Download Building + Door (4 STLs · 11.8 MB .zip)',
-    specs: ['148 × 124 × 260 mm', '18 × 6×2 mm Magnets', '3.1" & 5.9" Decks', 'Supports OFF'],
+    specs: ['~535 g PLA', '180 mm Bed', '148 × 124 × 260 mm', '18 × 6×2 mm Magnets'],
     extras: [
       { label: 'Exploded view', href: 'previews/fortified_townhouse.png' },
       { label: 'Sheet 22', href: 'previews/sheet_22_fortified_townhouse.png' },
@@ -1795,7 +1795,7 @@ const STREET_BUILDINGS = [
     banner: 'previews/card_apothecary.jpg',
     zip: 'stl/ruined_apothecary.zip',
     btnLabel: 'Download Building + Door (4 STLs · 12.3 MB .zip)',
-    specs: ['116 × 148 × 250 mm', '16 × 6×2 mm Magnets', 'Crow-Stepped Gable', 'Supports OFF'],
+    specs: ['~535 g PLA', '180 mm Bed', '116 × 148 × 250 mm', '16 × 6×2 mm Magnets'],
     extras: [
       { label: 'Exploded view', href: 'previews/card_apothecary.png' },
       { label: 'Sheet 27', href: 'previews/sheet_27_ruined_apothecary.png' },
@@ -1814,7 +1814,7 @@ const STREET_BUILDINGS = [
     banner: 'previews/card_tavern.jpg',
     zip: 'stl/black_chalice_tavern.zip',
     btnLabel: 'Download Building + Door (4 STLs · 12.7 MB .zip)',
-    specs: ['172 × 116 × 254 mm', '22 × 6×2 mm Magnets', 'Dormer Loft', 'Supports OFF'],
+    specs: ['~580 g PLA', '220 mm Bed', '172 × 116 × 254 mm', '22 × 6×2 mm Magnets'],
     extras: [
       { label: 'Exploded view', href: 'previews/card_tavern.png' },
       { label: 'Sheet 28', href: 'previews/sheet_28_black_chalice_tavern.png' },
@@ -1833,7 +1833,7 @@ const STREET_BUILDINGS = [
     banner: 'previews/card_belltower.jpg',
     zip: 'stl/belltower_gatehouse.zip',
     btnLabel: 'Download Building + Door (4 STLs · 12.8 MB .zip)',
-    specs: ['116 × 116 × 299 mm', '16 × 6×2 mm Magnets', '42 mm Street Arch', 'Supports OFF'],
+    specs: ['~520 g PLA', '180 mm Bed', '116 × 116 × 299 mm', '16 × 6×2 mm Magnets'],
     extras: [
       { label: 'Exploded view', href: 'previews/card_belltower.png' },
       { label: 'Sheet 29', href: 'previews/sheet_29_belltower_gatehouse.png' },
@@ -1852,7 +1852,7 @@ const STREET_BUILDINGS = [
     banner: 'previews/card_doors.jpg',
     zip: 'stl/door_barricades.zip',
     btnLabel: 'Download Doors (2 STLs · 3.1 MB .zip)',
-    specs: ['No Glue Required', 'Fits All 5 Buildings', 'Boarded & Braced', 'Supports OFF'],
+    specs: ['~25 g PLA', '180 mm Bed', 'No Glue Required', 'Fits All 5 Buildings'],
     extras: [
       { label: 'Sheet 33', href: 'previews/sheet_33_door_barricades.png' },
     ],
@@ -2433,6 +2433,13 @@ function appendPieceCards(pieceGrid, pieces) {
   });
 }
 
+function renderSpecPills(specs) {
+  return (specs || []).map(s => {
+    const isPrint = /^~\d|mm Bed$/i.test(s);
+    return `<span class="kit-meta-pill${isPrint ? ' is-print-stat' : ''}">${s}</span>`;
+  }).join('');
+}
+
 function renderStreetBuildings() {
   if (!streetStack) return;
   streetStack.innerHTML = '';
@@ -2446,8 +2453,8 @@ function renderStreetBuildings() {
     panel.className = 'kit-panel' + (collapseStreetPieces ? ' is-collapsed' : '');
     panel.id = `building-${b.key}`;
 
-    const bannerSrc = `${b.banner}?v=135`;
-    const specsHtml = (b.specs || []).map(s => `<span class="kit-meta-pill">${s}</span>`).join('');
+    const bannerSrc = `${b.banner}?v=136`;
+    const specsHtml = renderSpecPills(b.specs);
     const extrasHtml = (b.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
 
     panel.innerHTML = `
@@ -2468,7 +2475,7 @@ function renderStreetBuildings() {
           </div>
           <div class="kit-meta-pills">${specsHtml}</div>
           <div class="kit-actions">
-            <a class="btn btn-primary btn-sm" href="${b.zip}?v=135" download>${b.btnLabel}</a>
+            <a class="btn btn-primary btn-sm" href="${b.zip}?v=136" download>${b.btnLabel}</a>
             <div class="kit-extra-links">${extrasHtml}</div>
           </div>
         </div>
@@ -2499,6 +2506,7 @@ function renderStreetBuildings() {
 function renderKits() {
   const words = normalize(search.value).split(/\s+/).filter(Boolean);
   const isSearching = words.length > 0;
+  const isStreetTab = activePillar === 'street';
   kitsStack.innerHTML = '';
 
   // Keep the leading Street & Basilica pill, rebuild dynamic kit jump pills
@@ -2508,12 +2516,13 @@ function renderKits() {
   const matchedKits = [];
   const allShownPieces = [];
 
-  // When searching, also surface matching Frontline Street & Basilica buildings!
-  if (isSearching && (activePillar === 'all' || activePillar === 'buildings')) {
+  // Show Frontline Street & Basilica inside #kits when Street tab is active OR during search
+  if (isStreetTab || (isSearching && (activePillar === 'all' || activePillar === 'buildings'))) {
     STREET_BUILDINGS.forEach(b => {
       const bText = normalize([b.name, b.title, b.desc, b.aliases].join(' '));
-      const bPieces = b.pieceIds.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
-      const headerMatches = words.every(w => bText.includes(w));
+      const ids = isStreetTab ? (b.zipPieceIds || b.pieceIds) : b.pieceIds;
+      const bPieces = ids.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
+      const headerMatches = !isSearching || words.every(w => bText.includes(w));
       const matchingPieces = headerMatches
         ? bPieces
         : bPieces.filter(p => pieceMatchesWords(p, bText, words));
@@ -2523,21 +2532,25 @@ function renderKits() {
     });
   }
 
-  KITS.forEach(kit => {
-    if (activePillar !== 'all' && kit.pillar !== activePillar) return;
-    const kitText = normalize([kit.title, kit.shortName, kit.desc, kit.pillarLabel, kit.aliases].join(' '));
-    const kitPieces = kit.pieceIds.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
+  if (!isStreetTab) {
+    KITS.forEach(kit => {
+      if (activePillar !== 'all' && kit.pillar !== activePillar) return;
+      const kitText = normalize([kit.title, kit.shortName, kit.desc, kit.pillarLabel, kit.aliases].join(' '));
+      const kitPieces = kit.pieceIds.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
 
-    const kitHeaderMatches = isSearching && words.every(w => kitText.includes(w));
-    const matchingPieces = !isSearching || kitHeaderMatches
-      ? kitPieces
-      : kitPieces.filter(p => pieceMatchesWords(p, kitText, words));
+      const kitHeaderMatches = isSearching && words.every(w => kitText.includes(w));
+      const matchingPieces = !isSearching || kitHeaderMatches
+        ? kitPieces
+        : kitPieces.filter(p => pieceMatchesWords(p, kitText, words));
 
-    if (!matchingPieces.length) return;
-    matchedKits.push({ kit, pieces: matchingPieces, totalPieces: kitPieces.length });
-    allShownPieces.push(...matchingPieces);
-  });
+      if (!matchingPieces.length) return;
+      matchedKits.push({ kit, pieces: matchingPieces, totalPieces: kitPieces.length });
+      allShownPieces.push(...matchingPieces);
+    });
+  }
 
+  // Dedupe piece count for display when Street tab includes shared door barricades across buildings
+  const uniquePieceIds = new Set(allShownPieces.map(p => p.id));
   visiblePieces = allShownPieces.length ? allShownPieces : PIECES;
   resetFilters.hidden = !isSearching && activePillar === 'all';
 
@@ -2548,11 +2561,16 @@ function renderKits() {
   });
 
   const totalMatches = matchedStreet.length + matchedKits.length;
-  const totalPieceCount = allShownPieces.length;
+  const totalPieceCount = uniquePieceIds.size;
   if (totalMatches) {
-    const label = isSearching
-      ? `Found ${totalMatches} ${totalMatches === 1 ? 'set' : 'sets'} (${totalPieceCount} ${totalPieceCount === 1 ? 'piece' : 'pieces'}) matching "${search.value.trim()}"`
-      : `Showing ${matchedKits.length} ${matchedKits.length === 1 ? 'kit' : 'kits'} (${totalPieceCount} ${totalPieceCount === 1 ? 'piece' : 'pieces'}) · Plus 5 magnetized buildings & doors above`;
+    let label;
+    if (isSearching) {
+      label = `Found ${totalMatches} ${totalMatches === 1 ? 'set' : 'sets'} (${totalPieceCount} ${totalPieceCount === 1 ? 'piece' : 'pieces'}) matching "${search.value.trim()}"`;
+    } else if (isStreetTab) {
+      label = `Showing ${matchedStreet.length} Frontline Street & Basilica sets (${totalPieceCount} STLs) · 10% infill PLA estimates`;
+    } else {
+      label = `Showing ${matchedKits.length} ${matchedKits.length === 1 ? 'kit' : 'kits'} (${totalPieceCount} ${totalPieceCount === 1 ? 'piece' : 'pieces'}) · Plus 6 Street & Basilica sets`;
+    }
     document.getElementById('result-count').textContent = label;
   } else {
     document.getElementById('result-count').textContent = 'No kits or buildings match your search — try clearing the filter.';
@@ -2569,22 +2587,48 @@ function renderKits() {
     return;
   }
 
-  // Render matched Frontline Street & Basilica cards first during search
+  // Auto-expand kit piece grids during active search; otherwise respect collapseAllPieces (default collapsed)
+  const startCollapsed = !isSearching && collapseAllPieces;
+
+  // Render Frontline Street & Basilica cards (when Street tab is selected OR matched during search)
   matchedStreet.forEach(({ building, pieces, totalPieces }) => {
+    const targetId = `kit-street-${building.key}`;
+    if (isStreetTab) {
+      const pill = document.createElement('a');
+      pill.className = 'kit-jump-pill';
+      pill.href = `#${targetId}`;
+      pill.dataset.kitPill = `street-${building.key}`;
+      pill.textContent = `${building.name} (${pieces.length})`;
+      pill.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        scrollToTarget(document.getElementById(targetId), `#${targetId}`);
+      });
+      kitJumpStrip.appendChild(pill);
+    }
+
+    const panelCollapsed = isSearching ? false : startCollapsed;
     const panel = document.createElement('article');
-    panel.className = 'kit-panel is-street-match';
-    const bannerSrc = `${building.banner}?v=135`;
-    const specsHtml = (building.specs || []).map(s => `<span class="kit-meta-pill">${s}</span>`).join('');
+    panel.className = 'kit-panel' + (isSearching ? ' is-street-match' : '') + (panelCollapsed ? ' is-collapsed' : '');
+    panel.id = targetId;
+
+    const bannerSrc = `${building.banner}?v=136`;
+    const specsHtml = renderSpecPills(building.specs);
+    const extrasHtml = (building.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
+    const contentsTitle = isSearching && pieces.length < totalPieces
+      ? `Matched <strong>${pieces.length}</strong> of <strong>${totalPieces}</strong> STLs`
+      : `Included in this ZIP — <strong>${totalPieces}</strong> support-free STLs`;
+
     panel.innerHTML = `
       <div class="kit-header">
         <a class="kit-banner" href="${bannerSrc}" target="_blank" rel="noopener" title="${building.title}">
           <img src="${bannerSrc}" alt="${building.title}" width="1440" height="900" loading="lazy" />
-          <span class="kit-banner-badge">Frontline Street</span>
+          <span class="kit-banner-badge">${isSearching ? 'Frontline Street' : `${totalPieces} STLs in 1 ZIP`}</span>
         </a>
         <div class="kit-info">
           <div>
             <div class="kit-eyebrow">
-              <span>Frontline Street &amp; Basilica</span>
+              <span>${building.pillarLabel}</span>
               <span>·</span>
               <span>${building.range}</span>
             </div>
@@ -2593,17 +2637,20 @@ function renderKits() {
           </div>
           <div class="kit-meta-pills">${specsHtml}</div>
           <div class="kit-actions">
-            <a class="btn btn-primary btn-sm" href="${building.zip}?v=135" download>${building.btnLabel}</a>
+            <a class="btn btn-primary btn-sm" href="${building.zip}?v=136" download>${building.btnLabel}</a>
             <div class="kit-extra-links">
-              <a href="#building-${building.key}" data-jump-street="${building.key}">View in Street ↑</a>
+              ${extrasHtml}
+              <a href="#building-${building.key}" data-jump-street="${building.key}">Top Section ↑</a>
             </div>
           </div>
         </div>
       </div>
       <div class="kit-contents">
         <div class="kit-contents-bar">
-          <span class="kit-contents-title">Matched <strong>${pieces.length}</strong> of <strong>${totalPieces}</strong> STLs</span>
-          <button type="button" class="chip-btn btn-toggle-kit-pieces" aria-expanded="true">Hide pieces</button>
+          <span class="kit-contents-title">${contentsTitle}</span>
+          <button type="button" class="chip-btn btn-toggle-kit-pieces" aria-expanded="${String(!panelCollapsed)}">
+            ${panelCollapsed ? `Show ${pieces.length} pieces ▾` : 'Hide pieces ▴'}
+          </button>
         </div>
         <div class="kit-piece-grid"></div>
       </div>
@@ -2624,9 +2671,6 @@ function renderKits() {
     kitsStack.appendChild(panel);
   });
 
-  // Auto-expand kit piece grids during active search; otherwise respect collapseAllPieces (default collapsed)
-  const startCollapsed = !isSearching && collapseAllPieces;
-
   matchedKits.forEach(({ kit, pieces, totalPieces }) => {
     const pill = document.createElement('a');
     pill.className = 'kit-jump-pill';
@@ -2644,13 +2688,13 @@ function renderKits() {
     panel.className = 'kit-panel' + (startCollapsed ? ' is-collapsed' : '');
     panel.id = `kit-${kit.key}`;
 
-    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=135`;
+    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=136`;
     const downloadsHtml = kit.downloads.map(dl => {
       if (dl.setZip) {
         const res = resolveSetZip(dl.setZip);
         return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
       }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=135" download>${dl.label}</a>`;
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=136" download>${dl.label}</a>`;
     }).join('');
 
     const extrasHtml = (kit.extras || []).map(ex => {
@@ -2660,7 +2704,7 @@ function renderKits() {
       return `<a ${fpAttr} href="${href}" ${attrs}>${ex.label}</a>`;
     }).join('');
 
-    const specsHtml = (kit.specs || []).map(s => `<span class="kit-meta-pill">${s}</span>`).join('');
+    const specsHtml = renderSpecPills(kit.specs);
 
     const filterNote = pieces.length < totalPieces
       ? `Showing <strong>${pieces.length}</strong> matching of <strong>${totalPieces}</strong> STLs included in this ZIP`
@@ -2773,7 +2817,7 @@ function readFilters() {
   const pillarParam = params.get('pillar');
   const legacy = params.get('set') || params.get('category');
 
-  if (pillarParam && ['all', 'trenchworks', 'buildings', 'battlefield'].includes(pillarParam)) {
+  if (pillarParam && ['all', 'street', 'trenchworks', 'buildings', 'battlefield'].includes(pillarParam)) {
     activePillar = pillarParam;
   } else if (legacy) {
     if (legacy === 'townhouse') {
