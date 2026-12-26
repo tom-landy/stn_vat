@@ -142,6 +142,7 @@ def verify_coverage():
         "stl/faction_terrain.zip",
         "stl/blasted_forest.zip",
         "stl/scatter_and_objectives.zip",
+        "stl/objective_markers.zip",
     ]
     covered = set()
     for rel_zip in kit_zips:

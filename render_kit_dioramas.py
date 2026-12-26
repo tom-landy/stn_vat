@@ -750,6 +750,20 @@ def newcomers():
     shoot("scatter_new_pieces", b, view=(-130, -822, 800), sun=(-900, -300, 820), floor=b.finish(), ground=.86)
 
 
+def markers():
+    """The six objective markers, 144-149, with somebody arguing over each."""
+    b = Board(-128, 130, -74, 78, 25, 1.6, 1.2)
+    for p, x, y, a, c in (("144", -84, 26, 0, "iron"), ("148", -28, 34, 6, "timber"), ("146", 32, 32, -4, "stone"), ("149", 88, 34, 0, "iron"),
+                          ("145", -52, -30, 8, "timber"), ("147", 46, -36, -8, "timber")):
+        put(p, x, y, 0, a, c, **SCRAP)
+    for c in ((-4, -48, 15, 5), (100, -56, 13, 4), (-108, -48, 14, 4), (62, 66, 14, 4)):
+        b.crater(*c)
+    b.rubble(260, None, 1.7)
+    b.flood(-3.2)
+    crew(("75", -4, -4, 0, 0), ("84", -98, -22, 0, 150), ("85", -4, 62, 0, 20), ("88", 104, -18, 0, 240))
+    shoot("objective_markers", b, view=(-90, -620, 430), sun=(-700, -300, 560), floor=b.finish(), ground=.86)
+
+
 HOMES = dict(
     apothecary=((112, 113, 114), [dict(paint="stone"), dict(paint="brick"), dict(paint="brick", roof=(6, "tile"))]),
     tavern=((115, 116, 117), [dict(paint="stone"), dict(paint="plaster"), dict(paint="plaster", roof=(6, "tile"))]),
@@ -797,7 +811,7 @@ def doors():
 
 
 SCENES = dict(
-    bridge=bridge, trench=trench, foam=foam, crooked=crooked, faction=faction, forest=forest, scatter=scatter, newcomers=newcomers, street=street, doors=doors,
+    bridge=bridge, trench=trench, foam=foam, crooked=crooked, faction=faction, forest=forest, scatter=scatter, newcomers=newcomers, markers=markers, street=street, doors=doors,
     **{n: lambda f=f: f(True) for n, f in dict(rail=rail, platform=platform, abbey=abbey, farm=farm, centre=centre).items()},
     **{n+"_floor": lambda f=f: f(False) for n, f in dict(rail=rail, platform=platform, abbey=abbey, farm=farm, centre=centre).items()},
     apothecary=lambda: home("apothecary", 31, [("08", -85, -125, 8, "canvas"), ("11", 95, -110, -15, "timber")], [("75", 5, -118, 0, 0), ("89", -40, -105, 0, 330), ("84", 60, -140, 0, 200)], craters=[(-105, -70, 18, 5)]),

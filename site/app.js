@@ -287,7 +287,7 @@ const PIECES = [
     styleLabel: '3"+ Centerpiece',
     category: 'centerpiece',
     dims: '132 × 85 × 61 mm',
-    overhang: '1.20%',
+    overhang: '1.08%',
     bed: '88.8 cm²',
     desc: 'Half-sunk WWI Mark-IV lozenge tank wreck in churned mud with riveted side sponsons, blown command hatch, track cleats, and welded Trench Pilgrim cross.',
   },
@@ -725,7 +725,7 @@ const PIECES = [
     styleLabel: '50mm Foam-Core',
     category: 'foam',
     dims: '120 × 46 × 62 mm',
-    overhang: '0.64%',
+    overhang: '0.63%',
     bed: '55.3 cm²',
     desc: 'Vaulted concrete dugout portal recessed into the 50 mm foam wall with riveted steel blast door, spoked submarine locking wheel, armored ventilation louvers, Pilgrim Cross, and flush entry threshold.',
   },
@@ -797,7 +797,7 @@ const PIECES = [
     styleLabel: '50mm Foam-Core',
     category: 'foam',
     dims: '120 × 44 × 21 mm',
-    overhang: '0.82%',
+    overhang: '0.74%',
     bed: '52.8 cm²',
     desc: 'Sits flat on top of a 50 mm XPS foam block right behind any 120 mm FC-50 wall to blend the seam onto No-Man\'s-Land with sculpted mud skirt, double-course burlap sandbags, barbed-wire pickets, and shells.',
   },
@@ -859,8 +859,8 @@ const PIECES = [
     title: 'Station Clock Hall',
     styleLabel: 'Blackbell Junction',
     category: 'rail',
-    dims: '168 × 104 × 131.3 mm',
-    overhang: '2.00%',
+    dims: '168 × 104 × 131 mm',
+    overhang: '1.99%',
     bed: '174.7 cm²',
     desc: 'A brick clock hall with quoined corners, an iron platform canopy and a ticket hatch. The clock stopped at ten past ten. A 32 mm base can pass through the arch beneath it and out through the shattered rear wall.',
   },
@@ -872,7 +872,7 @@ const PIECES = [
     title: 'Freight Shed',
     styleLabel: 'Blackbell Junction',
     category: 'rail',
-    dims: '148.1 × 160.1 × 108.8 mm',
+    dims: '148 × 160 × 109 mm',
     overhang: '1.10%',
     bed: '236.8 cm²',
     desc: 'The sliding doors stand open on a lane wide enough for a 40 mm base. Half the slate roof still hangs from its trusses over stacked crates and casks.',
@@ -885,8 +885,8 @@ const PIECES = [
     title: 'Railway Water Tower',
     styleLabel: 'Blackbell Junction',
     category: 'rail',
-    dims: '110 × 110.1 × 112.8 mm',
-    overhang: '2.90%',
+    dims: '110 × 110 × 113 mm',
+    overhang: '2.65%',
     bed: '121.0 cm²',
     desc: 'Two brick arches for 32 mm bases cross beneath a riveted iron tank. A service ladder leads to a lookout with room for a 40 mm base.',
   },
@@ -898,8 +898,8 @@ const PIECES = [
     styleLabel: 'Blackbell Junction',
     category: 'rail',
     aliases: 'The Last Train',
-    dims: '226.8 × 53.5 × 80.6 mm',
-    overhang: '2.16%',
+    dims: '227 × 54 × 81 mm',
+    overhang: '2.14%',
     bed: '80.8 cm²',
     desc: 'A panelled third-class coach with its roof blown off and both sides opened up. A 40 mm base fits on the exposed deck between the surviving compartments.',
   },
@@ -925,8 +925,8 @@ const PIECES = [
     styleLabel: 'Blackbell Junction',
     category: 'rail',
     aliases: 'The Last Train',
-    dims: '162.8 × 56.6 × 112.2 mm',
-    overhang: '2.17%',
+    dims: '163 × 57 × 112 mm',
+    overhang: '2.13%',
     bed: '52.6 cm²',
     desc: 'A short tank engine with riveted plates, coupled spoked wheels, a dome, whistle and shattered cab. Park the engine across a siding for cover or line it up with the wrecked coach.',
   },
@@ -993,7 +993,7 @@ const PIECES = [
     category: 'deep',
     aliases: 'straight section sheet metal gas 120mm',
     dims: '120 × 60 × 50 mm',
-    overhang: '0.99%',
+    overhang: '0.98%',
     bed: '71.3 cm²',
     desc: "Rusted corrugated iron held back by poles, with a gas warning sign on the wall.",
   },
@@ -1019,7 +1019,7 @@ const PIECES = [
     category: 'deep',
     aliases: 'half straight over the top trench ladder',
     dims: '60 × 60 × 56 mm',
-    overhang: '1.23%',
+    overhang: '1.22%',
     bed: '35.6 cm²',
     desc: "A half-length section with the ladder over the top and a shell case hung up as a gas alarm.",
   },
@@ -1097,7 +1097,7 @@ const PIECES = [
     category: 'deep',
     aliases: 'bunker bunk room interior furnished',
     dims: '120 × 120 × 50 mm',
-    overhang: '1.20%',
+    overhang: '1.19%',
     bed: '142.9 cm²',
     desc: "A lane with a doorway through to a boarded room, furnished with a bunk, boots and a footlocker. Print the roof (104) as its lid.",
   },
@@ -1227,7 +1227,7 @@ const PIECES = [
     category: 'townhouse',
     aliases: 'apothecary upper half timber corbel jetty balcony stairwell ladder magnets 6x2',
     dims: '124 × 156 × 72 mm',
-    overhang: '0.97%',
+    overhang: '0.96%',
     bed: '159.4 cm²',
     desc: 'The ward, on a plank deck at 78.4 mm (3.09"). Beds, dresser, drawers and a hearth inside an oak frame with plaster broken back to the laths. The alley wall is shot down to a sandbagged sill. Ladder to the attic. Eight magnet pockets.',
   },
@@ -1279,7 +1279,7 @@ const PIECES = [
     category: 'townhouse',
     aliases: 'tavern dormer window slate roof chimney sniper loft crater hatch magnets 6x2',
     dims: '179 × 123 × 106 mm',
-    overhang: '0.59%',
+    overhang: '0.58%',
     bed: '171.7 cm²',
     desc: 'Loft at 150.4 mm (5.92") under a torn slate roof. The street dormer is hollow, so a model can stand at its window. Bedrolls, stores, bare rafters and a tall brick stack. Five magnet pockets.',
   },
@@ -1318,7 +1318,7 @@ const PIECES = [
     category: 'townhouse',
     aliases: 'bell tower belfry spire hipped slate roof cracked war bell patriarchal cross sniper magnets 6x2',
     dims: '127 × 127 × 151 mm',
-    overhang: '1.04%',
+    overhang: '1.05%',
     bed: '128.9 cm²',
     desc: 'Belfry at 150.4 mm (5.92") with open arches on two sides and saints on the others. The cracked bell sits on oak beams below a hipped slate spire with a shell hole through it. 299 mm tall when stacked. Four magnet pockets.',
   },
@@ -1370,7 +1370,7 @@ const PIECES = [
     category: 'deep',
     aliases: 'connector link mouth entrance wide narrow foam core fire step wall',
     dims: '180 × 46 × 55 mm',
-    overhang: '0.87%',
+    overhang: '0.86%',
     bed: '81.1 cm²',
     desc: "Lets a narrow lane open off the wide foam-core trench. Takes the place of 180 mm of FC-50 wall, with a boarded fire step either side of the opening and signs for both trenches.",
   },
@@ -1383,7 +1383,7 @@ const PIECES = [
     category: 'deep',
     aliases: 'dead end mine tunnel gallery canary listening post stop',
     dims: '60 × 60 × 50 mm',
-    overhang: '0.90%',
+    overhang: '0.89%',
     bed: '35.5 cm²',
     desc: "The end of a lane. A mine gallery has been started in the face, with the spoil bagged up, a pick to hand and a canary on the wall.",
   },
@@ -1410,7 +1410,7 @@ const PIECES = [
     category: 'bridge',
     aliases: 'bridge ramp approach cobblestone incline bollards checkpoint stairs crossing 50mm magnets 6x2',
     dims: '131 × 115 × 71 mm',
-    overhang: '1.02%',
+    overhang: '1.01%',
     bed: '143.4 cm²',
     desc: 'Stepped cobblestone approach ramp rising smoothly from Z = 0 to the 50 mm bridge deck for flat battle mats, with ashlar wing walls, iron bollards, sandbag checkpoint, riveted steel shields, supply crate, and 6×2 mm mating magnet pockets.',
   },
@@ -1436,7 +1436,7 @@ const PIECES = [
     category: 'bridge',
     aliases: 'bridge damaged blown out breached span steel girders i-beams assault planks crater rubble crossing 50mm magnets 6x2',
     dims: '150 × 138 × 71 mm',
-    overhang: '3.41%',
+    overhang: '3.39%',
     bed: '114.7 cm²',
     desc: 'Interchangeable shell-shattered span: heavy artillery blew open the right arch and parapet, exposing twin riveted steel I-beam girders with hasty timber assault planks across the breach (32 mm crossing path), sandbag barricade, rubble riverbed & matching 6×2 mm magnet pockets.',
   },
@@ -1449,8 +1449,8 @@ const PIECES = [
     category: 'bridge',
     aliases: 'bridge guardhouse gatehouse toll tower bastion archway 3 inch rooftop battlements ladder syncretic cross',
     dims: '108 × 122 × 118 mm',
-    overhang: '1.74%',
-    bed: '105.6 cm²',
+    overhang: '1.16%',
+    bed: '111.6 cm²',
     desc: 'Fortified 110 mm-wide bridgehead gatehouse matching the exact bridge width: 48 mm-wide pass-through vaulted archway (fits 40 mm bases), firing loopholes, flush exterior climb ladder to a playable 78 mm (3.1") crenellated rooftop watch deck, sandbags & three-barred Syncretic Cross.',
   },
   {
@@ -1462,8 +1462,8 @@ const PIECES = [
     category: 'bridge',
     aliases: 'bridge canal quay wall riverbank pier buttress cutwater steps bollards sandbags 50mm xps foam',
     dims: '120 × 78 × 62 mm',
-    overhang: '0.64%',
-    bed: '81.7 cm²',
+    overhang: '0.48%',
+    bed: '82.2 cm²',
     desc: 'Exact 50 mm-tall fortified canal riverbank wall with projecting triangular cutwater pier, stone waterline steps, iron bollards, sandbag breastwork, and a dead-flat glue-keyed rear face for 50 mm XPS foam banks or freestanding riverfront cover.',
   },
   {
@@ -1475,7 +1475,7 @@ const PIECES = [
     category: 'townhouse',
     aliases: 'door barricade reinforced blocked sealed gate freestanding townhouse apothecary tavern gatehouse',
     dims: '37 × 19 × 51 mm',
-    overhang: '2.37%',
+    overhang: '2.34%',
     bed: '4.5 cm²',
     desc: 'Freestanding barricaded door for the townhouse, apothecary and tavern, and for either end of the gatehouse lane. Boarded and plated outside; barred, propped and sandbagged inside. Stands in the opening without glue.',
   },
@@ -1488,7 +1488,7 @@ const PIECES = [
     category: 'townhouse',
     aliases: 'door barricade reinforced blocked sealed gate freestanding basilica church west portal round arch',
     dims: '42 × 19 × 52 mm',
-    overhang: '3.01%',
+    overhang: '2.99%',
     bed: '5.1 cm²',
     desc: 'Freestanding barricaded door for the Basilica\'s west portal. Boarded and plated outside; barred, propped and sandbagged inside. Stands in the opening without glue.',
   },
@@ -1623,6 +1623,85 @@ const PIECES = [
     bed: '40.0 cm²',
     desc: 'Worn stone kerb under a timber tripod, with a bucket and a painted warning.',
   },
+  // Objective markers on 32 mm bases (144–149)
+  {
+    id: '144',
+    file: '144_objective_marker_radio_mast.stl',
+    preview: 'previews/144_objective_marker_radio_mast.png',
+    title: 'I · Radio Mast',
+    styleLabel: 'Objective Markers',
+    category: 'markers',
+    aliases: 'radio tower mast wireless aerial antenna signals objective marker token 32mm',
+    dims: '32 × 32 × 74 mm',
+    overhang: '0.31%',
+    bed: '8.0 cm²',
+    desc: 'Braced lattice mast with a loop aerial and two back stays. The wireless set stands on an ammunition box at its foot.',
+  },
+  {
+    id: '145',
+    file: '145_objective_marker_ammunition_cache.stl',
+    preview: 'previews/145_objective_marker_ammunition_cache.png',
+    title: 'II · Ammunition Cache',
+    styleLabel: 'Objective Markers',
+    category: 'markers',
+    aliases: 'ammo ammunition cache shells crates belt supplies objective marker token 32mm',
+    dims: '32 × 32 × 25 mm',
+    overhang: '0.65%',
+    bed: '8.0 cm²',
+    desc: 'Stacked crates, one open and packed with rounds, three heavy shells and a full belt laid over the front box.',
+  },
+  {
+    id: '146',
+    file: '146_objective_marker_relic_shrine.stl',
+    preview: 'previews/146_objective_marker_relic_shrine.png',
+    title: 'III · Relic Shrine',
+    styleLabel: 'Objective Markers',
+    category: 'markers',
+    aliases: 'relic shrine skull saint reliquary candles holy objective marker token 32mm',
+    dims: '32 × 32 × 45 mm',
+    overhang: '0.24%',
+    bed: '8.0 cm²',
+    desc: 'A saint\'s skull in a gabled stone niche with a fan of rays and a cross above, ringed with candles.',
+  },
+  {
+    id: '147',
+    file: '147_objective_marker_aid_post.stl',
+    preview: 'previews/147_objective_marker_aid_post.png',
+    title: 'IV · Aid Post',
+    styleLabel: 'Objective Markers',
+    category: 'markers',
+    aliases: 'aid post medical medic surgeon stretcher bandages objective marker token 32mm',
+    dims: '32 × 32 × 35 mm',
+    overhang: '0.92%',
+    bed: '8.0 cm²',
+    desc: 'The surgeon\'s chest thrown open, a stretcher stood on end, and a signpost so the wounded can find it.',
+  },
+  {
+    id: '148',
+    file: '148_objective_marker_pigeon_loft.stl',
+    preview: 'previews/148_objective_marker_pigeon_loft.png',
+    title: 'V · Pigeon Loft',
+    styleLabel: 'Objective Markers',
+    category: 'markers',
+    aliases: 'pigeon loft dispatch message intelligence birds orders objective marker token 32mm',
+    dims: '32 × 32 × 36 mm',
+    overhang: '1.14%',
+    bed: '8.0 cm²',
+    desc: 'Shingled loft on a crate, four birds, a dispatch satchel and message tubes. The one line to headquarters nobody can cut.',
+  },
+  {
+    id: '149',
+    file: '149_objective_marker_unexploded_bomb.stl',
+    preview: 'previews/149_objective_marker_unexploded_bomb.png',
+    title: 'VI · Unexploded Bomb',
+    styleLabel: 'Objective Markers',
+    category: 'markers',
+    aliases: 'unexploded bomb uxo shell crater demolition danger objective marker token 32mm',
+    dims: '32 × 32 × 50 mm',
+    overhang: '0.61%',
+    bed: '8.0 cm²',
+    desc: 'A heavy bomb nose down in its crater with "AMEN" cut in the casing, a shovel beside it and a warning board.',
+  },
 ];
 
 const FILAMENTS = {
@@ -1634,6 +1713,27 @@ const FILAMENTS = {
 
 const KITS = [
   {
+    key: 'markers',
+    launch: true,
+    pillar: 'battlefield',
+    pillarLabel: 'Battlefield & Scatter',
+    shortName: 'Objective Markers',
+    title: 'Objective Markers — Six on 32 mm Bases',
+    range: 'Pieces 144–149',
+    desc: 'Six things worth fighting over: Radio Mast, Ammunition Cache, Relic Shrine, Aid Post, Pigeon Loft and Unexploded Bomb. Each stands on a true 32 mm round base that nothing overhangs, so you can measure from the edge, with a Roman numeral from I to VI cut into the rim at front and back.',
+    banner: 'previews/objective_markers.jpg',
+    specs: ['~34 g PLA', '180 mm Bed', '32 mm Round Bases', 'Numbered I–VI'],
+    downloads: [
+      { label: 'Download All Six (6 STLs · 7.2 MB .zip)', href: 'stl/objective_markers.zip', primary: true },
+      { label: 'One plate (6 pieces · 5.0 MB .3mf)', href: 'stl/plates/objective_markers_plate.3mf', primary: false },
+    ],
+    extras: [
+      { label: 'Sheet 36', href: 'previews/sheet_36_objective_markers.png' },
+    ],
+    pieceIds: ['144','145','146','147','148','149'],
+    aliases: 'objective markers objectives tokens 32mm base radio tower mast ammo ammunition relic shrine aid medic pigeon loft bomb uxo scenario',
+  },
+  {
     key: 'bridge',
     pillar: 'buildings',
     pillarLabel: 'Bridge, Ruins & Rail',
@@ -1644,7 +1744,7 @@ const KITS = [
     banner: 'previews/fortified_bridge_diorama.jpg',
     specs: ['~900 g PLA', '180 mm Bed', '50 mm Foam OR Flat Table', '6×2 mm Magnet Ends'],
     downloads: [
-      { label: 'Download Full Bridge Kit (5 STLs · 1.2 MB .zip)', href: 'stl/fortified_bridge.zip', primary: true },
+      { label: 'Download Full Bridge Kit (5 STLs · 1.0 MB .zip)', href: 'stl/fortified_bridge.zip', primary: true },
     ],
     extras: [
       { label: 'Sheet 32', href: 'previews/sheet_32_fortified_bridge.png' },
@@ -1663,8 +1763,8 @@ const KITS = [
     banner: 'previews/deep_cut.jpg',
     specs: ['~1,365 g PLA', '220 mm Bed', '50 mm XPS Drop-In', '60 mm Cut Grid'],
     downloads: [
-      { label: 'Download Core Set (18 STLs · 83.6 MB .zip)', href: 'stl/deep_cut.zip', primary: true },
-      { label: 'Download FC-50 Links (3 STLs · 10.8 MB .zip)', href: 'stl/deep_cut_links.zip', primary: false },
+      { label: 'Download Core Set (18 STLs · 54.1 MB .zip)', href: 'stl/deep_cut.zip', primary: true },
+      { label: 'Download FC-50 Links (3 STLs · 7.3 MB .zip)', href: 'stl/deep_cut_links.zip', primary: false },
     ],
     extras: [
       { label: 'Inside view', href: 'previews/deep_cut_inside.jpg' },
@@ -1686,7 +1786,7 @@ const KITS = [
     banner: 'previews/foam_trench_diorama.jpg',
     specs: ['~900 g PLA', '180 mm Bed', '50 mm XPS Foam-Wrap', '60 mm Grid Multiples'],
     downloads: [
-      { label: 'Download Full Kit (16 STLs · 8.3 MB .zip)', href: 'stl/foam_trench_works.zip', primary: true },
+      { label: 'Download Full Kit (16 STLs · 7.5 MB .zip)', href: 'stl/foam_trench_works.zip', primary: true },
     ],
     extras: [
       { label: 'Foam diagram', href: 'previews/foam_trench_diorama.png' },
@@ -1709,7 +1809,7 @@ const KITS = [
     banner: 'previews/diorama_assembly.jpg',
     specs: ['~790 g PLA', '180 mm Bed', 'No Foam Needed', '34 / 12 / 36 mm Profile'],
     downloads: [
-      { label: 'Download Full Kit (12 STLs · 6.1 MB .zip)', href: 'stl/modular_trench_network.zip', primary: true },
+      { label: 'Download Full Kit (12 STLs · 5.9 MB .zip)', href: 'stl/modular_trench_network.zip', primary: true },
     ],
     extras: [
       { label: 'Sheet 1', href: 'previews/sheet_1_walls_and_corner.png' },
@@ -1752,7 +1852,7 @@ const KITS = [
     zipBase: 'blackbell_junction',
     specs: ['~935 g PLA', '256 mm Bed', 'Floorless & With-Floor', 'Sculpted Brick & Iron'],
     downloads: [
-      { label: 'Download Full Kit (6 STLs · 21.3 MB .zip)', setZip: 'blackbell_junction', primary: true },
+      { label: 'Download Full Kit (6 STLs · 21.0 MB .zip)', setZip: 'blackbell_junction', primary: true },
     ],
     extras: [
       { label: 'Sheet 16', href: 'previews/sheet_16_blackbell_junction_floorless.png', floorPreview: true },
@@ -1821,7 +1921,7 @@ const KITS = [
     zipBase: 'battlefield_centerpieces',
     specs: ['~560 g PLA', '180 mm Bed', '3″+ Elevated Decks', 'Heavy LoS Blockers'],
     downloads: [
-      { label: 'Download Full Kit (6 STLs · 2.5 MB .zip)', setZip: 'battlefield_centerpieces', primary: true },
+      { label: 'Download Full Kit (6 STLs · 1.4 MB .zip)', setZip: 'battlefield_centerpieces', primary: true },
     ],
     extras: [
       { label: 'Sheet 5', href: 'previews/sheet_5_centerpieces_floorless.png', floorPreview: true },
@@ -1908,7 +2008,7 @@ const STREET_BUILDINGS = [
     desc: 'Our largest building. A stepped west portal, pierced stone windows and a tiled apse outside. Inside, an iconostasis with three gates, an altar, pews and an open gallery above. The roof is battlemented round a ribbed dome with a shell hole through it, a bell gable and the Synod’s listening dish. Fits a 220 mm bed.',
     banner: 'previews/card_basilica.jpg',
     zip: 'stl/syncretic_basilica.zip',
-    btnLabel: 'Download Basilica + Door (4 STLs · 13.5 MB .zip)',
+    btnLabel: 'Download Basilica + Door (4 STLs · 12.7 MB .zip)',
     specs: ['~790 g PLA', '220 mm Bed', '208 × 161 × 294 mm', '24 × 6×2 mm Magnets'],
     extras: [
       { label: 'Exploded view', href: 'previews/syncretic_basilica.png' },
@@ -1927,7 +2027,7 @@ const STREET_BUILDINGS = [
     desc: 'Remade in full detail: worn ashlar with Saint Barbara’s niche and a shell hole through the front, a half-timbered 2nd floor broken back to the laths, and a torn slate attic. Every room is furnished, and models can climb from street to roof.',
     banner: 'previews/card_townhouse.jpg',
     zip: 'stl/fortified_townhouse.zip',
-    btnLabel: 'Download Building + Door (4 STLs · 11.8 MB .zip)',
+    btnLabel: 'Download Building + Door (4 STLs · 12.0 MB .zip)',
     specs: ['~535 g PLA', '180 mm Bed', '148 × 124 × 260 mm', '18 × 6×2 mm Magnets'],
     extras: [
       { label: 'Exploded view', href: 'previews/fortified_townhouse.png' },
@@ -1946,7 +2046,7 @@ const STREET_BUILDINGS = [
     desc: 'Tall narrow street house with a crow-stepped Flemish gable and cross finial. Shopfront and guild sign, labelled drawers, a counter with mortar and jars, hospital beds and a blown-out upper wall behind sandbags. One brick stack runs from hearth to chimney pots.',
     banner: 'previews/card_apothecary.jpg',
     zip: 'stl/ruined_apothecary.zip',
-    btnLabel: 'Download Building + Door (4 STLs · 12.3 MB .zip)',
+    btnLabel: 'Download Building + Door (4 STLs · 11.7 MB .zip)',
     specs: ['~535 g PLA', '180 mm Bed', '116 × 148 × 250 mm', '16 × 6×2 mm Magnets'],
     extras: [
       { label: 'Exploded view', href: 'previews/card_apothecary.png' },
@@ -1965,7 +2065,7 @@ const STREET_BUILDINGS = [
     desc: 'Wide inn with a carved chalice sign. Bar, casks on stillage, tables, stools and a great hearth below; billets above, with the front corner shot away for a gun; a loft with a dormer you can see into.',
     banner: 'previews/card_tavern.jpg',
     zip: 'stl/black_chalice_tavern.zip',
-    btnLabel: 'Download Building + Door (4 STLs · 12.7 MB .zip)',
+    btnLabel: 'Download Building + Door (4 STLs · 12.0 MB .zip)',
     specs: ['~580 g PLA', '220 mm Bed', '172 × 116 × 254 mm', '22 × 6×2 mm Magnets'],
     extras: [
       { label: 'Exploded view', href: 'previews/card_tavern.png' },
@@ -1984,7 +2084,7 @@ const STREET_BUILDINGS = [
     desc: 'Cobbled, rutted lane straight through a 42 mm street arch, fallen portcullis, town clock stopped at five to twelve, guardroom above, and a cracked bell shored in oak beneath a slate spire with a shell hole.',
     banner: 'previews/card_belltower.jpg',
     zip: 'stl/belltower_gatehouse.zip',
-    btnLabel: 'Download Building + Door (4 STLs · 12.8 MB .zip)',
+    btnLabel: 'Download Building + Door (4 STLs · 12.1 MB .zip)',
     specs: ['~520 g PLA', '180 mm Bed', '116 × 116 × 299 mm', '16 × 6×2 mm Magnets'],
     extras: [
       { label: 'Exploded view', href: 'previews/card_belltower.png' },
@@ -2003,7 +2103,7 @@ const STREET_BUILDINGS = [
     desc: 'Seal any building by standing one of these in its front door. Boarded and plated outside; barred, propped and sandbagged inside. No glue needed, so doors can come and go during a game — also bundled inside each building’s ZIP above.',
     banner: 'previews/card_doors.jpg',
     zip: 'stl/door_barricades.zip',
-    btnLabel: 'Download Doors (2 STLs · 3.1 MB .zip)',
+    btnLabel: 'Download Doors (2 STLs · 2.9 MB .zip)',
     specs: ['~25 g PLA', '180 mm Bed', 'No Glue Required', 'Fits All 5 Buildings'],
     extras: [
       { label: 'Sheet 33', href: 'previews/sheet_33_door_barricades.png' },
@@ -2042,14 +2142,14 @@ function edition(piece) {
 }
 
 function resolveSetZip(zipBase) {
-  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=138';
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=139';
   const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
   return { href, download };
 }
 
 function resolveFloorPreview(path) {
   const clean = path.split('?')[0].replace('_floorless.', '.');
-  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=138';
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=139';
 }
 
 function getParentBundle(piece) {
@@ -2057,7 +2157,7 @@ function getParentBundle(piece) {
   if (street) {
     return {
       name: street.name,
-      href: street.zip + '?v=138',
+      href: street.zip + '?v=139',
       download: street.zip.split('/').pop(),
       jumpHref: `#building-${street.key}`,
       btnLabel: `Download ${street.name.split(' ')[0]} (.zip)`,
@@ -2066,7 +2166,7 @@ function getParentBundle(piece) {
   if (['124', '125', '126'].includes(piece.id)) {
     return {
       name: 'Deep Cut FC-50 Links',
-      href: 'stl/deep_cut_links.zip?v=138',
+      href: 'stl/deep_cut_links.zip?v=139',
       download: 'deep_cut_links.zip',
       jumpHref: '#kit-deep',
       btnLabel: 'Download Deep Cut Links (.zip)',
@@ -2074,7 +2174,7 @@ function getParentBundle(piece) {
   }
   const kit = KITS.find(k => k.pieceIds.includes(piece.id)) || KITS[0];
   const dl = kit.downloads[0];
-  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=138', download: dl.href.split('/').pop() };
+  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=139', download: dl.href.split('/').pop() };
   return {
     name: kit.shortName,
     href: resolved.href,
@@ -2098,7 +2198,7 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=138';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=139';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
@@ -2607,7 +2707,7 @@ function buildStreetModalItem(b, filteredPieces = null) {
     eyebrow: `${b.pillarLabel} · ${b.range}`,
     title: b.title,
     specs: b.specs || [],
-    downloadsHtml: `<a class="btn btn-primary btn-sm" href="${b.zip}?v=138" download>${b.btnLabel}</a>`,
+    downloadsHtml: `<a class="btn btn-primary btn-sm" href="${b.zip}?v=139" download>${b.btnLabel}</a>`,
     extrasHtml: (b.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join(''),
     allPieces,
     pieces: shown,
@@ -2622,7 +2722,7 @@ function buildKitModalItem(kit, filteredPieces = null) {
       const res = resolveSetZip(dl.setZip);
       return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
     }
-    return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=138" download>${dl.label}</a>`;
+    return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=139" download>${dl.label}</a>`;
   }).join('');
   const extrasHtml = (kit.extras || []).map(ex => {
     const href = ex.floorPreview ? resolveFloorPreview(ex.href) : ex.href;
@@ -2656,7 +2756,7 @@ function renderStreetBuildings() {
     panel.className = 'kit-panel';
     panel.id = `building-${b.key}`;
 
-    const bannerSrc = `${b.banner}?v=138`;
+    const bannerSrc = `${b.banner}?v=139`;
     const specsHtml = renderSpecPills(b.specs);
     const extrasHtml = (b.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
     const safeTitle = escapeAttr(b.title);
@@ -2678,7 +2778,7 @@ function renderStreetBuildings() {
           </div>
           <div class="kit-meta-pills">${specsHtml}</div>
           <div class="kit-actions">
-            <a class="btn btn-primary btn-sm" href="${b.zip}?v=138" download>${b.btnLabel}</a>
+            <a class="btn btn-primary btn-sm" href="${b.zip}?v=139" download>${b.btnLabel}</a>
             <div class="kit-extra-links">${extrasHtml}</div>
           </div>
         </div>
@@ -2808,7 +2908,7 @@ function renderKits() {
     panel.className = 'kit-panel' + (isSearching ? ' is-street-match' : '');
     panel.id = targetId;
 
-    const bannerSrc = `${building.banner}?v=138`;
+    const bannerSrc = `${building.banner}?v=139`;
     const specsHtml = renderSpecPills(building.specs);
     const extrasHtml = (building.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
     const safeTitle = escapeAttr(building.title);
@@ -2833,7 +2933,7 @@ function renderKits() {
           </div>
           <div class="kit-meta-pills">${specsHtml}</div>
           <div class="kit-actions">
-            <a class="btn btn-primary btn-sm" href="${building.zip}?v=138" download>${building.btnLabel}</a>
+            <a class="btn btn-primary btn-sm" href="${building.zip}?v=139" download>${building.btnLabel}</a>
             <div class="kit-extra-links">
               ${extrasHtml}
               <a href="#building-${building.key}" data-jump-street="${building.key}">Top Section ↑</a>
@@ -2871,16 +2971,16 @@ function renderKits() {
     kitJumpStrip.appendChild(pill);
 
     const panel = document.createElement('article');
-    panel.className = 'kit-panel';
+    panel.className = 'kit-panel' + (kit.launch ? ' is-wide' : '');
     panel.id = `kit-${kit.key}`;
 
-    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=138`;
+    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=139`;
     const downloadsHtml = kit.downloads.map(dl => {
       if (dl.setZip) {
         const res = resolveSetZip(dl.setZip);
         return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
       }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=138" download>${dl.label}</a>`;
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=139" download>${dl.label}</a>`;
     }).join('');
 
     const extrasHtml = (kit.extras || []).map(ex => {

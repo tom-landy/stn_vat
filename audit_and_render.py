@@ -812,6 +812,7 @@ def main():
     only_deep = "--deep" in sys.argv
     only_rail = "--rail" in sys.argv
     only_scatter = "--scatter" in sys.argv
+    only_markers = "--markers" in sys.argv
     floorless = "--floorless" in sys.argv
     pattern = "floorless/*.stl" if floorless else "*.stl"
     paths = sorted(glob.glob(os.path.join(STL_DIR, pattern)))
@@ -819,6 +820,8 @@ def main():
         raise SystemExit(f"Generate the STLs first ({pattern})")
     if only_scatter:
         paths = [p for p in paths if piece_number(p) in (*range(5, 15), *range(34, 41), *range(134, 144))]
+    elif only_markers:
+        paths = [p for p in paths if 144 <= piece_number(p) <= 149]
     elif only_rail:
         paths = [p for p in paths if 69 <= piece_number(p) <= 74]
     elif only_deep:
@@ -893,6 +896,7 @@ def main():
         (range(132, 134), "sheet_33_door_barricades.png",    "Frontline Street (Part 33: Door Barricades)"),
         (range(134, 139), "sheet_34_supply_lines.png",       "No-Man's-Land (Part 34: Guns, Carts and Stores)"),
         (range(139, 144), "sheet_35_ruin_and_relics.png",    "No-Man's-Land (Part 35: Wrecks, Relics and Old Cover)"),
+        (range(144, 150), "sheet_36_objective_markers.png",  "Objective Markers (Part 36: Six Objectives on 32 mm Bases)"),
     ]
     for rng_nums, fname, title in sheets:
         group = pick(rng_nums)
@@ -909,7 +913,7 @@ def main():
                 title += " · Floorless hall" if rng_nums.start == 72 else " · Floorless"
             make_contact_sheet(group, os.path.join(PREVIEW_DIR, fname), title)
 
-    if only_rail or only_scatter:
+    if only_rail or only_scatter or only_markers:
         return
     if only_bridge or (not only_expansion and not only_foam and not only_knell and not only_deep and not only_townhouse and not only_street and not only_basilica and not floorless and any(f"{n:02d}" in by_prefix for n in range(127, 132))):
         render_bridge_showcase(STL_DIR, PREVIEW_DIR)
