@@ -1747,15 +1747,88 @@ const KITS = [
 ];
 
 const STREET_BUILDINGS = [
-  { key: 'basilica', name: 'Basilica of the Iron Word', zip: 'stl/syncretic_basilica.zip', pieceIds: ['121','122','123'] },
-  { key: 'townhouse', name: 'Fortified Townhouse', zip: 'stl/fortified_townhouse.zip', pieceIds: ['91','92','93'] },
-  { key: 'apothecary', name: 'Ruined Apothecary', zip: 'stl/ruined_apothecary.zip', pieceIds: ['112','113','114'] },
-  { key: 'tavern', name: 'Black Chalice Tavern', zip: 'stl/black_chalice_tavern.zip', pieceIds: ['115','116','117'] },
-  { key: 'belltower', name: 'Bell-Tower Gatehouse', zip: 'stl/belltower_gatehouse.zip', pieceIds: ['118','119','120'] },
-  { key: 'doors', name: 'Door Barricades', zip: 'stl/door_barricades.zip', pieceIds: ['132','133'] },
+  {
+    key: 'basilica',
+    name: 'Basilica of the Iron Word',
+    title: 'Basilica of the Iron Word — 3-Story Syncretic War-Basilica',
+    range: 'Pieces 121–123 + Door 133',
+    desc: 'Large 3-story magnetized Byzantine-Romanesque church: stepped west portal, iconostasis, apse, open gallery, ribbed lead-scale dome with shell breach, bell gable & Synod listening dish.',
+    banner: 'previews/card_basilica.jpg',
+    zip: 'stl/syncretic_basilica.zip',
+    btnLabel: 'Download Basilica + Door (4 STLs · 13.5 MB .zip)',
+    specs: ['208 × 161 × 294 mm', '24 × 6×2 mm Magnets', 'Fits 220 mm Bed', 'Supports OFF'],
+    aliases: 'basilica church syncretic orthodox cathedral dome cupola apse iconostasis altar synod dish frontline street building',
+    pieceIds: ['121','122','123'],
+  },
+  {
+    key: 'townhouse',
+    name: 'Fortified Townhouse',
+    title: 'Fortified Townhouse Strongpoint',
+    range: 'Pieces 91–93 + Door 132',
+    desc: 'Sculpted 3-story corner strongpoint with worn ashlar, Saint Barbara niche, shell hole, half-timbered 2nd floor, torn slate attic, furnished rooms & interior stairs/ladder.',
+    banner: 'previews/card_townhouse.jpg',
+    zip: 'stl/fortified_townhouse.zip',
+    btnLabel: 'Download Building + Door (4 STLs · 11.8 MB .zip)',
+    specs: ['148 × 124 × 260 mm', '18 × 6×2 mm Magnets', '3.1" & 5.9" Decks', 'Supports OFF'],
+    aliases: 'townhouse house strongpoint corner saint barbara half timber frontline street building',
+    pieceIds: ['91','92','93'],
+  },
+  {
+    key: 'apothecary',
+    name: 'Ruined Apothecary',
+    title: 'Ruined Apothecary & Field Dressing Station',
+    range: 'Pieces 112–114 + Door 132',
+    desc: 'Narrow stepped-gable street townhouse with apothecary storefront, labelled drawers, hospital beds, continuous brick chimney stack & blown-out upper firing balcony.',
+    banner: 'previews/card_apothecary.jpg',
+    zip: 'stl/ruined_apothecary.zip',
+    btnLabel: 'Download Building + Door (4 STLs · 12.3 MB .zip)',
+    specs: ['116 × 148 × 250 mm', '16 × 6×2 mm Magnets', 'Crow-Stepped Gable', 'Supports OFF'],
+    aliases: 'apothecary hospital dressing station medic gable storefront balcony chimney frontline street building',
+    pieceIds: ['112','113','114'],
+  },
+  {
+    key: 'tavern',
+    name: 'Black Chalice Tavern',
+    title: '“The Black Chalice” Fortified Tavern',
+    range: 'Pieces 115–117 + Door 132',
+    desc: 'Wide street inn with carved chalice sign, taproom bar, ale casks, stone hearth, billeting floor with shelled MG corner & sniper dormer loft.',
+    banner: 'previews/card_tavern.jpg',
+    zip: 'stl/black_chalice_tavern.zip',
+    btnLabel: 'Download Building + Door (4 STLs · 12.7 MB .zip)',
+    specs: ['172 × 116 × 254 mm', '22 × 6×2 mm Magnets', 'Dormer Loft', 'Supports OFF'],
+    aliases: 'tavern inn pub black chalice bar taproom barrels hearth dormer frontline street building',
+    pieceIds: ['115','116','117'],
+  },
+  {
+    key: 'belltower',
+    name: 'Bell-Tower Gatehouse',
+    title: 'Frontline Bell-Tower Gatehouse',
+    range: 'Pieces 118–120 + Door 132',
+    desc: '299 mm-tall square civic watchtower with cobbled pass-through street arch, fallen portcullis, stopped town clock, guardroom & cracked war bell under a shelled spire.',
+    banner: 'previews/card_belltower.jpg',
+    zip: 'stl/belltower_gatehouse.zip',
+    btnLabel: 'Download Building + Door (4 STLs · 12.8 MB .zip)',
+    specs: ['116 × 116 × 299 mm', '16 × 6×2 mm Magnets', '42 mm Street Arch', 'Supports OFF'],
+    aliases: 'belltower bell tower gatehouse clock portcullis belfry spire watchtower frontline street building',
+    pieceIds: ['118','119','120'],
+  },
+  {
+    key: 'doors',
+    name: 'Door Barricades',
+    title: 'Freestanding Door Barricades (Street & Basilica)',
+    range: 'Pieces 132–133',
+    desc: 'Freestanding timber & iron door barricades to seal any Frontline Street building or Basilica west portal during play — boarded outside, propped & sandbagged inside.',
+    banner: 'previews/card_doors.jpg',
+    zip: 'stl/door_barricades.zip',
+    btnLabel: 'Download Doors (2 STLs · 3.1 MB .zip)',
+    specs: ['No Glue Required', 'Fits All 5 Buildings', 'Boarded & Braced', 'Supports OFF'],
+    aliases: 'door doors barricade barricades sealed portal entrance frontline street basilica',
+    pieceIds: ['132','133'],
+  },
 ];
 
 const PIECE_BY_ID = new Map(PIECES.map(p => [p.id, p]));
+const DEFAULT_PIECE = PIECE_BY_ID.get('128') || PIECES[0];
 
 // Keep the catalog identities stable for Prev/Next while changing the printable file.
 let withFloor = false;
@@ -1782,14 +1855,14 @@ function edition(piece) {
 }
 
 function resolveSetZip(zipBase) {
-  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=132';
+  const href = (withFloor ? 'stl/' + zipBase : 'stl/floorless/' + zipBase) + '.zip?v=133';
   const download = zipBase + (withFloor ? '.zip' : '_floorless.zip');
   return { href, download };
 }
 
 function resolveFloorPreview(path) {
   const clean = path.split('?')[0].replace('_floorless.', '.');
-  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=132';
+  return (withFloor ? clean : clean.replace(/\.(jpg|png)$/, '_floorless.$1')) + '?v=133';
 }
 
 function getParentBundle(piece) {
@@ -1797,7 +1870,7 @@ function getParentBundle(piece) {
   if (street) {
     return {
       name: street.name,
-      href: street.zip + '?v=132',
+      href: street.zip + '?v=133',
       download: street.zip.split('/').pop(),
       jumpHref: `#building-${street.key}`,
       btnLabel: `Download ${street.name.split(' ')[0]} (.zip)`,
@@ -1806,7 +1879,7 @@ function getParentBundle(piece) {
   if (['124', '125', '126'].includes(piece.id)) {
     return {
       name: 'Deep Cut FC-50 Links',
-      href: 'stl/deep_cut_links.zip?v=132',
+      href: 'stl/deep_cut_links.zip?v=133',
       download: 'deep_cut_links.zip',
       jumpHref: '#kit-deep',
       btnLabel: 'Download Deep Cut Links (.zip)',
@@ -1814,7 +1887,7 @@ function getParentBundle(piece) {
   }
   const kit = KITS.find(k => k.pieceIds.includes(piece.id)) || KITS[0];
   const dl = kit.downloads[0];
-  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=132', download: dl.href.split('/').pop() };
+  const resolved = dl.setZip ? resolveSetZip(dl.setZip) : { href: dl.href + '?v=133', download: dl.href.split('/').pop() };
   return {
     name: kit.shortName,
     href: resolved.href,
@@ -1838,7 +1911,7 @@ function updateFloorControls() {
     const name = link.dataset.setZip || kit;
     const original = name === kit ? kit : 'stl/' + name;
     const variant = name === kit ? 'terrain_kit' : name;
-    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=132';
+    link.href = (withFloor ? original : 'stl/floorless/' + variant) + '.zip?v=133';
     link.download = name + (withFloor ? '.zip' : '_floorless.zip');
   });
   document.querySelectorAll('[data-floor-preview]').forEach(el => {
@@ -1863,9 +1936,9 @@ function updateFloorControls() {
 }
 
 // State
-let activePiece = PIECES[0];
+let activePiece = DEFAULT_PIECE;
 let activePillar = 'all';
-let collapseAllPieces = false;
+let collapseAllPieces = true;
 let viewMode = '3d'; // '3d' | 'studio'
 let wireframe = false;
 let overhangMode = false;
@@ -2296,21 +2369,38 @@ function renderSidebarList() {
 
 function renderKits() {
   const words = normalize(search.value).split(/\s+/).filter(Boolean);
+  const isSearching = words.length > 0;
   kitsStack.innerHTML = '';
 
   // Keep the leading Street & Basilica pill, rebuild dynamic kit jump pills
   kitJumpStrip.querySelectorAll('[data-kit-pill]').forEach(el => el.remove());
 
+  const matchedStreet = [];
   const matchedKits = [];
   const allShownPieces = [];
+
+  // When searching, also surface matching Frontline Street & Basilica buildings!
+  if (isSearching && (activePillar === 'all' || activePillar === 'buildings')) {
+    STREET_BUILDINGS.forEach(b => {
+      const bText = normalize([b.name, b.title, b.desc, b.aliases].join(' '));
+      const bPieces = b.pieceIds.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
+      const headerMatches = words.every(w => bText.includes(w));
+      const matchingPieces = headerMatches
+        ? bPieces
+        : bPieces.filter(p => pieceMatchesWords(p, bText, words));
+      if (!matchingPieces.length) return;
+      matchedStreet.push({ building: b, pieces: matchingPieces, totalPieces: bPieces.length });
+      allShownPieces.push(...matchingPieces);
+    });
+  }
 
   KITS.forEach(kit => {
     if (activePillar !== 'all' && kit.pillar !== activePillar) return;
     const kitText = normalize([kit.title, kit.shortName, kit.desc, kit.pillarLabel, kit.aliases].join(' '));
     const kitPieces = kit.pieceIds.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
 
-    const kitHeaderMatches = words.length > 0 && words.every(w => kitText.includes(w));
-    const matchingPieces = !words.length || kitHeaderMatches
+    const kitHeaderMatches = isSearching && words.every(w => kitText.includes(w));
+    const matchingPieces = !isSearching || kitHeaderMatches
       ? kitPieces
       : kitPieces.filter(p => pieceMatchesWords(p, kitText, words));
 
@@ -2320,7 +2410,7 @@ function renderKits() {
   });
 
   visiblePieces = allShownPieces.length ? allShownPieces : PIECES;
-  resetFilters.hidden = !words.length && activePillar === 'all';
+  resetFilters.hidden = !isSearching && activePillar === 'all';
 
   document.querySelectorAll('.pillar-tab').forEach(tab => {
     const active = tab.dataset.pillar === activePillar;
@@ -2328,105 +2418,29 @@ function renderKits() {
     tab.setAttribute('aria-selected', String(active));
   });
 
+  const totalMatches = matchedStreet.length + matchedKits.length;
   const totalPieceCount = allShownPieces.length;
-  document.getElementById('result-count').textContent = matchedKits.length
-    ? `Showing ${matchedKits.length} ${matchedKits.length === 1 ? 'kit' : 'kits'} (${totalPieceCount} ${totalPieceCount === 1 ? 'piece' : 'pieces'}) · Plus 5 magnetized buildings above`
-    : 'No kits match your filter — try clearing the search or check Frontline Street above.';
+  if (totalMatches) {
+    const label = isSearching
+      ? `Found ${totalMatches} ${totalMatches === 1 ? 'set' : 'sets'} (${totalPieceCount} ${totalPieceCount === 1 ? 'piece' : 'pieces'}) matching "${search.value.trim()}"`
+      : `Showing ${matchedKits.length} ${matchedKits.length === 1 ? 'kit' : 'kits'} (${totalPieceCount} ${totalPieceCount === 1 ? 'piece' : 'pieces'}) · Plus 5 magnetized buildings & doors above`;
+    document.getElementById('result-count').textContent = label;
+  } else {
+    document.getElementById('result-count').textContent = 'No kits or buildings match your search — try clearing the filter.';
+  }
 
-  if (!matchedKits.length) {
+  if (!totalMatches) {
     const empty = document.createElement('div');
     empty.className = 'kit-empty';
     empty.innerHTML = `
-      <p>No matching kits found for <strong>&ldquo;${search.value.replace(/</g, '&lt;')}&rdquo;</strong>.</p>
-      <p style="margin-top:0.5rem;font-size:0.86rem;color:var(--ink-ash)">Looking for the Syncretic Basilica, Townhouse, Apothecary, Tavern, or Bell-Tower? Check the <a href="#frontline-street" style="color:var(--brass-bright);text-decoration:underline">Frontline Street &amp; Basilica</a> section directly above.</p>
+      <p>No matching kits or buildings found for <strong>&ldquo;${search.value.replace(/</g, '&lt;')}&rdquo;</strong>.</p>
+      <p style="margin-top:0.5rem;font-size:0.86rem;color:var(--ink-ash)">Try searching by piece number (e.g. <code>121</code>, <code>128</code>), kit name (<code>bridge</code>, <code>deep cut</code>, <code>basilica</code>), or clear the filter to browse all 13 sets.</p>
     `;
     kitsStack.appendChild(empty);
     return;
   }
 
-  matchedKits.forEach(({ kit, pieces, totalPieces }) => {
-    // Jump pill above sticky bar
-    const pill = document.createElement('a');
-    pill.className = 'kit-jump-pill';
-    pill.href = `#kit-${kit.key}`;
-    pill.dataset.kitPill = kit.key;
-    pill.textContent = `${kit.shortName} (${pieces.length})`;
-    pill.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      scrollToTarget(document.getElementById(`kit-${kit.key}`), `#kit-${kit.key}`);
-    });
-    kitJumpStrip.appendChild(pill);
-
-    // Bounded Kit Panel
-    const panel = document.createElement('article');
-    panel.className = 'kit-panel' + (collapseAllPieces ? ' is-collapsed' : '');
-    panel.id = `kit-${kit.key}`;
-
-    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=132`;
-    const downloadsHtml = kit.downloads.map(dl => {
-      if (dl.setZip) {
-        const res = resolveSetZip(dl.setZip);
-        return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
-      }
-      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=132" download>${dl.label}</a>`;
-    }).join('');
-
-    const extrasHtml = (kit.extras || []).map(ex => {
-      const href = ex.floorPreview ? resolveFloorPreview(ex.href) : ex.href;
-      const attrs = ex.download ? 'download' : 'target="_blank" rel="noopener"';
-      const fpAttr = ex.floorPreview ? 'data-floor-preview' : '';
-      return `<a ${fpAttr} href="${href}" ${attrs}>${ex.label}</a>`;
-    }).join('');
-
-    const specsHtml = (kit.specs || []).map(s => `<span class="kit-meta-pill">${s}</span>`).join('');
-
-    const filterNote = pieces.length < totalPieces
-      ? `Showing <strong>${pieces.length}</strong> matching of <strong>${totalPieces}</strong> STLs included in this ZIP`
-      : `Included in this ZIP — <strong>${totalPieces}</strong> support-free STLs`;
-
-    panel.innerHTML = `
-      <div class="kit-header">
-        <a class="kit-banner" href="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} target="_blank" rel="noopener" title="Open full-resolution ${kit.title} preview">
-          <img src="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} alt="${kit.title} kit overview" width="800" height="500" loading="lazy" />
-          <span class="kit-banner-badge">${totalPieces} STLs in 1 ZIP</span>
-        </a>
-        <div class="kit-info">
-          <div>
-            <div class="kit-eyebrow">
-              <span>${kit.pillarLabel}</span>
-              <span>·</span>
-              <span>${kit.range}</span>
-            </div>
-            <h3 class="kit-title">${kit.title}</h3>
-            <p class="kit-desc">${kit.desc}</p>
-          </div>
-          <div class="kit-meta-pills">${specsHtml}</div>
-          <div class="kit-actions">
-            ${downloadsHtml}
-            <div class="kit-extra-links">${extrasHtml}</div>
-          </div>
-        </div>
-      </div>
-      <div class="kit-contents">
-        <div class="kit-contents-bar">
-          <span class="kit-contents-title">${filterNote}</span>
-          <button type="button" class="chip-btn btn-toggle-kit-pieces" aria-expanded="${String(!collapseAllPieces)}">
-            ${collapseAllPieces ? `Show ${pieces.length} pieces` : 'Hide pieces'}
-          </button>
-        </div>
-        <div class="kit-piece-grid"></div>
-      </div>
-    `;
-
-    const toggleBtn = panel.querySelector('.btn-toggle-kit-pieces');
-    toggleBtn.addEventListener('click', () => {
-      const collapsed = panel.classList.toggle('is-collapsed');
-      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
-      toggleBtn.textContent = collapsed ? `Show ${pieces.length} pieces` : 'Hide pieces';
-    });
-
-    const pieceGrid = panel.querySelector('.kit-piece-grid');
+  function appendPieceCards(pieceGrid, pieces) {
     pieces.forEach(base => {
       const p = edition(base);
       const card = document.createElement('div');
@@ -2452,9 +2466,178 @@ function renderKits() {
       card.querySelector('.kit-piece-thumb').addEventListener('click', open3d);
       pieceGrid.appendChild(card);
     });
+  }
 
+  // Render matched Frontline Street & Basilica cards first during search
+  matchedStreet.forEach(({ building, pieces, totalPieces }) => {
+    const panel = document.createElement('article');
+    panel.className = 'kit-panel is-street-match';
+    const bannerSrc = `${building.banner}?v=133`;
+    const specsHtml = (building.specs || []).map(s => `<span class="kit-meta-pill">${s}</span>`).join('');
+    panel.innerHTML = `
+      <div class="kit-header">
+        <a class="kit-banner" href="${bannerSrc}" target="_blank" rel="noopener" title="${building.title}">
+          <img src="${bannerSrc}" alt="${building.title}" width="1440" height="900" loading="lazy" />
+          <span class="kit-banner-badge">Frontline Street</span>
+        </a>
+        <div class="kit-info">
+          <div>
+            <div class="kit-eyebrow">
+              <span>Frontline Street &amp; Basilica</span>
+              <span>·</span>
+              <span>${building.range}</span>
+            </div>
+            <h3 class="kit-title">${building.title}</h3>
+            <p class="kit-desc">${building.desc}</p>
+          </div>
+          <div class="kit-meta-pills">${specsHtml}</div>
+          <div class="kit-actions">
+            <a class="btn btn-primary btn-sm" href="${building.zip}?v=133" download>${building.btnLabel}</a>
+            <div class="kit-extra-links">
+              <a href="#building-${building.key}" data-jump-street="${building.key}">View in Street ↑</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kit-contents">
+        <div class="kit-contents-bar">
+          <span class="kit-contents-title">Matched <strong>${pieces.length}</strong> of <strong>${totalPieces}</strong> STLs</span>
+          <button type="button" class="chip-btn btn-toggle-kit-pieces" aria-expanded="true">Hide pieces</button>
+        </div>
+        <div class="kit-piece-grid"></div>
+      </div>
+    `;
+    const jumpLink = panel.querySelector('[data-jump-street]');
+    jumpLink.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      scrollToTarget(document.getElementById(`building-${building.key}`), `#building-${building.key}`);
+    });
+    const toggleBtn = panel.querySelector('.btn-toggle-kit-pieces');
+    toggleBtn.addEventListener('click', () => {
+      const collapsed = panel.classList.toggle('is-collapsed');
+      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      toggleBtn.textContent = collapsed ? `Show ${pieces.length} pieces ▾` : 'Hide pieces ▴';
+    });
+    appendPieceCards(panel.querySelector('.kit-piece-grid'), pieces);
     kitsStack.appendChild(panel);
   });
+
+  // Auto-expand kit piece grids during active search; otherwise respect collapseAllPieces (default collapsed)
+  const startCollapsed = !isSearching && collapseAllPieces;
+
+  matchedKits.forEach(({ kit, pieces, totalPieces }) => {
+    const pill = document.createElement('a');
+    pill.className = 'kit-jump-pill';
+    pill.href = `#kit-${kit.key}`;
+    pill.dataset.kitPill = kit.key;
+    pill.textContent = `${kit.shortName} (${pieces.length})`;
+    pill.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      scrollToTarget(document.getElementById(`kit-${kit.key}`), `#kit-${kit.key}`);
+    });
+    kitJumpStrip.appendChild(pill);
+
+    const panel = document.createElement('article');
+    panel.className = 'kit-panel' + (startCollapsed ? ' is-collapsed' : '');
+    panel.id = `kit-${kit.key}`;
+
+    const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=133`;
+    const downloadsHtml = kit.downloads.map(dl => {
+      if (dl.setZip) {
+        const res = resolveSetZip(dl.setZip);
+        return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
+      }
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=133" download>${dl.label}</a>`;
+    }).join('');
+
+    const extrasHtml = (kit.extras || []).map(ex => {
+      const href = ex.floorPreview ? resolveFloorPreview(ex.href) : ex.href;
+      const attrs = ex.download ? 'download' : 'target="_blank" rel="noopener"';
+      const fpAttr = ex.floorPreview ? 'data-floor-preview' : '';
+      return `<a ${fpAttr} href="${href}" ${attrs}>${ex.label}</a>`;
+    }).join('');
+
+    const specsHtml = (kit.specs || []).map(s => `<span class="kit-meta-pill">${s}</span>`).join('');
+
+    const filterNote = pieces.length < totalPieces
+      ? `Showing <strong>${pieces.length}</strong> matching of <strong>${totalPieces}</strong> STLs included in this ZIP`
+      : `Included in this ZIP — <strong>${totalPieces}</strong> support-free STLs`;
+
+    panel.innerHTML = `
+      <div class="kit-header">
+        <a class="kit-banner" href="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} target="_blank" rel="noopener" title="${kit.title}">
+          <img src="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} alt="${kit.title} kit overview" width="800" height="500" loading="lazy" />
+          <span class="kit-banner-badge">${totalPieces} STLs in 1 ZIP</span>
+        </a>
+        <div class="kit-info">
+          <div>
+            <div class="kit-eyebrow">
+              <span>${kit.pillarLabel}</span>
+              <span>·</span>
+              <span>${kit.range}</span>
+            </div>
+            <h3 class="kit-title">${kit.title}</h3>
+            <p class="kit-desc">${kit.desc}</p>
+          </div>
+          <div class="kit-meta-pills">${specsHtml}</div>
+          <div class="kit-actions">
+            ${downloadsHtml}
+            <div class="kit-extra-links">${extrasHtml}</div>
+          </div>
+        </div>
+      </div>
+      <div class="kit-contents">
+        <div class="kit-contents-bar">
+          <span class="kit-contents-title">${filterNote}</span>
+          <button type="button" class="chip-btn btn-toggle-kit-pieces" aria-expanded="${String(!startCollapsed)}">
+            ${startCollapsed ? `Show ${pieces.length} pieces ▾` : 'Hide pieces ▴'}
+          </button>
+        </div>
+        <div class="kit-piece-grid"></div>
+      </div>
+    `;
+
+    const toggleBtn = panel.querySelector('.btn-toggle-kit-pieces');
+    toggleBtn.addEventListener('click', () => {
+      const collapsed = panel.classList.toggle('is-collapsed');
+      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      toggleBtn.textContent = collapsed ? `Show ${pieces.length} pieces ▾` : 'Hide pieces ▴';
+    });
+
+    appendPieceCards(panel.querySelector('.kit-piece-grid'), pieces);
+    kitsStack.appendChild(panel);
+  });
+}
+
+// In-Page Lightbox for Diorama Banners & Contact Sheets
+const lightboxEl = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxTitle = document.getElementById('lightbox-title');
+const lightboxRaw = document.getElementById('lightbox-raw');
+let lastFocusedBeforeLightbox = null;
+
+function openLightbox(src, title) {
+  if (!lightboxEl || !lightboxImg) return;
+  lastFocusedBeforeLightbox = document.activeElement;
+  lightboxImg.src = src;
+  lightboxImg.alt = title || 'Terrain diorama preview';
+  if (lightboxTitle) lightboxTitle.textContent = title || 'Terrain Preview';
+  if (lightboxRaw) lightboxRaw.href = src;
+  lightboxEl.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('lightbox-close')?.focus();
+}
+
+function closeLightbox() {
+  if (!lightboxEl || lightboxEl.hidden) return;
+  lightboxEl.hidden = true;
+  lightboxImg.src = '';
+  document.body.style.overflow = '';
+  if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === 'function') {
+    lastFocusedBeforeLightbox.focus();
+  }
 }
 
 function setPillar(pillar, scrollToKits = false) {
@@ -2525,6 +2708,27 @@ function bindEvents() {
     });
   });
 
+  // In-page lightbox interception for diorama & contact-sheet preview links
+  document.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (event.target.closest('[data-lightbox-close]')) {
+      closeLightbox();
+      return;
+    }
+    const link = event.target.closest('a[href]');
+    if (!link || link.hasAttribute('download') || link.id === 'lightbox-raw') return;
+    const rawHref = link.getAttribute('href') || '';
+    if (!/^previews\/.+\.(?:jpg|png)(?:\?.*)?$/i.test(rawHref)) return;
+    event.preventDefault();
+    const imgAlt = link.querySelector('img')?.alt;
+    const label = link.getAttribute('title') || imgAlt || link.textContent.trim();
+    openLightbox(rawHref, label.replace(/^Open\s+(full-resolution\s+)?/i, ''));
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeLightbox();
+  });
+
   if (inspJumpKit) {
     inspJumpKit.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -2533,7 +2737,6 @@ function bindEvents() {
       const targetId = targetHash.replace(/^#/, '');
       let target = document.getElementById(targetId);
       if (!target && targetId.startsWith('kit-')) {
-        // Ensure the kit isn't hidden by an active pillar or search filter
         activePillar = 'all';
         search.value = '';
         homeSearch.value = '';
@@ -2684,8 +2887,8 @@ renderSidebarList();
 updateFloorControls();
 bindEvents();
 readFilters();
-updateInspectorUI(PIECES[0]);
-studioFallbackImg.src = PIECES[0].preview;
+updateInspectorUI(DEFAULT_PIECE);
+studioFallbackImg.src = DEFAULT_PIECE.preview;
 initThree().then(() => {
   if (webglAvailable) {
     loadPieceSTL(activePiece);
