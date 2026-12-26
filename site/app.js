@@ -2557,14 +2557,19 @@ function renderSidebarList() {
   });
 }
 
-function appendPieceCards(pieceGrid, pieces) {
+function escapeAttr(text) {
+  return String(text || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+function appendPieceCards(pieceGrid, pieces, onOpen3d) {
   pieces.forEach(base => {
     const p = edition(base);
+    const safeTitle = escapeAttr(p.title);
     const card = document.createElement('div');
     card.className = 'kit-piece-card';
     card.innerHTML = `
-      <div class="kit-piece-thumb" title="Inspect ${p.title} in 3D">
-        <img src="${p.preview}" alt="${p.title} studio preview" width="1016" height="360" loading="lazy" />
+      <div class="kit-piece-thumb" title="Inspect ${safeTitle} in 3D">
+        <img src="${p.preview}" alt="${safeTitle} studio preview" width="1016" height="360" loading="lazy" />
         <span class="kit-piece-num">#${p.id}</span>
       </div>
       <div class="kit-piece-body">
@@ -2576,6 +2581,7 @@ function appendPieceCards(pieceGrid, pieces) {
       </div>
     `;
     const open3d = () => {
+      if (onOpen3d) onOpen3d();
       setViewMode('3d');
       selectPiece(base, true);
     };
@@ -2592,35 +2598,80 @@ function renderSpecPills(specs) {
   }).join('');
 }
 
+// Build normalized modal descriptor for any Street building or Kit
+function buildStreetModalItem(b, filteredPieces = null) {
+  const allIds = b.zipPieceIds || b.pieceIds;
+  const allPieces = allIds.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
+  const shown = filteredPieces || allPieces;
+  return {
+    eyebrow: `${b.pillarLabel} · ${b.range}`,
+    title: b.title,
+    specs: b.specs || [],
+    downloadsHtml: `<a class="btn btn-primary btn-sm" href="${b.zip}?v=138" download>${b.btnLabel}</a>`,
+    extrasHtml: (b.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join(''),
+    allPieces,
+    pieces: shown,
+  };
+}
+
+function buildKitModalItem(kit, filteredPieces = null) {
+  const allPieces = kit.pieceIds.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
+  const shown = filteredPieces || allPieces;
+  const downloadsHtml = kit.downloads.map(dl => {
+    if (dl.setZip) {
+      const res = resolveSetZip(dl.setZip);
+      return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-set-zip="${dl.setZip}" href="${res.href}" download="${res.download}">${dl.label}</a>`;
+    }
+    return `<a class="btn ${dl.primary ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${dl.href}?v=138" download>${dl.label}</a>`;
+  }).join('');
+  const extrasHtml = (kit.extras || []).map(ex => {
+    const href = ex.floorPreview ? resolveFloorPreview(ex.href) : ex.href;
+    const attrs = ex.download ? 'download' : 'target="_blank" rel="noopener"';
+    const fpAttr = ex.floorPreview ? 'data-floor-preview' : '';
+    return `<a ${fpAttr} href="${href}" ${attrs}>${ex.label}</a>`;
+  }).join('');
+  return {
+    eyebrow: `${kit.pillarLabel} · ${kit.range}`,
+    title: kit.title,
+    specs: kit.specs || [],
+    downloadsHtml,
+    extrasHtml,
+    allPieces,
+    pieces: shown,
+  };
+}
+
 function renderStreetBuildings() {
   if (!streetStack) return;
   streetStack.innerHTML = '';
 
-  STREET_BUILDINGS.forEach(b => {
+  const modalList = STREET_BUILDINGS.map(b => () => buildStreetModalItem(b));
+
+  STREET_BUILDINGS.forEach((b, idx) => {
     const pieceIds = b.zipPieceIds || b.pieceIds;
     const pieces = pieceIds.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
     const totalPieces = pieces.length;
 
     const panel = document.createElement('article');
-    panel.className = 'kit-panel' + (collapseStreetPieces ? ' is-collapsed' : '');
+    panel.className = 'kit-panel';
     panel.id = `building-${b.key}`;
 
     const bannerSrc = `${b.banner}?v=138`;
     const specsHtml = renderSpecPills(b.specs);
     const extrasHtml = (b.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
+    const safeTitle = escapeAttr(b.title);
 
     panel.innerHTML = `
       <div class="kit-header">
-        <a class="kit-banner" href="${bannerSrc}" target="_blank" rel="noopener" title="${b.title}">
-          <img src="${bannerSrc}" alt="${b.title}" width="1440" height="900" loading="lazy" />
+        <a class="kit-banner" href="${bannerSrc}" target="_blank" rel="noopener" title="${safeTitle}">
+          <img src="${bannerSrc}" alt="${safeTitle}" width="1440" height="900" loading="lazy" />
           <span class="kit-banner-badge">${totalPieces} STLs in 1 ZIP</span>
         </a>
         <div class="kit-info">
           <div>
             <div class="kit-eyebrow">
-              <span>${b.pillarLabel}</span>
-              <span>·</span>
-              <span>${b.range}</span>
+              <span class="kit-eyebrow-cat">${b.pillarLabel}</span>
+              <span class="kit-eyebrow-range">${b.range}</span>
             </div>
             <h3 class="kit-title">${b.title}</h3>
             <p class="kit-desc">${b.desc}</p>
@@ -2633,24 +2684,16 @@ function renderStreetBuildings() {
         </div>
       </div>
       <div class="kit-contents">
-        <div class="kit-contents-bar">
-          <span class="kit-contents-title">Included in this ZIP — <strong>${totalPieces}</strong> support-free STLs</span>
-          <button type="button" class="chip-btn btn-toggle-kit-pieces" aria-expanded="${String(!collapseStreetPieces)}">
-            ${collapseStreetPieces ? `Show ${totalPieces} pieces ▾` : 'Hide pieces ▴'}
-          </button>
-        </div>
-        <div class="kit-piece-grid"></div>
+        <button type="button" class="chip-btn btn-open-kit-modal">
+          View ${totalPieces} pieces &amp; 3D ↗
+        </button>
       </div>
     `;
 
-    const toggleBtn = panel.querySelector('.btn-toggle-kit-pieces');
-    toggleBtn.addEventListener('click', () => {
-      const collapsed = panel.classList.toggle('is-collapsed');
-      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
-      toggleBtn.textContent = collapsed ? `Show ${totalPieces} pieces ▾` : 'Hide pieces ▴';
+    panel.querySelector('.btn-open-kit-modal').addEventListener('click', () => {
+      openKitModal(modalList, idx);
     });
 
-    appendPieceCards(panel.querySelector('.kit-piece-grid'), pieces);
     streetStack.appendChild(panel);
   });
 }
@@ -2672,7 +2715,7 @@ function renderKits() {
   if (isStreetTab || (isSearching && (activePillar === 'all' || activePillar === 'buildings'))) {
     STREET_BUILDINGS.forEach(b => {
       const bText = normalize([b.name, b.title, b.desc, b.aliases].join(' '));
-      const ids = isStreetTab ? (b.zipPieceIds || b.pieceIds) : b.pieceIds;
+      const ids = b.zipPieceIds || b.pieceIds;
       const bPieces = ids.map(id => PIECE_BY_ID.get(id)).filter(Boolean);
       const headerMatches = !isSearching || words.every(w => bText.includes(w));
       const matchingPieces = headerMatches
@@ -2739,11 +2782,13 @@ function renderKits() {
     return;
   }
 
-  // Auto-expand kit piece grids during active search; otherwise respect collapseAllPieces (default collapsed)
-  const startCollapsed = !isSearching && collapseAllPieces;
+  const modalList = [
+    ...matchedStreet.map(({ building, pieces }) => () => buildStreetModalItem(building, pieces)),
+    ...matchedKits.map(({ kit, pieces }) => () => buildKitModalItem(kit, pieces)),
+  ];
 
   // Render Frontline Street & Basilica cards (when Street tab is selected OR matched during search)
-  matchedStreet.forEach(({ building, pieces, totalPieces }) => {
+  matchedStreet.forEach(({ building, pieces, totalPieces }, sIdx) => {
     const targetId = `kit-street-${building.key}`;
     if (isStreetTab) {
       const pill = document.createElement('a');
@@ -2759,30 +2804,29 @@ function renderKits() {
       kitJumpStrip.appendChild(pill);
     }
 
-    const panelCollapsed = isSearching ? false : startCollapsed;
     const panel = document.createElement('article');
-    panel.className = 'kit-panel' + (isSearching ? ' is-street-match' : '') + (panelCollapsed ? ' is-collapsed' : '');
+    panel.className = 'kit-panel' + (isSearching ? ' is-street-match' : '');
     panel.id = targetId;
 
     const bannerSrc = `${building.banner}?v=138`;
     const specsHtml = renderSpecPills(building.specs);
     const extrasHtml = (building.extras || []).map(ex => `<a href="${ex.href}" target="_blank" rel="noopener">${ex.label}</a>`).join('');
-    const contentsTitle = isSearching && pieces.length < totalPieces
-      ? `Matched <strong>${pieces.length}</strong> of <strong>${totalPieces}</strong> STLs`
-      : `Included in this ZIP — <strong>${totalPieces}</strong> support-free STLs`;
+    const safeTitle = escapeAttr(building.title);
+    const btnText = isSearching && pieces.length < totalPieces
+      ? `View ${pieces.length} matching of ${totalPieces} pieces ↗`
+      : `View ${totalPieces} pieces & 3D ↗`;
 
     panel.innerHTML = `
       <div class="kit-header">
-        <a class="kit-banner" href="${bannerSrc}" target="_blank" rel="noopener" title="${building.title}">
-          <img src="${bannerSrc}" alt="${building.title}" width="1440" height="900" loading="lazy" />
+        <a class="kit-banner" href="${bannerSrc}" target="_blank" rel="noopener" title="${safeTitle}">
+          <img src="${bannerSrc}" alt="${safeTitle}" width="1440" height="900" loading="lazy" />
           <span class="kit-banner-badge">${isSearching ? 'Frontline Street' : `${totalPieces} STLs in 1 ZIP`}</span>
         </a>
         <div class="kit-info">
           <div>
             <div class="kit-eyebrow">
-              <span>${building.pillarLabel}</span>
-              <span>·</span>
-              <span>${building.range}</span>
+              <span class="kit-eyebrow-cat">${building.pillarLabel}</span>
+              <span class="kit-eyebrow-range">${building.range}</span>
             </div>
             <h3 class="kit-title">${building.title}</h3>
             <p class="kit-desc">${building.desc}</p>
@@ -2798,13 +2842,7 @@ function renderKits() {
         </div>
       </div>
       <div class="kit-contents">
-        <div class="kit-contents-bar">
-          <span class="kit-contents-title">${contentsTitle}</span>
-          <button type="button" class="chip-btn btn-toggle-kit-pieces" aria-expanded="${String(!panelCollapsed)}">
-            ${panelCollapsed ? `Show ${pieces.length} pieces ▾` : 'Hide pieces ▴'}
-          </button>
-        </div>
-        <div class="kit-piece-grid"></div>
+        <button type="button" class="chip-btn btn-open-kit-modal">${btnText}</button>
       </div>
     `;
     const jumpLink = panel.querySelector('[data-jump-street]');
@@ -2813,17 +2851,13 @@ function renderKits() {
       event.preventDefault();
       scrollToTarget(document.getElementById(`building-${building.key}`), `#building-${building.key}`);
     });
-    const toggleBtn = panel.querySelector('.btn-toggle-kit-pieces');
-    toggleBtn.addEventListener('click', () => {
-      const collapsed = panel.classList.toggle('is-collapsed');
-      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
-      toggleBtn.textContent = collapsed ? `Show ${pieces.length} pieces ▾` : 'Hide pieces ▴';
+    panel.querySelector('.btn-open-kit-modal').addEventListener('click', () => {
+      openKitModal(modalList, sIdx);
     });
-    appendPieceCards(panel.querySelector('.kit-piece-grid'), pieces);
     kitsStack.appendChild(panel);
   });
 
-  matchedKits.forEach(({ kit, pieces, totalPieces }) => {
+  matchedKits.forEach(({ kit, pieces, totalPieces }, kIdx) => {
     const pill = document.createElement('a');
     pill.className = 'kit-jump-pill';
     pill.href = `#kit-${kit.key}`;
@@ -2837,7 +2871,7 @@ function renderKits() {
     kitJumpStrip.appendChild(pill);
 
     const panel = document.createElement('article');
-    panel.className = 'kit-panel' + (startCollapsed ? ' is-collapsed' : '');
+    panel.className = 'kit-panel';
     panel.id = `kit-${kit.key}`;
 
     const bannerSrc = kit.floorPreview ? resolveFloorPreview(kit.banner) : `${kit.banner}?v=138`;
@@ -2857,23 +2891,22 @@ function renderKits() {
     }).join('');
 
     const specsHtml = renderSpecPills(kit.specs);
-
-    const filterNote = pieces.length < totalPieces
-      ? `Showing <strong>${pieces.length}</strong> matching of <strong>${totalPieces}</strong> STLs included in this ZIP`
-      : `Included in this ZIP — <strong>${totalPieces}</strong> support-free STLs`;
+    const safeTitle = escapeAttr(kit.title);
+    const btnText = isSearching && pieces.length < totalPieces
+      ? `View ${pieces.length} matching of ${totalPieces} pieces ↗`
+      : `View ${totalPieces} pieces & 3D ↗`;
 
     panel.innerHTML = `
       <div class="kit-header">
-        <a class="kit-banner" href="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} target="_blank" rel="noopener" title="${kit.title}">
-          <img src="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} alt="${kit.title} kit overview" width="800" height="500" loading="lazy" />
+        <a class="kit-banner" href="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} target="_blank" rel="noopener" title="${safeTitle}">
+          <img src="${bannerSrc}" ${kit.floorPreview ? 'data-floor-preview' : ''} alt="${safeTitle} kit overview" width="800" height="500" loading="lazy" />
           <span class="kit-banner-badge">${totalPieces} STLs in 1 ZIP</span>
         </a>
         <div class="kit-info">
           <div>
             <div class="kit-eyebrow">
-              <span>${kit.pillarLabel}</span>
-              <span>·</span>
-              <span>${kit.range}</span>
+              <span class="kit-eyebrow-cat">${kit.pillarLabel}</span>
+              <span class="kit-eyebrow-range">${kit.range}</span>
             </div>
             <h3 class="kit-title">${kit.title}</h3>
             <p class="kit-desc">${kit.desc}</p>
@@ -2886,26 +2919,84 @@ function renderKits() {
         </div>
       </div>
       <div class="kit-contents">
-        <div class="kit-contents-bar">
-          <span class="kit-contents-title">${filterNote}</span>
-          <button type="button" class="chip-btn btn-toggle-kit-pieces" aria-expanded="${String(!startCollapsed)}">
-            ${startCollapsed ? `Show ${pieces.length} pieces ▾` : 'Hide pieces ▴'}
-          </button>
-        </div>
-        <div class="kit-piece-grid"></div>
+        <button type="button" class="chip-btn btn-open-kit-modal">${btnText}</button>
       </div>
     `;
 
-    const toggleBtn = panel.querySelector('.btn-toggle-kit-pieces');
-    toggleBtn.addEventListener('click', () => {
-      const collapsed = panel.classList.toggle('is-collapsed');
-      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
-      toggleBtn.textContent = collapsed ? `Show ${pieces.length} pieces ▾` : 'Hide pieces ▴';
+    panel.querySelector('.btn-open-kit-modal').addEventListener('click', () => {
+      openKitModal(modalList, matchedStreet.length + kIdx);
     });
-
-    appendPieceCards(panel.querySelector('.kit-piece-grid'), pieces);
     kitsStack.appendChild(panel);
   });
+}
+
+// In-Page Kit Contents Modal (Zero Grid Layout Shift)
+const kitModalEl = document.getElementById('kit-modal');
+const kitModalEyebrow = document.getElementById('kit-modal-eyebrow');
+const kitModalTitle = document.getElementById('kit-modal-title');
+const kitModalPills = document.getElementById('kit-modal-pills');
+const kitModalDownloads = document.getElementById('kit-modal-downloads');
+const kitModalExtras = document.getElementById('kit-modal-extras');
+const kitModalCount = document.getElementById('kit-modal-count');
+const kitModalShowAll = document.getElementById('kit-modal-show-all');
+const kitModalGrid = document.getElementById('kit-modal-grid');
+const kitModalPrev = document.getElementById('kit-modal-prev');
+const kitModalNext = document.getElementById('kit-modal-next');
+let kitModalList = [];
+let kitModalIndex = 0;
+let lastFocusedBeforeKitModal = null;
+
+function renderKitModalAt(index, forceShowAll = false) {
+  if (!kitModalEl || !kitModalList.length) return;
+  kitModalIndex = (index + kitModalList.length) % kitModalList.length;
+  const item = kitModalList[kitModalIndex]();
+  const shownPieces = forceShowAll ? item.allPieces : item.pieces;
+  const isFiltered = !forceShowAll && shownPieces.length < item.allPieces.length;
+
+  kitModalEyebrow.textContent = item.eyebrow;
+  kitModalTitle.textContent = item.title;
+  kitModalPills.innerHTML = renderSpecPills(item.specs);
+  kitModalDownloads.innerHTML = item.downloadsHtml;
+  kitModalExtras.innerHTML = item.extrasHtml;
+  kitModalCount.innerHTML = isFiltered
+    ? `Showing <strong>${shownPieces.length}</strong> matching of <strong>${item.allPieces.length}</strong> STLs`
+    : `Included in this ZIP — <strong>${item.allPieces.length}</strong> support-free STLs`;
+
+  kitModalShowAll.hidden = !isFiltered;
+  if (isFiltered) {
+    kitModalShowAll.textContent = `Show all ${item.allPieces.length} pieces`;
+    kitModalShowAll.onclick = () => renderKitModalAt(kitModalIndex, true);
+  }
+
+  kitModalPrev.hidden = kitModalList.length <= 1;
+  kitModalNext.hidden = kitModalList.length <= 1;
+
+  kitModalGrid.innerHTML = '';
+  appendPieceCards(kitModalGrid, shownPieces, () => closeKitModal(false));
+  const body = kitModalEl.querySelector('.kit-modal-body');
+  if (body) body.scrollTop = 0;
+}
+
+function openKitModal(list, index) {
+  if (!kitModalEl || !list.length) return;
+  lastFocusedBeforeKitModal = document.activeElement;
+  kitModalList = list;
+  renderKitModalAt(index, false);
+  kitModalEl.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('kit-modal-close')?.focus();
+}
+
+function closeKitModal(restoreFocus = true) {
+  if (!kitModalEl || kitModalEl.hidden) return;
+  kitModalEl.hidden = true;
+  kitModalGrid.innerHTML = '';
+  if (!lightboxEl || lightboxEl.hidden) {
+    document.body.style.overflow = '';
+  }
+  if (restoreFocus && lastFocusedBeforeKitModal && typeof lastFocusedBeforeKitModal.focus === 'function') {
+    lastFocusedBeforeKitModal.focus();
+  }
 }
 
 // In-Page Lightbox for Diorama Banners & Contact Sheets
@@ -2931,7 +3022,9 @@ function closeLightbox() {
   if (!lightboxEl || lightboxEl.hidden) return;
   lightboxEl.hidden = true;
   lightboxImg.src = '';
-  document.body.style.overflow = '';
+  if (!kitModalEl || kitModalEl.hidden) {
+    document.body.style.overflow = '';
+  }
   if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === 'function') {
     lastFocusedBeforeLightbox.focus();
   }
@@ -3005,11 +3098,15 @@ function bindEvents() {
     });
   });
 
-  // In-page lightbox interception for diorama & contact-sheet preview links
+  // In-page kit modal & lightbox interception
   document.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     if (event.target.closest('[data-lightbox-close]')) {
       closeLightbox();
+      return;
+    }
+    if (event.target.closest('[data-kit-modal-close]')) {
+      closeKitModal();
       return;
     }
     const link = event.target.closest('a[href]');
@@ -3022,8 +3119,17 @@ function bindEvents() {
     openLightbox(rawHref, label.replace(/^Open\s+(full-resolution\s+)?/i, ''));
   });
 
+  if (kitModalPrev) kitModalPrev.addEventListener('click', () => renderKitModalAt(kitModalIndex - 1, false));
+  if (kitModalNext) kitModalNext.addEventListener('click', () => renderKitModalAt(kitModalIndex + 1, false));
+
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'Escape') {
+      if (lightboxEl && !lightboxEl.hidden) closeLightbox();
+      else if (kitModalEl && !kitModalEl.hidden) closeKitModal();
+    } else if (kitModalEl && !kitModalEl.hidden && (!lightboxEl || lightboxEl.hidden)) {
+      if (event.key === 'ArrowLeft') renderKitModalAt(kitModalIndex - 1, false);
+      else if (event.key === 'ArrowRight') renderKitModalAt(kitModalIndex + 1, false);
+    }
   });
 
   if (inspJumpKit) {
@@ -3073,20 +3179,6 @@ function bindEvents() {
     });
   });
 
-  if (toggleStreetBtn) {
-    toggleStreetBtn.addEventListener('click', () => {
-      collapseStreetPieces = !collapseStreetPieces;
-      toggleStreetBtn.textContent = collapseStreetPieces ? 'Expand piece grids' : 'Collapse piece grids';
-      renderStreetBuildings();
-    });
-  }
-
-  toggleAllBtn.addEventListener('click', () => {
-    collapseAllPieces = !collapseAllPieces;
-    toggleAllBtn.textContent = collapseAllPieces ? 'Expand piece grids' : 'Collapse piece grids';
-    renderKits();
-  });
-
   document.querySelectorAll('[data-floor]').forEach(button => {
     button.addEventListener('click', () => {
       const next = button.dataset.floor === 'on';
@@ -3095,6 +3187,7 @@ function bindEvents() {
       try { localStorage.setItem('buildingFloors', button.dataset.floor); } catch { /* session only */ }
       updateFloorControls();
       renderKits();
+      if (kitModalEl && !kitModalEl.hidden) renderKitModalAt(kitModalIndex, false);
       updateInspectorUI(activePiece);
       if (activePiece.floorless) loadPieceSTL(activePiece);
     });

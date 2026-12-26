@@ -10,6 +10,12 @@ Every freestanding modular trench wall (`01–06`, `15–18`, `26`, `29`, `66–
 
 Deploy [`render.yaml`](render.yaml) as a **free Render Static Site** featuring a live browser Three.js 3D STL viewer (with real-time `>52°` overhang heatmap, wireframe, and filament previews) plus 1-click `.zip` kit bundle downloads for all **13 active terrain kits** (`127` catalogue STLs).
 
+### Website Layout & New Releases
+
+When adding a new terrain section or flagship kit to `site/`:
+1. **Launch in the Hero & wide format:** Feature the newest release in the top hero spotlight (`.hero-plate` in `site/index.html`) and present its card/section in **wide full-width format** (horizontal layout spanning all 3 columns) while it is the latest addition.
+2. **Move to the 3-column grid when replaced:** Once an even newer release takes over the hero & wide spotlight, rotate the previous release down into the standard **3-column vertical card grid** (`.kits-stack`, where cards stay compact until `Show X pieces ▾` expands them full-width).
+
 ## Building floors
 
 The [building catalog](https://trench-crusade-terrain.onrender.com/?category=buildings#catalog) defaults to **No floor**. Choose **With floor** in the catalog or 3D inspector to switch back to the original files. The choice applies to individual STLs, each set with a building and the full kit. Your browser remembers it.
