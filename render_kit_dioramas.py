@@ -92,7 +92,7 @@ class Nodes:
 
     def ao(self, reach, inside=False):
         k = self.n.new("ShaderNodeAmbientOcclusion")
-        k.inside, k.samples = inside, 6
+        k.inside, k.only_local, k.samples = inside, inside, 3
         k.inputs["Distance"].default_value = reach
         return k.outputs["AO"]
 
@@ -572,7 +572,7 @@ def crooked():
     px, py, t = spots[3]
     out += [("85", px+35, py-17, 16, 178), ("86", px+88, py-17, 16, 183), ("88", px+60, py-75, 7, 90), ("90", px-55, py-85, 0, 60), ("89", 560, 60, 0, 40), ("82", 20, -30, 0, 130)]
     crew(*out)
-    shoot("crooked_line", b, floor=b.finish(), ground=.8, fill=1.08)
+    shoot("crooked_line", b, floor=b.finish(), ground=.62, fill=.98)
 
 
 ROAD = dict(paint="stone")
@@ -595,7 +595,7 @@ def bridge():
     b.rubble(450, [(-165, -120, 45), (-165, 120, 45), (240, 100, 50), (-150, -60, 25)], 4)
     b.flood(1.4, -260, 170, (.011, .014, .011))
     crew(("75", -105, -8, 50, 85), ("84", -45, 20, 50, 80), ("85", 20, 22, 50, 95), ("82", -335, 0, 78, 85), ("88", 218, -8, 50, 270), ("89", 292, 12, 50, 290), ("90", 150, -120, 50, 270), ("86", -258, -92, 7, 20))
-    shoot("fortified_bridge_diorama", b, view=(-330, -822, 640), sun=(-900, -420, 820), floor=b.finish(16), ground=.8, fill=1.03)
+    shoot("fortified_bridge_diorama", b, view=(-330, -822, 640), sun=(-900, -420, 820), floor=b.finish(16), ground=.8, fill=.97)
 
 
 def rail(bare):
