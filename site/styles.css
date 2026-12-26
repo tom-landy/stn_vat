@@ -2540,5 +2540,144 @@ html { scroll-padding-top: 70px; }
   }
 }
 
+/* ==========================================================================
+   Unified 3-Column Card Grid for #frontline-street & #kits
+   (Matches #table-builds; expanded panels span full width for piece grids)
+   ========================================================================== */
+
+.kits-stack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.kit-empty {
+  grid-column: 1 / -1;
+}
+
+.kit-panel {
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.kit-panel:not(.is-collapsed) {
+  grid-column: 1 / -1;
+}
+
+.kit-panel.is-collapsed:hover {
+  border-color: var(--brass);
+  transform: translateY(-2px);
+}
+
+.kit-panel.is-collapsed .kit-header {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: var(--bg-iron);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kit-panel.is-collapsed .kit-banner {
+  min-height: 0;
+  border-right: 0;
+  border-bottom: 1px solid var(--rule);
+  aspect-ratio: 16 / 10;
+}
+
+.kit-panel.is-collapsed .kit-info {
+  padding: 1.1rem 1.15rem 1.15rem;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.kit-panel.is-collapsed .kit-eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  gap: 0.3rem;
+}
+
+.kit-panel.is-collapsed .kit-title {
+  font-size: 1.04rem;
+  line-height: 1.28;
+  letter-spacing: 0.03em;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.kit-panel.is-collapsed .kit-desc {
+  font-size: 0.83rem;
+  line-height: 1.46;
+}
+
+.kit-panel.is-collapsed .kit-meta-pills {
+  gap: 0.35rem;
+}
+
+.kit-panel.is-collapsed .kit-meta-pill {
+  font-size: 0.67rem;
+  padding: 0.2rem 0.46rem;
+}
+
+.kit-panel.is-collapsed .kit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.kit-panel.is-collapsed .kit-actions .btn-primary {
+  flex: 1 0 100%;
+  padding: 0.52rem 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+}
+
+.kit-panel.is-collapsed .kit-actions .btn-secondary {
+  flex: 1 1 calc(50% - 0.25rem);
+  padding: 0.36rem 0.32rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.01em;
+}
+
+.kit-panel.is-collapsed .kit-extra-links {
+  flex: 1 0 100%;
+  margin-left: 0;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  padding-top: 0.15rem;
+  font-size: 0.7rem;
+}
+
+.kit-panel.is-collapsed .kit-contents {
+  padding: 0.6rem 1.15rem 0.72rem;
+}
+
+.kit-panel.is-collapsed .kit-contents-title {
+  display: none;
+}
+
+.kit-panel.is-collapsed .btn-toggle-kit-pieces {
+  width: 100%;
+  padding: 0.42rem 0.75rem;
+}
+
+@media (max-width: 1080px) {
+  .kits-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .kits-stack {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
 
