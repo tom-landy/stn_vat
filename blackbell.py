@@ -26,6 +26,7 @@ from townhouse_sculpt import (bags_on, blast, brick, compact, dice, heap, masonr
                               timbered)
 
 ZF = FLOOR_T-.3
+PEAK = .5                   # rise of a round head across its closing flat
 LEVEL = 3.3                 # floorless copies are cut here, just above the paving
 FLOORLESS = os.path.join(OUT_DIR, "floorless")
 
@@ -37,9 +38,10 @@ def round_head(w, spring, bottom=0.0, lean=51.8):
     r, a = w/2, math.radians(lean)
     t = np.linspace(0, a, 20)
     side = np.column_stack([r*np.cos(t), spring+r*np.sin(t)])
-    flat_ = min(side[-1, 0], max(1.8, min(6.5, r*.3)))
+    flat_ = min(side[-1, 0], max(1.8, min(4.5, r*.3)))     # slicers call a flat over 12 mm a cantilever
     side = np.vstack([side, [flat_, side[-1, 1]+(side[-1, 0]-flat_)/math.tan(a)]])
-    return np.vstack([[-r, bottom], [r, bottom], side, (side*[-1, 1])[::-1]])
+    # A hint of a point, so that each half always grows from its own side.
+    return np.vstack([[-r, bottom], [r, bottom], side, [0, side[-1, 1]+PEAK], (side*[-1, 1])[::-1]])
 
 
 def segmental(w, spring, bottom=0.0, rise=.15):
@@ -61,7 +63,7 @@ def disc(r, z=0.0, n=48):
 
 
 def crown(shape, w, spring):
-    return float(shape(w, spring)[:, 1].max())
+    return float(shape(w, spring)[:, 1].max())-(PEAK if shape is round_head else 0)
 
 
 # --- openings ---------------------------------------------------------------
@@ -501,7 +503,7 @@ def build_71(step=.26):
     bricks = brick(7230)
     way = slab(outline(round_head(W, SP)), 90, .05).carve(lambda x, y, z: -F(.9)*bricks(y, z)*smoothstep(SP+12, SP+8, z)-F(.3), .1)
     # Inside, the crown runs up to a ridge: two flat crowns crossing would leave 44 mm to bridge.
-    crown = max(z for _, z in round_head(W, SP))
+    crown = max(z for _, z in round_head(W, SP))-PEAK
     ridge = slab(outline([(-7, crown-.4), (7, crown-.4), (0, crown+6.6)]), 62, .05)
     c.recess(way.at(0, 0, 1), way.rot(z=90).at(0, 0, 1), ridge.at(0, 0, 1), ridge.rot(z=90).at(0, 0, 1))
     c.last.append(slabs((-40, -40), (40, 40), 7201))

@@ -174,31 +174,45 @@ def _under(body, spot, reach, thick):
     return [w for _, w in row]
 
 
+def _trim(body, spot, most=1.6):
+    """Last resort: the hanging tip, up to where it joins something held, to be cut away."""
+    z, tip = spot[0], spot[4]
+    for up in np.arange(.1, most, .1):
+        now = [p for p in body.slice(z+up).decompose() if not (p ^ tip).is_empty()]
+        if len(now) != 1 or now[0].area() > 30:
+            return md.Manifold.extrude(tip.offset(.3, MITRE), up+.5).translate((0, 0, z-.2)) if now else None
+        tip = now[0]
+
+
 def mend(body, rounds=8, thick=.9, reach=16, heights=(.2, .16, .12, .24, .28), say=None, side=None):
     """Prop every floating start, checking all the usual layer heights. No prop reaches past
     x = +-side, for pieces that push into an opening. Returns (body, props, spots left)."""
     drop = body.bounding_box()[2]
     body = body.translate((0, 0, -drop))
-    count, stuck = 0, []
+    count, left = 0, {}
     for layer in (*heights, *heights):
         for turn in range(rounds):
-            stuck, props = [], []
+            stuck, props, tips = [], [], []
             for s in _starts(body, layer):
                 got = _under(body, s, reach, thick)
                 if side:
                     got = [g.trim_by_plane((1, 0, 0), -side).trim_by_plane((-1, 0, 0), -side) for g in got]
                 props += got
-                if not got:
+                tip = None if got or s[3] is None else _trim(body, s)
+                if tip:
+                    tips.append(tip)
+                elif not got:
                     stuck.append(tuple(round(v, 1) for v in s[:3]))
-            if not props:
+            if not props and not tips:
                 break
-            count += len(props)
-            body = md.Manifold.batch_boolean([body, *props], md.OpType.Add)
+            count += len(props)+len(tips)
+            body = md.Manifold.batch_boolean([md.Manifold.batch_boolean([body, *tips], md.OpType.Subtract), *props], md.OpType.Add)
+        left[layer] = stuck
         if say:
             say(layer, count, stuck)
         if layer == heights[-1] and count == 0:
             break
-    return body.translate((0, 0, drop)), count, stuck
+    return body.translate((0, 0, drop)), count, [s for spots in left.values() for s in spots]
 
 
 def check(job):
